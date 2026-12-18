@@ -596,6 +596,7 @@ $z > 1.6$ мають \emph{більший} кутовий розмір на не
   ylabel={Відстань, Гпк},
   xmin=0, xmax=5,
   ymin=0, ymax=18,
+  xtick={0,1,2,3,4,5},
   grid=major,
   grid style={gray!20},
   legend pos=north west,
@@ -770,7 +771,10 @@ $t_0 = \dfrac{2}{3H_0\sqrt{\Omega_\Lambda}}\,\mathrm{arcsinh}\sqrt{\Omega_\Lambd
   xlabel={Масштабний фактор $a = 1/(1+z)$},
   ylabel={Параметр густини $\Omega_i(a)$},
   xmin=1e-5, xmax=10,
-  ymin=-0.03, ymax=1.12,
+  ymin=-0.03, ymax=1.18,
+  ytick={0,0.5,1},
+  yticklabels={0, 0.5, 1},
+  xtick pos=lower,
   grid=major,
   grid style={gray!20},
   legend style={
@@ -825,16 +829,16 @@ $t_0 = \dfrac{2}{3H_0\sqrt{\Omega_\Lambda}}\,\mathrm{arcsinh}\sqrt{\Omega_\Lambd
 
   % Вертикальні реперні лінії
   \draw[dotted, gray!80!black] (axis cs:2.92e-4,0) -- (axis cs:2.92e-4,1.03);
-  \node[font=\tiny, anchor=south, text=gray!60!black] at (axis cs:2.92e-4,1.02) {$z_{\rm eq}$};
+  \node[font=\tiny, anchor=south, text=gray!60!black] at (axis cs:2.92e-4,1.04) {$z_{\rm eq}$};
 
   \draw[dotted, gray!80!black] (axis cs:9.17e-4,0) -- (axis cs:9.17e-4,1.03);
-  \node[font=\tiny, anchor=south, text=gray!60!black] at (axis cs:1.3e-3,1.02) {CMB};
+  \node[font=\tiny, anchor=south, text=gray!60!black] at (axis cs:1.4e-3,1.04) {CMB};
 
   \draw[dotted, gray!80!black] (axis cs:0.613,0) -- (axis cs:0.613,1.03);
-  \node[font=\tiny, anchor=south east, text=gray!60!black] at (axis cs:0.613,1.02) {$q=0$};
+  \node[font=\tiny, anchor=south east, text=gray!60!black] at (axis cs:0.613,1.04) {$q=0$};
 
   \draw[dashed, black!70] (axis cs:1,0) -- (axis cs:1,1.03);
-  \node[font=\tiny\bfseries, anchor=south west] at (axis cs:1.05,1.02) {сьогодні ($a=1$)};
+  \node[font=\tiny\bfseries, anchor=south west] at (axis cs:1.08,1.04) {сьогодні ($a=1$)};
 \end{axis}
 \end{tikzpicture}
 \caption{Еволюція параметрів густини $\Omega_r(a)$, $\Omega_m(a)$ і $\Omega_\Lambda(a)$ у плоскій моделі $\Lambda$CDM. Позначено епоху рівності випромінювання й матерії ($z_{\rm eq} \approx 3400$), рекомбінацію (CMB, $z \approx 1090$), початок прискореного розширення ($q = 0$, $z \approx 0.63$) та сучасність ($a = 1$).}

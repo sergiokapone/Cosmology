@@ -160,8 +160,8 @@ $a'(\eta)$, і конформний горизонт $\mathcal{H}^{-1}(\eta)$ є
 
 \def\etaInit{-5.2}
 \def\etaEnd {0}
-\def\etaRec {1.6}
-\def\etaZero{4.6}
+\def\etaRec {2.3}
+\def\etaZero{4.8}
 \def\yMax   {4.3}
 \def\axisExt{0.55}
 
@@ -180,11 +180,11 @@ $a'(\eta)$, і конформний горизонт $\mathcal{H}^{-1}(\eta)$ є
 \node[accent, font=\small, right=4pt] at (0, \yMax + 0.15) {$\mathcal{H}^{-1}(\eta),\; a(\eta)$};
 
 % Гладко зшиті криві:
-% a(eta): a_end = 0.45, alpha = 1.15 -> неперервні a та a' у eta = 0
+% a(eta): a_end = 0.45, alpha = 1.10 -> неперервні a та a' у eta = 0
 \draw[theoryred, thick, domain={\etaInit}:{0}, samples=120]
-    plot (\x, {0.45 / (1 - 1.15 * \x)});
+    plot (\x, {0.45 / (1 - 1.10 * \x)});
 \draw[theoryred, thick, domain={0}:{\etaZero}, samples=60]
-    plot (\x, {0.45 * (1 + 1.15 * \x)});
+    plot (\x, {0.45 * (1 + 1.10 * \x)});
 
 % H^{-1}(eta): мінімум h0 = 0.70 > 0, нахил 0.65 -> V-подібна крива
 \draw[accent, very thick, domain={\etaInit}:{0}, samples=40]
@@ -201,21 +201,21 @@ $a'(\eta)$, і конформний горизонт $\mathcal{H}^{-1}(\eta)$ є
 \fill[green!50!black] (-2.692, 2.45) circle (2pt);
 \fill[green!50!black] ( 2.692, 2.45) circle (2pt);
 
-\node[font=\tiny\bfseries, text=green!40!black, above left=2pt and 0pt]
-    at (-2.692, 2.45) {вихід за горизонт};
-\node[font=\tiny\bfseries, text=green!40!black, above right=2pt and 0pt]
-    at ( 2.692, 2.45) {повернення в горизонт};
-\node[font=\tiny, text=gray!75!black, align=center]
-    at (0, 2.80) {над горизонтом\\(«замерзла» мода)};
+\node[font=\tiny\bfseries, text=green!40!black, fill=blue!4, inner sep=1.5pt, anchor=north east]
+    at (-2.80, 2.34) {вихід за горизонт};
+\node[font=\tiny\bfseries, text=green!40!black, fill=white, inner sep=1.5pt, anchor=north west]
+    at ( 2.82, 2.34) {повернення в горизонт};
+\node[font=\tiny, text=gray!75!black, align=center, fill=white, fill opacity=0.88, text opacity=1, inner sep=2pt]
+    at (0, 3.05) {над горизонтом\\(«замерзла» мода)};
 
 % Ключові вузли на осі eta
 \node[point, label=above right:{$\eta_{\rm init}$}] (nInit) at (\etaInit, 0) {};
-\node[point, label=below right:{$\eta_{\rm end}=0$}] (nEnd) at (\etaEnd, 0) {};
+\node[point, label=below left:{$\eta_{\rm end}=0$}] (nEnd) at (\etaEnd, 0) {};
 \node[point, label=above:{$\eta_{\rm rec}$}] (nRec) at (\etaRec, 0) {};
 \node[point, label=above:{$\eta_0$}] (nZero) at (\etaZero, 0) {};
 
 % Конформні інтервали
-\pgfmathsetmacro{\arrowY}{-0.65}
+\pgfmathsetmacro{\arrowY}{-0.72}
 \draw[<->, thick, green!50!black]
     ({\etaInit + 0.08}, \arrowY) -- ({\etaEnd - 0.08}, \arrowY);
 \node[font=\footnotesize, green!50!black, below] at ({(\etaInit)/2}, \arrowY)
@@ -227,24 +227,24 @@ $a'(\eta)$, і конформний горизонт $\mathcal{H}^{-1}(\eta)$ є
     {$\Delta\eta_{\rm bb}$};
 
 % Легенда
-\draw[theoryred, thick] (-5.0, 4.05) -- (-4.3, 4.05)
+\draw[theoryred, thick] (-5.05, 4.08) -- (-4.35, 4.08)
     node[right, black, font=\scriptsize] {$a(\eta)$ (неперервний ріст)};
-\draw[accent, very thick] (-5.0, 3.68) -- (-4.3, 3.68)
+\draw[accent, very thick] (-5.05, 3.70) -- (-4.35, 3.70)
     node[right, black, font=\scriptsize] {$\mathcal{H}^{-1}(\eta)$ (мінімум $\mathcal{H}_{\rm end}^{-1} > 0$)};
 
-% Підписи подій знизу
-\node[label_text, below=1.45cm of nInit] (descInit)
+% Підписи подій знизу (рознесені без перекриттів)
+\node[label_text, below=1.55cm of nInit] (descInit)
     {Початок інфляції};
 \draw[arrow_line] (descInit.north) -- (nInit);
 
-\node[label_text, below=1.45cm of nEnd] (descEnd)
+\node[label_text, below=1.55cm of nEnd] (descEnd)
     {Кінець інфляції,\\ розігрів};
 \draw[arrow_line] (descEnd.north) -- (nEnd);
 
-\node[label_text, below=1.45cm of nRec] (descRec) {Рекомбінація\\(CMB)};
+\node[label_text, below=1.55cm of nRec] (descRec) {Рекомбінація\\(CMB)};
 \draw[arrow_line] (descRec.north) -- (nRec);
 
-\node[label_text, below=1.45cm of nZero] (descZero) {Сьогодні};
+\node[label_text, below=1.55cm of nZero] (descZero) {Сьогодні};
 \draw[arrow_line] (descZero.north) -- (nZero);
 
 \end{tikzpicture}
@@ -318,8 +318,8 @@ $a'(\eta)$, і конформний горизонт $\mathcal{H}^{-1}(\eta)$ є
 
   % Вісь chi (eta = 0: кінець інфляції / умовна сингулярність без інфляції)
   \draw[theoryred, very thick, dashed] (-5.2, 0) -- (5.2, 0);
-  \node[font=\scriptsize\bfseries, text=theoryred, anchor=south west]
-    at (-5.15, 0.04) {кінець інфляції ($\eta_{\rm end} = 0$)};
+  \node[font=\scriptsize\bfseries, text=theoryred, anchor=north, fill=blue!5, inner sep=1.5pt]
+    at (0, -0.14) {кінець інфляції ($\eta_{\rm end} = 0$)};
 
   % Поверхня CMB (eta_rec = 0.5)
   \draw[gray!75!black, dotted, thick] (-5.2, 0.5) -- (5.2, 0.5);
@@ -333,8 +333,8 @@ $a'(\eta)$, і конформний горизонт $\mathcal{H}^{-1}(\eta)$ є
 
   % Нижня межа інфляції (eta_init = -3.7)
   \draw[accent, thin] (-5.2, -3.7) -- (5.2, -3.7);
-  \node[font=\scriptsize, text=accent, anchor=south west]
-    at (-5.15, -3.66) {початок інфляції ($\eta_{\rm init}$)};
+  \node[font=\scriptsize, text=accent, anchor=south west, align=left]
+    at (-5.15, -3.66) {початок інфляції\\($\eta_{\rm init}$)};
 
   % Вісь eta (вертикальна по центру)
   \draw[-{Stealth}, thin, gray] (0, -3.9) -- (0, 3.55)
@@ -359,11 +359,11 @@ $a'(\eta)$, і конформний горизонт $\mathcal{H}^{-1}(\eta)$ є
   \draw[accent, thick] ( 2.5, 0.5) -- ( 5.0, -2.0);
   \draw[accent, thick] ( 2.5, 0.5) -- (-1.7, -3.7);
 
-  % Підписи фізичного змісту
-  \node[font=\tiny, text=orange!70!black, align=center]
-    at (0, 1.25) {без інфляції конуси $A$ і $B$\\ обриваються на $\eta = 0$\\ й не перетинаються};
+  % Підписи фізичного змісту (в чистому просторі)
+  \node[font=\tiny, text=orange!70!black, align=center, fill=white, fill opacity=0.9, text opacity=1, inner sep=2pt]
+    at (0, 1.05) {без інфляції конуси $A$ і $B$\\ обриваються на $\eta = 0$\\ й не перетинаються};
   \node[font=\scriptsize\bfseries, text=green!45!black, align=center]
-    at (0, -3.1) {Спільне причинне\\ минуле $A$ і $B$};
+    at (0, -3.15) {Спільне причинне\\ минуле $A$ і $B$};
 
   % Дужки справа для інтервалів
   \draw[<->, thick, black!70] (5.55, 0) -- (5.55, 3.0)

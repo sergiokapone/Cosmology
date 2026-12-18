@@ -123,38 +123,39 @@ $\phi(t)$, яке повільно «котиться» вздовж полог�
 %---------------------------------------------------------
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=1.0]
+\begin{tikzpicture}[scale=1.05]
   % Осі координат
-  \draw[-{Stealth}, thick] (0, 0) -- (5.5, 0) node[right] {$\phi$};
-  \draw[-{Stealth}, thick] (0, 0) -- (0, 3.8) node[above] {$V(\phi)$};
+  \draw[-{Stealth}, thick] (0, 0) -- (6.2, 0) node[right] {$\phi$};
+  \draw[-{Stealth}, thick] (0, 0) -- (0, 4.1) node[above] {$V(\phi)$};
 
   % Зона slow-roll (легке тонування)
-  \fill[blue!5] (2.8, 0) rectangle (5.1, 3.3);
-  \node[font=\scriptsize\bfseries, text=accent] at (3.95, 3.15) {область slow-roll ($\epsilon_V \ll 1$)};
+  \fill[blue!5] (3.1, 0) rectangle (5.8, 3.65);
+  \node[font=\scriptsize\bfseries, text=accent] at (4.45, 3.82) {область slow-roll ($\epsilon_V \ll 1$)};
 
-  % Потенціал із плато та мінімумом у x = 1.25
-  \draw[theoryred, ultra thick, samples=120, domain=0.52:5.2]
-    plot (\x, {2.65 * (1 - exp(-0.95 * (\x - 1.25)))^2 + 0.35});
+  % Потенціал із плато та мінімумом у x = 1.45
+  \draw[theoryred, ultra thick, samples=120, domain=0.62:5.85]
+    plot (\x, {2.65 * (1 - exp(-0.85 * (\x - 1.45)))^2 + 0.35});
 
-  % Положення кульки на пологому схилі (x = 3.85)
-  \def\ballx{3.85}
-  \pgfmathsetmacro{\bally}{2.65 * (1 - exp(-0.95 * (\ballx - 1.25)))^2 + 0.35 + 0.16}
+  % Положення кульки на пологому схилі (x = 4.45)
+  \def\ballx{4.45}
+  \pgfmathsetmacro{\bally}{2.65 * (1 - exp(-0.85 * (\ballx - 1.45)))^2 + 0.35 + 0.16}
   \shade[ball color=accent] (\ballx, \bally) circle (0.16);
-  \draw[-{Stealth}, thick, accent] (\ballx - 0.25, \bally + 0.22) -- (\ballx - 1.05, \bally + 0.05)
-    node[midway, above, font=\tiny] {повільне кочення};
+  \draw[-{Stealth}, thick, accent] (\ballx - 0.25, \bally + 0.22) -- (\ballx - 1.15, \bally + 0.06);
+  \node[font=\scriptsize, text=accent, anchor=north] at (4.65, 2.00) {повільне кочення};
 
-  % Точка кінця інфляції phi_end (на схилі, x = 2.15)
-  \pgfmathsetmacro{\yend}{2.65 * (1 - exp(-0.95 * (2.15 - 1.25)))^2 + 0.35}
-  \draw[dashed, gray] (2.15, 0) -- (2.15, \yend);
-  \fill[theoryred] (2.15, \yend) circle (2pt);
-  \node[below, font=\scriptsize] at (2.15, 0) {$\phi_{\rm end}$};
-  \node[font=\tiny, text=gray!70!black, right=3pt] at (2.15, 0.72) {$\varepsilon = 1$};
+  % Точка кінця інфляції phi_end (на схилі, x = 2.45)
+  \pgfmathsetmacro{\yend}{2.65 * (1 - exp(-0.85 * (2.45 - 1.45)))^2 + 0.35}
+  \draw[dashed, gray] (2.45, 0) -- (2.45, \yend);
+  \fill[theoryred] (2.45, \yend) circle (2pt);
+  \node[below, font=\scriptsize] at (2.45, 0) {$\phi_{\rm end}$};
+  \node[font=\tiny, text=gray!70!black, right=3pt] at (2.45, 0.72) {$\varepsilon = 1$};
 
-  % Мінімум phi_min (x = 1.25) і осциляції
-  \draw[dashed, gray] (1.25, 0) -- (1.25, 0.35);
-  \node[below, font=\scriptsize] at (1.25, 0) {$\phi_{\min}$};
-  \draw[<->, >=stealth, thick, green!50!black] (0.92, 0.75) to[bend right=35] (1.62, 0.75);
-  \node[font=\tiny, text=green!40!black, align=center] at (1.27, 1.18) {осциляції\\(розігрів)};
+  % Мінімум phi_min (x = 1.45) і осциляції (підпис чисто над ямою)
+  \draw[dashed, gray] (1.45, 0) -- (1.45, 0.35);
+  \node[below, font=\scriptsize] at (1.45, 0) {$\phi_{\min}$};
+  \draw[<->, >=stealth, thick, green!50!black] (1.12, 0.72) to[bend right=35] (1.82, 0.72);
+  \node[font=\tiny, text=green!40!black, align=center] at (1.48, 2.15) {осциляції\\(розігрів)};
+  \draw[-{Stealth}, thin, green!50!black] (1.48, 1.85) -- (1.48, 0.90);
 \end{tikzpicture}
 \caption{Схематична динаміка однопольового інфлатона: на пологому плато поле
 повільно котиться донизу ($\epsilon_V \ll 1$), при $\phi = \phi_{\rm end}$
@@ -496,15 +497,16 @@ $\mathcal{P}_{\mathcal{R}} \propto H^2/\varepsilon$ утворює локаль�
   \begin{tikzpicture}
     % Лівий графік: Потенціал із плоскою точкою перегину (USR)
     \begin{axis}[
-        width=0.47\textwidth,
-        height=5.6cm,
+        width=0.45\textwidth,
+        height=5.5cm,
         axis lines=left,
         xlabel={$\phi$},
         ylabel={$V(\phi)$},
         ymin=0, ymax=3.7,
         xmin=0.2, xmax=3.9,
         ticks=none,
-        title={Потенціал із плато перегину (USR)}
+        title={Потенціал із плато USR},
+        title style={font=\small\bfseries}
       ]
       % Потенціал із майже горизонтальною терасою при x = 2 (V' ≈ 0)
       \addplot[very thick, color=accent, domain=0.4:3.6, samples=120, smooth]
@@ -516,26 +518,27 @@ $\mathcal{P}_{\mathcal{R}} \propto H^2/\varepsilon$ утворює локаль�
       \draw[<->, >=stealth, gray] (axis cs:1.45,0.45) -- node[above, font=\scriptsize, text=black] {USR ($V'\!\approx 0$)} (axis cs:2.55,0.45);
 
       % Напрямок скочування поля (справа наліво)
-      \draw[-{Stealth}, thick, accent] (axis cs:3.25,2.75) -- (axis cs:2.7,2.10);
-      \node[font=\tiny, text=gray!70!black, anchor=south east] at (axis cs:2.95,2.55) {рух $\phi$};
+      \draw[-{Stealth}, thick, accent] (axis cs:3.30,2.72) -- (axis cs:2.75,2.08);
+      \node[font=\tiny, text=gray!70!black, anchor=west] at (axis cs:3.05,2.20) {рух $\phi$};
 
       % Вказівка на плато перегину
-      \node[above, font=\scriptsize, align=center] at (axis cs:1.7,2.65) {Плоска тераса\\(гальмування $\dot\phi$)};
-      \draw[-{Stealth}, thick, darkgray] (axis cs:1.85,2.55) -- (axis cs:2.0,1.80);
+      \node[above, font=\scriptsize, align=center] at (axis cs:1.55,2.65) {Плоска тераса\\(гальмування $\dot\phi$)};
+      \draw[-{Stealth}, thick, darkgray] (axis cs:1.75,2.55) -- (axis cs:2.0,1.82);
     \end{axis}
 
     % Правий графік: Зламаний спектр потужності
     \begin{axis}[
-        width=0.47\textwidth,
-        height=5.6cm,
-        xshift=7.1cm,
+        width=0.45\textwidth,
+        height=5.5cm,
+        xshift=7.8cm,
         axis lines=left,
         xlabel={$\ln k$},
         ylabel={$\ln \mathcal{P}_{\mathcal{R}}(k)$},
         ymin=-0.5, ymax=4.5,
         xmin=0, xmax=5,
         ticks=none,
-        title={Первинний спектр потужності}
+        title={Первинний спектр потужності},
+        title style={font=\small\bfseries}
       ]
       % Масштаби CMB (плато) та різкий пік на малих масштабах
       \addplot[very thick, color=theoryred, domain=0:5, samples=150, smooth]
