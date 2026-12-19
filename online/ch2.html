@@ -200,7 +200,7 @@ src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
 <link rel="stylesheet" type="text/css" href="assets/cosmology.css" />
 <link rel="stylesheet" type="text/css" href="assets/bar.css" />
 <link rel="stylesheet" type="text/css" id="antique-css" href="assets/antique.css" />
-<script>try{if(localStorage.getItem("cosmology-style")==="modern")document.getElementById("antique-css").disabled=true}catch(e){}</script>
+<script>try{if(localStorage.getItem("cosmology-style")==="modern")document.getElementById("antique-css").disabled=true,document.documentElement.classList.add("modern")}catch(e){}</script>
 <script defer src="assets/book.js"></script>
 </head>
 <body>
@@ -2207,8 +2207,8 @@ href="ch2.html#eq:etherington">1.26</a>)</span> слугує тестом на �
 -->
 <p>
 \begin{align*}
-m^{\text {th}}(z) &amp;= M + 5\log _{10}\!\left (\frac {d_L(z)}{10\ \text {пк}}\right ), \\ \delta \theta ^{\text {th}}(z) &amp;= \frac {r_d}{d_M(z)} = \frac {r_d}{(1+z)\,d_A(z)} \qquad (r_d\ \text {---
-супутній звуковий горизонт}),
+m^{\text {th}}(z) &amp;= M + 5\log _{10}\!\left (\frac {d_L(z)}{10\ \text {пк}}\right ), \\ \delta \theta ^{\text {th}}(z) &amp;= \frac {r_d}{d_M(z)} = \frac {r_d}{(1+z)\,d_A(z)} \qquad (r_d\ \text {— супутній
+звуковий горизонт}),
 \end{align*}
 обчислюючи квадратичну форму \(\chi ^2 = \Delta d^{\,T} C^{-1} \Delta d\) (де \(\Delta d = d_{\rm obs} - d_{\rm th}\), а \(C\)&nbsp;— коваріаційна матриця похибок; для незалежних вимірювань це зводиться до зваженої суми
 квадратів відхилень).

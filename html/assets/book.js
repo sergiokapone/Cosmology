@@ -117,6 +117,7 @@
       ss.addEventListener('click', function () {
         if (!ac) { return; }
         ac.disabled = !ac.disabled;
+        document.documentElement.classList.toggle('modern', ac.disabled);
         try { localStorage.setItem('cosmology-style', ac.disabled ? 'modern' : 'antique'); } catch (e) {}
         styleLabel();
       });

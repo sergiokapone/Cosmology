@@ -37,6 +37,8 @@ for f in sorted((work / 'chapters').rglob('*.tex')):
                 t = re.sub(rx, lambda m: m.group(1) + 'ΛCDM', t)
         else:
             t = re.sub(rx, lambda m, rep=rep: rep, t, flags=re.S)
+    # MathJax's \text does not make dashes of -- and ---: \text{(r_d --- phrase)} printed three hyphens
+    t = re.sub(r'\\text\{([^{}]*)\}', lambda m: '\\text{' + m.group(1).replace('---', '—').replace('--', '–') + '}', t)
     t = re.sub(r'\\SetCell\[[^\]]*?(c\s*=\s*\d+)[^\]]*\]', lambda m: '\\SetCell[' + m.group(1) + ']', t)   # keep only the column span
     t = re.sub(r'\\begin\{(long)?tblr\}\{([XQlcr|]+)\}', lambda m: '\\begin{%stblr}{colspec={%s}}' % (m.group(1) or '', m.group(2)), t)   # {XXX} -> {colspec={XXX}}
     t = re.sub(r'\\(?:top|mid|bottom)rule\b(?:\s*\[[^\]]*\])?', r'\\hline', t)   # booktabs rules: \noalign breaks lwarp's tabularx

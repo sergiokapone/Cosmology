@@ -50,7 +50,7 @@ for p in pages:
     # lwarp writes its own stylesheet link (whatever it is called): drop it, our styles are linked here
     t = re.sub(r'<link[^>]*rel="stylesheet"[^>]*/?>\s*', '', t)
     t = t.replace('</head>',
-        '<link rel="stylesheet" type="text/css" href="assets/cosmology.css" />\n<link rel="stylesheet" type="text/css" href="assets/bar.css" />\n<link rel="stylesheet" type="text/css" id="antique-css" href="assets/antique.css" />\n<script>try{if(localStorage.getItem("cosmology-style")==="modern")document.getElementById("antique-css").disabled=true}catch(e){}</script>\n<script defer src="assets/book.js"></script>\n</head>', 1)
+        '<link rel="stylesheet" type="text/css" href="assets/cosmology.css" />\n<link rel="stylesheet" type="text/css" href="assets/bar.css" />\n<link rel="stylesheet" type="text/css" id="antique-css" href="assets/antique.css" />\n<script>try{if(localStorage.getItem("cosmology-style")==="modern")document.getElementById("antique-css").disabled=true,document.documentElement.classList.add("modern")}catch(e){}</script>\n<script defer src="assets/book.js"></script>\n</head>', 1)
     # the language switch of the Ukrainian site appears only when the English edition is enabled (marker file html/en_enabled)
     show_switch = lang == 'en' or (HTML / 'en_enabled').exists()
     sims_href = ('../index.html#sims' if lang == 'uk' else '../../index.html#sims')
