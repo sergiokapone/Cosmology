@@ -42,17 +42,8 @@
     var title = document.querySelector('.sidetoctitle');
     var actions = null;
     if (title) {
-      var tb = document.createElement('button');
-      tb.type = 'button'; tb.className = 'theme-btn';
-      tb.addEventListener('click', function () {
-        var next = isDark() ? 'light' : 'dark';
-        setTheme(next);
-        try { localStorage.setItem(KEY, next); } catch (e) {}
-      });
       actions = document.createElement('div'); actions.className = 'sidetoc-actions';
-      actions.appendChild(tb);
       title.appendChild(actions);
-      tb.textContent = isDark() ? T('Світла тема', 'Light theme') : T('Темна тема', 'Dark theme');
     }
 
     var box = document.querySelector('.sidetoccontents');
