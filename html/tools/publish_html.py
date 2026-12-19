@@ -59,7 +59,10 @@ for p in pages:
     if show_switch:
         bar += '<a href="%s" class="langswitch" hreflang="%s">%s</a>' % (other_href, 'en' if lang == 'uk' else 'uk', other_label)
     bar += '<a href="%s">%s</a><a href="%s">%s</a></div>' % (sims_href, sims_label, pdf_href, pdf_label)
-    t = t.replace('<nav class="topnavigation">', bar + '\n<nav class="topnavigation">', 1)
+    if '<nav class="topnavigation">' in t:
+        t = t.replace('<nav class="topnavigation">', bar + '\n<nav class="topnavigation">', 1)
+    else:      # the home page (title + contents) has no navigation bar: the same bar goes right after <body>
+        t = t.replace('<body>', '<body>\n' + bar, 1)
     for m in re.finditer(r'src="(pictures/[^"]+)"', t):
         used.add(m.group(1))
     t = TOC_ENTRY.sub(r'\1<span class="toctitle">\2</span>\3', t).replace('toctitle">&#x2003;', 'toctitle">')

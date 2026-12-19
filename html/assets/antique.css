@@ -81,3 +81,20 @@ h2::after{content:"";display:block;width:40%;margin:.6rem auto 0;border-bottom:1
 
 /* \begin{center}, figures and captions stay centred (the justified body text rule above must not win) */
 .textbody .center,.textbody .center p,.textbody figure p,.textbody .figurecaption,.textbody .tablecaption{text-align:center;hyphens:manual}
+
+.sb-theme{font:600 .95rem/1 var(--serif);padding:.3rem .65rem;border:1px solid var(--gold);border-radius:999px;background:var(--page);color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.sb-theme:hover{background:var(--tint)}
+
+/* home page: title block like the title page of the PDF (instead of the blue banner) */
+.titlepage{margin:0 -2.5rem 2.5rem!important;padding:3.2rem 2.5rem 2.6rem;text-align:center;color:var(--ink);background:none;
+  border-top:4px double var(--ink);border-bottom:4px double var(--ink)}
+.titlepage h1{max-width:none;margin:0 0 1.2rem;font:700 clamp(2rem,5vw,3.2rem)/1.1 var(--serif);letter-spacing:.03em;font-variant:small-caps;color:var(--term)}
+.titlepage h1::after{content:"✻  ✻  ✻";display:block;margin-top:.7rem;font:400 1rem/1 var(--serif);letter-spacing:.5em;color:var(--ink)}
+.titlepage .oneauthor p{font:400 1.2rem var(--serif);font-variant:small-caps;letter-spacing:.08em;color:var(--ink)}
+.titlepage .titledate p{color:var(--muted)}
+
+/* tables are real text now (not images): they follow the page theme; only figures keep the light card */
+figure.table .center{background:var(--page);color:var(--ink);border-color:var(--rule)}
+figure.table table{color:var(--ink)}
+figure.table table,figure.table th,figure.table td{border-color:var(--rule)}
+:root.dark figure.table .center{background:var(--tint)}

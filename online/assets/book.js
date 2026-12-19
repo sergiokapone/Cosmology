@@ -19,11 +19,26 @@
     root.classList.toggle('dark', t === 'dark');
         var b = document.querySelector('.theme-btn');
     if (b) { b.textContent = isDark() ? T('Світла тема', 'Light theme') : T('Темна тема', 'Dark theme'); }
+    var sb = document.querySelector('.sb-theme');
+    if (sb) { sb.textContent = isDark() ? '\u2600' : '\u263E'; sb.title = isDark() ? T('Світла тема', 'Light theme') : T('Темна тема', 'Dark theme'); }
   }
   function isDark() { return root.classList.contains('dark'); }
   try { var saved = localStorage.getItem(KEY); if (saved) { setTheme(saved); } } catch (e) {}
 
   function init() {
+    /* theme button in the top bar (also on the home page, which has no side panel) */
+    var bar = document.querySelector('.sitebar');
+    if (bar) {
+      var st = document.createElement('button');
+      st.type = 'button'; st.className = 'sb-theme';
+      st.addEventListener('click', function () {
+        var t = isDark() ? 'light' : 'dark';
+        setTheme(t);
+        try { localStorage.setItem(KEY, t); } catch (e) {}
+      });
+      bar.insertBefore(st, bar.firstChild);
+      setTheme(isDark() ? 'dark' : 'light');
+    }
     var title = document.querySelector('.sidetoctitle');
     var actions = null;
     if (title) {
