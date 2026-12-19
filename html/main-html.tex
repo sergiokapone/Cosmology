@@ -1,0 +1,15 @@
+% !TeX program = lualatex
+% HTML (lwarp) variant of Cosmology.tex. build-html.ps1 copies it into html/_work/<lang>/ and puts
+% \def\BookLang{uk|en} before the first line (via -jobname-free sed). Print sources are not touched.
+\documentclass{CosmologyHTML}
+\addbibresource{references/references.bib}
+\title{\BookTitleHTML}
+\author{\BookAuthor}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\ForceHTMLPage
+\BookInput{preface}
+%%CHAPTERS%%
+\end{document}
