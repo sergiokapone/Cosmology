@@ -99,3 +99,22 @@ figure.table table{color:var(--ink)}
 figure.table table,figure.table th,figure.table td{border-color:var(--rule)}
 :root.dark figure.table .center{background:var(--tint)}
 figure.table .figurecaption{color:var(--ink)}
+
+/* ── home page: old-book title block, fewer rules, ornaments ── */
+.titlepage{border:0!important;padding:2.6rem 2.5rem 1.2rem;margin-bottom:1rem!important;position:relative}
+.titlepage::before{content:"❧";display:block;margin:0 0 1.4rem;font:400 2.6rem/1 var(--serif);color:var(--gold);transform:rotate(90deg) scaleX(-1)}
+.titlepage h1{margin-bottom:.4rem;text-shadow:0 1px 0 rgba(0,0,0,.08)}
+.titlepage h1::after{content:"❦";margin-top:1rem;font:400 1.6rem/1 var(--serif);letter-spacing:0;color:var(--gold)}
+.titlepage .author{margin-top:.6rem}
+.titlepage .oneauthor p{font-size:1.15rem;letter-spacing:.14em}
+.titlepage .oneauthor p::before,.titlepage .oneauthor p::after{content:"—";margin:0 .7em;color:var(--gold)}
+.titlepage .titledate{min-height:0}
+.titlepage::after{content:"❦  ✦  ❦";display:block;margin-top:2rem;font:400 1.1rem/1 var(--serif);letter-spacing:.4em;color:var(--gold);text-align:center}
+.homepagegrid h3{border:0!important;padding:.2rem 1rem 0;margin:1.2rem 0 1.6rem;font-size:1.7rem}
+.homepagegrid h3::after{content:"⁂";margin-top:.35rem;font-size:1.3rem;color:var(--gold)}
+nav.toc .tocchapter{border-top:1px solid var(--gold)!important}
+nav.toc .tocchapter:not(:has(.sectionnumber)){border-top:0!important}
+.titlepage::before{content:"❦";transform:none;font-size:2.2rem}
+.titlepage h1::after{content:"✦ ✦ ✦";font-size:.9rem;letter-spacing:.6em;margin-top:1.1rem}
+.titlepage .author,.titlepage .oneauthor,.titlepage .oneauthor p{display:block;text-align:center;width:100%}
+.homepagegrid h3::after{content:"❦";font-size:1.2rem}
