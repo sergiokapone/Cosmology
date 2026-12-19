@@ -1,7 +1,7 @@
 # build-html.ps1 - HTML version of the book (lwarp + MathJax), one language per run.
 #   pwsh -NoProfile -File html\build-html.ps1 -Lang uk            -> online\        (Ukrainian original)
 #   pwsh -NoProfile -File html\build-html.ps1 -Lang en            -> online\en\     (English translation)
-#   -Chapters 03_metric_perturbations,preface   test build of a few chapters (use with -OutDir html\_test)
+#   -Chapters 04_metric_perturbations,preface   test build of a few chapters (use with -OutDir html\_test)
 #   -NoImages  skip lwarpmk limages     -NoPublish  stop after the build (result stays in html\_work\<lang>)
 # Everything is built in html\_work\<lang>\ (copies of chapters, lang, pictures, ...), the project root stays clean.
 param(

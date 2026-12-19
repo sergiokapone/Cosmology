@@ -17,17 +17,17 @@
 │   │   ├── fig_newton_sphere.tikz   # TikZ-діаграма ньютонівської кулі
 │   │   └── eb_modes.tikz            # TikZ-діаграма E/B-мод поляризації
 │   ├── 01_friedmann.tex             # Фонова космологія: метрика FLRW, рівняння Фрідмана, ΛCDM
-│   ├── 01_inflation_kinematics.tex  # Кінематика інфляції: проблема горизонту і плоскості
-│   ├── 02_inflaton.tex              # Інфлатон і його потенціал, slow-roll
-│   ├── 03_metric_perturbations.tex  # SVT-розклад збурень метрики, калібрування
-│   ├── 04_quantum_fluctuations.tex  # Квантові флуктуації, спектр Муханова-Сасакі
-│   ├── 05_reheating.tex             # Розігрів: параметричний резонанс, термалізація
-│   ├── 06_plasma_acoustics.tex      # Гідродинаміка фотон-баріонної плазми, BAO
-│   ├── 07_sachs_wolfe.tex           # Ефект Закса-Вольфа, кутовий спектр CMB
-│   ├── 08_cmb_polarisation.tex      # Поляризація CMB, E- і B-моди
-│   ├── 09_future_research.tex       # Перспективи: JWST, зламаний спектр, MCMC
-│   ├── 10_software.tex              # Огляд Python-пакетів (CAMB, CLASS, Cobaya)
-│   ├── 11_practical_guide.tex       # Практичний посібник: від даних CMB до параметрів моделі
+│   ├── 02_inflation_kinematics.tex  # Кінематика інфляції: проблема горизонту і плоскості
+│   ├── 03_inflaton.tex              # Інфлатон і його потенціал, slow-roll
+│   ├── 04_metric_perturbations.tex  # SVT-розклад збурень метрики, калібрування
+│   ├── 05_quantum_fluctuations.tex  # Квантові флуктуації, спектр Муханова-Сасакі
+│   ├── 06_reheating.tex             # Розігрів: параметричний резонанс, термалізація
+│   ├── 07_plasma_acoustics.tex      # Гідродинаміка фотон-баріонної плазми, BAO
+│   ├── 08_sachs_wolfe.tex           # Ефект Закса-Вольфа, кутовий спектр CMB
+│   ├── 09_cmb_polarisation.tex      # Поляризація CMB, E- і B-моди
+│   ├── 10_future_research.tex       # Перспективи: JWST, зламаний спектр, MCMC
+│   ├── 11_software.tex              # Огляд Python-пакетів (CAMB, CLASS, Cobaya)
+│   ├── 12_practical_guide.tex       # Практичний посібник: від даних CMB до параметрів моделі
 │   ├── app_a_data.tex               # Додаток А: сучасні космологічні параметри ΛCDM
 │   ├── app_b_efolds.tex             # Додаток Б: вивід тривалості інфляції та вікна CMB
 │   └── appendix_newton_energy.tex   # Додаток В: ньютонівська космологія і збереження енергії
@@ -133,7 +133,7 @@ latexmk Cosmology.tex
 ```
 python tools/translate.py status            # покриття перекладу по розділах
 python tools/translate.py sync              # підтягнути chapters/en/ під зміни оригіналу
-python tools/translate.py todo 04_quantum_fluctuations -n 30 -o todo.txt   # блоки для перекладу
+python tools/translate.py todo 05_quantum_fluctuations -n 30 -o todo.txt   # блоки для перекладу
 python tools/translate.py apply todo_en.txt # вставити готовий переклад (формат "@@ хеш" + текст)
 python tools/translate.py check             # кирилиця, \ref/\cite/$, що не збігаються
 ```
@@ -151,7 +151,7 @@ python tools/translate.py check             # кирилиця, \ref/\cite/$, щ
 ```
 pwsh -NoProfile -File html\build-html.ps1 -Lang uk   # -> online\      (укр. оригінал)
 pwsh -NoProfile -File html\build-html.ps1 -Lang en   # -> online\en\   (англ. переклад)
-   -Chapters preface,03_metric_perturbations -OutDir html\_test   # пробна збірка кількох розділів
+   -Chapters preface,04_metric_perturbations -OutDir html\_test   # пробна збірка кількох розділів
    -PublishOnly   # лише оновити online\ + пошуковий індекс з уже зібраного html\_work\<мова>
 ```
 
