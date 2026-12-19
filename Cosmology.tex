@@ -8,7 +8,11 @@
 % arXiv: Bookman Old Style is a commercial font that cannot be published with the sources; \BookArxiv (arxiv/main.tex)
 % switches to TeX Gyre Bonum, the free Bookman clone from TeX Live.
 \ifdefined\BookArxiv
-  \setmainfont{TeX Gyre Bonum}
+  \setmainfont{texgyrebonum-regular.otf}[
+    BoldFont       = texgyrebonum-bold.otf,
+    ItalicFont     = texgyrebonum-italic.otf,
+    BoldItalicFont = texgyrebonum-bolditalic.otf
+  ]
 \else
 \setmainfont{Bookman_Old_Style_Regular.ttf}[
     Path           = {./fonts/},
@@ -17,7 +21,11 @@
     BoldItalicFont = Bookman_Old_Style_Bold_Italic.ttf
 ]
 \fi
-\setmathfont{TeX Gyre Schola Math}
+\ifdefined\BookArxiv
+  \setmathfont{texgyreschola-math.otf}% arXiv: by file name (system font lookup by family name is not available there)
+\else
+  \setmathfont{TeX Gyre Schola Math}
+\fi
 
 \AtBeginDocument{
   \let\square\mdlgwhtsquare
@@ -103,6 +111,12 @@
 \graphicspath{{pictures}}
 \usepackage{tabularray}
 \UseTblrLibrary{booktabs}
+\ifdefined\BookArxiv
+% arXiv: the minted cache made with the local TeX Live does not match the one on arXiv (different minted version -> cache miss, pygmentize is not run there),
+% so the listings are set as plain verbatim (same frame and size, no syntax colours or grey background).
+\usepackage{fvextra}
+\newenvironment{minted}[2][]{\VerbatimEnvironment\begin{Verbatim}[fontsize=\scriptsize,frame=lines,framesep=3mm,breaklines,tabsize=4]}{\end{Verbatim}}
+\else
 \usepackage{minted}
 \setminted{
     fontsize=\scriptsize,
@@ -115,6 +129,7 @@
     tabsize=4,
     showtabs=false,
 }
+\fi
 
 \usepackage{caption}
 \captionsetup{font=small, labelfont=bf}

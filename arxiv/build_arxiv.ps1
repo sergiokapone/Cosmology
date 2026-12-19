@@ -6,8 +6,8 @@
 
   What differs from the print build (all done here or in the one \ifdefined\BookArxiv switch in Cosmology.tex):
    - font: TeX Gyre Bonum (free Bookman clone) instead of the commercial Bookman Old Style (fonts/ is NOT shipped);
-   - minted: arXiv does not run pygmentize from the submission, so the highlighted listings are built here once
-     (finalizecache -> _minted/) and shipped; arXiv compiles with frozencache;
+   - minted: not used on arXiv (cache hashes differ between the local TL2026 and arXiv TL2025 minted -> cache miss);
+     the \BookArxiv switch in Cosmology.tex defines a plain fvextra Verbatim 'minted' environment instead;
    - gnuplot curves (chapter 9): the .table files are generated here and shipped (pgfplots uses an existing .table);
    - main file is main.tex = wrapper (\BookLang=en, \BookArxiv); 00README.json says: compiler xelatex;
    - the bibliography: references.bib is shipped (arXiv runs biber); main.bbl is shipped too with -WithBbl.
@@ -30,14 +30,13 @@ foreach ($d in 'lang','pictures','data') { Copy-Item $d (Join-Path $sub $d) -Rec
 New-Item -ItemType Directory (Join-Path $sub 'references') | Out-Null
 Copy-Item 'references\references.bib' (Join-Path $sub 'references')
 Copy-Item 'chapters' (Join-Path $sub 'chapters') -Recurse
+# the English edition needs only chapters/en and the shared tikz; do not ship the Ukrainian originals (arXiv publishes every source file)
+Get-ChildItem (Join-Path $sub 'chapters') -Filter *.tex -File | Remove-Item -Force
 Get-ChildItem $sub -Recurse -Include *.aux,*.log,*.pdf:Zone.Identifier | Remove-Item -Force -ErrorAction SilentlyContinue
 
 # --- wrapper: the language, the switch, minted cache mode (finalize.flag exists only during the local build) ---
 @'
 % arXiv entry point (compiler: xelatex, see 00README.json)
-\IfFileExists{finalize.flag}%
-  {\PassOptionsToPackage{finalizecache,cachedir=_minted}{minted}}%
-  {\PassOptionsToPackage{frozencache,cachedir=_minted}{minted}}
 \def\BookLang{en}
 \def\BookArxiv{1}
 \input{Cosmology}
@@ -73,13 +72,22 @@ if (-not $NoTest) {
     } finally { Pop-Location }
 }
 
+if (Test-Path (Join-Path $sub '_minted')) { Remove-Item (Join-Path $sub '_minted') -Recurse -Force }
 # --- package: only what arXiv needs (no PDF, aux, logs, flags) ---
 $zip = Join-Path $PSScriptRoot 'cosmology-arxiv.zip'
 if (Test-Path $zip) { Remove-Item $zip }
 $keep = Get-ChildItem $sub -Recurse -File | Where-Object {
     $_.Name -notmatch '\.(aux|log|pdf|toc|out|xdv|bcf|run\.xml|blg|flag|synctex\.gz|fls|fdb_latexmk)$' -and
     ($WithBbl -or $_.Name -ne 'main.bbl') }
-Push-Location $sub
-Compress-Archive -Path ($keep | ForEach-Object { Resolve-Path -Relative $_.FullName }) -DestinationPath $zip
-Pop-Location
+# Compress-Archive with a file list FLATTENS directories (bug found at the first arXiv upload) -> use System.IO.Compression and keep relative paths
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$subFull = (Resolve-Path $sub).Path.TrimEnd('\')
+$za = [System.IO.Compression.ZipFile]::Open($zip, 'Create')
+try {
+    foreach ($f in $keep) {
+        $rel = $f.FullName.Substring($subFull.Length + 1).Replace('\', '/')
+        [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($za, $f.FullName, $rel, 'Optimal')
+    }
+} finally { $za.Dispose() }
 '{0}: {1:N1} MB, {2} files' -f $zip, ((Get-Item $zip).Length/1MB), $keep.Count
