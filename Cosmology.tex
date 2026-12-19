@@ -5,12 +5,18 @@
 \usepackage{fontspec}
 \usepackage{unicode-math}
 
+% arXiv: Bookman Old Style is a commercial font that cannot be published with the sources; \BookArxiv (arxiv/main.tex)
+% switches to TeX Gyre Bonum, the free Bookman clone from TeX Live.
+\ifdefined\BookArxiv
+  \setmainfont{TeX Gyre Bonum}
+\else
 \setmainfont{Bookman_Old_Style_Regular.ttf}[
     Path           = {./fonts/},
     BoldFont       = Bookman_Old_Style_Bold.ttf,
     ItalicFont     = Bookman_Old_Style_Italic.ttf,
     BoldItalicFont = Bookman_Old_Style_Bold_Italic.ttf
 ]
+\fi
 \setmathfont{TeX Gyre Schola Math}
 
 \AtBeginDocument{
