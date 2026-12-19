@@ -8,7 +8,7 @@
 %% --------------------------------------------------------
 
 %%uk:2620389c
-The angular anisotropy of the temperature of the cosmic microwave background (CMB) that we observe today (Fig.~\ref{fig:planck_map}) is a direct relic \enquote{snapshot} of the state of the early Universe at the epoch of recombination ($z_{\mathrm{rec}} \approx 1100$). The temperature fluctuations on the celestial sphere are formed by the superposition of several physical processes that took place on the surface of last scattering (LSS).
+The angular anisotropy of the temperature of the cosmic microwave background (CMB) that we observe today (Fig.~\ref{fig:planck_map}) is a direct \enquote{snapshot} of the state of the early Universe at the epoch of recombination ($z_{\mathrm{rec}} \approx 1100$). The temperature fluctuations on the celestial sphere are formed by the superposition of several physical processes that took place on the surface of last scattering (LSS).
 
 %%uk:3f9aefa8
 \begin{figure}[htbp]
@@ -83,7 +83,7 @@ gravitational redshift $\Phi$ on climbing out of potential wells.
 The combination $(\Theta_0 + \Phi)_{\text{rec}}$ is gauge-invariant
 and directly determines the temperature anisotropy on the surface of
 last scattering. At super-horizon scales it gives
-a plateau; at sub-Hubble ones---acoustic peaks.
+a plateau; at sub-horizon ones---acoustic peaks.
 
 %%uk:5b6fe685
 \medskip
@@ -133,7 +133,7 @@ this is the late ISW, which shows up as a weak rise of the spectrum
 at the lowest $\ell \lesssim 10$.
 
 %%uk:990f9895
-Equation \eqref{eq:cmb_sources_combined} is fundamental because it fully describes the local microphysics on the relic horizon. However, a direct comparison of this expression with astrophysical observations runs into a fundamental obstacle: we are able to measure the parameters of the plasma not at every three-dimensional point of the early Universe, but only record the two-dimensional projection of these processes onto the celestial sphere. Moreover, the specific pattern of hot and cold spots in our corner of the Cosmos is a random realisation of the primordial quantum fluctuations. To test theoretical models we need not the local values of $\delta T / T$ in a specific direction but objective statistical characteristics that are invariant with respect to the position of the observer. It is this need that forces the transition from configuration space to the harmonic analysis of signals on the sphere.
+Equation \eqref{eq:cmb_sources_combined} is fundamental because it fully describes the local microphysics on the last scattering surface. However, a direct comparison of this expression with astrophysical observations runs into a fundamental obstacle: we are able to measure the parameters of the plasma not at every three-dimensional point of the early Universe, but only record the two-dimensional projection of these processes onto the celestial sphere. Moreover, the specific pattern of hot and cold spots in our patch of the Universe is a random realisation of the primordial quantum fluctuations. To test theoretical models we need not the local values of $\delta T / T$ in a specific direction but objective statistical characteristics that are invariant with respect to the position of the observer. It is this need that forces the transition from configuration space to the harmonic analysis of signals on the sphere.
 
 %%uk:1ec69bb1
 %% --------------------------------------------------------
@@ -155,7 +155,7 @@ To build a theory free of the choice of a particular coordinate system or orient
 \end{equation}
 
 %%uk:999fcfc9
-However, in real experiments (for example, in the space mission \emph{Planck}) fluctuations are measured directly in thermodynamic units of temperature (microkelvins, $\mu\text{K}$). In addition, in practice, instead of the raw spectrum $C_\ell$ it is customary to work with the \emph{scaled (or smoothed) angular power spectrum} $\mathcal{D}_\ell^{TT}$, defined as
+However, in real experiments (for example, with the \emph{Planck} satellite) fluctuations are measured directly in units of thermodynamic temperature (microkelvins, $\mu\text{K}$). In practice, instead of the raw spectrum $C_\ell$ it is customary to work with the \emph{scaled angular power spectrum} $\mathcal{D}_\ell^{TT}$, defined as
 \begin{equation}\label{eq:Dl_definition}
     \mathcal{D}_\ell^{TT} \equiv \frac{\ell(\ell+1)}{2\pi} T_0^2 \, C_\ell^{TT},
 \end{equation}
@@ -173,7 +173,7 @@ The rigorous mathematical transition is carried out by integration with spherica
 \begin{equation}\label{eq:bessel_integral_main}
     C_\ell \propto \int_0^{\infty}|\Theta_k(\eta_\text{rec})|^2\cdot j_\ell^2(kd_M)\cdot k^2\,dk.
 \end{equation}
-The kinematic property of the function $j_\ell(x)$ is that it is practically zero for $x < \ell$ and undergoes a sharp local burst precisely in the vicinity of the point $x \approx \ell$, which mathematically legitimises and justifies the approximation \eqref{eq:l_k_projection_main}.
+The key property of the function $j_\ell(x)$ is that it is practically zero for $x < \ell$ and has a sharp maximum in the vicinity of $x \approx \ell$, which justifies the approximation \eqref{eq:l_k_projection_main}.
 
 %%uk:230f976f
 %% --------------------------------------------------------
@@ -183,7 +183,7 @@ The kinematic property of the function $j_\ell(x)$ is that it is practically zer
 
 %%uk:0a56ece0
 In Chapter~\ref{sec:bao} we showed that the photon--baryon
-plasma at sub-Hubble scales oscillates as a
+plasma at sub-horizon scales oscillates as a
 harmonic oscillator~\eqref{eq:Theta0_osc}, and that the
 solution for adiabatic initial conditions has the form
 $\Theta_0(k,\eta) \approx \Theta_0(0)\cos(kc_s\eta)$
@@ -228,12 +228,12 @@ Therefore $\Theta_0(0)$ carries the primordial quantum
 
 %%uk:667c9ae3
 %% --------------------------------------------------------
-\section{The baryon loading effect and the breaking of symmetry}
+\section{The baryon loading effect and the asymmetry of the peaks}
 \label{subsec:baryon_loading_effects}
 %% --------------------------------------------------------
 
 %%uk:449afbed
-The presence of a heavy baryon component, described by the parameter $R$, is reflected in the internal symmetry of the photon oscillations. If we return to the exact solution of the inhomogeneous equation \eqref{eq:Theta0_osc}, keeping the gravitational term on the right-hand side, it turns out that the presence of baryons shifts the position of the dynamical equilibrium (zero) of the oscillator's oscillations. Mathematically, the general solution for the temperature monopole takes the form
+The presence of a heavy baryon component, described by the parameter $R$, is reflected in the symmetry of the photon oscillations. If we return to the exact solution of the inhomogeneous equation \eqref{eq:Theta0_osc}, keeping the gravitational term on the right-hand side, it turns out that the presence of baryons shifts the equilibrium position (the zero) of the oscillator. Mathematically, the general solution for the temperature monopole takes the form
 \begin{equation}\label{eq:shifted_oscillator_final_fixed}
     \Theta_0(\eta_\text{rec}) = \bigl[\Theta_0(0) + (1+R)\Phi\bigr]\cos\!\left(kc_s\eta_\text{rec}\right) - (1+R)\Phi,
 \end{equation}
@@ -250,13 +250,13 @@ where $\Theta_0(0)+\Phi = \Phi/2$ (radiation adiabatic conditions). Hence
 \end{equation*}
 
 %%uk:bf0b9c48
-The dimensionless zero shift $\Delta \equiv 2R$
+The dimensionless equilibrium shift $\Delta \equiv 2R$
 creates a substantial asymmetry between the even and odd acoustic
 peaks in the power spectrum $\mathcal{D}_\ell^{TT}$.
 Since $\Phi < 0$ in a potential well, the amplitude $\Phi/2$ is negative
 (a cold spot at $\cos=+1$), and the shift $-R\Phi>0$ acts toward compression (hotter):
 \begin{itemize}
-    \item \textbf{Odd peaks (the first, third, etc.)}, $\cos = -1$, correspond to the phase of maximum gravitational compression of the plasma inside the potential wells. The shift of the equilibrium acts synergistically with the collapse: $|\Theta_0+\Phi| = \tfrac{|\Phi|}{2}(1+\Delta)$. The angular power is proportional to the square:
+    \item \textbf{Odd peaks (the first, third, etc.)}, $\cos = -1$, correspond to the phase of maximum gravitational compression of the plasma inside the potential wells. The shift of the equilibrium acts in the same direction as the collapse: $|\Theta_0+\Phi| = \tfrac{|\Phi|}{2}(1+\Delta)$. The angular power is proportional to the square:
     \begin{equation}
         \text{Power of odd peaks} \propto (1+\Delta)^2.
     \end{equation}
@@ -270,7 +270,7 @@ Since $\Phi < 0$ in a potential well, the amplitude $\Phi/2$ is negative
 (This is a model with constant $R$ and $\Phi$ and only illustrates the sign of the effect; at $R\sim0.6$ the linear approximation in $R$ is not applicable, and the real ratio of the heights of the first peaks $\sim 2$ is formed taking into account radiation driving, Silk damping and the evolution of $R(\eta)$.)
 
 %%uk:ec71200e
-Since both the metric potential $\Phi$ and the initial perturbation of the plasma $\Theta_0(0)$ were born from a single primordial scalar field, their ratio is a dimensionless constant of order unity. If there were no baryons in the Universe ($R=0 \implies \Delta = 0$), the oscillator would oscillate symmetrically about zero, and the first and second peaks would have exactly the same height. Hence a precision measurement of the relative height of the first two peaks of the spectrum $\mathcal{D}_\ell^{TT}$ allows astrophysicists to \enquote{weigh} the baryon content of the Universe with high accuracy, separating it from the contribution of cold dark matter (see Fig.~\ref{fig:cmb_tt}).
+Since both the metric potential $\Phi$ and the initial perturbation of the plasma $\Theta_0(0)$ were born from a single primordial scalar field, their ratio is a dimensionless constant of order unity. If there were no baryons in the Universe ($R=0 \implies \Delta = 0$), the oscillator would oscillate symmetrically about zero, and the first and second peaks would have exactly the same height. Hence a precision measurement of the relative height of the first two peaks of the spectrum $\mathcal{D}_\ell^{TT}$ allows cosmologists to \enquote{weigh} the baryon content of the Universe with high accuracy, separating it from the contribution of cold dark matter (see Fig.~\ref{fig:cmb_tt}).
 
 %%uk:fbe04a29
 \begin{figure}[htbp]
@@ -346,7 +346,7 @@ Since both the metric potential $\Phi$ and the initial perturbation of the plasm
 %%uk:c23a0f9d
   \end{semilogxaxis}
 \end{tikzpicture}
-\caption{The angular power spectrum of the temperature anisotropy of the relic radiation from the data of the space mission \emph{Planck 2018}. The solid red line corresponds to the best fit of the standard cosmological model $\Lambda$CDM. The position of the first acoustic peak ($\ell \approx 220$) rigidly fixes the angular size of the sound horizon at the moment of recombination, serving as a sensitive indicator of the spatial curvature of the Cosmos ($\Omega_k \approx 0$). The relative height of the even and odd peaks reflects the baryon loading effect: the ratio of the second peak to the first allows one to compute the physical baryon density $\Omega_b h^2$ with high accuracy, while the third peak controls the cold dark matter density $\Omega_c h^2$.}
+\caption{The angular power spectrum of the temperature anisotropy of the relic radiation from the \emph{Planck}~2018 data. The solid red line corresponds to the best fit of the standard cosmological model $\Lambda$CDM. The position of the first acoustic peak ($\ell \approx 220$) fixes the angular size of the sound horizon at the moment of recombination, serving as a sensitive indicator of the spatial curvature of the Universe ($\Omega_k \approx 0$). The relative height of the even and odd peaks reflects the baryon loading effect: the ratio of the second peak to the first allows one to compute the physical baryon density $\Omega_b h^2$ with high accuracy, while the third peak controls the cold dark matter density $\Omega_c h^2$.}
 \label{fig:cmb_tt}
 \end{figure}
 

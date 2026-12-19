@@ -11,7 +11,7 @@
 Modern theoretical and observational cosmology is a high-technology discipline in which testing theoretical models and analysing experimental data (from \emph{Planck}, \emph{Euclid} or \emph{JWST}) rely on a powerful toolkit of numerical modelling. The most widespread in the academic community is the Python ecosystem, which combines specialised cosmological packages with general scientific libraries for data analysis and machine learning.
 
 %%uk:f82abdd9
-Below are listed and classified the main software packages that are standard in modern cosmological research:
+Below we list and classify the main software packages that are standard in modern cosmological research:
 
 %%uk:32ce7b94
 \begin{enumerate}[leftmargin=*]
@@ -24,7 +24,7 @@ Below are listed and classified the main software packages that are standard in 
 %%uk:8a78689b
     \item \textbf{Statistical analysis and parameter estimation (MCMC sampling):}
     \begin{itemize}
-        \item \href{https://cobaya.readthedocs.io/}{\texttt{Cobaya}} --- a modern framework for Bayesian analysis of cosmological data, developed to work with the \emph{Planck} archives and future missions. \texttt{Cobaya} allows one to couple computations with \texttt{CAMB} or \texttt{CLASS} and to run Monte Carlo Markov chain (MCMC) algorithms to find constraints on cosmological parameters ($\Omega_m$, $H_0$, $n_s$, etc.).
+        \item \href{https://cobaya.readthedocs.io/}{\texttt{Cobaya}} --- a modern framework for Bayesian analysis of cosmological data, developed to work with the \emph{Planck} archives and future missions. \texttt{Cobaya} allows one to couple computations with \texttt{CAMB} or \texttt{CLASS} and to run Markov chain Monte Carlo (MCMC) algorithms to find constraints on cosmological parameters ($\Omega_m$, $H_0$, $n_s$, etc.).
         \item \href{https://github.com/brinckmann/montepython_public}{\texttt{MontePython}} --- a popular MCMC sampler traditionally used together with the \texttt{CLASS} code for comparing theoretical models with cosmological observations and constructing confidence contours.
     \end{itemize}
 
@@ -37,7 +37,7 @@ Below are listed and classified the main software packages that are standard in 
 \end{enumerate}
 
 %%uk:40fb9b87
-For the numerical solution of nonstandard dynamical systems (for example, for accurate integration of the Klein--Gordon--Fock equation with complicated inflaton potentials at the reheating stage) the basic scientific packages \href{https://numpy.org/}{\texttt{NumPy}} and \href{https://scipy.org/}{\texttt{SciPy}} are usually used (in particular, the modules for solving stiff systems of ordinary differential equations \texttt{scipy.integrate}). Visualisation of the obtained spectra and evolution tracks is traditionally done with the \href{https://matplotlib.org/}{\texttt{Matplotlib}} library.
+For the numerical solution of nonstandard dynamical systems (for example, for accurate integration of the Klein--Gordon equation with complicated inflaton potentials at the reheating stage) the basic scientific packages \href{https://numpy.org/}{\texttt{NumPy}} and \href{https://scipy.org/}{\texttt{SciPy}} are usually used (in particular, the modules for solving stiff systems of ordinary differential equations \texttt{scipy.integrate}). Visualisation of the obtained spectra and evolution tracks is traditionally done with the \href{https://matplotlib.org/}{\texttt{Matplotlib}} library.
 
 %%uk:ae07f233
 %% --------------------------------------------------------
@@ -67,13 +67,13 @@ MCMC analysis.
 
 %%uk:5b1c7f41
     \item \href{https://github.com/heatherprince/planck-low-py}{\texttt{planck-low-py}} ---
-          A compressed low-multipole ($\ell<30$) likelihood for
+          a compressed low-multipole ($\ell<30$) likelihood for
           temperature and $E$-mode polarisation. Optimal for joint
           analyses with other experiments. \cite{prince_low_2021}
 
 %%uk:88332aca
     \item \href{https://github.com/benabed/clipy}{\texttt{clipy}} ---
-          A pure Python implementation of the official Planck \texttt{clik} with
+          a pure Python implementation of the official Planck \texttt{clik} with
           \texttt{jax} support. Compatible with \texttt{plik} (high $\ell$),
           \texttt{simall} (low-$\ell$ polarisation) and
           \texttt{commander} (low-$\ell$ temperature). \cite{benabed_2025}
@@ -82,11 +82,11 @@ MCMC analysis.
     \item \href{https://github.com/carronj/planck_PR4_lensing}{\texttt{planck\_PR4\_lensing}} ---
           CMB gravitational lensing data from the results of
           Planck PR4 (NPIPE). Includes lensing convergence maps
-          (TT, polarization-only, MV) and MCMC chains. \cite{carron_2022}
+          (TT, polarisation-only, MV) and MCMC chains. \cite{carron_2022}
 
 %%uk:67ce74c5
     \item \href{https://github.com/CobayaSampler/planck_lensing_external}{\texttt{planck\_lensing\_external}} ---
-          An example of an external likelihood for Planck 2018 lensing,
+          an example of an external likelihood for Planck 2018 lensing,
           compatible with \texttt{Cobaya}.
 \end{itemize}
 

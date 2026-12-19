@@ -28,13 +28,13 @@ these tensions remain open and are an active field of current research.
 
 %%uk:86fdc86e
 \textbf{The Hubble tension.}
-A direct local measurement of $H_0$ using objects in ``our neighbourhood'' of the Universe (calibration of type Ia supernovae through Cepheids and the TRGB) gives $H_0 \approx 73.0 \pm 1.0\,\text{km/s/Mpc}$. However, a model extrapolation of the physics of the early Universe ($z \sim 1100$) from the angular scale of the CMB acoustic peaks of the \emph{Planck} observatory within standard $\Lambda$CDM gives $H_0 = 67.4 \pm 0.5\,\text{km/s/Mpc}$. The statistical significance of the discrepancy exceeds $5\sigma$.
+A direct local measurement of $H_0$ using nearby objects (calibration of type Ia supernovae through Cepheids and the TRGB) gives $H_0 \approx 73.0 \pm 1.0\,\text{km/s/Mpc}$. However, the value inferred within standard $\Lambda$CDM from the angular scale of the CMB acoustic peaks measured by \emph{Planck} (that is, from the physics of the early Universe at $z \sim 1100$) is $H_0 = 67.4 \pm 0.5\,\text{km/s/Mpc}$. The statistical significance of the discrepancy exceeds $5\sigma$.
 
 %%uk:08fb4f60
-Local measurements are not unanimous: calibration through TRGB/JWST (CCHP) gives values closer to $70\,\text{km/s/Mpc}$. It is important that $H_0$ from the CMB is fixed mainly by the angular scale $\theta_*=r_s/D_M$, where $r_s$ is determined by the physics before recombination ($\Omega_bh^2$, $\Omega_mh^2$), and not by the primordial spectrum at small scales; the inverse BAO+BBN distance ladder also gives $H_0\approx 68$. Therefore a modification of the primordial spectrum at small scales by itself is unlikely to shift $H_0$ to $73$; this is a question for quantitative testing (MCMC), not an established mechanism. More realistic candidates are a change in $r_s$ (early dark energy, etc.).
+Local measurements are not unanimous: calibration through TRGB/JWST (CCHP) gives values closer to $70\,\text{km/s/Mpc}$. Note that $H_0$ from the CMB is fixed mainly by the angular scale $\theta_*=r_s/D_M$, where $r_s$ is determined by the physics before recombination ($\Omega_bh^2$, $\Omega_mh^2$), and not by the primordial spectrum at small scales; the inverse BAO+BBN distance ladder also gives $H_0\approx 68$. Therefore a modification of the primordial spectrum at small scales by itself is unlikely to shift $H_0$ to $73$; this is a question for quantitative testing (MCMC), not an established mechanism. More realistic candidates are a change in $r_s$ (early dark energy, etc.).
 
 %%uk:47d56cb5
-Additional complexity is introduced by the results of the \emph{DESI} survey~\cite{DESI2024}. BAO measurements in seven redshift bins ($z \sim 0.1$--$2.1$, Fig.~\ref{fig:bao_all}, DR1) in combination with CMB and supernova data show ($2.5\sigma$--$3.9\sigma$, depending on the supernova dataset; with DR2 data, 2025, the significance rose to $\sim 2.8$--$4.2\sigma$) a deviation of the dark energy equation of state from $w=-1$. In particular, in the $w_0 w_a$CDM model the best fit gives $w_0 > -1$, $w_a < 0$---that is, dark energy was weaker in the past than it is now. If this is confirmed by future data, the standard cosmological constant $\Lambda$ will turn out to be only an approximation. This is essential for our approach: dynamical dark energy changes the background evolution $H(z)$ and the distances $D_M(z)$ at $z\lesssim2$, and hence the derived $H_0$, $\Omega_m$ (it changes the sound horizon $r_s$ itself only if it is significant in the early Universe). A complete analysis must take both sources of freedom into account simultaneously.
+A further complication comes from the results of the \emph{DESI} survey~\cite{DESI2024}. BAO measurements in seven redshift bins ($z \sim 0.1$--$2.1$, Fig.~\ref{fig:bao_all}, DR1) in combination with CMB and supernova data show ($2.5\sigma$--$3.9\sigma$, depending on the supernova dataset; with DR2 data, 2025, the significance rose to $\sim 2.8$--$4.2\sigma$) a deviation of the dark energy equation of state from $w=-1$. In particular, in the $w_0 w_a$CDM model the best fit gives $w_0 > -1$, $w_a < 0$---that is, dark energy was weaker in the past than it is now. If this is confirmed by future data, the standard cosmological constant $\Lambda$ will turn out to be only an approximation. This is essential for our approach: dynamical dark energy changes the background evolution $H(z)$ and the distances $D_M(z)$ at $z\lesssim2$, and hence the derived $H_0$, $\Omega_m$ (it changes the sound horizon $r_s$ itself only if it is significant in the early Universe). A complete analysis must take both sources of freedom into account simultaneously.
 
 %%uk:1c45e469
 \pgfplotstableread[col sep=space]{data/DV_data.dat}{\dvobs}
@@ -148,7 +148,7 @@ however $D_\text{V}\neq D_\text{M}$ (at small $z$, $D_\text{V}/r_d$ contains a f
 
 %%uk:fe10026a
 \textbf{The $S_8$ tension.}
-The second important discrepancy is the clustering parameter $S_8 \equiv \sigma_8 \sqrt{\Omega_m / 0.3}$,
+The second important discrepancy concerns the clustering parameter $S_8 \equiv \sigma_8 \sqrt{\Omega_m / 0.3}$,
 where $\Omega_m$ is the total relative matter density in the Universe, and $\sigma_8$ is a
 key cosmological parameter that determines the root-mean-square amplitude
 of linear matter density fluctuations within a sphere of radius $8\,h^{-1}\,\text{Mpc}$.
@@ -172,7 +172,7 @@ parameter of the $\Lambda$CDM model, not a directly measured one.
 
 %%uk:86ae5c62
 By contrast, observations of large-scale structure at late times
-($z \lesssim 1$) by weak gravitational lensing methods (the KiDS,
+($z \lesssim 1$) by weak gravitational lensing (the KiDS,
 DES and HSC surveys) \emph{directly} measure the clustering of matter through the deformation
 of galaxy shapes. Early measurements found less clustering ($S_8 \approx 0.77$)
 than is predicted by evolution from the epoch of recombination in $\Lambda$CDM
@@ -208,7 +208,7 @@ and is also constrained by Planck data at $k\lesssim0.2\,\text{Mpc}^{-1}$ and by
 %% --------------------------------------------------------
 
 %%uk:f3b52049
-An additional powerful impetus for the development of models with a nontrivial geometry of the primordial spectrum was the launch of the James Webb Space Telescope (\emph{JWST}). Observations of deep fields at high redshifts ($z \sim 7\text{--}15$) revealed an unexpectedly large number of bright galaxies in the very early Universe~\cite{Labbe2023,Finkelstein2023}; some of the massive candidates were later reassessed (the contribution of active nuclei, smaller masses).
+An additional powerful impetus for the development of models with a nontrivial shape of the primordial spectrum was the launch of the James Webb Space Telescope (\emph{JWST}). Observations of deep fields at high redshifts ($z \sim 7\text{--}15$) revealed an unexpectedly large number of bright galaxies in the very early Universe~\cite{Labbe2023,Finkelstein2023}; some of the massive candidates were later reassessed (the contribution of active nuclei, smaller masses).
 
 %%uk:ff65a075
 From the viewpoint of the standard Press--Schechter formalism for an almost scale-invariant primordial spectrum ($n_s \approx 0.965$), the probability of forming the most massive structures in the first $300\text{--}500$ million years after the Big Bang is small. To reconcile the most extreme data with the standard model, a very high star-formation efficiency is required ($\epsilon_\mathrm{SF} \sim 1$), whereas typical hydrodynamical simulations give $\sim10$--$20\%$. However, bursty star formation, low dust content or a modified stellar initial mass function can relieve the tension without new cosmology, so the ``anomaly'' is not yet established.
@@ -293,7 +293,7 @@ The peak frequency of this background is determined by the scale of the enhancem
 which for $k_\mathrm{break}\sim10^6$--$10^7\,\text{Mpc}^{-1}$ falls into the sensitivity band of pulsar timing arrays (\emph{PTA}: NANOGrav, EPTA, PPTA) at nanohertz frequencies (the corresponding PBHs have a mass of $\sim 1$--$10^{-2}\,M_\odot$), and for $k_\mathrm{break}\sim10^{11}$--$10^{12}\,\text{Mpc}^{-1}$---into the millihertz range of the space interferometer \emph{LISA} (asteroid-mass PBHs).
 
 %%uk:11d1cdc2
-Of exceptional importance is that in 2023 the NANOGrav~\cite{NANOGrav2023} and EPTA collaborations reported the detection of a stochastic gravitational-wave signal at the level of $\sim 4\sigma$. The spectral index and amplitude of the signal are compatible both with mergers of supermassive black holes and with an SGWB from induced gravitational waves at $k_\mathrm{break} \sim 10^6$--$10^7\,\text{Mpc}^{-1}$. This opens a unique opportunity: future \emph{LISA} data (launch $\sim 2035$) and improved PTA arrays will make it possible either to confirm or to refute the cosmological origin of the signal---and thereby to impose direct constraints on the shape of the primordial spectrum of perturbations: PTAs in the mass range $M_\mathrm{PBH} \sim 10^{-2}$--$1\,M_\odot$, LISA in the range $10^{-14}$--$10^{-10}\,M_\odot$.
+Of particular importance is the fact that in 2023 the NANOGrav~\cite{NANOGrav2023} and EPTA collaborations reported evidence for a stochastic gravitational-wave signal at the level of $\sim 4\sigma$. The spectral index and amplitude of the signal are compatible both with mergers of supermassive black holes and with an SGWB from induced gravitational waves at $k_\mathrm{break} \sim 10^6$--$10^7\,\text{Mpc}^{-1}$. This opens a unique opportunity: future \emph{LISA} data (launch $\sim 2035$) and improved PTA arrays will make it possible either to confirm or to refute the cosmological origin of the signal---and thereby to impose direct constraints on the shape of the primordial spectrum of perturbations: PTAs in the mass range $M_\mathrm{PBH} \sim 10^{-2}$--$1\,M_\odot$, LISA in the range $10^{-14}$--$10^{-10}\,M_\odot$.
 
 %%uk:df0bfc3f
 %% --------------------------------------------------------

@@ -8,7 +8,7 @@
 %% --------------------------------------------------------
 
 %%uk:ed39c0ae
-This appendix answers one question: how can a person who has read
+This chapter answers one question: how can a person who has read
 these notes take real Planck data and extract the cosmological parameters from it
 on their own? Below is a step-by-step
 route from installing the packages to a triangle plot of
@@ -49,9 +49,9 @@ import matplotlib.pyplot as plt
 # --- Set the model parameters ---
 pars = camb.CAMBparams()
 pars.set_cosmology(
-    H0=67.36,          # Hubble parameter [km/s/Mpc]
+    H0=67.36,          # Hubble constant [km/s/Mpc]
     ombh2=0.02237,     # physical baryon density Omega_b h^2
-    omch2=0.1200,      # physical dark matter density Omega_c h^2
+    omch2=0.1200,      # physical cold dark matter density Omega_c h^2
     tau=0.0544,        # optical depth of reionisation
 )
 pars.InitPower.set_params(
@@ -188,7 +188,7 @@ MCMC gives the full posterior distribution---that is, it answers
 the question ``how well is the parameter determined?''
 
 %%uk:987bd75d
-\subsection{What MCMC is, in two words}
+\subsection{What MCMC is, in brief}
 
 %%uk:c1aa65bc
 The Metropolis--Hastings algorithm builds a chain of points
@@ -448,7 +448,7 @@ $2\sigma$, this is evidence in favour of a nonstandard spectrum.
         reflect real physical knowledge.
 
 %%uk:2d6b0646
-  \item \textbf{Checking $\hat{R}-1$, not only by eye.}
+  \item \textbf{Checking $\hat{R}-1$ rather than judging by eye.}
         A pretty plot does not guarantee convergence. Cobaya prints
         $\hat{R}-1$ in the log---it must be $< 0.01$.
 
@@ -460,7 +460,7 @@ $2\sigma$, this is evidence in favour of a nonstandard spectrum.
         in which units you compare theory with data.
 
 %%uk:82543efc
-  \item \textbf{Comparing $\chi^2$, not $\Delta\chi^2$.}
+  \item \textbf{Comparing absolute $\chi^2$ instead of $\Delta\chi^2$.}
         The absolute value of $\chi^2$ depends on the normalisation
         of the data. For comparing two models what matters is
         $\Delta\chi^2 = \chi^2_{\rm model} - \chi^2_{\Lambda CDM}$

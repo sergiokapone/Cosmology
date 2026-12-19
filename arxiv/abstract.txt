@@ -2,7 +2,7 @@ Title: From the Inflaton to the CMB: Cosmological Notes
 
 Author: S. M. Ponomarenko
 
-Suggested categories: astro-ph.CO (primary); gr-qc, hep-th (cross-lists)
+Suggested categories: gr-qc (primary); physics.ed-ph, astro-ph.CO (cross-lists)
 
 Comments: Lecture notes (textbook-style), N pages, N figures. Original in Ukrainian; English translation. Source and html version: https://github.com/sergiokapone/Cosmology
 

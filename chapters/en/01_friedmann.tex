@@ -13,15 +13,15 @@ starting point is the \textbf{cosmological principle} (the principle of homogene
 on sufficiently large spatial scales ($\gtrsim 100$~Mpc) the distribution
 of matter and the geometry of spacetime are invariant under translations and rotations, that is,
 they single out no direction and no point. This symmetry postulate
-rigidly fixes the only admissible class of geometries---the
+fixes uniquely the class of admissible geometries---the
 Friedmann--Lema\^itre--Robertson--Walker (FLRW) metric---and reduces the system of tensor
 Einstein equations to two ordinary differential equations for a single scalar
 function of time, the \textbf{scale factor} $a(t)$.
 The physical meaning of $a(t)$ is simple: if today ($t = t_0$) two comoving galaxies
 (neglecting peculiar velocities) are separated by a distance $d_0$, then at time $t$
 the distance between them was $d(t) = a(t)\,d_0/a(t_0)$.
-We normalise $a(t_0) \equiv 1$: then $a(t)$ is a dimensionless function, where $a < 1$
-means the past (a smaller Universe) and $a > 1$ the future.
+We normalise $a(t_0) \equiv 1$: then $a(t)$ is a dimensionless function, with $a < 1$
+corresponding to the past (a smaller Universe) and $a > 1$ to the future.
 
 %%uk:e1662f5d
 \medskip\noindent%
@@ -90,7 +90,7 @@ takes the form
 %%uk:ad5ad2a2
 Substituting the FLRW metric into the Einstein equations
 $G_{\mu\nu} + \Lambda g_{\mu\nu} = \tfrac{8\pi G}{c^4}\,T_{\mu\nu}$ and modelling the cosmic
-substrate as a \textbf{perfect fluid}, we specify the energy--momentum tensor
+medium as a \textbf{perfect fluid}, we specify the energy--momentum tensor
 in the \textbf{comoving frame}%
 \footnote{The comoving frame is the frame of an observer who
   ``floats'' along with the cosmological expansion, that is, has zero peculiar
@@ -137,7 +137,7 @@ that eliminates $H^2$ and $k$).
 The third,~\eqref{eq:conservation_law}, is the cosmological analogue of the first
 law of thermodynamics: for a homogeneous spherical region of volume
 $V \propto a^3$ it reproduces $dE = -p\,dV$, where $E = \rho c^2 V$
-(see App.~\ref{app:newton_energy} for details).
+(see Appendix~\ref{app:newton_energy} for details).
 Note that~\eqref{eq:conservation_law} is not independent: it
 follows automatically from~\eqref{eq:F1} and~\eqref{eq:F2} through the
 Bianchi identity $\nabla_\mu G^{\mu\nu} = 0$.
@@ -210,7 +210,7 @@ the geometry is practically Euclidean (like the surface of the Earth on the scal
 Therefore, when we say \enquote{the Universe is flat}, we mean
 $|\Omega_k(t_0)| < 0.005$ and not necessarily a strict $k = 0$.
 The difference is important conceptually, but for all practical calculations
-the approximation $k = 0$ is impeccable.
+the approximation $k = 0$ is entirely adequate.
 \end{keybox}
 
 %%uk:94f1e6cc
@@ -276,8 +276,8 @@ $q = 0$ marks the transition from deceleration to acceleration.
 %%uk:6f0e99df
 Let us summarise the main cosmological epochs in Table~\ref{tab:epochs}. It lists
 the components that dominate after the hot Big Bang; the \textbf{inflationary epoch}
-($w \approx -1$), which precedes the hot stage, is considered separately in the
-next chapter~\ref{sec:inflation_kinematics}.
+($w \approx -1$), which precedes the hot stage, is considered separately in
+Chapter~\ref{sec:inflation_kinematics}.
 
 %%uk:bcec0bd6
 \begin{table}[h!]
@@ -380,7 +380,7 @@ form (where $\rho$ and $p$ include a possible contribution of $\Lambda$):
                = -\frac{1}{2}(1 + 3w)\,\mathcal{H}^2.
 \end{equation}
 Integrating~\eqref{eq:conformal_time_def} with the power law~\eqref{eq:a_evolution}
-for $w > -1/3$ (decelerated expansion, where the integral converges as $t \to 0$ and one may
+for $w > -1/3$ (decelerating expansion, where the integral converges as $t \to 0$ and one may
 set $\eta(0) = 0$), we obtain the exact dependences $a(\eta)$:
 \begin{equation}\label{eq:a_conformal}
   a(\eta) \propto \eta^{\,\frac{2}{1+3w}}
@@ -692,17 +692,17 @@ in Problem~\ref{prob:d_A_max}.
 \end{figure}
 
 %%uk:f220e9f2
-In practice $d_A(z)$ is a critical tool for analysing the angular scale of the
+In practice $d_A(z)$ is a key tool for analysing the angular scale of the
 acoustic peaks of the CMB and of BAO---it is through it that the geometry of the Universe and $H_0$ are measured.
 
 %%uk:6de716cd
-The distances $d_A(z)$ and $d_L(z)$ are rigidly related by the \textbf{Etherington
+The distances $d_A(z)$ and $d_L(z)$ are related by the \textbf{Etherington
 reciprocity theorem}:
 \begin{equation}\label{eq:etherington}
   d_L(z) = (1+z)^2\, d_A(z).
 \end{equation}
-This relation is a strict geometric invariant of any metric theory
-of gravity (independent of $k$ and of the Friedmann equations). It holds provided the
+This relation is purely geometric: it holds in any metric theory
+of gravity, independently of $k$ and of the Friedmann equations. It holds provided the
 number of photons is conserved in geometric optics and follows from Liouville's theorem
 on the conservation of phase-space volume along light beams~\cite{Baumann2022}.
 In practice, the equality~\eqref{eq:etherington} serves as a test for the absence of
@@ -767,7 +767,7 @@ a joint statistical analysis of observational data of various types.
 \end{enumerate}
 
 %%uk:23406293
-The basic flat \textbf{$\Lambda$CDM} model describes all cosmological data with only
+The basic flat \textbf{$\Lambda$CDM} model describes the cosmological data remarkably well with only
 \textbf{six free parameters}:
 \begin{itemize}
   \item three background parameters: the physical densities of baryons $\Omega_b h^2$ and cold
@@ -969,7 +969,7 @@ the combination $a^2 H^2$ in the denominator (provided $|\Omega_{\rm tot} - 1| \
 \end{itemize}
 
 %%uk:31d8fc2c
-Both equations testify to one thing: in a Universe with decelerated expansion
+Both equations show that in a Universe with decelerating expansion
 ($w > -1/3$) the flat geometry $\Omega_{\rm tot} = 1$ is a point of \emph{unstable
 equilibrium}. Any initial deviation from the critical density does not die out but
 relentlessly grows with time (only in the present $\Lambda$-dominated epoch at
@@ -1002,7 +1002,7 @@ galaxies impossible. Physicists call this situation the \textbf{fine-tuning prob
 \begin{keybox}{A dynamical solution: cosmic inflation~\cite{guth_1981,linde_1982,albrecht_1982}}
 In 1980--1981 Alan Guth asked: what if, before the hot stage, the Universe
 went through a short phase of \emph{exponential} expansion?
-Then the law of change of $a^2H^2$ is reversed. During inflation a scalar
+Then the behaviour of $a^2H^2$ is reversed. During inflation a scalar
 field with $w \approx -1$ dominates, the Hubble parameter remains almost constant, and the scale
 factor grows rapidly as $a(t) \propto e^{Ht}$.
 
@@ -1085,7 +1085,7 @@ not of \emph{initial conditions}. It leaves three fundamental questions unanswer
   \item \textbf{The flatness problem.}
   Why is $|\Omega_k(t_0)| < 0.005$, if flat geometry is a point of
   dynamical instability~\eqref{eq:omega_sum_k_integrated} and any
-  initial deviation should have grown like an avalanche?
+  initial deviation should have grown enormously?
   Extrapolation to the Planck epoch requires fine-tuning
   $|\Omega_{\rm tot} - 1|_{t_{\rm Pl}} \lesssim 10^{-60}$.
 
@@ -1107,14 +1107,14 @@ not of \emph{initial conditions}. It leaves three fundamental questions unanswer
   power-law spectrum of small amplitude}~\footnote{To this list one sometimes
   adds the \textbf{entropy problem}: the observable Universe has a colossal
   entropy $S \sim 10^{88}$---where did it come from? Reheating after inflation
-  gives a natural answer: all the entropy is born in the thermalisation of the products of
-  the decay of the inflaton.}.
+  gives a natural answer: all the entropy is born in the thermalisation of the inflaton
+  decay products.}.
 \end{enumerate}
 
 %%uk:31e54e63
 \medskip
 All three cosmological paradoxes have a common solution. If the hot stage of the
-Big Bang was preceded by an \emph{epoch of inflation}---a superfast accelerated
+Big Bang was preceded by an \emph{epoch of inflation}---an extremely rapid accelerated
 expansion driven by a scalar field---then all the contradictions are removed
 simultaneously: geometric flatness becomes a consequence of the exponential stretching of
 space; temperature homogeneity is explained by the fact that the whole observable
@@ -1134,8 +1134,8 @@ The next chapter is devoted to the kinematic analysis of inflation.
 
 %%uk:6c5d204c
     In the Hubble--Lema\^itre law $\dot{d}_p = H(t) d_p$ the distance $d_p$ is the physical
-    (proper) distance. Suppose an observer today ($t=t_0$) registers a
-    photon from a comoving galaxy that was emitted at time $t_e$.
+    (proper) distance. Suppose an observer today ($t=t_0$) receives a
+    photon emitted at time $t_e$ by a comoving galaxy.
     \begin{enumerate}
         \item Express $d_p(t_e)$ through $d_C$ and $a(t_e)$.
         \item Express $d_p(t_0)$ through $d_C$ and $a(t_0)$.
@@ -1169,7 +1169,7 @@ The next chapter is devoted to the kinematic analysis of inflation.
               dominated by radiation ($w = 1/3$) or matter ($w = 0$).
         \item Compute numerically $t_0$ (in billions of years) for the model with $w = 0$
               at $H_0 = 67.4\,\text{km/(s}\cdot\text{Mpc)}$ and compare with the age of
-              the oldest globular clusters of stars (${\sim}13$~billion years).
+              the oldest globular clusters (${\sim}13$~billion years).
         \item For $\Lambda$CDM ($\Omega_m \approx 0.315$, $\Omega_\Lambda \approx 0.685$)
               explain physically why $t_0$ turns out to be larger than for $w = 0$
               at the same $H_0$.
