@@ -123,3 +123,36 @@ latexmk Cosmology.tex
 
 `data/LCDM.txt` — теоретичний спектр $\mathcal{D}_\ell^{TT}$, розрахований через CAMB
 з параметрами Planck 2018 best-fit.
+
+---
+
+## Дві мови (UK / EN)
+
+Оригінал — українською в `chapters/*.tex` (редагується як завжди). Англійський переклад лежить у `chapters/en/*.tex` і **синхронізується з оригіналом по абзацах** скриптом `tools/translate.py`:
+
+```
+python tools/translate.py status            # покриття перекладу по розділах
+python tools/translate.py sync              # підтягнути chapters/en/ під зміни оригіналу
+python tools/translate.py todo 04_quantum_fluctuations -n 30 -o todo.txt   # блоки для перекладу
+python tools/translate.py apply todo_en.txt # вставити готовий переклад (формат "@@ хеш" + текст)
+python tools/translate.py check             # кирилиця, \ref/\cite/$, що не збігаються
+```
+
+Кожен блок перекладу починається з `%%uk:<хеш оригіналу>`; змінили абзац в оригіналі — хеш не збігається, після `sync` блок стає `TODO` (тіло — новий український текст, старий англійський збережено в `%%old|`). Блоки без кирилиці (формули, tikz) копіюються самі. Неперекладене в англ. PDF лишається українським.
+
+Мовні рядки обкладинки, назви частин, анотація — `lang/uk.tex`, `lang/en.tex`.
+
+Збірка: `pwsh -File build.ps1 -Lang uk|en|both` → `Cosmology.pdf`, `Cosmology_en.pdf` (`Cosmology_en.tex` — тонка обгортка `\def\BookLang{en}`).
+
+`arxiv/abstract.txt` — англійська анотація та метадані для форми arXiv (≤1920 знаків).
+
+## HTML-версія (дві мови)
+
+```
+pwsh -NoProfile -File html\build-html.ps1 -Lang uk   # -> online\      (укр. оригінал)
+pwsh -NoProfile -File html\build-html.ps1 -Lang en   # -> online\en\   (англ. переклад)
+   -Chapters preface,03_metric_perturbations -OutDir html\_test   # пробна збірка кількох розділів
+   -PublishOnly   # лише оновити online\ + пошуковий індекс з уже зібраного html\_work\<мова>
+```
+
+lwarp + MathJax; збірка йде в `html/_work/<мова>/` (корінь проєкту не засмічується), структура книги береться з `Cosmology.tex`, друковані джерела не змінюються (виправлені копії розділів робить `html/tools/prepare_html.py`). `html/CosmologyHTML.cls` — HTML-аналог преамбули; рамки `mathbox`/`keybox`/`problem` відтворено в `html/assets/antique.css` (стилізація під старовину, як титулка PDF). Пошук — Pagefind, окремий індекс для кожної мови; перемикач мови й посилання на PDF — угорі сторінки.

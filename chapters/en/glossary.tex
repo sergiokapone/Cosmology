@@ -1,0 +1,170 @@
+%%uk:1c823e42
+% !TeX root = ../../Cosmology.tex
+
+%%uk:0f6d94f9
+%% --------------------------------------------------------
+%% Словник термінів (з усіх розділів конспекту)
+%% --------------------------------------------------------
+
+%%uk:8205da69 TODO
+\chapter*{Словник термінів}
+\phantomsection\label{sec:glossary}
+\addcontentsline{toc}{chapter}{Словник термінів}
+\markboth{Словник термінів}{Словник термінів}
+
+%%uk:30bf31e3 TODO
+Нижче зібрано терміни космології, які вживаються в~конспекті. Кожен термін коротко пояснено,
+у~дужках подано англійський відповідник (його вживають у~статтях і~програмних пакетах),
+а~також вказано місце, де його означено докладно; нових означень тут нема.
+Терміни розташовано за~абеткою українського найменування.
+
+%%uk:573a0d98
+% Рубрикатор літери: літера в акцентному кольорі + лінія до правого поля.
+% \glossletter стоїть між двома списками (закриває попередній і відкриває новий).
+% Початок списку за замовчуванням допускає розрив сторінки (\@beginparpenalty<0) --- забороняємо,
+% щоб літера не лишалась самотньою внизу сторінки; у кінці файлу значення повертається.
+\makeatletter\edef\glosssavedbpp{\the\@beginparpenalty}\@beginparpenalty=10000\makeatother
+\providecommand{\glossbadge}[1]{%
+	\par\addvspace{1.6ex}%
+	\hbox to\linewidth{%
+		{\color{accent}\bfseries#1}%
+		\enspace{\color{accent!35}\leaders\hrule height 0.4pt depth 0pt\hfill\kern0pt}}\par
+	\nopagebreak[4]\vspace{0.4ex}\nopagebreak[4]}
+\newcommand{\glossletterfirst}[1]{\glossbadge{#1}\begin{itemize}[topsep=0pt]}
+\newcommand{\glossletter}[1]{\end{itemize}\glossbadge{#1}\begin{itemize}[topsep=0pt]}
+\small\emergencystretch=4em\relax
+
+%%uk:72bfaba4 TODO
+\glossletterfirst{А}
+	\item \textbf{Адіабатичні збурення} (\emph{adiabatic perturbations})~--- збурення, у~яких усі компоненти (фотони, баріони, темна матерія) зсунуті в~часі однаково, тому відносні збурення їхніх густин пов'язані; саме їх породжує одне поле~--- інфлатон. Для них у~радіаційну епоху $\Theta_0(0)=-\Phi/2$ (\gs{subsec:baryon_loading_effects}).
+	\item \textbf{Акустичні піки} (\emph{acoustic peaks})~--- послідовність максимумів кутового спектра $\mathcal D_\ell^{TT}$, що відбиває звукові коливання фотон-баріонної плазми, «заморожені» рекомбінацією (\gs{subsec:acoustic_oscillations}).
+	\item \textbf{Атрактор повільного кочення} (\emph{slow-roll attractor})~--- розв'язок $3H\dot\phi\approx-V'(\phi)$, до~якого швидко збігаються траєкторії з~довільною початковою швидкістю поля завдяки хаббловському тертю (\gs{subsec:slowroll_dynamics}).
+\glossletter{Б}
+	\item \textbf{Бардіна потенціали} (\emph{Bardeen potentials}) $\Phi,\Psi$~--- два скалярні потенціали збуреної метрики в~конформно-ньютонівському калібруванні: $\Phi$~--- ньютонівський, $\Psi$~--- потенціал просторової кривини (\gs{sec:conformal_newtonian}).
+	\item \textbf{Баріонне завантаження} (\emph{baryon loading}) $R=3\rho_b/4\rho_\gamma$~--- відношення інерції баріонів до~пружності фотонів; зменшує швидкість звуку, зсуває рівновагу осцилятора й~робить непарні акустичні піки вищими за~парні (\gs{sec:matter_perturbations}; \gs{subsec:baryon_loading_effects}).
+	\item \textbf{Баріонні акустичні осциляції, BAO} (\emph{baryon acoustic oscillations})~--- відбиток звукової хвилі ранньої плазми в~розподілі галактик: надлишок кореляцій на~відстані звукового горизонту $r_s\approx147$~Мпк (\gs{sec:recombination}).
+	\item \textbf{Біркгофа теорема} (\emph{Birkhoff's theorem})~--- метрика поза сферично-симетричним розподілом матерії не залежить від його внутрішньої будови; на~ній тримається ньютонівський вивід рівнянь Фрідмана (\ga{app:newton_energy}).
+	\item \textbf{$B$-моди} (\emph{$B$-modes})~--- ротаційна (непарна за~паритетом) компонента поляризації CMB; лінійні скалярні збурення її не дають, тому первинні $B$-моди~--- ознака гравітаційних хвиль (\gs{sec:pol}).
+	\item \textbf{Больцманівські коди} (\emph{Boltzmann codes}), CAMB і~CLASS~--- програми, що чисельно інтегрують лінійні збурення плазми й~обчислюють кутові спектри CMB (\gc{sec:python_packages}; \gs{sec:practical}).
+\glossletter{В}
+	\item \textbf{Вакуум Банча--Девіса} (\emph{Bunch--Davies vacuum})~--- початковий стан флуктуацій інфлатона: на~субгоризонтних масштабах він збігається зі звичайним вакуумом Мінковського (\gs{sec:desitter_fluct}).
+	\item \textbf{Вікно спостережень CMB} (\emph{CMB window}), $N_{\rm CMB}$~--- інтервал приблизно у~$7$--$8$ $e$-foldів, у~якому за~горизонт виходять усі моди, виміряні в~CMB (\gs{sec:potential_shape}; \ga{sec:appendix_efolds}).
+	\item \textbf{Вічна інфляція} (\emph{eternal inflation})~--- режим, у~якому квантовий стрибок поля перевищує його класичний дрейф, тому в~якихось областях інфляція не~завершується ніколи (\gs{sec:chaotic}).
+	\item \textbf{Вік Всесвіту} (\emph{age of the Universe}) $t_0=\int_0^1 da/(aH)$~--- у~моделі $\Lambda$CDM за~даними \textit{Planck} $\approx13{,}8$ млрд років (\gs{sec:lcdm_and_flatness}).
+	\item \textbf{Вихід з~інфляції} (\emph{graceful exit})~--- проблема переходу від~прискореного розширення до~гарячого Великого вибуху; не~розв'язується чистою $\Lambda$, а~розв'язується повільним коченням поля й~розігрівом (\gs{subsec:inflaton_dynamics}).
+\glossletter{Г}
+	\item \textbf{Гармоніки сферичні} (\emph{spherical harmonics}) $Y_{\ell m}$~--- базис розкладу температури CMB на~небесній сфері; для поляризації використовують спін-зважені гармоніки ${}_{\pm2}Y_{\ell m}$ (\gs{subsec:harmonic_analysis}; \gs{subsec:stokes}).
+	\item \textbf{Гарісона--Зельдовича спектр} (\emph{Harrison--Zeldovich spectrum})~--- строго масштабно-інваріантний первинний спектр, $n_s=1$; інфляція дає його з~малим червоним нахилом (\gs{sec:desitter_fluct}).
+	\item \textbf{Гравітаційне лінзування} (\emph{gravitational lensing})~--- відхилення світла гравітаційним полем структур; перетворює частину $E$-мод на~$B$-моди і є незалежним способом виміряти скупченість $S_8$ (\gs{subsec:foregrounds}; \gs{sec:tensions}).
+	\item \textbf{Гравітаційно-хвильовий фон} (\emph{stochastic gravitational-wave background, SGWB})~--- сукупність некогерентних гравітаційних хвиль; підсилення первинного спектра неминуче породжує його другого порядку (\gs{sec:sgwb}).
+\glossletter{Д}
+	\item \textbf{Де-Сіттерівський простір} (\emph{de~Sitter space})~--- простір-час зі~сталим параметром Хаббла, $a\propto e^{Ht}$; еталон інфляції та майбутньої асимптотики $\Lambda$-домінованого Всесвіту (\gs{sec:eos}; \gs{sec:desitter_fluct}).
+	\item \textbf{Дилінзування} (\emph{delensing})~--- статистичне віднімання лінзових $B$-мод за~відомими полем $E$-мод і~потенціалом лінзування (\gs{subsec:foregrounds}).
+\glossletter{Е}
+	\item \textbf{$E$-моди} (\emph{$E$-modes})~--- градієнтна (парна за~паритетом) компонента поляризації CMB; їх породжують скалярні збурення; виміряні (\gs{sec:pol}).
+	\item \textbf{Ейнштейнівський і~йорданівський фрейми} (\emph{Einstein and Jordan frames})~--- два математично еквівалентні записи теорії $f(R)$: у~йорданівському матерія мінімально зв'язана з~метрикою, а~гравітаційна стала залежить від~поля; в~ейнштейнівському гравітація стандартна, а~з'являється канонічне скалярне поле (\gs{sec:starobinsky}).
+	\item \textbf{Етерінгтона теорема} (\emph{Etherington reciprocity theorem}) $d_L=(1+z)^2d_A$~--- співвідношення між відстанню за~світністю й~кутовою діаметральною відстанню, незалежне від~динаміки; тест на~відсутність екзотики (\gs{sec:ang_dist}).
+\glossletter{З}
+	\item \textbf{Закон Хаббла--Леметра} (\emph{Hubble--Lemaître law})~--- швидкість віддалення супутніх об'єктів пропорційна відстані: $\dot d_p=H\,d_p$ (\gs{sec:hubble_law}).
+	\item \textbf{Закса--Вольфа ефект} (\emph{Sachs--Wolfe effect})~--- зсув температури фотонів CMB через гравітаційний потенціал на~поверхні останнього розсіяння; на~великих масштабах дає плато $\mathcal D_\ell$. \emph{Інтегральний} (\emph{ISW}) враховує зміну потенціалів уздовж променя (\gs{sec:sachs_wolfe}; \gs{subsec:acoustic_oscillations}).
+	\item \textbf{Затухання Сілка} (\emph{Silk damping})~--- згасання акустичних коливань на~малих масштабах через скінченний пробіг фотонів; обрізає спектр при великих $\ell$ (\gs{sec:recombination}).
+	\item \textbf{Звуковий горизонт} (\emph{sound horizon}) $r_s=\int c_s\,d\eta$~--- відстань, яку пройшла звукова хвиля до~рекомбінації; єдиний лінійний масштаб, що задає і~піки CMB, і~BAO (\gs{sec:recombination}).
+	\item \textbf{Злам спектра} (\emph{broken (feature) power spectrum})~--- локальна зміна нахилу або амплітуди первинного спектра на~масштабі $k_{\rm break}$, наприклад через ділянку ультра-повільного кочення (\gs{sec:chaotic}; \gs{sec:jwst}; \gs{sec:practical}).
+\glossletter{І}
+	\item \textbf{Інфлатон} (\emph{inflaton})~--- скалярне поле $\phi$ із~пологим потенціалом $V(\phi)$, що керує інфляцією (\gs{subsec:inflaton_dynamics}).
+	\item \textbf{Інфляція} (\emph{inflation})~--- епоха прискореного розширення ($\ddot a>0$, тобто $w<-1/3$), протягом якої конформний горизонт Хаббла спадає (\gs{sec:conformal_inflation}).
+\glossletter{Й}
+	\item \textbf{Йорданівський фрейм} (\emph{Jordan frame})~--- див.\ \emph{Ейнштейнівський і~йорданівський фрейми}.
+\glossletter{К}
+	\item \textbf{Калібрування} (\emph{gauge})~--- вибір просторово-часових координат у~збуреному Всесвіті; калібрувальні ступені вільності не~несуть фізичного змісту (\gs{sec:conformal_newtonian}).
+	\item \textbf{Кінетичне гравітаційне плетіння} (\emph{kinetic gravity braiding})~--- член $\mathcal L_3\propto G_3\,\Box\phi$ у~теорії Хорндеські (\gs{sec:horndeski}).
+	\item \textbf{Конформний параметр Хаббла} (\emph{conformal Hubble parameter}) $\mathcal H=a'/a=aH$~--- темп розширення в~конформному часі (\gs{sec:horizon}).
+	\item \textbf{Конформний час} (\emph{conformal time}) $\eta$, $d\eta=dt/a$~--- час, у~якому світлові конуси~--- прямі під~$45^\circ$ (\gs{sec:horizon}).
+	\item \textbf{Космологічна стала} (\emph{cosmological constant}) $\Lambda$~--- компонента з~$w=-1$ та~густиною, що не~змінюється при~розширенні (\gs{sec:eos}).
+	\item \textbf{Космологічний принцип} (\emph{cosmological principle})~--- постулат однорідності та~ізотропії Всесвіту на~масштабах $\gtrsim100$~Мпк, що фіксує метрику FLRW (\gc{sec:friedmann}).
+	\item \textbf{Критерій Гелмана--Рубіна} (\emph{Gelman--Rubin criterion}) $\hat R-1$~--- критерій збіжності MCMC за~відмінністю кількох паралельних ланцюжків (\gs{sec:practical}).
+	\item \textbf{Критична густина} (\emph{critical density}) $\rho_{\rm cr}=3H^2/8\pi G$~--- густина, якій відповідає просторово плоска геометрія (\gc{sec:friedmann}).
+	\item \textbf{Кутова діаметральна відстань} (\emph{angular diameter distance}) $d_A=\ell/\delta\theta$~--- відстань за~видимим кутовим розміром об'єкта відомого розміру («стандартна лінійка»); у~плоскому Всесвіті $d_A=d_C/(1+z)$, функція немонотонна (\gs{sec:ang_dist}).
+	\item \textbf{Кутовий спектр потужності} (\emph{angular power spectrum}) $C_\ell$~--- дисперсія коефіцієнтів $a_{\ell m}$ за~$m$; у~практиці~--- масштабований $\mathcal D_\ell=\ell(\ell+1)C_\ell T_0^2/2\pi$ (\gs{subsec:harmonic_analysis}).
+	\item \textbf{Кривина просторова} (\emph{spatial curvature}) $k$~--- знак і~величина кривини тривимірного простору; параметризується $\Omega_k$ (\gc{sec:friedmann}).
+	\item \textbf{Кривини збурення супутнє} (\emph{comoving curvature perturbation}) $\mathcal R$~--- калібрувально-інваріантна величина, що поєднує збурення поля й~метрики та~залишається сталою за~горизонтом (\gs{sec:curvature_pert}).
+	\item \textbf{Кляйна--Ґордона рівняння} (\emph{Klein--Gordon equation}) $\ddot\phi+3H\dot\phi+V'=0$~--- рівняння руху однорідного скалярного поля в~FLRW (\gs{subsec:inflaton_dynamics}).
+\glossletter{Л}
+	\item \textbf{Лінде хаотична інфляція} (\emph{chaotic inflation})~--- інфляція з~потенціалом $V\propto\phi^n$ і~довільними початковими значеннями поля; квадратичний варіант виключений даними $r$ (\gs{sec:chaotic}).
+	\item \textbf{Літа межа} (\emph{Lyth bound})~--- зв'язок $\Delta\phi/M_{\rm Pl}\sim\sqrt{r/8}\,\Delta N$: помітні первинні гравітаційні хвилі вимагають суперпланківського зміщення поля (\gs{subsec:slowroll_dynamics}).
+	\item \textbf{$\Lambda$CDM} (\emph{$\Lambda$CDM, concordance model})~--- плоска модель із~космологічною сталою й~холодною темною матерією, що має шість вільних параметрів (\gs{sec:lcdm_and_flatness}).
+\glossletter{М}
+	\item \textbf{Масштабний фактор} (\emph{scale factor}) $a(t)$~--- безрозмірна функція, що задає розширення Всесвіту; нормується $a(t_0)=1$ (\gc{sec:friedmann}).
+	\item \textbf{Масштабна інваріантність} (\emph{scale invariance})~--- незалежність амплітуди спектра збурень від~$k$, $n_s=1$ (\gs{sec:desitter_fluct}).
+	\item \textbf{Матьє рівняння} (\emph{Mathieu equation})~--- рівняння осцилятора з~періодичною частотою, що описує параметричний резонанс при~пре-розігріві (\gs{sec:preheating}).
+	\item \textbf{Месароша стагнація} (\emph{Mészáros effect})~--- гальмування росту збурень темної матерії в~радіаційну епоху: вони ростуть лише логарифмічно (\gc{sec:bao}).
+	\item \textbf{Монте-Карло марковських ланцюгів, MCMC} (\emph{Markov chain Monte Carlo})~--- метод вибірки апостеріорного розподілу параметрів; реалізований, зокрема, в~пакеті Cobaya (\gs{sec:practical}).
+	\item \textbf{Мультиполь} (\emph{multipole}) $\ell$~--- номер сферичної гармоніки; $\theta\approx180^\circ/\ell$ (\gs{subsec:harmonic_analysis}).
+	\item \textbf{Муханова--Сасакі рівняння} (\emph{Mukhanov--Sasaki equation})~--- рівняння для~$\mathcal R_k$ з~хаббловським тертям, що задає його заморожування за~горизонтом (\gs{sec:curvature_pert}).
+\glossletter{Н}
+	\item \textbf{Напруга $H_0$} (\emph{Hubble tension})~--- розбіжність між~$H_0\approx67$ (CMB, $\Lambda$CDM) та~$\approx73$~км/(с$\cdot$Мпк) (локальна драбина відстаней) (\gs{sec:tensions}).
+	\item \textbf{Напруга $S_8$} (\emph{$S_8$ tension})~--- розбіжність скупченості $S_8=\sigma_8\sqrt{\Omega_m/0{,}3}$ між~CMB і~слабким лінзуванням; статус після KiDS-Legacy неоднозначний (\gs{sec:tensions}).
+	\item \textbf{Негаусівість} (\emph{non-Gaussianity}) $f_{\rm NL}$~--- відхилення статистики збурень від~гаусової; обмежена даними \textit{Planck}; зростає при~$c_s<1$ (\gs{sec:horndeski}).
+	\item \textbf{Нуклеосинтез первинний} (\emph{big-bang nucleosynthesis, BBN})~--- утворення легких ядер при~$T\sim0{,}1$--$1$~МеВ ($z\sim10^9$); задає нижню межу температури розігріву (\gs{sec:redshift_distances}; \ga{app:data}).
+\glossletter{О}
+	\item \textbf{Оптична товщина реіонізації} (\emph{optical depth to reionization}) $\tau$~--- ймовірність повторного розсіяння фотонів CMB на~вільних електронах; вимірюється за~«бампом реіонізації» в~$C_\ell^{EE}$ (\gs{sec:lcdm_and_flatness}; \gs{subsec:pol_spectra}).
+	\item \textbf{Остроградського теорема} (\emph{Ostrogradsky theorem})~--- невироджена теорія з~похідними вище другого порядку містить духа з~від'ємною енергією (\gs{sec:horndeski}).
+\glossletter{П}
+	\item \textbf{Параметр Хаббла} (\emph{Hubble parameter}) $H=\dot a/a$~--- миттєвий відносний темп розширення; $H_0\approx67{,}4$~км/(с$\cdot$Мпк) (\gc{sec:friedmann}).
+	\item \textbf{Параметр сповільнення} (\emph{deceleration parameter}) $q=-\ddot a a/\dot a^2$~--- $q>0$ сповільнення, $q<0$ прискорення (\gs{sec:eos}).
+	\item \textbf{Параметри густини} (\emph{density parameters}) $\Omega_i=\rho_i/\rho_{\rm cr}$~--- частки компонент у~критичній густині; $\Omega_k$~--- геометричний, а~не матеріальний внесок (\gc{sec:friedmann}).
+	\item \textbf{Параметри повільного кочення} (\emph{slow-roll parameters}) $\varepsilon,\eta_{\rm H}$ та~потенціальні $\epsilon_V,\eta_V$~--- безрозмірні міри швидкості зміни $H$ і~нахилу потенціалу (\gs{subsec:slowroll_dynamics}).
+	\item \textbf{Параметричний резонанс} (\emph{parametric resonance})~--- експоненційне зростання мод поля $\chi$ у~періодичному фоні осцилюючого інфлатона (\gs{sec:preheating}).
+	\item \textbf{Параметри Стокса} (\emph{Stokes parameters}) $Q,U$~--- описують лінійну поляризацію; $Q\pm iU$~--- поле спіну $\pm2$ (\gs{subsec:stokes}).
+	\item \textbf{Пекулярна швидкість} (\emph{peculiar velocity})~--- швидкість об'єкта відносно супутньої системи відліку, не пов'язана з~розширенням (\gs{sec:horizon}).
+	\item \textbf{Первинні гравітаційні хвилі} (\emph{primordial gravitational waves})~--- тензорні збурення метрики $h_{ij}$, народжені під~час інфляції (\gs{sec:tensor_gw}).
+	\item \textbf{Первинні чорні діри} (\emph{primordial black holes, PBH})~--- чорні діри, що утворилися з~великих збурень густини при~вході моди під~горизонт (\gs{sec:pbh}).
+	\item \textbf{Первинний спектр потужності} (\emph{primordial power spectrum})~--- розподіл дисперсії $\mathcal R$ за~$k$, $\mathcal P_{\mathcal R}=A_s(k/k_*)^{n_s-1}$ (\gs{sec:desitter_fluct}; \gs{sec:curvature_pert}).
+	\item \textbf{Планківська маса редукована} (\emph{reduced Planck mass}) $M_{\rm Pl}=(8\pi G)^{-1/2}\approx2{,}4\cdot10^{18}$~ГеВ~--- масштаб у~природних одиницях; $M_{\rm Pl}^{\rm повна}=G^{-1/2}$ у~$\sqrt{8\pi}$ разів більша (\gc{sec:inflation_kinematics}; \gs{sec:perturbative_decay}).
+	\item \textbf{Поверхня останнього розсіяння} (\emph{last scattering surface})~--- сфера, з~якої фотони CMB востаннє розсіялися ($z_*\approx1090$) (\gs{sec:recombination}).
+	\item \textbf{Постеріорний розподіл} (\emph{posterior})~--- розподіл параметрів з~урахуванням даних, $P(\theta|D)\propto\mathcal L\,\pi$, де $\mathcal L$~--- правдоподібність, $\pi$~--- апріорний розподіл (\emph{prior}) (\gs{sec:practical}).
+	\item \textbf{Прогрів ланцюжка} (\emph{burn-in})~--- початкова частина ланцюжка MCMC, яку відкидають як таку, що не~збіглася (\gs{sec:practical}).
+	\item \textbf{Пре-розігрів} (\emph{preheating})~--- вибухова нелінійна стадія народження частинок параметричним резонансом (\gs{sec:preheating}).
+	\item \textbf{Проблема горизонту} (\emph{horizon problem})~--- однорідність CMB на~небі при~відсутності причинного контакту: у~стандартній гарячій моделі $\theta_{\rm hor}\approx1{,}2^\circ$ (\gs{subsec:flatness_paradox}; \gs{sec:horizon_problem}).
+	\item \textbf{Проблема плоскості} (\emph{flatness problem})~--- вимога тонкого налаштування $|\Omega_{\rm tot}-1|\lesssim10^{-60}$ на~початку, бо плоскість нестійка (\gs{subsec:flatness_paradox}; \gs{sec:flatness_efolds}).
+	\item \textbf{Проблема первинних збурень} (\emph{origin of perturbations})~--- походження майже масштабно-інваріантного спектра малої амплітуди, що не~пояснюється в~$\Lambda$CDM (\gs{sec:primordial_perturbations_bridge}).
+\glossletter{Р}
+	\item \textbf{Реіонізація} (\emph{reionization})~--- повторна іонізація міжгалактичного газу першими зорями при~$z\sim7$--$10$ (\gs{subsec:pol_spectra}).
+	\item \textbf{Рекомбінація} (\emph{recombination})~--- захоплення електронів протонами при~$z\approx1100$, після чого томсонівське розсіяння вимикається (\gs{sec:recombination}).
+	\item \textbf{Реліктове випромінювання} (\emph{cosmic microwave background, CMB})~--- теплове випромінювання, що вільно поширюється від~рекомбінації; $T_0\approx2{,}7255$~К (\gc{sec:sachs_wolfe}).
+	\item \textbf{Рівність матерії й~випромінювання} (\emph{matter--radiation equality}) $z_{\rm eq}\approx3400$~--- момент, коли $\rho_m=\rho_r$ (\gs{sec:redshift_distances}).
+	\item \textbf{Рівняння Фрідмана} (\emph{Friedmann equations})~--- система, що зводить рівняння Ейнштейна для~FLRW до~динаміки $a(t)$ (\gc{sec:friedmann}).
+	\item \textbf{Рівняння стану} (\emph{equation of state}) $w=p/\rho c^2$~--- відношення тиску до~густини енергії: $1/3$, $0$, $-1$ для~випромінювання, матерії та~$\Lambda$ (\gs{sec:eos}).
+	\item \textbf{Розігрів} (\emph{reheating})~--- перетворення енергії осцилюючого інфлатона на~гарячу релятивістську плазму; характеризується $T_{\rm reh}$ (\gc{sec:reheating}).
+\glossletter{С}
+	\item \textbf{Сповільнене розширення} (\emph{decelerated expansion})~--- розширення з~$\ddot a<0$ ($w>-1/3$) (\gs{sec:eos}).
+	\item \textbf{Спектральний індекс} (\emph{spectral index}) $n_s$~--- нахил первинного спектра, $n_s-1=2\eta_V-6\epsilon_V$; за~\textit{Planck} $n_s=0{,}9649\pm0{,}0042$ (\gs{sec:curvature_pert}).
+	\item \textbf{Сфера Хаббла} (\emph{Hubble sphere})~--- сфера радіуса $R_H=c/H$, за~якою швидкість віддалення $>c$; у~супутніх координатах~--- конформний горизонт Хаббла $c/aH$ (\gs{sec:horizon}).
+	\item \textbf{Супутня відстань} (\emph{comoving distance}) $d_C$~--- відстань, що не~змінюється при~розширенні, $d_C=\frac{c}{H_0}\int dz/E(z)$ (\gs{sec:comoving_dist}).
+	\item \textbf{Супутня система відліку} (\emph{comoving frame})~--- система спостерігача, що рухається разом із~розширенням (\gc{sec:friedmann}).
+	\item \textbf{SVT-розклад} (\emph{scalar--vector--tensor decomposition})~--- розклад збурень метрики на~скалярні, векторні й~тензорні, що еволюціонують незалежно в~лінійному порядку (\gc{sec:metric}).
+\glossletter{Т}
+	\item \textbf{Температура розігріву} (\emph{reheating temperature}) $T_{\rm reh}$~--- температура плазми після термалізації; з~умови $H\approx\Gamma_\phi$ (\gs{sec:perturbative_decay}).
+	\item \textbf{Темна енергія} (\emph{dark energy})~--- компонента з~від'ємним тиском, що прискорює сучасне розширення (\gs{sec:eos}).
+	\item \textbf{Темна матерія} (\emph{dark matter})~--- нерелятивістська компонента, що не~взаємодіє з~фотонами та~формує потенціальні ями (\gc{sec:bao}).
+	\item \textbf{Тензорно-скалярне відношення} (\emph{tensor-to-scalar ratio}) $r$~--- відношення спектрів тензорних і~скалярних збурень, $r=16\varepsilon$; $r<0{,}036$ (\gs{subsec:tensor_scalar_ratio}).
+	\item \textbf{Термалізація} (\emph{thermalization})~--- перехід продуктів розпаду інфлатона до~локальної термодинамічної рівноваги (\gs{sec:perturbative_decay}).
+	\item \textbf{Томсонівське розсіяння} (\emph{Thomson scattering})~--- розсіяння фотонів на~вільних електронах; поляризує CMB за~наявності квадруполя (\gs{sec:thomson_pol}).
+	\item \textbf{Трикутний графік} (\emph{corner plot, triangle plot})~--- матриця 1D- та~2D-проєкцій апостеріорного розподілу параметрів (\gs{sec:practical}).
+\glossletter{У}
+	\item \textbf{Ультра-повільне кочення} (\emph{ultra-slow roll, USR})~--- ділянка потенціалу з~$V'\approx0$, де $\dot\phi\propto a^{-3}$ і~амплітуда $\mathcal P_{\mathcal R}\propto H^2/\varepsilon$ різко зростає (\gs{sec:chaotic}; \gs{sec:jwst}).
+\glossletter{Ф}
+	\item \textbf{Форграунди} (\emph{foregrounds})~--- галактичні пил і~синхротрон, що створюють власні $B$-моди (\gs{subsec:foregrounds}).
+	\item \textbf{Фотометрична відстань} (\emph{luminosity distance}) $d_L=(1+z)d_M$~--- відстань за~потоком від~«стандартної свічки» (\gs{sec:lum_dist}).
+	\item \textbf{Фотон-баріонна плазма} (\emph{photon--baryon plasma})~--- єдина рідина з~фотонів і~баріонів, зв'язаних томсонівським розсіянням до~рекомбінації (\gc{sec:bao}).
+\glossletter{Х}
+	\item \textbf{Хаббловське тертя} (\emph{Hubble friction}) $3H\dot\phi$~--- гальмівний член у~рівнянні поля, що виникає через розширення (\gs{subsec:inflaton_dynamics}).
+	\item \textbf{Хорндеські теорії} (\emph{Horndeski theory})~--- найзагальніша скалярно-тензорна теорія з~рівняннями не~вище другого порядку; описує G-інфляцію (\gs{sec:horndeski}).
+\glossletter{Ч}
+	\item \textbf{Червоний зсув} (\emph{redshift}) $z$, $1+z=a(t_0)/a(t_e)$~--- розтягнення довжини хвилі при~розширенні (\gs{sec:redshift_distances}).
+	\item \textbf{Число $e$-foldів} (\emph{number of $e$-folds}) $N=\ln(a_{\rm end}/a_{\rm init})$~--- мірило тривалості інфляції; для~розв'язання проблем горизонту й~плоскості потрібно $N\gtrsim60$ (\gs{sec:horizon_problem}).
+\glossletter{Ш}
+	\item \textbf{Швидкість звуку} (\emph{sound speed}) $c_s$~--- швидкість акустичних збурень; у~фотон-баріонній плазмі $c_s^2=1/[3(1+R)]$ (\gs{sec:matter_perturbations}).
+\end{itemize}
+\makeatletter\@beginparpenalty=\glosssavedbpp\relax\makeatother
+\normalsize

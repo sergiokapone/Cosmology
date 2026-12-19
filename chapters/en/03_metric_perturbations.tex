@@ -1,0 +1,180 @@
+%%uk:1c823e42
+% !TeX root = ../../Cosmology.tex
+
+%%uk:570bb4c1
+%% --------------------------------------------------------
+\chapter{Metric Perturbations: the SVT Decomposition\\ and Gauge Choice}
+\label{sec:metric}
+%% --------------------------------------------------------
+
+%%uk:0edf1bdf
+The Friedmann equations describe a perfectly symmetric background.
+The real Universe deviates from it: there are density fluctuations,
+matter flows and gravitational waves. To describe these deviations
+quantitatively~--- and to connect them with the CMB~--- we need the language of small perturbations
+around the FLRW metric. This language~--- the linear theory of metric perturbations~---
+will be the foundation for the quantisation of perturbations in the next chapter.
+
+%%uk:ff7b1600
+Small deviations $\delta g_{\mu\nu}(\eta, \mathbf{x})$ from the
+background value $\bar{g}_{\mu\nu}(\eta)$ are classified by
+their behaviour under spatial rotations. The key fact is this:
+since the background is homogeneous and isotropic, perturbations of different
+tensor ranks do not interact with each other at linear order~---
+scalar, vector and tensor components evolve
+independently. This statement is known as the SVT decomposition
+\cite{stewart_walker_1974}:
+\begin{equation}\label{eq:svt_decomposition}
+  \delta g_{\mu\nu}
+    = \delta g_{\mu\nu}^{(\mathrm{S})}
+    + \delta g_{\mu\nu}^{(\mathrm{V})}
+    + \delta g_{\mu\nu}^{(\mathrm{T})}.
+\end{equation}
+The independence of the three sectors means that each of them can be
+studied separately:
+\begin{itemize}
+  \item \textbf{Scalar perturbations ($\mathrm{S}$):}
+        Parametrised by two scalar functions
+        $(\Phi, \Psi)$. Dynamically tied to the fluctuations of the
+        matter density $\delta\rho$~--- they are the source of
+        large-scale structure.
+  \item \textbf{Vector perturbations ($\mathrm{V}$):}
+        Describe vortical motions and angular momentum. In the
+        absence of sources they decay as $a^{-2}$
+        \cite{mukhanov_2005} and play no role in the standard
+        model. We introduce them here for completeness of the
+        classification and do not consider them further.
+  \item \textbf{Tensor perturbations ($\mathrm{T}$):}
+        Free transverse traceless deformations of the spatial
+        metric~--- primordial gravitational waves. They are produced
+        during inflation and hardly interact with
+        matter.
+\end{itemize}
+
+%%uk:badacdc1
+%% --------------------------------------------------------
+\section{The Conformal Newtonian Gauge}\label{sec:conformal_newtonian}
+%% --------------------------------------------------------
+
+%%uk:773e19bb
+The equations of general relativity are generally covariant, which gives
+freedom in the choice of space-time coordinates. In the linearised theory of
+cosmological perturbations this covariance leads to purely
+gauge degrees of freedom, which are artefacts of the coordinate
+description and have no direct physical meaning. To remove this
+ambiguity and fix the physical modes we use the
+\emph{conformal Newtonian} (longitudinal) gauge. In this formulation
+the off-diagonal components of the metric vanish identically, and the perturbed
+interval takes the form:
+\begin{equation}\label{eq:perturbed_metric}
+  ds^2 = a^2(\eta)\Bigl[
+    -(1 + 2\Phi)\,d\eta^2
+    + \bigl((1 - 2\Psi)\,\delta_{ij} + h_{ij}\bigr)\,dx^i dx^j
+  \Bigr].
+\end{equation}
+Here the scalar fluctuations of the geometry are described by two Bardeen
+potentials $\Phi$ and $\Psi$ \cite{bardeen_1980}, which in the quasi-static
+limit on sub-horizon scales reduce to the classical
+Newtonian potential, while $h_{ij}$ accounts for the tensor perturbations.
+
+%%uk:9f9960f0
+The physical meaning of each term:
+\begin{enumerate}
+  \item $\Phi$~--- the Newtonian gravitational potential:
+        it determines the acceleration of test particles and the gravitational
+        redshift of CMB photons.
+  \item $\Psi$~--- the spatial curvature potential: it describes the
+        local compression or stretching of the spatial
+        hypersurfaces. In the absence of anisotropic stress
+        $\Phi = \Psi$.
+  \item $h_{ij}$~--- satisfies the transversality
+        ($\partial^i h_{ij} = 0$) and tracelessness
+        ($h^i{}_i = 0$) conditions; it describes the two polarisation states
+        of gravitational waves, $h_+$ and $h_\times$.
+\end{enumerate}
+
+%%uk:67659771
+Thus this chapter has built a language: the perturbed metric is
+parametrised by the potentials $\Phi$, $\Psi$ and the tensor $h_{ij}$,
+and the SVT decomposition guarantees their independent evolution. But a language of metric
+perturbations is useful only once we know how this perturbed geometry
+affects matter. We show this explicitly~--- the result will become the
+foundation for the hydrodynamics of the photon--baryon plasma in
+Chapter~\ref{sec:bao}.
+
+%%uk:4c16872c
+%% --------------------------------------------------------
+
+%%uk:fde55777
+Now we can pose the central question: where do the perturbations
+themselves, $\delta\rho$ and $\Phi$~--- the initial conditions
+for this hydrodynamics~--- come from? The answer~--- quantum fluctuations
+of the inflaton~--- is the subject of the next chapter.
+
+%%uk:106675ef
+% ============================================================
+% Problems for Chapter 3: Metric Perturbations
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
+% ============================================================
+
+%%uk:599994fe
+\begin{problem}{The SVT decomposition and the independence of the sectors}
+In the linear theory of cosmological perturbations the FLRW metric with small deviations
+is decomposed into scalar, vector and tensor sectors.
+
+%%uk:c64076fb
+\begin{enumerate}
+    \item How many independent degrees of freedom does each sector
+          (S, V, T) have in the perturbed metric? Explain why tensor perturbations
+          describe only two polarisations of gravitational waves.
+    \item Why do scalar, vector and tensor perturbations evolve
+          independently at linear order? Which property of the background
+          space-time is responsible for this?
+    \item In the absence of sources, vector perturbations decay as $a^{-2}$.
+          Explain the physical reason for this decay. Why are they
+          usually not considered in standard cosmology?
+\end{enumerate}
+\end{problem}
+
+%%uk:32126139
+% -------------------------------------------------------------------
+
+%%uk:bd499ced
+\begin{problem}{The conformal Newtonian gauge and the Bardeen potentials}
+In the conformal Newtonian (longitudinal) gauge the perturbed metric has the form:
+\[
+ds^2 = a^2(\eta)\left[-(1 + 2\Phi)\,d\eta^2 + \bigl((1 - 2\Psi)\,\delta_{ij} + h_{ij}\bigr)\,dx^i dx^j\right].
+\]
+
+%%uk:c869b714
+\begin{enumerate}
+    \item Explain the physical meaning of the potentials $\Phi$ and $\Psi$.
+          When do they coincide ($\Phi = \Psi$)?
+    \item What is ``gauge freedom'' in general relativity?
+          Why must the gauge be fixed to remove the ambiguity?
+    \item Imagine you chose a different gauge (for example, the synchronous one).
+          Would the physical predictions (for example, the CMB angular spectrum)
+          depend on the choice of gauge? Justify your answer.
+\end{enumerate}
+\end{problem}
+
+%%uk:375f3339
+\begin{problem}{Tensor perturbations and gravitational waves}
+The tensor perturbations $h_{ij}$ satisfy the transversality ($\partial^i h_{ij}=0$)
+and tracelessness ($h^i{}_i=0$) conditions.
+
+%%uk:0207e9b7
+\begin{enumerate}
+    \item How many independent components remain in $h_{ij}$ after imposing
+          these conditions in three-dimensional space?
+    \item Why do these independent components correspond to the two polarisations
+          of gravitational waves ($h_+$ and $h_\times$)?
+    \item Show that for a plane wave propagating along the $z$ axis
+          the tensor $h_{ij}$ has the form:
+          \[
+          h_{ij} = \begin{pmatrix} h_+ & h_\times & 0 \\ h_\times & -h_+ & 0 \\ 0 & 0 & 0 \end{pmatrix}.
+          \]
+          How do $h_+$ and $h_\times$ transform under a rotation by $45^\circ$ about the $z$ axis?
+\end{enumerate}
+\end{problem}

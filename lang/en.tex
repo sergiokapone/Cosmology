@@ -1,0 +1,31 @@
+% Language file: English translation. Original (Ukrainian): lang/uk.tex
+\def\BookBabel{russian, ukrainian, english}
+\def\BookChapDir{chapters/en}
+\def\BookDecSep{.}
+\def\BookNo{No.}
+\def\BookAuthor{S.~M.~Ponomarenko}
+\def\BookTitle{FROM THE INFLATON TO THE CMB}
+\def\BookSubtitle{Cosmological Notes}
+\def\BookCity{Kyiv}
+\def\BookPress{Author's Press}
+\def\PartBackground{Background}
+\def\PartPerturbations{Perturbations}
+\def\PartObservations{Observations}
+\def\PartOpen{Open Problems}
+\def\PartNumerics{Numerical Methods}
+\newcommand{\BookAnnotation}{%
+  Systematic notes on theoretical cosmology covering the physics of the
+  early Universe, the dynamics of the scalar inflaton field, the generation
+  of primordial cosmological perturbations and their imprint on the
+  anisotropy of the cosmic microwave background (CMB).}
+\def\BookTitleHTML{From the Inflaton to the CMB: Cosmological Notes}
+% glossary cross-references (page numbers only in print)
+\ifdefined\BookHTML
+  \newcommand{\gs}[1]{§\,\ref{#1}}
+\else
+  \newcommand{\gs}[1]{§\,\ref{#1}\,(p.\,\pageref{#1})}
+\fi
+\newcommand{\gc}[1]{Ch.~\ref{#1}}
+\newcommand{\ga}[1]{App.~\ref{#1}}
+\def\BookContentsName{Contents}
+\def\BookHomeName{Home}

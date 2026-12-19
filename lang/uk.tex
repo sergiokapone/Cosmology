@@ -1,0 +1,31 @@
+% Мовний файл: українська (оригінал). Мова en --- lang/en.tex
+\def\BookBabel{english, russian, ukrainian}
+\def\BookChapDir{chapters}
+\def\BookDecSep{\,}
+\def\BookNo{№}
+\def\BookAuthor{Пономаренко С. М.}
+\def\BookTitle{ВІД ІНФЛАТОНА ДО CMB}
+\def\BookSubtitle{Космологічні нотатки}
+\def\BookCity{Київ}
+\def\BookPress{У друкарні авторській}
+\def\PartBackground{Фон}
+\def\PartPerturbations{Збурення}
+\def\PartObservations{Спостереження}
+\def\PartOpen{Невирішені проблеми}
+\def\PartNumerics{Чисельні методи}
+\newcommand{\BookAnnotation}{%
+  Систематизовані нотатки з теоретичної космології, що охоплюють
+  фізику раннього Всесвіту, динаміку скалярного інфлатонного поля,
+  генерацію первинних космологічних збурень та їхній відбиток
+  на анізотропії реліктового випромінювання (CMB).}
+\def\BookTitleHTML{Від інфлатона до CMB: космологічні нотатки}
+% glossary cross-references (page numbers only in print)
+\ifdefined\BookHTML
+  \newcommand{\gs}[1]{§\,\ref{#1}}
+\else
+  \newcommand{\gs}[1]{§\,\ref{#1}\,(с.\,\pageref{#1})}
+\fi
+\newcommand{\gc}[1]{розд.~\ref{#1}}
+\newcommand{\ga}[1]{дод.~\ref{#1}}
+\def\BookContentsName{Зміст}
+\def\BookHomeName{Головна}

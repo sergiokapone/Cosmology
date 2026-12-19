@@ -1,0 +1,11 @@
+Title: From the Inflaton to the CMB: Cosmological Notes
+
+Author: S. M. Ponomarenko
+
+Suggested categories: astro-ph.CO (primary); gr-qc, hep-th (cross-lists)
+
+Comments: Lecture notes (textbook-style), N pages, N figures. Original in Ukrainian; English translation. Source and html version: https://github.com/sergiokapone/Cosmology
+
+Abstract (plain text, for the arXiv form):
+
+These lecture notes build a continuous chain of reasoning from the Friedmann equations to the angular power spectrum of the cosmic microwave background (CMB) and to current open problems in cosmology. They are written for a physicist who knows general relativity (up to the Riemann tensor and the Einstein equations) and canonical quantum field theory; no prior knowledge of cosmology is assumed. Part I sets up the homogeneous background: the FLRW metric, the Lambda-CDM model, conformal time, causal horizons, the horizon and flatness problems, and their resolution by inflation, including the inflaton potential, slow-roll dynamics, chaotic inflation, the Starobinsky model and the Horndeski (G-inflation) generalisation. Part II develops linear perturbation theory: the SVT decomposition, the conformal Newtonian gauge, quantum fluctuations of the inflaton in de Sitter space, the Mukhanov-Sasaki equation, and the primordial scalar and tensor spectra. Part III follows the perturbations after inflation: reheating and preheating, hydrodynamics and acoustic oscillations of the photon-baryon plasma, the sound horizon and baryon acoustic oscillations, the Sachs-Wolfe effect, the CMB temperature spectrum, and E- and B-mode polarisation with the tensor-to-scalar ratio r. Part IV discusses open problems, such as cosmological tensions and the excess of bright high-redshift galaxies seen by JWST, and a local break of the primordial spectrum caused by a feature in the inflaton potential, with primordial black holes and the gravitational-wave background as observational tests. A final part gives a practical guide to numerical work with CAMB, CLASS and Cobaya, from Planck data to model parameters. Each chapter ends with problems; appendices collect current Lambda-CDM parameters, a derivation of the duration of inflation and of the CMB window, Newtonian cosmology, and a glossary of terms.
