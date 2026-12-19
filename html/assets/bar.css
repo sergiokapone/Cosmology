@@ -1,0 +1,5 @@
+/* top-right bar (theme, style, simulations, PDF): same in the antique and the modern style */
+.sitebar{position:fixed;top:.6rem;right:.8rem;z-index:80;display:flex;gap:.4rem;font:600 .8rem/1 var(--serif,Georgia,serif);letter-spacing:.06em}
+.sitebar a,.sb-theme,.sb-style{padding:.35rem .7rem;border:1px solid var(--gold,#c99a2e);border-radius:999px;background:var(--page);color:var(--ink);text-decoration:none;cursor:pointer;font:inherit;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sb-theme{font-size:.95rem;padding:.3rem .65rem}
+.sitebar a:hover,.sb-theme:hover,.sb-style:hover{background:var(--tint)}

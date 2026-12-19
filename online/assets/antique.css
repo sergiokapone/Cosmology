@@ -2,7 +2,7 @@
 /* ════════════════════════════════════════════════════════════════
    antique.css — old-print look, same spirit as the title page of the PDF:
    cream paper (#fcfaf2), dark-brown ink (#2d261c), red title colour, small caps, ornaments.
-   Loaded after conspect.css; overrides its colour variables and the chapter banner.
+   Loaded after cosmology.css; overrides its colour variables and the chapter banner.
    ════════════════════════════════════════════════════════════════ */
 :root{
   --ink:#2d261c; --navy:#2d261c; --indigo:#7a2418; --term:#a02020; --teal:#2f5d50; --sim:#6a3a7a; --gold:#b8892b;
@@ -44,9 +44,6 @@ strong,b{font-weight:650}
 
 
 /* language switch + PDF link (injected by publish_html.py) */
-.sitebar{position:fixed;top:.6rem;right:.8rem;z-index:80;display:flex;gap:.4rem;font:600 .8rem/1 var(--serif);letter-spacing:.06em;font-variant:small-caps}
-.sitebar a{padding:.35rem .7rem;border:1px solid var(--gold);border-radius:999px;background:var(--page);color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
-.sitebar a:hover{background:var(--tint)}
 
 /* part heading */
 h2{margin:2.4rem 0 1.4rem;text-align:center;font:400 1.15rem/1.3 var(--serif);font-variant:small-caps;letter-spacing:.18em;color:var(--term)}
@@ -82,8 +79,6 @@ h2::after{content:"";display:block;width:40%;margin:.6rem auto 0;border-bottom:1
 /* \begin{center}, figures and captions stay centred (the justified body text rule above must not win) */
 .textbody .center,.textbody .center p,.textbody figure p,.textbody .figurecaption,.textbody .tablecaption{text-align:center;hyphens:manual}
 
-.sb-theme{font:600 .95rem/1 var(--serif);padding:.3rem .65rem;border:1px solid var(--gold);border-radius:999px;background:var(--page);color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
-.sb-theme:hover{background:var(--tint)}
 
 /* home page: title block like the title page of the PDF (instead of the blue banner) */
 .titlepage{margin:0 -2.5rem 2.5rem!important;padding:3.2rem 2.5rem 2.6rem;text-align:center;color:var(--ink);background:none;
@@ -118,3 +113,5 @@ nav.toc .tocchapter:not(:has(.sectionnumber)){border-top:0!important}
 .titlepage h1::after{content:"✦ ✦ ✦";font-size:.9rem;letter-spacing:.6em;margin-top:1.1rem}
 .titlepage .author,.titlepage .oneauthor,.titlepage .oneauthor p{display:block;text-align:center;width:100%}
 .homepagegrid h3::after{content:"❦";font-size:1.2rem}
+
+.titlepage>.cosmo-canvas{display:none}

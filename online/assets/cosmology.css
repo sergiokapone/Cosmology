@@ -1,32 +1,26 @@
 @import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap");
 
 /* ════════════════════════════════════════════════════════════════
-   conspect.css — «Елементи фізики плазми», HTML-версія (lwarp)
-
-   Ідея: сторінка підручника — це «аркуш під полем».
-   Кожен розділ відкривається смугою з еквіпотенціалями диполя,
-   решта — тиха, добре читана типографіка. Кольори — з ConspectBook.cls:
-   темно-синій #002e64, індиго #3333b2, малиновий #990000, бірюзовий #006766.
-
-   Файл самодостатній (lwarp.css більше не імпортується).
-   Типово — світла тема. Темна вмикається класом html.dark
-   (його ставить кнопка з book.js і запам'ятовує вибір).
+   cosmology.css — «Від інфлатона до CMB», HTML-версія (lwarp): сучасний вигляд.
+   Палітра «глибокий космос»: індиго, фіолетовий акцент, золото зірок.
+   Старовинний вигляд (antique.css) накладається поверх цього файлу
+   і вимикається кнопкою «Сучасний вигляд». Темна тема — клас html.dark.
    ════════════════════════════════════════════════════════════════ */
 
 :root{
-  --ink:#0d1b36;          /* текст і заголовки */
-  --navy:#002e64;         /* ConspectBook: dark */
-  --indigo:#3333b2;       /* ConspectBook: main — посилання, номери */
+  --ink:#16142e;          /* текст і заголовки */
+  --navy:#1b1a55;         /* ConspectBook: dark */
+  --indigo:#5a3fd0;       /* ConspectBook: main — посилання, номери */
   --term:#990000;         /* ConspectBook: malina — нові терміни */
-  --teal:#006766;
+  --teal:#0f766e;
   --sim:#6a1b9a;           /* ConspectBook: simmain — врізка «Інтерактивна симуляція» */
   --gold:#c99a2e;
-  --muted:#58637a;
-  --page:#fdfdfe;         /* аркуш */
-  --desk:#e9edf5;         /* тло навколо аркуша */
-  --rule:#d5dbe8;
-  --tint:#e8eef7;        /* «Теорія» */
-  --link:#2b2bb0;
+  --muted:#625f7c;
+  --page:#fcfcff;         /* аркуш */
+  --desk:#ecebf6;         /* тло навколо аркуша */
+  --rule:#d9d6ea;
+  --tint:#ecebf8;        /* «Теорія» */
+  --link:#4a35c4;
   --card:#ffffff;         /* картки рисунків: завжди світлі, бо в TikZ чорні лінії */
   --card-ink:#0d1b36;
   --grid-line:#cfdff1;
@@ -489,9 +483,9 @@ pre{background:var(--tint);padding:1rem 1.2rem;border-radius:4px;overflow-x:auto
   padding:5.5rem 2.5rem 4.5rem;color:#fff;overflow:hidden;
   background:
     repeating-radial-gradient(circle at 78% 34%,transparent 0 19px,rgba(255,255,255,.08) 19px 20px),
-    repeating-radial-gradient(circle at 100% 100%,transparent 0 19px,rgba(255,190,190,.10) 19px 20px),
-    radial-gradient(circle at 78% 34%,rgba(120,130,255,.4),transparent 36%),
-    linear-gradient(135deg,#00265a,#001638);
+    repeating-radial-gradient(circle at 100% 100%,transparent 0 19px,rgba(255,200,140,.12) 19px 20px),
+    radial-gradient(circle at 78% 34%,rgba(160,120,255,.45),transparent 36%),
+    linear-gradient(135deg,#1c1660,#07051f);
 }
 .titlepage h1{
   margin:0 0 1.6rem;max-width:34rem;
@@ -758,3 +752,7 @@ li:has(> p > a[id^="LWR-ht-cite"]) > p + p{
    форма близька до STIX Two Math. У SVG-виводі MathJax такі символи йдуть через <text>. */
 @font-face{font-family:"STIX Two Math";src:url("fonts/STIXTwoMath-Regular.otf") format("opentype");font-display:swap}
 mjx-container svg text{font-family:"STIX Two Math",serif !important}
+
+/* cosmic animation inside the title banner (book.js: initCosmos) */
+.titlepage>.cosmo-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.titlepage>*:not(.cosmo-canvas){position:relative;z-index:1}

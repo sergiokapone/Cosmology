@@ -1,7 +1,7 @@
 % ==============================================================================
 %  CosmologyHTML.cls -- HTML (lwarp) variant of the preamble of Cosmology.tex.
 %  The print sources are NOT touched: boxes, problems and other print-only things
-%  get simple HTML analogues here (styled by html/assets/conspect.css).
+%  get simple HTML analogues here (styled by html/assets/cosmology.css).
 % ==============================================================================
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{CosmologyHTML}[2026/12/19 lwarp variant of Cosmology.tex]
@@ -13,7 +13,7 @@
 \setcounter{FileDepth}{0}        % one HTML page per chapter
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{2}
-\CSSFilename{conspect.css}
+\CSSFilename{cosmology.css}
 
 % ---- language (same files as the print book) -----------------------------------
 \ifdefined\BookLang\else\def\BookLang{uk}\fi

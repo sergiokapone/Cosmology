@@ -1,5 +1,5 @@
 /* book.js — необов'язкове покращення для HTML-версії книги.
-   Без нього conspect.css працює повністю; зі скриптом додається:
+   Без нього cosmology.css працює повністю; зі скриптом додається:
    • бічний зміст розгортає лише поточний розділ (і підсвічує поточний параграф);
    • шухляда змісту на телефонах;
    • перемикач світлої/темної теми (запам'ятовується);
@@ -25,7 +25,80 @@
   function isDark() { return root.classList.contains('dark'); }
   try { var saved = localStorage.getItem(KEY); if (saved) { setTheme(saved); } } catch (e) {}
 
+
+  /* ── Космологічна анімація в банері головної: хаббловська течія галактик (червоніють із відстанню)
+        і кільця акустичних хвиль, як піки CMB. Лише в «сучасному» вигляді; не рухається, якщо reduce-motion. ── */
+  function initCosmos() {
+    var host = document.querySelector('.titlepage');
+    if (!host) { return; }
+    var cv = document.createElement('canvas');
+    cv.className = 'cosmo-canvas'; cv.setAttribute('aria-hidden', 'true');
+    host.insertBefore(cv, host.firstChild);
+    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, gal = [], rings = [];
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cx = 0.78, cy = 0.36;                      /* центр розширення, частки ширини/висоти */
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = host.clientWidth; H = host.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function Rmax() { return Math.hypot(Math.max(cx, 1 - cx) * W, Math.max(cy, 1 - cy) * H); }
+    function spawn(g, anywhere) {
+      g.r = anywhere ? Math.random() * Rmax() : 4 + Math.random() * 30;
+      g.th = Math.random() * 6.2832; g.m = .6 + Math.random() * 1.6;
+      g.tw = Math.random() * 6.2832; return g;
+    }
+    function build() {
+      gal = []; var n = Math.round(Math.min(380, W * H / 2600));
+      for (var i = 0; i < n; i++) { gal.push(spawn({}, true)); }
+    }
+    function color(f, a) {                         /* f = 0 близько (синьо-білий) → 1 далеко (червоний) */
+      var r = Math.round(170 + 85 * f), g = Math.round(190 - 100 * f), b = Math.round(255 - 185 * f);
+      return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    }
+    var last = 0, ringT = 0, running = true;
+    function frame(t) {
+      if (!running) { return; }
+      var dt = Math.min((t - last) / 1000 || 0, .05); last = t;
+      if (cv.offsetParent === null) { requestAnimationFrame(frame); return; }   /* антикварний вигляд: канвас прихований */
+      ctx.clearRect(0, 0, W, H);
+      var ox = cx * W, oy = cy * H, R = Rmax();
+      /* акустичні кільця: радіус росте як звуковий горизонт, яскравість спадає */
+      ringT += dt;
+      if (ringT > 3.2) { ringT = 0; rings.push({ r: 0, a: .5 }); }
+      for (var k = rings.length - 1; k >= 0; k--) {
+        var q = rings[k]; q.r += dt * R * .12; q.a -= dt * .1;
+        if (q.a <= 0 || q.r > R) { rings.splice(k, 1); continue; }
+        ctx.beginPath(); ctx.arc(ox, oy, q.r, 0, 6.2832);
+        ctx.strokeStyle = 'rgba(190,170,255,' + (q.a * .35).toFixed(3) + ')'; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.beginPath(); ctx.arc(ox, oy, q.r * .62, 0, 6.2832);
+        ctx.strokeStyle = 'rgba(255,200,150,' + (q.a * .18).toFixed(3) + ')'; ctx.stroke();
+      }
+      /* закон Хаббла: v = H·r, тобто r ← r·exp(H·dt) */
+      var H0 = .07;
+      for (var i = 0; i < gal.length; i++) {
+        var g = gal[i];
+        g.r = g.r * Math.exp(H0 * dt) + 2 * dt;
+        if (g.r > R) { spawn(g, false); }
+        var f = Math.min(g.r / R, 1), x = ox + g.r * Math.cos(g.th), y = oy + g.r * Math.sin(g.th);
+        if (x < -4 || x > W + 4 || y < -4 || y > H + 4) { continue; }
+        var tw = .75 + .25 * Math.sin(t / 900 + g.tw), a = Math.min(1, (.4 + .8 * (1 - f))) * tw * Math.min(1, g.r / 40);
+        ctx.fillStyle = color(f, a.toFixed(3));
+        ctx.beginPath(); ctx.arc(x, y, (g.m + .5) * (1 - .4 * f), 0, 6.2832); ctx.fill();
+      }
+      if (!still) { requestAnimationFrame(frame); }
+    }
+    size(); build();
+    window.addEventListener('resize', function () { size(); build(); });
+    document.addEventListener('visibilitychange', function () {
+      running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(frame); }
+    });
+    if (still) { for (var j = 0; j < 40; j++) { frame(j * 50); } } else { requestAnimationFrame(frame); }
+  }
+
   function init() {
+    initCosmos();
     /* theme button in the top bar (also on the home page, which has no side panel) */
     var bar = document.querySelector('.sitebar');
     if (bar) {
@@ -37,6 +110,18 @@
         try { localStorage.setItem(KEY, t); } catch (e) {}
       });
       bar.insertBefore(st, bar.firstChild);
+      var ss = document.createElement('button');
+      ss.type = 'button'; ss.className = 'sb-style';
+      var ac = document.getElementById('antique-css');
+      function styleLabel() { ss.textContent = ac && ac.disabled ? T('Старовинний вигляд', 'Antique style') : T('Сучасний вигляд', 'Modern style'); }
+      ss.addEventListener('click', function () {
+        if (!ac) { return; }
+        ac.disabled = !ac.disabled;
+        try { localStorage.setItem('cosmology-style', ac.disabled ? 'modern' : 'antique'); } catch (e) {}
+        styleLabel();
+      });
+      styleLabel();
+      bar.insertBefore(ss, st.nextSibling);
       setTheme(isDark() ? 'dark' : 'light');
     }
     var title = document.querySelector('.sidetoctitle');
@@ -150,7 +235,7 @@
     }
   }
 
-  /* ── Пошук: поле над змістом; поки є запит, результати заступають зміст (conspect.css, #search) ── */
+  /* ── Пошук: поле над змістом; поки є запит, результати заступають зміст (cosmology.css, #search) ── */
   function initSearch(box) {
     if (!SITE || location.protocol === 'file:') { return; }      /* Pagefind читає індекс через fetch */
     var sb = document.createElement('div');
@@ -228,7 +313,7 @@
       p.catch(function () {}).then(function () { running = false; if (again) { again = false; schedule(); } });
     }
     new MutationObserver(function (ms) {
-      /* кнопка «Очистити» — лише хрестик (conspect.css), підпис стає підказкою */
+      /* кнопка «Очистити» — лише хрестик (cosmology.css), підпис стає підказкою */
       var cl = sb.querySelector('.pagefind-ui__search-clear');
       if (cl && !cl.title) { cl.title = (cl.textContent || '').trim(); }
       for (var i = 0; i < ms.length; i++) {
@@ -243,7 +328,7 @@
 })();
 
 /* ── Широкі рисунки на всю ширину ──
-   У тексті рисунки обмежені за шириною (conspect.css), тому витягнуті (довгі й низькі) виходять дрібними.
+   У тексті рисунки обмежені за шириною (cosmology.css), тому витягнуті (довгі й низькі) виходять дрібними.
    Рисунок, що стоїть сам у figure (один <img>, без minipage), з відношенням ширина/висота >= WIDE, розтягуємо
    на колонку (клас fig-wide). Відношення беремо з натурального розміру; для растру ще запам'ятовуємо --nat.
    Поріг 1,3: усі горизонтальні одиночні рисунки (карта реліктового випромінювання 2,0, полум'я 4:3 тощо) — на всю
@@ -270,7 +355,7 @@
 })();
 
 /* ── Збільшення рисунків за кліком (для слабкозорих) ──
-   У тексті рисунок обмежений за висотою (conspect.css); клік відкриває його на весь екран, повторний клік —
+   У тексті рисунок обмежений за висотою (cosmology.css); клік відкриває його на весь екран, повторний клік —
    у натуральному розмірі (з прокруткою). Esc, ×, клік поза рисунком — закрити. Ctrl/Shift/середня кнопка — як було
    (відкрити файл у новій вкладці). */
 (function () {
@@ -322,7 +407,7 @@
 })();
 
 /* ── Перенесення довгих формул ──
-   MathJax 3 не переносить виключені формули: ширша за колонку формула отримує смугу прокрутки (conspect.css).
+   MathJax 3 не переносить виключені формули: ширша за колонку формула отримує смугу прокрутки (cosmology.css).
    Тут така формула ділиться на рядки на верхньому рівні TeX — спершу між частинами (\quad, стрілки ⟺ ⇒),
    потім перед знаками відношень (=, <, ≈ …), нарешті перед + і − — і перемальовується як aligned
    (номер формули і рамка \tcbhighmath зберігаються). Зі зміною ширини вікна розбиття перераховується;
