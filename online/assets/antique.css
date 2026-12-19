@@ -98,3 +98,4 @@ figure.table .center{background:var(--page);color:var(--ink);border-color:var(--
 figure.table table{color:var(--ink)}
 figure.table table,figure.table th,figure.table td{border-color:var(--rule)}
 :root.dark figure.table .center{background:var(--tint)}
+figure.table .figurecaption{color:var(--ink)}
