@@ -78,3 +78,6 @@ h2::after{content:"";display:block;width:40%;margin:.6rem auto 0;border-bottom:1
 .cb-problem>:last-child{margin-bottom:0}
 .probnum{display:inline-block;margin-right:.35rem;padding:0 .35rem;border:1px solid var(--ink);background:var(--page);
   font:italic 700 .8em/1.5 var(--serif);white-space:nowrap}
+
+/* \begin{center}, figures and captions stay centred (the justified body text rule above must not win) */
+.textbody .center,.textbody .center p,.textbody figure p,.textbody .figurecaption,.textbody .tablecaption{text-align:center;hyphens:manual}
