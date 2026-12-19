@@ -1,160 +1,160 @@
 %%uk:1c823e42
 % !TeX root = ../../Cosmology.tex
 
-%%uk:4fdf9b49 TODO
+%%uk:4fdf9b49
 %% --------------------------------------------------------
-\chapter{Програмні пакети Python для космологічних досліджень}
+\chapter{Python software packages for cosmological research}
 \label{sec:python_packages}
 %% --------------------------------------------------------
 
-%%uk:24929aa2 TODO
-Сучасна теоретична та спостережна космологія є високотехнологічною дисципліною, де перевірка теоретичних моделей та аналіз даних експериментів (таких як \emph{Planck}, \emph{Euclid} чи \emph{JWST}) спираються на потужний інструментарій чисельного моделювання. Найбільшого поширення в академічному середовищі набула екосистема мови Python, яка об'єднує спеціалізовані космологічні пакети та загальнонаукові бібліотеки для аналізу даних і машинного навчання.
+%%uk:24929aa2
+Modern theoretical and observational cosmology is a high-technology discipline in which testing theoretical models and analysing experimental data (from \emph{Planck}, \emph{Euclid} or \emph{JWST}) rely on a powerful toolkit of numerical modelling. The most widespread in the academic community is the Python ecosystem, which combines specialised cosmological packages with general scientific libraries for data analysis and machine learning.
 
-%%uk:f82abdd9 TODO
-Нижче наведено та класифіковано основні програмні пакети, які є стандартом у сучасних космологічних дослідженнях:
+%%uk:f82abdd9
+Below are listed and classified the main software packages that are standard in modern cosmological research:
 
-%%uk:32ce7b94 TODO
+%%uk:32ce7b94
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Пакети для лінійного аналізу збурень та еволюції СМВ:}
+    \item \textbf{Packages for linear perturbation analysis and CMB evolution:}
     \begin{itemize}
-        \item \href{http://class-code.net/}{\texttt{CLASS}} (\emph{Cosmic Linear Anisotropy Solving System}) --- один із двох найпопулярніших кодів для інтегрування лінійних збурень у ранньому Всесвіті. Написаний на мові C, але має повну та зручну обгортку \texttt{classy} для Python. Пакет дозволяє з високою точністю розраховувати спектри потужності температурних анізотропій та поляризації реліктового випромінювання, а також спектри потужності матерії $P(k)$.
-        \item \href{https://camb.readthedocs.io/}{\texttt{CAMB}} (\emph{Code for Anisotropy in the Microwave Background}) --- класичний інструмент для розрахунку анізотропії CMB. Його обчислювальне ядро реалізоване на Fortran, проте Python-версія повністю інтегрована в сучасні конвеєри обробки даних і дозволяє гнучко модифікувати рівняння стану темної енергії або параметри первинного спектра збурень.
+        \item \href{http://class-code.net/}{\texttt{CLASS}} (\emph{Cosmic Linear Anisotropy Solving System}) --- one of the two most popular codes for integrating linear perturbations in the early Universe. Written in C, but with a complete and convenient Python wrapper \texttt{classy}. The package makes it possible to compute with high accuracy the power spectra of temperature anisotropies and polarisation of the relic radiation, as well as the matter power spectra $P(k)$.
+        \item \href{https://camb.readthedocs.io/}{\texttt{CAMB}} (\emph{Code for Anisotropy in the Microwave Background}) --- a classic tool for computing CMB anisotropies. Its computational core is implemented in Fortran, but the Python version is fully integrated into modern data-processing pipelines and allows flexible modification of the dark energy equation of state or of the parameters of the primordial perturbation spectrum.
     \end{itemize}
 
-%%uk:8a78689b TODO
-    \item \textbf{Статистичний аналіз та оцінка параметрів (MCMC sampling):}
+%%uk:8a78689b
+    \item \textbf{Statistical analysis and parameter estimation (MCMC sampling):}
     \begin{itemize}
-        \item \href{https://cobaya.readthedocs.io/}{\texttt{Cobaya}} --- сучасний фреймворк для байєсівського аналізу космологічних даних, розроблений для роботи з архівами \emph{Planck} та майбутніх місій. \texttt{Cobaya} дозволяє зв'язувати розрахунки з \texttt{CAMB} або \texttt{CLASS} та запускати алгоритми Монте-Карло за схемами марковських ланцюгів (MCMC) для пошуку обмежень на космологічні параметри ($\Omega_m$, $H_0$, $n_s$ тощо).
-        \item \href{https://github.com/brinckmann/montepython_public}{\texttt{MontePython}} --- популярний MCMC-семплер, який традиційно використовується у зв'язці з кодом \texttt{CLASS} для порівняння теоретичних моделей із космологічними спостереженнями та побудови контурів довірчих інтервалів.
+        \item \href{https://cobaya.readthedocs.io/}{\texttt{Cobaya}} --- a modern framework for Bayesian analysis of cosmological data, developed to work with the \emph{Planck} archives and future missions. \texttt{Cobaya} allows one to couple computations with \texttt{CAMB} or \texttt{CLASS} and to run Monte Carlo Markov chain (MCMC) algorithms to find constraints on cosmological parameters ($\Omega_m$, $H_0$, $n_s$, etc.).
+        \item \href{https://github.com/brinckmann/montepython_public}{\texttt{MontePython}} --- a popular MCMC sampler traditionally used together with the \texttt{CLASS} code for comparing theoretical models with cosmological observations and constructing confidence contours.
     \end{itemize}
 
-%%uk:264e96ef TODO
-    \item \textbf{Загальні астрофізичні фреймворки та обробка даних:}
+%%uk:264e96ef
+    \item \textbf{General astrophysical frameworks and data processing:}
     \begin{itemize}
-        \item \href{https://www.astropy.org/}{\texttt{Astropy}} --- фундаментальна бібліотека для астрономічних досліджень. Модуль \texttt{astropy.cosmology} містить готові класи для швидкого розрахунку різних типів відстаней (супутньої, кутової, світності) та еволюції густини енергії для стандартних моделей ($\Lambda\text{CDM}$, $w\text{CDM}$).
-        \item \href{https://healpy.readthedocs.io/}{\texttt{healpy}} --- Python-обгортка для бібліотеки HEALPix (\emph{Hierarchical Equal Area isoLatitude Pixelization}). Це критично важливий інструмент для роботи з картами реліктового випромінювання та великомасштабної структури, розбитими на сфері. Пакет дозволяє виконувати сферичне гармонічне перетворення для отримання мультипольних коефіцієнтів $C_\ell$.
+        \item \href{https://www.astropy.org/}{\texttt{Astropy}} --- a fundamental library for astronomical research. The module \texttt{astropy.cosmology} contains ready-made classes for the fast computation of various kinds of distances (comoving, angular-diameter, luminosity) and of the evolution of the energy density for standard models ($\Lambda\text{CDM}$, $w\text{CDM}$).
+        \item \href{https://healpy.readthedocs.io/}{\texttt{healpy}} --- a Python wrapper for the HEALPix library (\emph{Hierarchical Equal Area isoLatitude Pixelization}). It is a critically important tool for working with maps of the relic radiation and of large-scale structure pixelised on the sphere. The package performs spherical harmonic transforms to obtain the multipole coefficients $C_\ell$.
     \end{itemize}
 \end{enumerate}
 
-%%uk:40fb9b87 TODO
-Для чисельного розв'язання нестандартних динамічних систем (наприклад, для точного інтегрування рівняння Кляйна-Ґордона-Фока зі складними видами потенціалів інфлатона на етапі розігріву) зазвичай використовуються базові наукові пакети \href{https://numpy.org/}{\texttt{NumPy}} та \href{https://scipy.org/}{\texttt{SciPy}} (зокрема, модулі для розв'язання жорстких систем звичайних диференціальних рівнянь \texttt{scipy.integrate}). Візуалізація отриманих спектрів та еволюційних треків традиційно виконується за допомогою бібліотеки \href{https://matplotlib.org/}{\texttt{Matplotlib}}.
+%%uk:40fb9b87
+For the numerical solution of nonstandard dynamical systems (for example, for accurate integration of the Klein--Gordon--Fock equation with complicated inflaton potentials at the reheating stage) the basic scientific packages \href{https://numpy.org/}{\texttt{NumPy}} and \href{https://scipy.org/}{\texttt{SciPy}} are usually used (in particular, the modules for solving stiff systems of ordinary differential equations \texttt{scipy.integrate}). Visualisation of the obtained spectra and evolution tracks is traditionally done with the \href{https://matplotlib.org/}{\texttt{Matplotlib}} library.
 
-%%uk:ae07f233 TODO
+%%uk:ae07f233
 %% --------------------------------------------------------
-\section{Спостережні дані космічних місій на GitHub}
+\section{Observational data of space missions on GitHub}
 %% --------------------------------------------------------
 
-%%uk:aa12269d TODO
-Сучасні космологічні дослідження неможливі без доступу до реальних
-спостережних даних. Нижче наведено ключові репозиторії, де зберігаються
-дані основних космічних місій у форматі, готовому для використання з
-фреймворками типу \texttt{Cobaya} та \texttt{MontePython}.
+%%uk:aa12269d
+Modern cosmological research is impossible without access to real
+observational data. Below are the key repositories that store
+the data of the main space missions in a format ready for use with
+frameworks such as \texttt{Cobaya} and \texttt{MontePython}.
 
 %%uk:ec8b9250
 \subsection*{Planck (2018 release, PR3/PR4)}
 
-%%uk:8609d9d5 TODO
-Офіційні дані місії \emph{Planck} є золотим стандартом за посиланням на аналіз CMB.
-Репозиторії містять як спектри потужності, так і \texttt{likelihood} для
-MCMC-аналізу.
+%%uk:8609d9d5
+The official data of the \emph{Planck} mission are the gold standard for CMB analysis.
+The repositories contain both power spectra and the \texttt{likelihood} for
+MCMC analysis.
 
-%%uk:17363036 TODO
+%%uk:17363036
 \begin{itemize}
     \item \href{https://github.com/heatherprince/planck-lite-py}{\texttt{planck-lite-py}} ---
-          Python-реалізація спрощеного \texttt{plik-lite} likelihood для
-          Planck 2015/2018. Дозволяє швидко обчислювати $\chi^2$ для
-          TT, TE, EE спектрів. \cite{prince_dunkley_2019}
+          a Python implementation of the simplified \texttt{plik-lite} likelihood for
+          Planck 2015/2018. It allows fast computation of $\chi^2$ for
+          the TT, TE, EE spectra. \cite{prince_dunkley_2019}
 
-%%uk:5b1c7f41 TODO
+%%uk:5b1c7f41
     \item \href{https://github.com/heatherprince/planck-low-py}{\texttt{planck-low-py}} ---
-          Стиснутий низькомультипольний ($\ell<30$) likelihood для
-          температури та $E$-мод поляризації. Оптимальний для спільних
-          аналізів із іншими експериментами. \cite{prince_low_2021}
+          A compressed low-multipole ($\ell<30$) likelihood for
+          temperature and $E$-mode polarisation. Optimal for joint
+          analyses with other experiments. \cite{prince_low_2021}
 
-%%uk:88332aca TODO
+%%uk:88332aca
     \item \href{https://github.com/benabed/clipy}{\texttt{clipy}} ---
-          Чиста Python-реалізація офіційного Planck \texttt{clik} з
-          підтримкою \texttt{jax}. Сумісна з \texttt{plik} (високі $\ell$),
-          \texttt{simall} (низькі $\ell$ поляризації) та
-          \texttt{commander} (низькі $\ell$ температура). \cite{benabed_2025}
+          A pure Python implementation of the official Planck \texttt{clik} with
+          \texttt{jax} support. Compatible with \texttt{plik} (high $\ell$),
+          \texttt{simall} (low-$\ell$ polarisation) and
+          \texttt{commander} (low-$\ell$ temperature). \cite{benabed_2025}
 
-%%uk:cf059e03 TODO
+%%uk:cf059e03
     \item \href{https://github.com/carronj/planck_PR4_lensing}{\texttt{planck\_PR4\_lensing}} ---
-          Дані гравітаційного лінзування CMB за результатами
-          Planck PR4 (NPIPE). Включає карти збіжності лінзування
-          (TT, polarization-only, MV) та MCMC-ланцюжки. \cite{carron_2022}
+          CMB gravitational lensing data from the results of
+          Planck PR4 (NPIPE). Includes lensing convergence maps
+          (TT, polarization-only, MV) and MCMC chains. \cite{carron_2022}
 
-%%uk:67ce74c5 TODO
+%%uk:67ce74c5
     \item \href{https://github.com/CobayaSampler/planck_lensing_external}{\texttt{planck\_lensing\_external}} ---
-          Приклад зовнішнього likelihood для лінзування Planck 2018,
-          сумісний з \texttt{Cobaya}.
+          An example of an external likelihood for Planck 2018 lensing,
+          compatible with \texttt{Cobaya}.
 \end{itemize}
 
 %%uk:1ba0e375
 \subsection*{CMB-S4, SPT-3G, Advanced SO}
 
-%%uk:ba21085f TODO
-Для майбутніх та діючих експериментів існують \emph{mock} дані, які
-використовуються для прогнозування точності майбутніх вимірювань.
+%%uk:ba21085f
+For future and operating experiments there exist \emph{mock} data, which are
+used to forecast the precision of future measurements.
 
-%%uk:fbf2d702 TODO
+%%uk:fbf2d702
 \begin{itemize}
     \item \href{https://github.com/sriniraghunathan/CMB_BAO_SNe_likelihoods}{\texttt{CMB\_BAO\_SNe\_likelihoods}} ---
-          \texttt{Cobaya}-сумісні \emph{mock} likelihood для спільного
-          аналізу CMB, BAO та SNe. Включає:
+          \texttt{Cobaya}-compatible \emph{mock} likelihoods for a joint
+          analysis of CMB, BAO and SNe. Includes:
           \begin{itemize}
-              \item Mock CMB дані для \textbf{SPT-3G}, \textbf{Advanced SO-Baseline},
-                    \textbf{ASO-Goal} та \textbf{CMB-S4}.
-              \item Mock SNe дані для \textbf{DES} та \textbf{LSST}.
-              \item Mock BAO дані для \textbf{DESI-DR2} та прогнозні дані для кінцевої вибірки DESI.
+              \item Mock CMB data for \textbf{SPT-3G}, \textbf{Advanced SO-Baseline},
+                    \textbf{ASO-Goal} and \textbf{CMB-S4}.
+              \item Mock SNe data for \textbf{DES} and \textbf{LSST}.
+              \item Mock BAO data for \textbf{DESI-DR2} and forecast data for the final DESI sample.
           \end{itemize}
-          Цей репозиторій є чудовим інструментом для \emph{forecasting} ---
-          оцінки того, наскільки точно майбутні місії зможуть виміряти
-          космологічні параметри. \cite{raghunathan_2025}
+          This repository is an excellent tool for \emph{forecasting}---
+          estimating how accurately future missions will be able to measure
+          cosmological parameters. \cite{raghunathan_2025}
 \end{itemize}
 
-%%uk:552f6a24 TODO
-\subsection*{BAO та SNe дані}
+%%uk:552f6a24
+\subsection*{BAO and SNe data}
 
-%%uk:29317f95 TODO
+%%uk:29317f95
 \begin{itemize}
     \item \textbf{DESI} (Dark Energy Spectroscopic Instrument) ---
-          дані баріонних акустичних осциляцій доступні в репозиторіях,
-          інтегрованих у \texttt{Cobaya} (DR1, DR2).
+          baryon acoustic oscillation data are available in repositories
+          integrated into \texttt{Cobaya} (DR1, DR2).
 
-%%uk:e3fdc594 TODO
-    \item \textbf{Pantheon+} --- найбільша збірка кривих блиску наднових
-          типу Ia, доступна для аналізу в \texttt{Cobaya}.
+%%uk:e3fdc594
+    \item \textbf{Pantheon+} --- the largest compilation of light curves of
+          type Ia supernovae, available for analysis in \texttt{Cobaya}.
 \end{itemize}
 
-%%uk:255accab TODO
-\subsection*{Вимірювання $H_0$ (Hubble tension)}
+%%uk:255accab
+\subsection*{Measurements of $H_0$ (the Hubble tension)}
 
-%%uk:c1e5a25a TODO
-Для аналізу напруженості Хаббла \texttt{Cobaya} надає вбудовані
-гауссові \texttt{likelihood} для локальних вимірювань $H_0$:
+%%uk:c1e5a25a
+For the analysis of the Hubble tension \texttt{Cobaya} provides built-in
+Gaussian \texttt{likelihood}s for local measurements of $H_0$:
 \begin{itemize}
     \item \texttt{H0.riess2018a}, \texttt{H0.riess2018b} --- Riess et al. 2018.
     \item \texttt{H0.riess201903} --- Riess et al. 2019.
     \item \texttt{H0.riess2020} --- Riess et al. 2020.
     \item \texttt{H0.freedman2020} --- Freedman et al. 2020.
-    \item \texttt{H0.riess2020Mb} --- обмеження на абсолютну зоряну
-          величину $M_b$ (для сумісного аналізу з SNe).
+    \item \texttt{H0.riess2020Mb} --- a constraint on the absolute stellar
+          magnitude $M_b$ (for a joint analysis with SNe).
 \end{itemize}
-Документацію див. у \href{https://cobaya.readthedocs.io/en/latest/likelihood_H0.html}{Cobaya docs}.
+See the documentation in the \href{https://cobaya.readthedocs.io/en/latest/likelihood_H0.html}{Cobaya docs}.
 
-%%uk:09416548 TODO
-\subsection*{Як отримати дані безпосередньо з коду}
+%%uk:09416548
+\subsection*{How to get the data directly from code}
 
-%%uk:dd2b4854 TODO
-Більшість перелічених репозиторіїв можна клонувати безпосередньо:
+%%uk:dd2b4854
+Most of the listed repositories can be cloned directly:
 \begin{verbatim}
 git clone https://github.com/heatherprince/planck-lite-py.git
 git clone https://github.com/sriniraghunathan/CMB_BAO_SNe_likelihoods.git
 \end{verbatim}
 
-%%uk:2b399834 TODO
-Для офіційних даних Planck (спектри, карти) використовуйте
+%%uk:2b399834
+For the official Planck data (spectra, maps) use the
 \href{https://pla.esac.esa.int/pla}{Planck Legacy Archive (PLA)}.
-Дані PR4 (NPIPE) також доступні через
+The PR4 (NPIPE) data are also available through the
 \href{https://data.cmb-s4.org/planck_pr4.html}{CMB-S4 Data Portal}.

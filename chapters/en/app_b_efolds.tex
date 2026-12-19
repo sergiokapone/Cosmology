@@ -1,143 +1,143 @@
 %%uk:1c823e42
 % !TeX root = ../../Cosmology.tex
 
-%%uk:9e85ab75 TODO
+%%uk:9e85ab75
 %% --------------------------------------------------------
-\chapter{Математичний вивід тривалості інфляції та вікна спостережень СМВ}
+\chapter{Mathematical derivation of the duration of inflation and the CMB observational window}
 \label{sec:appendix_efolds}
 %% --------------------------------------------------------
 
-%%uk:b4a4fa42 TODO
-Для того щоб механізм інфляції розв'язував фундаментальні космологічні проблеми (горизонту та площини), тривалість прискореного розширення повинна перевищувати певне критичне значення. Розглянемо строгий кількісний вивід мінімально необхідної кількості $e$-folds ($N_{\mathrm{total}} \sim 50$--$60$), а також визначимо фізичні межі спостережуваного вікна анізотропії реліктового випромінювання ($N_{\mathrm{CMB}} \sim 7$--$8$).
+%%uk:b4a4fa42
+For the mechanism of inflation to solve the fundamental cosmological problems (the horizon and flatness problems), the duration of accelerated expansion must exceed a certain critical value. We consider a rigorous quantitative derivation of the minimum required number of $e$-folds ($N_{\mathrm{total}} \sim 50$--$60$), and also determine the physical boundaries of the observable window of the relic-radiation anisotropy ($N_{\mathrm{CMB}} \sim 7$--$8$).
 
-%%uk:ff2e9fbb TODO
-\section{Вивід загальної тривалості інфляції ($N_{\mathrm{total}}$)}
+%%uk:ff2e9fbb
+\section{Derivation of the total duration of inflation ($N_{\mathrm{total}}$)}
 
-%%uk:1152a5fc TODO
-Проблема горизонту виникає через те, що наш теперішній спостережуваний горизонт (супутня відстань, яку світло пройшло від Великого вибуху до сьогодні $t_0$) є набагато більшим за супутній горизонт Хаббла на початку гарячої стадії Всесвіту ($t_{\mathrm{g}}$).
+%%uk:1152a5fc
+The horizon problem arises because our present observable horizon (the comoving distance travelled by light from the Big Bang to today $t_0$) is much larger than the comoving Hubble horizon at the beginning of the hot stage of the Universe ($t_{\mathrm{g}}$).
 
-%%uk:45e1572e TODO
-Умова розв'язання проблеми горизонту вимагає, щоб максимальний супутній розмір причинно-зв'язаної області на самому початку інфляції ($t_{\mathrm{init}}$) був не меншим за супутній радіус нашого теперішнього спостережуваного горизонту:
+%%uk:45e1572e
+The condition for solving the horizon problem requires that the maximum comoving size of a causally connected region at the very beginning of inflation ($t_{\mathrm{init}}$) be no smaller than the comoving radius of our present observable horizon:
 \begin{equation}
 \label{eq:app_cond1}
 \frac{1}{a_{\mathrm{init}} H_{\mathrm{inf}}} \ge \frac{1}{a_0 H_0},
 \end{equation}
-де для спрощення припущено, що параметр Хаббла під час інфляції є приблизно константою ($H_{\mathrm{inf}} \approx \text{const}$).
+where for simplicity it is assumed that the Hubble parameter during inflation is approximately constant ($H_{\mathrm{inf}} \approx \text{const}$).
 
-%%uk:d6726aad TODO
-Перепишемо нерівність \eqref{eq:app_cond1} через відношення масштабних факторів:
+%%uk:d6726aad
+Let us rewrite the inequality \eqref{eq:app_cond1} in terms of the ratio of scale factors:
 \begin{equation}
 \label{eq:app_ratio}
 \frac{a_{\mathrm{end}}}{a_{\mathrm{init}}} \ge \frac{a_{\mathrm{end}} H_{\mathrm{inf}}}{a_0 H_0}.
 \end{equation}
-За визначенням, кількість $e$-folds за час інфляції дорівнює $N_{\mathrm{total}} = \ln(a_{\mathrm{end}}/a_{\mathrm{init}})$. Тоді мінімальне значення становить:
+By definition, the number of $e$-folds during inflation is $N_{\mathrm{total}} = \ln(a_{\mathrm{end}}/a_{\mathrm{init}})$. Then the minimum value is
 \begin{equation}
 \label{eq:app_nmin}
   N_{\mathrm{total}} \ge \ln \left( \frac{a_{\mathrm{end}}}{a_0} \right) + \ln \left( \frac{H_{\mathrm{inf}}}{H_0} \right).
 \end{equation}
 
-%%uk:c901a54a TODO
-Щоб оцінити відношення $a_{\mathrm{end}}/a_0$, скористаємося законом збереження ентропії у сопутньому об'ємі $S = a^3 s = \text{const}$ від моменту закінчення інфляції та розігріву до сьогоднішнього дня. Густина ентропії релятивістської плазми дорівнює:
+%%uk:c901a54a
+To estimate the ratio $a_{\mathrm{end}}/a_0$, we use the law of entropy conservation in a comoving volume $S = a^3 s = \text{const}$ from the end of inflation and reheating to the present day. The entropy density of a relativistic plasma is
 \begin{equation}
 s = \frac{2\pi^2}{45} g_* T^3,
 \end{equation}
-де $g_*$ --- ефективна кількість релятивістських ступенів вільності. Нехтуючи зміною $g_*$ за еволюцію (що дає похибку $\Delta N \sim 1$), отримуємо:
+where $g_*$ is the effective number of relativistic degrees of freedom. Neglecting the change in $g_*$ during the evolution (which gives an error $\Delta N \sim 1$), we obtain
 \begin{equation}
 \label{eq:app_entropy}
 \frac{a_{\mathrm{end}}}{a_0} \approx \frac{T_0}{T_{\mathrm{reht}}},
 \end{equation}
-де $T_0 \approx 2.73~\text{К} \approx 2.3 \times 10^{-4}~\text{еВ}$ --- сучасна температура CMB, а $T_{\mathrm{reht}}$ --- температура розігріву Всесвіту.
+where $T_0 \approx 2.73~\text{K} \approx 2.3 \times 10^{-4}~\text{eV}$ is the present CMB temperature and $T_{\mathrm{reht}}$ is the reheating temperature of the Universe.
 
-%%uk:e30274d7 TODO
-Енергетична густина наприкінці інфляції визначається фрідманівським рівнянням $\rho_{\mathrm{inf}} = 3 M_{\mathrm{Pl}}^2 H_{\mathrm{inf}}^2$. Припускаючи швидкий розігрів, коли вся енергія поля переходить у випромінювання, маємо $\rho_{\mathrm{inf}} \approx \rho_{\mathrm{rad}} = \frac{\pi^2}{30} g_* T_{\mathrm{reht}}^4$. Звідси виразимо параметр Хаббла:
+%%uk:e30274d7
+The energy density at the end of inflation is determined by the Friedmann equation $\rho_{\mathrm{inf}} = 3 M_{\mathrm{Pl}}^2 H_{\mathrm{inf}}^2$. Assuming fast reheating, when all the energy of the field goes into radiation, we have $\rho_{\mathrm{inf}} \approx \rho_{\mathrm{rad}} = \frac{\pi^2}{30} g_* T_{\mathrm{reht}}^4$. From this we express the Hubble parameter:
 \begin{equation}
 \label{eq:app_hinf}
 H_{\mathrm{inf}} \approx \frac{\pi}{3} \sqrt{\frac{g_*}{10}} \frac{T_{\mathrm{reht}}^2}{M_{\mathrm{Pl}}}.
 \end{equation}
 
-%%uk:f2be690b TODO
-Підставимо співвідношення \eqref{eq:app_entropy} та \eqref{eq:app_hinf} у граничне рівняння \eqref{eq:app_nmin}:
+%%uk:f2be690b
+Substituting the relations \eqref{eq:app_entropy} and \eqref{eq:app_hinf} into the bounding equation \eqref{eq:app_nmin}:
 \begin{equation}
 N_{\mathrm{total}} \ge \ln \left( \frac{T_0}{T_{\mathrm{reht}}} \right) + \ln \left( \frac{\pi}{3} \sqrt{\frac{g_*}{10}} \frac{T_{\mathrm{reht}}^2}{M_{\mathrm{Pl}} H_0} \right).
 \end{equation}
-Групуючи доданки з $T_{\mathrm{reht}}$, отримуємо фінальну аналітичну формулу для мінімальної тривалості інфляції:
+Grouping the terms with $T_{\mathrm{reht}}$, we obtain the final analytic formula for the minimum duration of inflation:
 \begin{equation}
 \label{eq:app_final_n}
 N_{\mathrm{total}} \ge \ln \left( \frac{T_0}{H_0} \right) + \ln \left( \frac{T_{\mathrm{reht}}}{M_{\mathrm{Pl}}} \right) + \mathcal{C},
 \end{equation}
-де константа $\mathcal{C} = \ln \left( \frac{\pi}{3} \sqrt{\frac{g_*}{10}} \right) \approx 1$ для типових значень $g_* \sim 100$ (нижче нею нехтуємо, що дає похибку $\Delta N\sim1$).
+where the constant $\mathcal{C} = \ln \left( \frac{\pi}{3} \sqrt{\frac{g_*}{10}} \right) \approx 1$ for typical values $g_* \sim 100$ (below we neglect it, which gives an error $\Delta N\sim1$).
 
-%%uk:97874d2c TODO
-Підставимо чисельні значення сучасних спостережуваних констант:
+%%uk:97874d2c
+Let us substitute the numerical values of the present observed constants:
 \begin{itemize}
-    \item $H_0 \approx 67.4~\text{км/с/Мпк} \approx 1.4 \times 10^{-33}~\text{еВ}$,
-    \item $T_0 \approx 2.3 \times 10^{-4}~\text{еВ} \implies \ln(T_0 / H_0) \approx \ln(1.6 \times 10^{29}) \approx 67.2$,
-    \item $M_{\mathrm{Pl}} \approx 2.4 \times 10^{18}~\text{ГеВ} = 2.4 \times 10^{27}~\text{еВ}$.
+    \item $H_0 \approx 67.4~\text{km/s/Mpc} \approx 1.4 \times 10^{-33}~\text{eV}$,
+    \item $T_0 \approx 2.3 \times 10^{-4}~\text{eV} \implies \ln(T_0 / H_0) \approx \ln(1.6 \times 10^{29}) \approx 67.2$,
+    \item $M_{\mathrm{Pl}} \approx 2.4 \times 10^{18}~\text{GeV} = 2.4 \times 10^{27}~\text{eV}$.
 \end{itemize}
 
-%%uk:18fb99c4 TODO
-Точне значення другого логарифма залежить від невідомого нам масштабу енергії розігріву $T_{\mathrm{reht}}$:
+%%uk:18fb99c4
+The exact value of the second logarithm depends on the reheating energy scale $T_{\mathrm{reht}}$, which is unknown to us:
 \begin{enumerate}
-    \item \textbf{Верхня межа (Масштаб Великого об'єднання):} Якщо інфляція відбувалася на максимальних дозволених енергіях $T_{\mathrm{reht}} \sim 10^{16}~\text{ГеВ}$, то $\ln(T_{\mathrm{reht}}/M_{\mathrm{Pl}}) = \ln(4\times10^{-3}) \approx -5.5$. Тоді:
+    \item \textbf{Upper bound (the Grand Unification scale):} If inflation took place at the maximum allowed energies $T_{\mathrm{reht}} \sim 10^{16}~\text{GeV}$, then $\ln(T_{\mathrm{reht}}/M_{\mathrm{Pl}}) = \ln(4\times10^{-3}) \approx -5.5$. Then
     \begin{equation}
     N_{\mathrm{total}} \ge 67.2 - 5.5 \approx \mathbf{62}.
     \end{equation}
-    \item \textbf{Нижня межа (Низькоенергетичний розігрів):} Якщо інфляція відбувалася при значно нижчих енергіях, близьких до електрослабкого масштабу або мінімально припустимого за нуклеосинтезом $T_{\mathrm{reht}} \sim 10^{3}~\text{ГеВ}$, то $\ln(T_{\mathrm{reht}}/M_{\mathrm{Pl}}) = \ln(4\times10^{-16}) \approx -35.4$. Тоді:
+    \item \textbf{Lower bound (low-energy reheating):} If inflation took place at much lower energies, close to the electroweak scale or to the minimum allowed by nucleosynthesis $T_{\mathrm{reht}} \sim 10^{3}~\text{GeV}$, then $\ln(T_{\mathrm{reht}}/M_{\mathrm{Pl}}) = \ln(4\times10^{-16}) \approx -35.4$. Then
     \begin{equation}
     N_{\mathrm{total}} \ge 67.2 - 35.4 \approx \mathbf{32}.
     \end{equation}
 \end{enumerate}
-Оскільки більшість реалістичних суперсиметричних та струнних моделей тяжіють до високих масштабів енергій ($10^{13}$--$10^{15}$~ГеВ), підставимо цей діапазон явно:
+Since most realistic supersymmetric and string models tend toward high energy scales ($10^{13}$--$10^{15}$~GeV), let us substitute this range explicitly:
 \begin{enumerate}
     \setcounter{enumi}{2}
-    \item \textbf{Типовий діапазон ($T_{\mathrm{reht}} \sim 10^{13}$--$10^{15}$~ГеВ):}
+    \item \textbf{Typical range ($T_{\mathrm{reht}} \sim 10^{13}$--$10^{15}$~GeV):}
     \begin{itemize}
-        \item При $T_{\mathrm{reht}} \sim 10^{15}$~ГеВ: $\ln(T_{\mathrm{reht}}/M_{\mathrm{Pl}}) \approx -7.8$, тому $N_{\mathrm{total}} \ge 67.2 - 7.8 \approx 59$.
-        \item При $T_{\mathrm{reht}} \sim 10^{13}$~ГеВ: $\ln(T_{\mathrm{reht}}/M_{\mathrm{Pl}}) \approx -12.4$, тому $N_{\mathrm{total}} \ge 67.2 - 12.4 \approx 55$.
+        \item At $T_{\mathrm{reht}} \sim 10^{15}$~GeV: $\ln(T_{\mathrm{reht}}/M_{\mathrm{Pl}}) \approx -7.8$, so $N_{\mathrm{total}} \ge 67.2 - 7.8 \approx 59$.
+        \item At $T_{\mathrm{reht}} \sim 10^{13}$~GeV: $\ln(T_{\mathrm{reht}}/M_{\mathrm{Pl}}) \approx -12.4$, so $N_{\mathrm{total}} \ge 67.2 - 12.4 \approx 55$.
     \end{itemize}
 \end{enumerate}
-Саме звідси і береться стандартне вікно $N_{\mathrm{total}} \sim 50$--$60$: нижня межа 32 технічно достатня для розв'язання проблеми горизонту, але відповідає нереалістично низькому розігріву ($T_{\mathrm{reht}} \sim 10^3$~ГеВ — на межі нуклеосинтезу). Для фізично мотивованих моделей з високим розігрівом $N_{\mathrm{total}} \sim 55$--$63$.
+This is exactly where the standard window $N_{\mathrm{total}} \sim 50$--$60$ comes from: the lower bound 32 is technically sufficient to solve the horizon problem, but corresponds to an unrealistically low reheating ($T_{\mathrm{reht}} \sim 10^3$~GeV---at the edge of nucleosynthesis). For physically motivated models with high reheating $N_{\mathrm{total}} \sim 55$--$63$.
 
-%%uk:905525c3 TODO
-\section{Вивід меж вікна спостережень СМВ ($N_{\mathrm{CMB}}$)}
+%%uk:905525c3
+\section{Derivation of the boundaries of the CMB observational window ($N_{\mathrm{CMB}}$)}
 
-%%uk:72c1279b TODO
-Ми бачимо реліктове випромінювання не з усього простору, а лише всередині нашого поточного горизонту Хаббла. Хвилі первинних квантових збурень інфлатона покидали горизонт під час інфляції, коли їхня фізична довжина хвилі $\lambda_{\mathrm{phys}}(t) = \frac{2\pi}{k} a(t)$ зрівнювалася з радіусом Хаббла $H_{\mathrm{inf}}^{-1}$.
+%%uk:72c1279b
+We see the relic radiation not from all of space but only from inside our current Hubble horizon. Waves of primordial quantum inflaton perturbations left the horizon during inflation, when their physical wavelength $\lambda_{\mathrm{phys}}(t) = \frac{2\pi}{k} a(t)$ became equal to the Hubble radius $H_{\mathrm{inf}}^{-1}$.
 
-%%uk:d1b1d0e6 TODO
-Умова виходу моди з-під горизонту має вигляд:
+%%uk:d1b1d0e6
+The condition for a mode to exit the horizon has the form
 \begin{equation}
 \label{eq:app_exit}
 k = a_{\mathrm{exit}} H_{\mathrm{inf}}.
 \end{equation}
 
-%%uk:5b830dc1 TODO
-Найбільший просторовий масштаб, який ми взагалі можемо зафіксувати сьогодні --- це масштаб нашого сучасного горизонту, що відповідає мінімальному хвильовому числу $k_{\mathrm{min}} = a_0 H_0$ (мультиполь анізотропії СМВ $\ell \sim 2$). Мода, що відповідає цьому масштабу, вийшла за горизонт у момент часу $t_{\mathrm{min}}$, коли:
+%%uk:5b830dc1
+The largest spatial scale that we can record today at all is the scale of our present horizon, corresponding to the minimum wavenumber $k_{\mathrm{min}} = a_0 H_0$ (the CMB anisotropy multipole $\ell \sim 2$). The mode corresponding to this scale left the horizon at a time $t_{\mathrm{min}}$, when
 \begin{equation}
 a_0 H_0 = a(t_{\mathrm{min}}) H_{\mathrm{inf}}.
 \end{equation}
 
-%%uk:7ba6b910 TODO
-Найменший масштаб (максимальне $k_{\mathrm{max}}$), який надійно зафіксований космічною місією \emph{Planck} в кутовому спектрі температурної анізотропії, обмежений затуханням Сілка на мультиполях $\ell \sim 2500$. Цей масштаб приблизно в $10^3$ разів менший за радіус сучасного горизонту, тобто $k_{\mathrm{max}} \approx 10^3 \, k_{\mathrm{min}} = 10^3 \, a_0 H_0$. Відповідна мода вийшла з-під горизонту в момент $t_{\mathrm{max}}$, коли:
+%%uk:7ba6b910
+The smallest scale (maximum $k_{\mathrm{max}}$) reliably recorded by the \emph{Planck} space mission in the angular spectrum of the temperature anisotropy is limited by Silk damping at multipoles $\ell \sim 2500$. This scale is approximately $10^3$ times smaller than the radius of the present horizon, that is, $k_{\mathrm{max}} \approx 10^3 \, k_{\mathrm{min}} = 10^3 \, a_0 H_0$. The corresponding mode left the horizon at a moment $t_{\mathrm{max}}$, when
 \begin{equation}
 10^3 \, a_0 H_0 = a(t_{\mathrm{max}}) H_{\mathrm{inf}}.
 \end{equation}
 
-%%uk:9eb4431e TODO
-Знайдемо кількість $e$-folds $\Delta N_{\mathrm{CMB}}$, яка минула між моментом виходу найбільшого спостережуваного масштабу ($t_{\mathrm{min}}$) та найменшого ($t_{\mathrm{max}}$):
+%%uk:9eb4431e
+Let us find the number of $e$-folds $\Delta N_{\mathrm{CMB}}$ that elapsed between the exit of the largest observable scale ($t_{\mathrm{min}}$) and the smallest ($t_{\mathrm{max}}$):
 \begin{equation}
 \Delta N_{\mathrm{CMB}} = \ln \left( \frac{a(t_{\mathrm{max}})}{a(t_{\mathrm{min}})} \right) = \ln \left( \frac{10^3 \, a_0 H_0 / H_{\mathrm{inf}}}{a_0 H_0 / H_{\mathrm{inf}}} \right) = \ln(10^3).
 \end{equation}
-Обчислимо натуральний логарифм:
+Computing the natural logarithm:
 \begin{equation}
 \Delta N_{\mathrm{CMB}} = 3 \cdot \ln(10) \approx 3 \times 2.302 = \mathbf{6.91}.
 \end{equation}
 
-%%uk:05fdaaf0 TODO
-Якщо врахувати додаткове розширення вікна за рахунок спектра поляризації та великомасштабної структури (діапазон масштабів розширюється приблизно до $e^8$), математично строгий інтервал усього доступного для людства вікна спостережень первинних збурень становить:
+%%uk:05fdaaf0
+If one accounts for an additional widening of the window owing to the polarisation spectrum and large-scale structure (the range of scales extends to roughly $e^8$), the mathematically rigorous interval of the entire window of observations of primordial perturbations available to humanity is
 \begin{equation}
 N_{\mathrm{CMB}} \sim \mathbf{7 - 8 \text{ \textit{e}-folds}}.
 \end{equation}
 
-%%uk:c237966e TODO
-Усі структури Всесвіту, які ми вивчаємо у CMB, народилися протягом цього вузького вікна тривалістю менше 8 $e$-folds. Воно розташоване приблизно за $N_*\approx 50$--$60$ $e$-folds \emph{до кінця} інфляції. Решта $e$-folds ($N_{\mathrm{total}}-N_*$) до цього вікна відповідають масштабам, більшим за сучасний горизонт, тож для CMB недоступні; $e$-folds \emph{після} вікна відповідають значно меншим масштабам ($k\gg 1$~Мпк$^{-1}$), які CMB майже не обмежує.
+%%uk:c237966e
+All the structures of the Universe that we study in the CMB were born during this narrow window lasting fewer than 8 $e$-folds. It is located roughly $N_*\approx 50$--$60$ $e$-folds \emph{before the end} of inflation. The remaining $e$-folds ($N_{\mathrm{total}}-N_*$) before this window correspond to scales larger than the present horizon and are therefore inaccessible to the CMB; the $e$-folds \emph{after} the window correspond to much smaller scales ($k\gg 1$~Mpc$^{-1}$), which the CMB hardly constrains at all.

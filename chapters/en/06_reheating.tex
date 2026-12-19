@@ -1,60 +1,60 @@
 %%uk:1c823e42
 % !TeX root = ../../Cosmology.tex
 
-%%uk:35983e57 TODO
+%%uk:35983e57
 %% --------------------------------------------------------
-\chapter{Розігрів і народження матерії}
+\chapter{Reheating and the creation of matter}
 \label{sec:reheating}
 %% --------------------------------------------------------
 
-%%uk:61267f9e TODO
-Коли інфлатон виходить на крутий схил потенціалу $V(\phi)$ біля мінімуму, умова
-інфляції порушується ($\varepsilon = 1$) і прискорене
-розширення припиняється; далі поле осцилює навколо мінімуму. Але Всесвіт у цей момент
-перебуває у парадоксальному стані: він розширився в
-$e^{50} - e^{60}$ разів, охолов майже до абсолютного нуля
-і є практично порожнім~--- вся енергія зосереджена у
-вигляді однорідних класичних коливань поля $\phi$ навколо
-мінімуму. Жодної плазми, жодних часток Стандартної моделі.
+%%uk:61267f9e
+When the inflaton reaches a steep part of the potential $V(\phi)$ near the minimum, the condition for
+inflation is violated ($\varepsilon = 1$) and the accelerated
+expansion stops; then the field oscillates around the minimum. But at this moment the Universe
+is in a paradoxical state: it has expanded by a factor of
+$e^{50} - e^{60}$, has cooled almost to absolute zero
+and is practically empty---all the energy is concentrated in
+the form of homogeneous classical oscillations of the field $\phi$ around the
+minimum. No plasma, no particles of the Standard Model.
 
-%%uk:df1ac50d TODO
-Перехід від цього «холодного» стану до гарячого
-ультрарелятивістського Всесвіту, з якого починається
-стандартна космологія Великого вибуху, описується теорією
-\emph{розігріву} \cite{kofman_1994, kofman_1997}. Динаміку
-розігріву поділяють на дві послідовні стадії: спочатку
-нелінійний вибуховий \textbf{пре-розігрів}, де параметричний
-резонанс за лічені осциляції перекачує енергію з поля у
-частинки, а потім повільний \textbf{пертурбативний розпад},
-де залишки інфлатона розпадаються і система термалізується.
+%%uk:df1ac50d
+The transition from this ``cold'' state to the hot
+ultra-relativistic Universe with which
+standard Big Bang cosmology begins is described by the theory of
+\emph{reheating} \cite{kofman_1994, kofman_1997}. The dynamics of
+reheating is divided into two successive stages: first a
+nonlinear explosive \textbf{preheating}, in which parametric
+resonance pumps energy from the field into
+particles within a few oscillations, and then a slow \textbf{perturbative decay},
+in which the remnants of the inflaton decay and the system thermalises.
 
-%%uk:8e1a521e TODO
+%%uk:8e1a521e
 \medskip
 \noindent
-\textbf{Логічна карта розділу}
+\textbf{Logic map of the chapter}
 % ------------------------------
-% Логічна карта розділу 5 (розігрів)
+% Logic map of Chapter 5 (reheating)
 % ------------------------------
 \begin{center}
 \begin{tikzpicture}[roadmap]
 
-%%uk:76e48961 TODO
+%%uk:76e48961
 \node[box] (osc) {$\phi(t) \approx \Phi_0\sin(mt)$};
-\node[box, right=of osc] (pre) {Пре-розігрів};
-\node[box, right=of pre] (pert) {Розпад};
-\node[box, right=of pert, fill=red!5, draw=red!70!black] (therm) {Термалізація};
+\node[box, right=of osc] (pre) {Preheating};
+\node[box, right=of pre] (pert) {Decay};
+\node[box, right=of pert, fill=red!5, draw=red!70!black] (therm) {Thermalisation};
 
 %%uk:cf862fc7
 \draw[arrow] (osc) -- (pre);
 \draw[arrow] (pre) -- (pert);
 \draw[arrow] (pert) -- (therm);
 
-%%uk:425bb905 TODO
-% Підписи зверху (одним рядком з переносом)
-\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of osc, align=center] {Осциляції\\ інфлатона};
-\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of pre, align=center] {Параметричний\\ резонанс};
-\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of pert, align=center] {Пертурбативний\\ ($\Gamma_\phi$)};
-\node[font=\tiny\bfseries, text=red!70!black, above=0.1cm of therm, align=center] {Гаряча плазма};
+%%uk:425bb905
+% Labels on top (one line with a break)
+\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of osc, align=center] {Inflaton\\ oscillations};
+\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of pre, align=center] {Parametric\\ resonance};
+\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of pert, align=center] {Perturbative\\ ($\Gamma_\phi$)};
+\node[font=\tiny\bfseries, text=red!70!black, above=0.1cm of therm, align=center] {Hot plasma};
 
 %%uk:c23c9688
 % Пояснення знизу
@@ -67,9 +67,9 @@ $e^{50} - e^{60}$ разів, охолов майже до абсолютног�
 \end{tikzpicture}
 \end{center}
 
-%%uk:595f0854 TODO
+%%uk:595f0854
 %%% --------------------------------------------------------
-%\section{Прерозігрів та параметричний резонанс}
+%\section{Preheating and parametric resonance}
 %%% --------------------------------------------------------
 %
 %Поблизу мінімуму параболічного потенціалу
@@ -110,45 +110,45 @@ $e^{50} - e^{60}$ разів, охолов майже до абсолютног�
 %(preheating)~--- за короткий час перекачує значну частку
 %енергії поля у частинки $\chi$.
 %% --------------------------------------------------------
-\section{Прерозігрів та параметричний резонанс}\label{sec:preheating}
+\section{Preheating and parametric resonance}\label{sec:preheating}
 %% --------------------------------------------------------
 
-%%uk:add545cc TODO
-Поблизу мінімуму параболічного потенціалу $V(\phi) = \frac{1}{2}m^2\phi^2$, рівняння \eqref{eq:klein_gordon} має вигляд:
+%%uk:add545cc
+Near the minimum of the parabolic potential $V(\phi) = \frac{1}{2}m^2\phi^2$, equation \eqref{eq:klein_gordon} takes the form
 \begin{equation*}
      \ddot{\phi} + 3H\dot{\phi} + m^2\phi = 0.
 \end{equation*}
-Оскільки частота масових осциляцій значно перевищує швидкість розширення Всесвіту ($m \gg H$), у WKB-наближенні повільно мінливої амплітуди розв'язок шукається у вигляді
+Since the frequency of the mass oscillations greatly exceeds the expansion rate of the Universe ($m \gg H$), in the WKB approximation of a slowly varying amplitude the solution is sought in the form
 \begin{equation*}
     \phi(t) \approx \Phi_0(t)\sin(mt),
 \end{equation*}
-що після підстановки та нехтування вищими похідними ($\dot{\Phi}_0 \ll m\Phi_0$) зводить систему до диференціального рівняння першого порядку $\dot{\Phi}_0 + \frac{3}{2}H\Phi_0 = 0$. Інтегрування цього виразу дає степеневий закон загасання амплітуди $\Phi_0(t) \propto a(t)^{-3/2}$, внаслідок чого усереднена за період коливань густина енергії поля падає як $\rho_\phi \approx \frac{1}{2}m^2\Phi_0^2 \propto a^{-3}$, змушуючи квантовий конденсат імітувати термодинамічну поведінку звичайної пилоподібної матерії.
+which after substitution and neglecting higher derivatives ($\dot{\Phi}_0 \ll m\Phi_0$) reduces the system to the first-order differential equation $\dot{\Phi}_0 + \frac{3}{2}H\Phi_0 = 0$. Integrating this gives a power-law decay of the amplitude $\Phi_0(t) \propto a(t)^{-3/2}$, as a result of which the energy density of the field averaged over an oscillation period falls as $\rho_\phi \approx \frac{1}{2}m^2\Phi_0^2 \propto a^{-3}$, making the quantum condensate imitate the thermodynamic behaviour of ordinary dust-like matter.
 
-%%uk:d860cafe TODO
-Якщо інфлатон пов'язаний з іншим квантованим скалярним полем $\chi$ через лагранжіан взаємодії $\mathcal{L}_{\mathrm{int}} = -\frac{1}{2}g^2\phi^2\chi^2$, то коливання інфлатона створюють періодичний зовнішній фон. Ефективна маса поля $\chi$ починає осцилювати в часі: $m_{\mathrm{eff}}^2(t) = m_\chi^2 + g^2\Phi_0^2\sin^2(mt)$. Рівняння руху для $k$-ї Фур'є-моди $\chi_k$ набуває форми рівняння Матьє у просторі, що розширюється \cite{kofman_1994, kofman_1997}:
+%%uk:d860cafe
+If the inflaton is coupled to another quantised scalar field $\chi$ through the interaction Lagrangian $\mathcal{L}_{\mathrm{int}} = -\frac{1}{2}g^2\phi^2\chi^2$, then the oscillations of the inflaton create a periodic external background. The effective mass of the field $\chi$ begins to oscillate in time: $m_{\mathrm{eff}}^2(t) = m_\chi^2 + g^2\Phi_0^2\sin^2(mt)$. The equation of motion for the $k$-th Fourier mode $\chi_k$ takes the form of the Mathieu equation in an expanding space \cite{kofman_1994, kofman_1997}:
 \begin{equation}\label{eq:mathieu}
   \ddot{\chi}_k + 3H\dot{\chi}_k + \bigl[k_\mathrm{phys}^2 + m_\chi^2 + g^2\Phi_0^2\sin^2(mt)\bigr]\chi_k = 0.
 \end{equation}
 
-%%uk:0c174df3 TODO
-Щоб зрозуміти, чому саме рівняння Матьє керує народженням часток, корисно провести аналогію з механікою: рівняння~\eqref{eq:mathieu} є точним аналогом рівняння маятника зі змінною довжиною підвісу. Якщо ритмічно смикати нитку маятника з подвоєною власною частотою, розгойдування наростатиме експоненціально~--- навіть від нескінченно малого початкового відхилення. У нашому випадку роль «підвісу» відіграє ефективна маса поля $\chi$: коливання інфлатона періодично змінюють $m_{\rm eff}^2(t)$, а отже й «жорсткість пружини» в рівнянні руху для кожної моди $\chi_k$. Принципова різниця від механічного маятника~--- квантова: навіть якщо поле $\chi$ на початку перебуває у вакуумному стані ($N_k = 0$), нульові коливання забезпечують ненульову «початкову амплітуду», від якої резонанс починає розгойдуватися. Саме тому параметричному резонансу не потрібен «посівний» тепловий фон (хоча сам він ефективний лише для мод, що потрапили в зони нестабільності, і для достатньо великого $q$, бо розширення зменшує $q\propto a^{-3}$).
+%%uk:0c174df3
+To understand why it is the Mathieu equation that governs particle production, it is useful to draw an analogy with mechanics: equation~\eqref{eq:mathieu} is an exact analogue of the equation of a pendulum with a variable suspension length. If one rhythmically tugs the string of a pendulum at twice its natural frequency, the swinging will grow exponentially---even from an infinitesimal initial deviation. In our case the role of the ``suspension'' is played by the effective mass of the field $\chi$: oscillations of the inflaton periodically change $m_{\rm eff}^2(t)$, and hence the ``stiffness of the spring'' in the equation of motion for each mode $\chi_k$. The fundamental difference from a mechanical pendulum is quantum: even if the field $\chi$ is initially in the vacuum state ($N_k = 0$), zero-point oscillations provide a nonzero ``initial amplitude'' from which the resonance starts to swing. That is why parametric resonance needs no ``seed'' thermal background (although it is itself effective only for modes that fall into instability bands and for a sufficiently large $q$, because the expansion reduces $q\propto a^{-3}$).
 
-%%uk:898222a4 TODO
-Для аналізу нестабільності зручно зробити заміну поля $\chi_k = X_k \cdot a^{-3/2}$ та перейти до безрозмірного часу $z = mt$, що усуває хаббловське тертя і зводить вираз до канонічного вигляду $\frac{d^2 X_k}{dz^2} + [A_k - 2q\cos(2z)]X_k = 0$, де параметр резонансу дорівнює $q = \frac{g^2\Phi_0^2}{4m^2}$. Це диференціальне рівняння з періодичними коефіцієнтами має чітко визначені зони нестабільності на площині параметрів $(A_k, q)$. Коли частота фонових коливань інфлатона потрапляє в резонансну смугу, амплітуда моди $X_k$ починає зростати експоненціально: $X_k \propto e^{\mu_k mt}$, де $\mu_k$ --- показник нестабільності.
+%%uk:898222a4
+To analyse the instability it is convenient to make the substitution $\chi_k = X_k \cdot a^{-3/2}$ and pass to the dimensionless time $z = mt$, which eliminates the Hubble friction and brings the expression to the canonical form $\frac{d^2 X_k}{dz^2} + [A_k - 2q\cos(2z)]X_k = 0$, where the resonance parameter is $q = \frac{g^2\Phi_0^2}{4m^2}$. This differential equation with periodic coefficients has well-defined instability bands in the parameter plane $(A_k, q)$. When the frequency of the background oscillations of the inflaton falls into a resonance band, the amplitude of the mode $X_k$ begins to grow exponentially: $X_k \propto e^{\mu_k mt}$, where $\mu_k$ is the instability exponent.
 
-%%uk:67e8aa94 TODO
-На мові квантової теорії поля цей процес описується як \emph{параметричний резонанс}, що призводить до неадіабатичної еволюції вакуумного стану. Народження часток $\chi$ визначається через коефіцієнти Боголюбова $\beta_k$, а чисельність заповнення квантових станів росте як $N_k(t) = |\beta_k|^2 \propto e^{2\mu_k mt}$. Таке народження відбувається не поштучно, а вибухово: бозонні поля мають стимульоване народження у вже заповнені стани (що є прямим наслідком квантової статистики Бозе---Ейнштейна), тому заселеність кожної резонансної моди подвоюється за лічені осциляції інфлатона. Цей початковий етап --- \textbf{пре-розігрів} (preheating) --- є суттєво нелінійним і за надкороткий час перекачує значну частку кінетичної енергії однорідного конденсату інфлатона у високоенергетичні кванти поля $\chi$, закладаючи фундамент для подальшої повної термалізації Всесвіту.
+%%uk:67e8aa94
+In the language of quantum field theory this process is described as \emph{parametric resonance}, which leads to a nonadiabatic evolution of the vacuum state. The production of $\chi$ particles is determined through the Bogoliubov coefficients $\beta_k$, and the occupation number of quantum states grows as $N_k(t) = |\beta_k|^2 \propto e^{2\mu_k mt}$. This production occurs not one particle at a time but explosively: bosonic fields exhibit stimulated production into already occupied states (a direct consequence of Bose--Einstein quantum statistics), so the occupation of each resonant mode doubles within a few oscillations of the inflaton. This initial stage---\textbf{preheating}---is essentially nonlinear and in an extremely short time pumps a significant fraction of the kinetic energy of the homogeneous inflaton condensate into high-energy quanta of the field $\chi$, laying the foundation for the subsequent complete thermalisation of the Universe.
 
-%%uk:85ab4976 TODO
+%%uk:85ab4976
 %% --------------------------------------------------------
-\section{Пертурбативний розпад та термалізація}\label{sec:perturbative_decay}
+\section{Perturbative decay and thermalisation}\label{sec:perturbative_decay}
 %% --------------------------------------------------------
 
-%%uk:5cbf9fbf TODO
-Коли амплітуда коливань інфлатона падає нижче критичного порогу $\Phi_0 \ll \Phi_{\mathrm{crit}}$, нелінійні ефекти неадіабатичного пре-розігріву затухають, і параметричний резонанс повністю вимикається. Подальша дисипація залишків енергії конденсату однорідного поля інфлатона відбувається повільно на квантовому рівні через поштучний розпад на легкі ступені вільності Стандартної моделі. Ця стадія описується пертурбативною теорією розпадів, де мікрофізичні процеси враховуються через феноменологічну ширину розпаду $\Gamma_\phi$, обчислену за золотим правилом Фермі для відповідних діаграм Фейнмана.
+%%uk:5cbf9fbf
+When the amplitude of the inflaton oscillations falls below a critical threshold $\Phi_0 \ll \Phi_{\mathrm{crit}}$, the nonlinear effects of nonadiabatic preheating die out and the parametric resonance switches off completely. The further dissipation of the remaining energy of the homogeneous inflaton condensate proceeds slowly at the quantum level through particle-by-particle decay into light degrees of freedom of the Standard Model. This stage is described by the perturbative theory of decays, where microphysical processes are accounted for through a phenomenological decay width $\Gamma_\phi$, calculated by Fermi's golden rule for the corresponding Feynman diagrams.
 
-%%uk:875fa7ef TODO
-З погляду класичної макроскопічної фізики, цей процес є прямим аналогом дисипації механічної енергії зануреного у рідину маятника за рахунок в'язкого тертя Ньютона, де робота сил опору безповоротно переходить у тепло. Еволюція густин енергії системи задається системою зв'язаних диференціальних рівнянь балансу, які узагальнюють класичний закон радіоактивного розпаду Резерфорда---Содді для двох послідовних резервуарів:
+%%uk:875fa7ef
+From the viewpoint of classical macroscopic physics, this process is a direct analogue of the dissipation of mechanical energy of a pendulum immersed in a liquid through Newtonian viscous friction, where the work of the resistance forces irreversibly turns into heat. The evolution of the energy densities of the system is given by a system of coupled differential balance equations, which generalise the classical Rutherford--Soddy law of radioactive decay for two successive reservoirs:
 \begin{align}
   \dot{\rho}_\phi + 3H\rho_\phi
     &= -\Gamma_\phi\,\rho_\phi,
@@ -157,29 +157,29 @@ $e^{50} - e^{60}$ разів, охолов майже до абсолютног�
     &= +\Gamma_\phi\,\rho_\phi.
     \label{eq:reheat_rho_r}
 \end{align}
-Рівняння \eqref{eq:reheat_rho_phi} описує експоненціальне зменшення енергії інфлатона через канал розпаду, тоді як рівняння \eqref{eq:reheat_rho_r} задає динаміку джерела для утворення вторинної ультрарелятивістської радіації (газу частинок, чия кінетична енергія значно перевищує їхню масу спокою, $E \approx pc \gg m_0 c^2$).
+Equation \eqref{eq:reheat_rho_phi} describes the exponential decrease of the inflaton energy through the decay channel, while equation \eqref{eq:reheat_rho_r} gives the dynamics of the source for the creation of secondary ultra-relativistic radiation (a gas of particles whose kinetic energy greatly exceeds their rest mass, $E \approx pc \gg m_0 c^2$).
 
-%%uk:f9cf8fcd TODO
-Доданки $3H\rho_\phi$ та $4H\rho_r$ у лівих частинах є чисто класичними гідродинамічними наслідками~\eqref{eq:conservation_law}. Математична розбіжність у коефіцієнтах строго визначається відповідними рівняннями стану. Нагадаємо (§\,\ref{sec:eos}): осцилюючий інфлатон з $w \approx 0$ розбавляється як $\rho_\phi \propto a^{-3}$, а ультрарелятивістські
-продукти розпаду з $w = 1/3$~--- як $\rho_r \propto a^{-4}$;
-саме ця різниця визначає динаміку передачі енергії під час розігріву.
+%%uk:f9cf8fcd
+The terms $3H\rho_\phi$ and $4H\rho_r$ on the left-hand sides are purely classical hydrodynamic consequences of~\eqref{eq:conservation_law}. The mathematical difference in the coefficients is strictly determined by the corresponding equations of state. Recall (§\,\ref{sec:eos}): an oscillating inflaton with $w \approx 0$ is diluted as $\rho_\phi \propto a^{-3}$, and the ultra-relativistic
+decay products with $w = 1/3$ as $\rho_r \propto a^{-4}$;
+it is this difference that determines the dynamics of energy transfer during reheating.
 
-%%uk:dbcb7c39 TODO
-Поки темп розширення значно перевищує швидкість мікрофізичних процесів ($H \gg \Gamma_\phi$), хаббловське розрідження домінує, і густина енергії випромінювання перебуває у динамічній рівновазі між припливом енергії від розпаду та її охолодженням розширенням, поводячись як $\rho_r \propto a^{-3/2}$. Пертурбативний розпад завершується, коли параметри зрівнюються: $H \approx \Gamma_\phi$. Цей момент~--- злам на рис.~\ref{fig:hubble_reheating}~--- є точкою переходу від інфлатонного до радіаційного домінування. У цей момент залишки конденсату інфлатона розпадаються майже миттєво.
+%%uk:dbcb7c39
+As long as the expansion rate greatly exceeds the rate of microphysical processes ($H \gg \Gamma_\phi$), Hubble dilution dominates, and the radiation energy density is in dynamical equilibrium between the inflow of energy from decay and its cooling by expansion, behaving as $\rho_r \propto a^{-3/2}$. Perturbative decay ends when the parameters become equal: $H \approx \Gamma_\phi$. This moment---the kink in Fig.~\ref{fig:hubble_reheating}---is the point of transition from inflaton to radiation domination. At this moment the remnants of the inflaton condensate decay almost instantly.
 
-%%uk:7976f1fe TODO
+%%uk:7976f1fe
 \begin{figure}[h!]
 \centering
 \begin{tikzpicture}
 \begin{semilogyaxis}[
     width  = 13cm,
     height = 7cm,
-    xlabel = {Час $t$ (схематично, не в масштабі)},
+    xlabel = {Time $t$ (schematic, not to scale)},
     ylabel = {$H(t)$},
     xmin   = 0, xmax = 10,
     ymin   = 10, ymax = 300,
     xtick  = {1.5, 5, 8.5},
-    xticklabels = {кінець інфляції, $H \sim \Gamma_\phi$, сьогодні},
+    xticklabels = {end of inflation, $H \sim \Gamma_\phi$, today},
     ytick  = {},
     yticklabels = {},
     axis lines = left,
@@ -189,7 +189,7 @@ $e^{50} - e^{60}$ разів, охолов майже до абсолютног�
     label style = {font=\small},
     clip = true,
 ]
-%--- Інфляція: H ≈ const ---
+%--- Inflation: H ≈ const ---
 \addplot[planckblue, line width=2pt, domain=0:1.5, samples=2]
     {100};
 \node[font=\scriptsize, planckblue, above] at (axis cs:0.75, 100)
@@ -226,132 +226,132 @@ $e^{50} - e^{60}$ разів, охолов майже до абсолютног�
 \addplot[only marks, mark=*, mark size=2.5pt, planckblue]
     coordinates {(5, {100 * 1.5 / 5})};
 
-%%uk:ec8692a0 TODO
+%%uk:ec8692a0
 \end{semilogyaxis}
 \end{tikzpicture}
-\caption{Еволюція параметра Хаббла $H(t)$ від інфляції до радіаційної епохи.
-  Під час інфляції $H \approx \mathrm{const}$.
-  Після закінчення інфляції осцилюючий інфлатон ($w \approx 0$) дає
+\caption{Evolution of the Hubble parameter $H(t)$ from inflation to the radiation epoch.
+  During inflation $H \approx \mathrm{const}$.
+  After the end of inflation the oscillating inflaton ($w \approx 0$) gives
   $H \propto t^{-1}$.
-  При $H \sim \Gamma_\phi$ відбувається розігрів~--- злам кривої~---
-  після чого радіаційне домінування ($w = 1/3$) дає пологіший спад
+  At $H \sim \Gamma_\phi$ reheating occurs---a kink of the curve---%
+  after which radiation domination ($w = 1/3$) gives a gentler decline
   $H \propto t^{-1/2}$.}
 \label{fig:hubble_reheating}
 \end{figure}
 
-%%uk:d078df6f TODO
-Первинні високоенергетичні продукти розпаду, що перебували у сильно нерівноважному стані, починають інтенсивно взаємодіяти.
+%%uk:d078df6f
+The primary high-energy decay products, which were in a strongly nonequilibrium state, begin to interact intensively.
 
-%%uk:a46bc8d0 TODO
-Під \textbf{термалізацією} в космології розуміють макроскопічний фазовий перехід системи від сильно нерівноважного кінетичного стану до стану локальної термодинамічної рівноваги, що супроводжується максимізацією ентропії. Цей процес відбувається через каскад пружних і непружних (із незбереженням кількості частинок) процесів розсіяння. Математично цей етап описується класичним кінетичним рівнянням Больцмана, де інтеграл зіткнень швидко перерозподіляє енергію по ступенях вільності. Це призводить до затирання будь-якої пам'яті про початковий спектр продуктів розпаду та встановлює розподіл Планка з єдиною температурою для всіх релятивістських компонентів плазми.
+%%uk:a46bc8d0
+By \textbf{thermalisation} in cosmology is meant the macroscopic phase transition of a system from a strongly nonequilibrium kinetic state to a state of local thermodynamic equilibrium, accompanied by the maximisation of entropy. This process proceeds through a cascade of elastic and inelastic (particle-number-changing) scattering processes. Mathematically this stage is described by the classical Boltzmann kinetic equation, in which the collision integral rapidly redistributes energy among the degrees of freedom. This leads to the erasure of any memory of the initial spectrum of the decay products and establishes a Planck distribution with a single temperature for all relativistic components of the plasma.
 
-%%uk:f94b247b TODO
-\begin{keybox}{Температура розігріву $T_\mathrm{rh}$}
-Температура розігріву визначається з умови рівності параметра Хаббла і ширини розпаду $H \approx \Gamma_\phi$. Підставляючи класичний закон Стефана---Больцмана для густини енергії чорного тіла $\rho_r = \frac{\pi^2}{30}g_* T^4$ у перше рівняння Фрідмана $H^2 = \frac{8\pi G}{3}\rho_r = \frac{8\pi}{3 M_{\mathrm{Pl}}^2}\rho_r$, отримуємо фінальне значення температури завершення розігріву:
+%%uk:f94b247b
+\begin{keybox}{The reheating temperature $T_\mathrm{rh}$}
+The reheating temperature is determined from the condition of equality of the Hubble parameter and the decay width $H \approx \Gamma_\phi$. Substituting the classical Stefan--Boltzmann law for the energy density of a black body $\rho_r = \frac{\pi^2}{30}g_* T^4$ into the first Friedmann equation $H^2 = \frac{8\pi G}{3}\rho_r = \frac{8\pi}{3 M_{\mathrm{Pl}}^2}\rho_r$, we obtain the final value of the temperature at the end of reheating:
 \begin{equation}\label{eq:t_reheating}
   T_\mathrm{rh}
     = \left(\frac{90}{8\pi^3 g_*}\right)^{\!1/4}
       \sqrt{M_\mathrm{Pl}\,\Gamma_\phi},
 \end{equation}
-де $M_{\mathrm{Pl}} = G^{-1/2} \approx 1.22 \times 10^{19}$~GeV --- (повна) планківська маса; зверніть увагу, що в розд.~\ref{sec:inflaton} і далі $M_{\mathrm{Pl}} = (8\pi G)^{-1/2}\approx 2.4\times10^{18}$~GeV~--- редукована; тут формула записана для повної, а $g_* \sim 100$ --- ефективна кількість релятивістських ступенів вільності Стандартної моделі при високих енергіях.
+where $M_{\mathrm{Pl}} = G^{-1/2} \approx 1.22 \times 10^{19}$~GeV is the (full) Planck mass; note that in Chapter~\ref{sec:inflaton} and onwards $M_{\mathrm{Pl}} = (8\pi G)^{-1/2}\approx 2.4\times10^{18}$~GeV is the reduced one; here the formula is written for the full one, and $g_* \sim 100$ is the effective number of relativistic degrees of freedom of the Standard Model at high energies.
 \end{keybox}
 
-%%uk:18c4b503 TODO
-Величина $T_\mathrm{rh}$ є фундаментальним космологічним параметром, що задає початкові термодинамічні умови для всієї подальшої гарячої історії Всесвіту: від баріогенезису та електрослабкого фазового переходу до загартування первинного нуклеосинтезу (BBN) і термодинамічного відщеплення темної матерії.
+%%uk:18c4b503
+The quantity $T_\mathrm{rh}$ is a fundamental cosmological parameter that sets the initial thermodynamic conditions for the entire subsequent hot history of the Universe: from baryogenesis and the electroweak phase transition to the freeze-out of primordial nucleosynthesis (BBN) and the thermal decoupling of dark matter.
 
-%%uk:f364bd50 TODO
-Для нашої задачі критично важливим є наступний перехід: саме в момент остаточної термалізації утворена гаряча фотон-баріонна плазма дзеркально \enquote{ус\-пад\-ко\-вує} просторовий рельєф первинних неоднорідностей кривини $\mathcal{R}_k$, які були згенеровані квантовими флуктуаціями та заморожені поза космологічним горизонтом під час інфляції. Із розширенням горизонт Хаббла зростає, і супергоризонтні збурення одне за одним входять під горизонт (малі масштаби~--- у радіаційну епоху, найбільші~--- пізніше). Після входу вони втрачають свій статичний характер --- колосальний градієнт тиску ультрарелятивістського фотонного газу виступає як повертаюча сила, змушуючи речовину коливатися.
+%%uk:f364bd50
+For our purposes the following transition is critically important: at the very moment of final thermalisation the hot photon--baryon plasma thus created \enquote{inherits} the spatial relief of the primordial curvature inhomogeneities $\mathcal{R}_k$, which were generated by quantum fluctuations and frozen outside the cosmological horizon during inflation. As the horizon grows, the Hubble radius increases, and super-horizon perturbations enter the horizon one after another (small scales in the radiation epoch, the largest ones later). After entering they lose their static character---the colossal pressure gradient of the ultra-relativistic photon gas acts as a restoring force, making the matter oscillate.
 
-%%uk:91ff8b74 TODO
-Цей процес повністю є еквівалентним класичній задачі гідродинаміки про поширення звуку в суцільному середовищі: градієнт тиску грає роль пружної сили, а баріони забезпечують інерційну масу. Саме ці гідродинамічні акустичні коливання, зафіксовані в епоху рекомбінації, ми спостерігаємо сьогодні у вигляді анізотропії температури на карті реліктового випромінювання (рис.~\ref{fig:planck_map}) та у формі строгої послідовності акустичних піків на її кутовому спектрі потужності (рис.~\ref{fig:cmb_tt}).
+%%uk:91ff8b74
+This process is entirely equivalent to the classical hydrodynamic problem of sound propagation in a continuous medium: the pressure gradient plays the role of the elastic force, and the baryons provide the inertial mass. It is precisely these hydrodynamic acoustic oscillations, frozen at the epoch of recombination, that we observe today in the form of temperature anisotropy on the map of the relic radiation (Fig.~\ref{fig:planck_map}) and in the form of a strict sequence of acoustic peaks in its angular power spectrum (Fig.~\ref{fig:cmb_tt}).
 
-%%uk:2b402a4f TODO
+%%uk:2b402a4f
 % ============================================================
-% Задачі до розділу 5: Розігрів і народження матерії
-\section*{Задачі}
-\addcontentsline{toc}{section}{Задачі}
+% Problems for Chapter 5: Reheating and the creation of matter
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
 % ============================================================
 
-%%uk:5f62382b TODO
-\begin{problem}{Загасання амплітуди інфлатона під час осциляцій}
-Поблизу мінімуму параболічного потенціалу $V(\phi) = \frac{1}{2}m^2\phi^2$
-інфлатон осцилює за законом $\phi(t) \approx \Phi_0(t)\sin(mt)$.
+%%uk:5f62382b
+\begin{problem}{Decay of the inflaton amplitude during oscillations}
+Near the minimum of the parabolic potential $V(\phi) = \frac{1}{2}m^2\phi^2$
+the inflaton oscillates according to $\phi(t) \approx \Phi_0(t)\sin(mt)$.
 
-%%uk:5937be58 TODO
+%%uk:5937be58
 \begin{enumerate}
-    \item Підставте цей розв'язок у рівняння Кляйна--Ґордона
-          $\ddot{\phi} + 3H\dot{\phi} + m^2\phi = 0$ і, нехтуючи $\ddot{\Phi}_0$ та $\dot{\Phi}_0^2$,
-          покажіть, що $\dot{\Phi}_0 + \frac{3}{2}H\Phi_0 = 0$.
-    \item Розв'яжіть це рівняння та знайдіть $\Phi_0(t)$ як функцію масштабного фактора $a(t)$.
-    \item Обчисліть усереднену за період густину енергії $\rho_\phi = \frac{1}{2}m^2\Phi_0^2$
-          та покажіть, що $\rho_\phi \propto a^{-3}$. Якій речовині відповідає така залежність?
+    \item Substitute this solution into the Klein--Gordon equation
+          $\ddot{\phi} + 3H\dot{\phi} + m^2\phi = 0$ and, neglecting $\ddot{\Phi}_0$ and $\dot{\Phi}_0^2$,
+          show that $\dot{\Phi}_0 + \frac{3}{2}H\Phi_0 = 0$.
+    \item Solve this equation and find $\Phi_0(t)$ as a function of the scale factor $a(t)$.
+    \item Compute the period-averaged energy density $\rho_\phi = \frac{1}{2}m^2\Phi_0^2$
+          and show that $\rho_\phi \propto a^{-3}$. What kind of matter does such a dependence correspond to?
 \end{enumerate}
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:8277ff75 TODO
-\begin{problem}{Рівняння Матьє та параметричний резонанс}
-Рівняння для моди $\chi_k$ під час пре-розігріву має вигляд
-рівняння Матьє з затуханням.
+%%uk:8277ff75
+\begin{problem}{The Mathieu equation and parametric resonance}
+The equation for the mode $\chi_k$ during preheating has the form of
+a damped Mathieu equation.
 
-%%uk:57330c5b TODO
+%%uk:57330c5b
 \begin{enumerate}
-    \item Виконайте заміну $\chi_k = X_k \cdot a^{-3/2}$ та перейдіть до безрозмірного
-          часу $z = mt$. Покажіть, що рівняння \eqref{eq:mathieu} зводиться до
+    \item Make the substitution $\chi_k = X_k \cdot a^{-3/2}$ and pass to the dimensionless
+          time $z = mt$. Show that equation \eqref{eq:mathieu} reduces to
           \[
           \frac{d^2 X_k}{dz^2} + \bigl[A_k - 2q\cos(2z)\bigr] X_k = 0,
           \]
-          де $q = \dfrac{g^2\Phi_0^2}{4m^2}$. Чому хаббловське тертя зникає після цієї заміни?
-    \item Поясніть фізичний зміст параметра $q$. У якому випадку резонанс є найефективнішим?
-    \item Чому народження частинок $\chi$ відбувається навіть із початково вакуумного стану
-          ($N_k = 0$)? Яку роль тут відіграють нульові коливання?
+          where $q = \dfrac{g^2\Phi_0^2}{4m^2}$. Why does the Hubble friction disappear after this substitution?
+    \item Explain the physical meaning of the parameter $q$. In which case is the resonance most efficient?
+    \item Why does the production of $\chi$ particles occur even from an initially vacuum state
+          ($N_k = 0$)? What role do zero-point oscillations play here?
 \end{enumerate}
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:bed353b7 TODO
-\begin{problem}{Пертурбативний розпад та температура розігріву}
-Після закінчення пре-розігріву залишки енергії інфлатона розпадаються
-пертурбативно з шириною $\Gamma_\phi$.
+%%uk:bed353b7
+\begin{problem}{Perturbative decay and the reheating temperature}
+After the end of preheating the remnants of the inflaton energy decay
+perturbatively with width $\Gamma_\phi$.
 
-%%uk:0f733206 TODO
+%%uk:0f733206
 \begin{enumerate}
-    \item Використовуючи систему рівнянь \eqref{eq:reheat_rho_phi}--\eqref{eq:reheat_rho_r},
-          покажіть, що в режимі $H \gg \Gamma_\phi$ густина радіації
-          $\rho_r \propto a^{-3/2}$. (Підказка: припустіть, що $\rho_\phi$ домінує
-          і розпадається повільно.)
-    \item Умова завершення розігріву: $H \approx \Gamma_\phi$. Використовуючи
-          $H^2 = \dfrac{8\pi G}{3}\rho_r$ та $\rho_r = \dfrac{\pi^2}{30}g_* T^4$,
-          виведіть формулу для температури розігріву $T_{\mathrm{rh}} =
+    \item Using the system of equations \eqref{eq:reheat_rho_phi}--\eqref{eq:reheat_rho_r},
+          show that in the regime $H \gg \Gamma_\phi$ the radiation density is
+          $\rho_r \propto a^{-3/2}$. (Hint: assume that $\rho_\phi$ dominates
+          and decays slowly.)
+    \item The condition for the end of reheating: $H \approx \Gamma_\phi$. Using
+          $H^2 = \dfrac{8\pi G}{3}\rho_r$ and $\rho_r = \dfrac{\pi^2}{30}g_* T^4$,
+          derive the formula for the reheating temperature $T_{\mathrm{rh}} =
           \left(\dfrac{90}{8\pi^3 g_*}\right)^{1/4} \sqrt{M_{\mathrm{Pl}}\Gamma_\phi}$.
-    \item Для типової ширини розпаду $\Gamma_\phi \sim 10^5\ \text{GeV}$ оцініть $T_{\mathrm{rh}}$.
-          Чи достатньо ця температура для електрослабкого фазового переходу ($T \sim 100\ \text{GeV}$)?
+    \item For a typical decay width $\Gamma_\phi \sim 10^5\ \text{GeV}$ estimate $T_{\mathrm{rh}}$.
+          Is this temperature sufficient for the electroweak phase transition ($T \sim 100\ \text{GeV}$)?
 \end{enumerate}
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:668ec0ce TODO
-\begin{problem}{Чи може пре-розігрів створити надлишок темної матерії?}
+%%uk:668ec0ce
+\begin{problem}{Can preheating create an excess of dark matter?}
 
-%%uk:69aa1534 TODO
-Параметричний резонанс може народжувати частинки $\chi$ дуже ефективно,
-навіть якщо $\chi$ не має пертурбативних каналів розпаду. Припустимо,
-що $\chi$ є стабільним або довгоживучим кандидатом на темну матерію.
+%%uk:69aa1534
+Parametric resonance can produce $\chi$ particles very efficiently,
+even if $\chi$ has no perturbative decay channels. Suppose
+that $\chi$ is a stable or long-lived dark matter candidate.
 
-%%uk:fd8ba2aa TODO
+%%uk:fd8ba2aa
 \begin{enumerate}
-    \item Оцініть максимальну густину числа $n_\chi$, яку можна отримати
-          за час пре-розігріву, якщо показник нестабільності $\mu_k \sim 0.1$.
-    \item Сучасне спостережне значення густини темної матерії $\Omega_{\mathrm{DM}} \approx 0.27$.
-          Яку масу $m_\chi$ повинна мати частинка, щоб повністю складати темну матерію,
-          народжену під час пре-розігріву?
-    \item Чому такий механізм називають \emph{непертурбативним} народженням темної матерії?
-          Які переваги він має перед термальним сценарієм?
+    \item Estimate the maximum number density $n_\chi$ that can be obtained
+          during preheating if the instability exponent is $\mu_k \sim 0.1$.
+    \item The present observed value of the dark matter density is $\Omega_{\mathrm{DM}} \approx 0.27$.
+          What mass $m_\chi$ must the particle have in order to make up all the dark matter
+          produced during preheating?
+    \item Why is such a mechanism called \emph{non-perturbative} production of dark matter?
+          What advantages does it have over the thermal scenario?
 \end{enumerate}
 \end{problem}

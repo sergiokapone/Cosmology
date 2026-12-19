@@ -1,215 +1,215 @@
 %%uk:1c823e42
 % !TeX root = ../../Cosmology.tex
 
-%%uk:286655b9 TODO
+%%uk:286655b9
 %% --------------------------------------------------------
-\chapter{Поляризація CMB}
+\chapter{CMB polarisation}
 \label{sec:pol}
 %% --------------------------------------------------------
 
-%%uk:9f9e4e76 TODO
-Температурний спектр $C_\ell^{TT}$, розглянутий у попередньому
-розділі, несе інформацію переважно про скалярні збурення.
-Але CMB містить і другий канал інформації~--- \emph{поляризацію}.
-Вона виникає при томсонівському розсіянні фотонів і дозволяє
-розрізнити два типи первинних збурень: скалярні (флуктуації
-густини) і тензорні (гравітаційні хвилі). Детекція тензорного
-сигналу у поляризації CMB стала б прямим свідченням існування
-первинних гравітаційних хвиль (і, за певних припущень, квантового
-походження гравітаційного поля)~--- саме тому пошук B-мод є
-однією з центральних задач сучасної космології.
+%%uk:9f9e4e76
+The temperature spectrum $C_\ell^{TT}$ considered in the previous
+chapter carries information mainly about scalar perturbations.
+But the CMB contains a second channel of information---\emph{polarisation}.
+It arises in Thomson scattering of photons and makes it possible to
+distinguish two types of primordial perturbations: scalar (density
+fluctuations) and tensor (gravitational waves). The detection of a tensor
+signal in the CMB polarisation would be direct evidence for the existence of
+primordial gravitational waves (and, under certain assumptions, for the quantum
+origin of the gravitational field)---which is why the search for B-modes is
+one of the central tasks of modern cosmology.
 
-%%uk:09887ea5 TODO
+%%uk:09887ea5
 %% --------------------------------------------------------
-\section{Механізм поляризації: розсіяння Томсона}\label{sec:thomson_pol}
+\section{The mechanism of polarisation: Thomson scattering}\label{sec:thomson_pol}
 %% --------------------------------------------------------
 
-%%uk:d08cf81e TODO
-Фотони поляризуються при останньому розсіянні на електронах.
-Томсонівське розсіяння поляризує фотон \emph{лише} якщо навколо електрона
-існує \textbf{квадрупольна} температурна анізотропія: якщо температура
-однакова з усіх боків~--- поляризації немає.
+%%uk:d08cf81e
+Photons are polarised in the last scattering off electrons.
+Thomson scattering polarises a photon \emph{only} if around the electron
+there is a \textbf{quadrupole} temperature anisotropy: if the temperature
+is the same on all sides, there is no polarisation.
 
-%%uk:13643fc4 TODO
-Безпосередньо до рекомбінації фотонів і електронів ще достатньо для
-ізотропізації, тому квадруполь малий і поляризація слабка.
-Але під час самої рекомбінації ($\Delta z \sim 80$) оптична глибина
-падає швидко~--- квадруполь встигає вирости і поляризація «відбивається»
-в поверхні останнього розсіяння.
+%%uk:13643fc4
+Right before recombination the coupling of photons and electrons is still strong enough for
+isotropisation, so the quadrupole is small and the polarisation is weak.
+But during recombination itself ($\Delta z \sim 80$) the optical depth
+falls quickly---the quadrupole has time to grow and the polarisation is ``imprinted''
+on the surface of last scattering.
 
-%%uk:5c6f8bc9 TODO
-Напрямок поляризації залежить від \textbf{поперечного} перепаду температури
-навколо точки розсіяння.
+%%uk:5c6f8bc9
+The direction of polarisation depends on the \textbf{transverse} temperature difference
+around the scattering point.
 
-%%uk:5c867ef7 TODO
+%%uk:5c867ef7
 %% --------------------------------------------------------
-\section{Параметри Стокса та спін-2 характер поляризації}
+\section{Stokes parameters and the spin-2 nature of polarisation}
 \label{subsec:stokes}
 %% --------------------------------------------------------
 
-%%uk:1ee6801b TODO
-Лінійна поляризація у заданому напрямку $\hat{\mathbf{n}}$ на небесній
-сфері описується двома параметрами Стокса $Q(\hat{\mathbf{n}})$ та
-$U(\hat{\mathbf{n}})$, визначеними відносно локального базису
-$(\hat{\boldsymbol\theta}, \hat{\boldsymbol\phi})$: $Q$ вимірює різницю
-інтенсивностей уздовж цих двох осей, а $U$~--- те саме, але для осей,
-повернутих на $45^\circ$. Третій параметр Стокса, $V$ (циркулярна
-поляризація), точно дорівнює нулю для томсонівського розсіяння
-неполяризованого випромінювання~--- це чисто лінійний ефект.
+%%uk:1ee6801b
+Linear polarisation in a given direction $\hat{\mathbf{n}}$ on the celestial
+sphere is described by two Stokes parameters $Q(\hat{\mathbf{n}})$ and
+$U(\hat{\mathbf{n}})$, defined relative to the local basis
+$(\hat{\boldsymbol\theta}, \hat{\boldsymbol\phi})$: $Q$ measures the difference of
+intensities along these two axes, and $U$ the same for axes
+rotated by $45^\circ$. The third Stokes parameter, $V$ (circular
+polarisation), is exactly zero for Thomson scattering of
+unpolarised radiation---it is a purely linear effect.
 
-%%uk:e92996be TODO
-Ключова відмінність $Q,U$ від звичайного скалярного поля (як $\Theta_0$)
-у тому, що вони \textbf{не інваріантні} відносно повороту локального
-базису. Якщо повернути осі на кут $\psi$, параметри перетворюються як
+%%uk:e92996be
+The key difference of $Q,U$ from an ordinary scalar field (like $\Theta_0$)
+is that they are \textbf{not invariant} under rotation of the local
+basis. If the axes are rotated by an angle $\psi$, the parameters transform as
 \begin{equation}\label{eq:QU_rotation}
     (Q \pm iU)'(\hat{\mathbf{n}}) = e^{\mp 2i\psi}\,(Q \pm iU)(\hat{\mathbf{n}}).
 \end{equation}
-Множник $e^{\mp 2i\psi}$ (а не $e^{\mp i\psi}$, як для вектора) означає,
-що комбінація $Q\pm iU$ є полем \textbf{спіральності (спін-ваги) $\pm2$}:
-поворот базису на $180^\circ$ повертає поляризацію саму на себе~---
-це і є те «безголове» (headless) означення напрямку, використане на
-рис.~\ref{fig:eb-modes}.
+The factor $e^{\mp 2i\psi}$ (and not $e^{\mp i\psi}$, as for a vector) means
+that the combination $Q\pm iU$ is a field of \textbf{helicity (spin weight) $\pm2$}:
+a rotation of the basis by $180^\circ$ returns the polarisation to itself---%
+this is precisely the ``headless'' definition of direction used in
+Fig.~\ref{fig:eb-modes}.
 
-%%uk:3b881f97 TODO
-Оскільки $Q\pm iU$ не є звичайними скалярами, їх не можна розкласти за
-звичайними сферичними гармоніками $Y_{\ell m}$. Натомість використовують
-\emph{спін-зважені сферичні гармоніки} $\,_{\pm2}Y_{\ell m}(\hat{\mathbf{n}})$
+%%uk:3b881f97
+Since $Q\pm iU$ are not ordinary scalars, they cannot be expanded in
+ordinary spherical harmonics $Y_{\ell m}$. Instead one uses
+\emph{spin-weighted spherical harmonics} $\,_{\pm2}Y_{\ell m}(\hat{\mathbf{n}})$
 \cite{zaldarriaga_seljak_1997, kamionkowski_kosowsky_stebbins_1997}:
 \begin{equation}\label{eq:QU_expansion}
     (Q \pm iU)(\hat{\mathbf{n}}) = \sum_{\ell m} a_{\pm 2,\,\ell m}\;\, _{\pm2}Y_{\ell m}(\hat{\mathbf{n}}).
 \end{equation}
 
-%%uk:c37ef6af TODO
+%%uk:c37ef6af
 %% --------------------------------------------------------
-\section{E- і B-моди}
+\section{E- and B-modes}
 %% --------------------------------------------------------
 
-%%uk:00deb4ac TODO
-Поляризаційне поле на сфері, як і будь-яке тензорне поле,
-однозначно розкладається на дві компоненти~--- аналогічно
-до розкладу вектора на потенціальну і вихрову частини.
-Ці дві компоненти мають різне фізичне джерело і різний
-статус спостережень (рис.~\ref{fig:eb-modes}):
+%%uk:00deb4ac
+The polarisation field on the sphere, like any tensor field,
+is uniquely decomposed into two components---analogous
+to the decomposition of a vector into potential and vortical parts.
+These two components have different physical sources and different
+observational status (Fig.~\ref{fig:eb-modes}):
 
-%%uk:92f00411 TODO
+%%uk:92f00411
 %% --------------------------------------------------------
 \begin{figure}[htbp]
 \centering
 \input{chapters/tikz/eb_modes.tikz}
-\caption{Характерні візерунки поляризації навколо точки останнього
-розсіяння. Штрихи позначають напрямок поляризації і навмисно
-без стрілок~--- поляризація є \emph{безголовим} напрямком (визначена
-з точністю до $180^\circ$, а не $360^\circ$, як звичайний вектор).
-\textbf{E-моди} ($E<0$, $E>0$)~--- радіальний або тангенціальний
-візерунок, парний відносно віддзеркалення (як і скалярне джерело,
-що його породжує). \textbf{B-моди} ($B<0$, $B>0$)~--- візерунок,
-повернутий на $45^\circ$ відносно E-моди, з вираженою закрученістю
-(handedness), що й відповідає їхній непарній паритетній природі.}
+\caption{Characteristic polarisation patterns around the point of last
+scattering. The dashes indicate the direction of polarisation and are deliberately
+drawn without arrows---polarisation is a \emph{headless} direction (defined
+up to $180^\circ$, not $360^\circ$ like an ordinary vector).
+\textbf{E-modes} ($E<0$, $E>0$) are a radial or tangential
+pattern, even under reflection (like the scalar source
+that generates it). \textbf{B-modes} ($B<0$, $B>0$) are a pattern
+rotated by $45^\circ$ relative to the E-mode, with a pronounced twist
+(handedness), which corresponds to their odd parity nature.}
 \label{fig:eb-modes}
 \end{figure}
 %% --------------------------------------------------------
 
-%%uk:0079bdec TODO
+%%uk:0079bdec
 \begin{center}
 \begin{tblr}{XXX}
 \toprule
-Тип & Джерело & Статус \\
+Type & Source & Status \\
 \midrule
-E-моди (градієнтний, симетричний візерунок) & Скалярні флуктуації & Виміряні \\
-B-моди (ротаційний, закручений візерунок)  & Тензорні флуктуації (GW) & Поки не знайдені \\
+E-modes (gradient, symmetric pattern) & Scalar fluctuations & Measured \\
+B-modes (rotational, twisted pattern)  & Tensor fluctuations (GW) & Not yet found \\
 \bottomrule
 \end{tblr}
 \end{center}
 
-%%uk:575d70cc TODO
-Чому два типи збурень дають різні моди поляризації~---
-питання симетрії, а не лише статистики:
+%%uk:575d70cc
+Why two types of perturbations give different polarisation modes is
+a question of symmetry, not only of statistics:
 
-%%uk:002472a8 TODO
-\begin{keybox}{Чому скалярні збурення не дають B-мод?}
-Скалярні збурення мають потенціальний (паритетно-парний) характер:
-$\Phi(\mathbf{x})$ визначає поле швидкостей $\mathbf{v} = \nabla\Phi$.
-E-моди мають ту ж симетрію паритету~--- вони парні.
-B-моди псевдоскалярні (непарні), і лінійне скалярне збурення їх не генерує.
-Тензорне збурення $h_{ij}$ має обидва стани, в тому числі непарний~---
-звідси B-моди від гравітаційних хвиль.
-\textit{Практичний забруднювач:} гравітаційне лінзування на великих масштабах перетворює
-E-моди в B-моди~--- це треба враховувати при пошуку первинних B-мод.
+%%uk:002472a8
+\begin{keybox}{Why do scalar perturbations not produce B-modes?}
+Scalar perturbations have a potential (parity-even) character:
+$\Phi(\mathbf{x})$ determines the velocity field $\mathbf{v} = \nabla\Phi$.
+E-modes have the same parity symmetry---they are even.
+B-modes are pseudoscalar (odd), and a linear scalar perturbation does not generate them.
+A tensor perturbation $h_{ij}$ has both states, including the odd one---%
+hence B-modes from gravitational waves.
+\textit{A practical contaminant:} gravitational lensing at large scales converts
+E-modes into B-modes---this must be taken into account when searching for primordial B-modes.
 \end{keybox}
 
-%%uk:de5a500d TODO
-Формально E- і B-моди означуються через (анти)симетричну комбінацію
-коефіцієнтів $a_{\pm2,\ell m}$ з рівняння~\eqref{eq:QU_expansion}:
+%%uk:de5a500d
+Formally E- and B-modes are defined through the (anti)symmetric combination of
+the coefficients $a_{\pm2,\ell m}$ from equation~\eqref{eq:QU_expansion}:
 \begin{equation}\label{eq:E_B_def}
     a_{\ell m}^{E} = -\tfrac{1}{2}\left(a_{2,\ell m} + a_{-2,\ell m}\right),
     \qquad
     a_{\ell m}^{B} = \tfrac{i}{2}\left(a_{2,\ell m} - a_{-2,\ell m}\right).
 \end{equation}
-Під дією просторової інверсії $\hat{\mathbf{n}} \to -\hat{\mathbf{n}}$
-скалярні гармоніки $Y_{\ell m}$ перетворюються як $(-1)^\ell$, тоді як
-$a_{\ell m}^E$ успадковує цю ж парність $(-1)^\ell$ (як і температура
-$a_{\ell m}^T$), а $a_{\ell m}^B$ отримує \emph{додатковий} знак~---
-парність $(-1)^{\ell+1}$. Саме ця різниця у трансформаційних
-властивостях, а не якась відмінність в амплітудах, і є строгим
-математичним змістом твердження в рамці вище.
+Under spatial inversion $\hat{\mathbf{n}} \to -\hat{\mathbf{n}}$
+the scalar harmonics $Y_{\ell m}$ transform as $(-1)^\ell$, whereas
+$a_{\ell m}^E$ inherits this same parity $(-1)^\ell$ (like the temperature
+$a_{\ell m}^T$), and $a_{\ell m}^B$ acquires an \emph{additional} sign---%
+parity $(-1)^{\ell+1}$. It is this difference in the transformation
+properties, and not some difference in amplitudes, that is the strict
+mathematical content of the statement in the box above.
 
-%%uk:9d81c576 TODO
+%%uk:9d81c576
 %% --------------------------------------------------------
-\section{Кутові спектри поляризації}
+\section{Angular polarisation spectra}
 \label{subsec:pol_spectra}
 %% --------------------------------------------------------
 
-%%uk:7e5b679b TODO
-За аналогією з $C_\ell^{TT}$ означують кутові спектри потужності
-для всіх пар полів $X,Y \in \{T,E,B\}$:
+%%uk:7e5b679b
+By analogy with $C_\ell^{TT}$ one defines angular power spectra
+for all pairs of fields $X,Y \in \{T,E,B\}$:
 \begin{equation}\label{eq:pol_spectra_def}
     \langle a_{\ell m}^{X}\, a_{\ell' m'}^{Y*} \rangle
     = C_\ell^{XY}\, \delta_{\ell\ell'}\, \delta_{mm'}.
 \end{equation}
-Якщо первинні збурення (скалярні й тензорні) паритетно-симетричні,
-як у стандартній інфляційній картині, то крос-спектри $C_\ell^{TB}$ і
-$C_\ell^{EB}$ мусять тотожно дорівнювати нулю~--- вони змінюють знак
-під інверсією, а статистично ізотропний паритетно-симетричний
-Всесвіт не може виділити такий знак. Ненульові $C_\ell^{TB}$ або
-$C_\ell^{EB}$ є або систематичною помилкою вимірювання (найчастіше),
-або, у принципі, ознакою нової паритетно-непарної фізики.
+If the primordial perturbations (scalar and tensor) are parity-symmetric,
+as in the standard inflationary picture, then the cross-spectra $C_\ell^{TB}$ and
+$C_\ell^{EB}$ must vanish identically---they change sign
+under inversion, and a statistically isotropic parity-symmetric
+Universe cannot single out such a sign. A nonzero $C_\ell^{TB}$ or
+$C_\ell^{EB}$ is either a systematic measurement error (most often)
+or, in principle, a sign of new parity-violating physics.
 
-%%uk:f7ce05a6 TODO
-Натомість $C_\ell^{TE}$ дозволений і несе важливу інформацію: обидва
-поля, $T$ і $E$, походять з одного джерела~--- акустичних осциляцій
-плазми до рекомбінації. Але поляризацію сорсує не сама монопольна
-температура $\Theta_0$, а швидкість баріонів $v_b \propto \dot\Theta_0$,
-яка зсунута за фазою на $\pi/2$ відносно $\Theta_0$ у акустичному
-осциляторі. Це дає характерну картину:
+%%uk:f7ce05a6
+By contrast, $C_\ell^{TE}$ is allowed and carries important information: both
+fields, $T$ and $E$, originate from the same source---acoustic oscillations of the
+plasma before recombination. But polarisation is sourced not by the monopole
+temperature $\Theta_0$ itself but by the baryon velocity $v_b \propto \dot\Theta_0$,
+which is shifted in phase by $\pi/2$ relative to $\Theta_0$ in the acoustic
+oscillator. This gives a characteristic picture:
 \begin{itemize}
-    \item Спектр $C_\ell^{EE}$ також осцилює з піками акустичної
-          природи, але його піки \textbf{зсунуті за фазою} відносно
-          піків $C_\ell^{TT}$~--- там, де температурний спектр має
-          екстремум, поляризаційний проходить через нуль (і навпаки).
-    \item Спектр $C_\ell^{TE}$ змінює знак кілька разів; перший
-          виражений провал (антикореляція) на $\ell \sim 150$ є
-          прямим наслідком \textbf{адіабатичності} первинних збурень
-          і використовується як незалежний тест проти ізокривизняних
-          альтернатив.
-    \item При малих мультиполях ($\ell \lesssim 10$) у $C_\ell^{EE}$
-          з'являється додатковий \textbf{бамп реіонізації}: фотони
-          повторно розсіюються на вільних електронах під час епохи
-          реіонізації ($z_{\text{re}} \sim 7$--$10$), генеруючи новий
-          квадруполь і, отже, нову поляризацію на надгоризонтних
-          масштабах цієї епохи. Амплітуда цього бампу~--- практично
-          єдиний спосіб незалежно виміряти оптичну глибину реіонізації
-          $\tau$, не покладаючись на форму плато Закса-Вольфа в $TT$.
+    \item The spectrum $C_\ell^{EE}$ also oscillates with peaks of acoustic
+          nature, but its peaks are \textbf{shifted in phase} relative to the
+          peaks of $C_\ell^{TT}$---where the temperature spectrum has an
+          extremum, the polarisation one passes through zero (and vice versa).
+    \item The spectrum $C_\ell^{TE}$ changes sign several times; the first
+          pronounced dip (anticorrelation) at $\ell \sim 150$ is a
+          direct consequence of the \textbf{adiabaticity} of the primordial perturbations
+          and is used as an independent test against isocurvature
+          alternatives.
+    \item At small multipoles ($\ell \lesssim 10$) an additional
+          \textbf{reionisation bump} appears in $C_\ell^{EE}$: photons
+          rescatter off free electrons during the epoch of
+          reionisation ($z_{\text{re}} \sim 7$--$10$), generating a new
+          quadrupole and hence new polarisation on the super-horizon
+          scales of that epoch. The amplitude of this bump is practically
+          the only way to measure the optical depth of reionisation
+          $\tau$ independently, without relying on the shape of the Sachs--Wolfe plateau in $TT$.
 \end{itemize}
 
-%%uk:c57090c0 TODO
+%%uk:c57090c0
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
     width=0.95\textwidth,
     height=6.5cm,
-    xlabel={Мультиполь $\ell$},
-    ylabel={$\mathcal{D}_\ell$ [умовні одиниці]},
+    xlabel={Multipole $\ell$},
+    ylabel={$\mathcal{D}_\ell$ [arbitrary units]},
     xmin=2, xmax=1000,
     xmode=log,
     ymin=-2, ymax=6,
@@ -222,140 +222,140 @@ $C_\ell^{EB}$ є або систематичною помилкою вимірю
 \addplot[
     domain=2:1000, samples=300, thick, color=orange!85!black,
 ] {2.2*exp(-x/900)*(1+0.7*cos(3.14159*(x)/165))^2 + (x<15)*1.1*exp(-(x-2)/4)};
-\addlegendentry{$C_\ell^{EE}\cdot \ell^2$ (схематично)}
+\addlegendentry{$C_\ell^{EE}\cdot \ell^2$ (schematic)}
 
-%%uk:5a04970c TODO
+%%uk:5a04970c
 \addplot[
     domain=2:1000, samples=300, thick, dashed, color=teal,
 ] {1.8*exp(-x/700)*sin(3.14159*(x-40)/165)};
-\addlegendentry{$C_\ell^{TE}\cdot \ell^2$ (схематично)}
+\addlegendentry{$C_\ell^{TE}\cdot \ell^2$ (schematic)}
 
-%%uk:6a5009c2 TODO
+%%uk:6a5009c2
 \draw[->, gray!70, thin] (axis cs:5,3.6) -- (axis cs:9,1.9);
-\node[font=\tiny, text=gray!70, align=center] at (axis cs:6,4.1) {бамп\\реіонізації};
+\node[font=\tiny, text=gray!70, align=center] at (axis cs:6,4.1) {reionisation\\bump};
 \end{axis}
 \end{tikzpicture}
-\caption{Якісна ілюстрація форми спектрів $C_\ell^{EE}$ та
-$C_\ell^{TE}$ (не апроксимація реальних даних Planck, лише для
-пояснення фазових співвідношень). Зверніть увагу на зсув фази піків
-$EE$ відносно $TT$ (рис.~\ref{fig:cmb_tt} у попередньому розділі),
-знакозмінність $TE$ та додатковий бамп реіонізації при
+\caption{A qualitative illustration of the shape of the spectra $C_\ell^{EE}$ and
+$C_\ell^{TE}$ (not an approximation of the real Planck data, only to
+explain the phase relations). Note the phase shift of the $EE$
+peaks relative to $TT$ (Fig.~\ref{fig:cmb_tt} in the previous chapter),
+the sign changes of $TE$ and the additional reionisation bump at
 $\ell \lesssim 10$.}
 \label{fig:ee_te_spectra}
 \end{figure}
 
-%%uk:fd2afb52 TODO
-Спектр $C_\ell^{BB}$ на цьому ж малюнку показати важко: первинний
-(тензорний) сигнал за амплітудою на $2$--$3$ порядки менший за
-$C_\ell^{EE}$, і додатково існує \emph{вторинний} $C_\ell^{BB}$,
-породжений гравітаційним лінзуванням E-мод великомасштабною
-структурою (див. далі).
+%%uk:fd2afb52
+The spectrum $C_\ell^{BB}$ is hard to show in the same figure: the primordial
+(tensor) signal is $2$--$3$ orders of magnitude smaller in amplitude than
+$C_\ell^{EE}$, and in addition there is a \emph{secondary} $C_\ell^{BB}$
+produced by gravitational lensing of E-modes by large-scale
+structure (see below).
 
-%%uk:45b7c138 TODO
+%%uk:45b7c138
 %% --------------------------------------------------------
-\section{Тензорно-скалярне відношення $r$}
+\section{The tensor-to-scalar ratio $r$}
 \label{subsec:tensor_scalar_ratio}
 %% --------------------------------------------------------
 
-%%uk:d31de0cd TODO
-Амплітуда первинних B-мод параметризується \emph{тензорно-скалярним
-відношенням}
+%%uk:d31de0cd
+The amplitude of primordial B-modes is parametrised by the \emph{tensor-to-scalar
+ratio}
 \begin{equation}\label{eq:r_def}
     r \equiv \frac{A_t}{A_s},
 \end{equation}
-де $A_t$ і $A_s$~--- амплітуди спектрів потужності тензорних (гравітаційні
-хвилі) і скалярних (густина) збурень у момент виходу за горизонт під
-час інфляції. Для однопольових моделей повільного кочення це відношення
-безпосередньо пов'язане з енергетичним масштабом інфляції:
+where $A_t$ and $A_s$ are the amplitudes of the power spectra of tensor (gravitational
+waves) and scalar (density) perturbations at the moment of horizon exit during
+inflation. For single-field slow-roll models this ratio
+is directly related to the energy scale of inflation:
 \begin{equation}\label{eq:r_energy_scale}
-    V^{1/4} \approx 1.06\times10^{16}\,\text{ГеВ}\times\left(\frac{r}{0.01}\right)^{1/4}.
+    V^{1/4} \approx 1.06\times10^{16}\,\text{GeV}\times\left(\frac{r}{0.01}\right)^{1/4}.
 \end{equation}
-Додатково, у цьому класі моделей діє \emph{consistency relation}~---
-співвідношення, яке пов'язує $r$ з нахилом тензорного спектра $n_t$
-без жодного вільного параметра:
+In addition, in this class of models the \emph{consistency relation} holds---%
+a relation that links $r$ with the tilt of the tensor spectrum $n_t$
+without any free parameter:
 \begin{equation}\label{eq:consistency_relation}
     n_t = -\frac{r}{8}.
 \end{equation}
-Перевірка цього співвідношення (потребує вимірювання й $r$, і $n_t$
-окремо) є одним із найчистіших тестів однопольової інфляції~---
-але при поточній чутливості вимірити $n_t$ окремо від $r$ поки
-нереалістично.
+Testing this relation (which requires measuring both $r$ and $n_t$
+separately) is one of the cleanest tests of single-field inflation---%
+but at present sensitivity measuring $n_t$ separately from $r$ is so far
+unrealistic.
 
-%%uk:8ecbb229 TODO
+%%uk:8ecbb229
 %% --------------------------------------------------------
-\section{Практичні виклики: фон, лінзування і delensing}
+\section{Practical challenges: foregrounds, lensing and delensing}
 \label{subsec:foregrounds}
 %% --------------------------------------------------------
 
-%%uk:898d8109 TODO
-Крім гравітаційного лінзування, згаданого в рамці вище, пошук
-первинних B-мод ускладнюють два додаткові ефекти.
+%%uk:898d8109
+Besides the gravitational lensing mentioned in the box above, the search for
+primordial B-modes is complicated by two further effects.
 
-%%uk:dc5ffdda TODO
-\textbf{Галактичні форграунди.} Поляризоване випромінювання пилу
-(теплового) і синхротронне випромінювання від Чумацького Шляху
-самі створюють B-моди на тих самих кутових масштабах, що й
-первинний сигнал, причому за амплітудою можуть суттєво його
-перевищувати. Розділити космологічний сигнал і форграунд можна лише
-завдяки різній частотній залежності~--- звідси потреба у
-багаточастотних вимірюваннях (десятки--сотні ГГц).
+%%uk:dc5ffdda
+\textbf{Galactic foregrounds.} Polarised emission from (thermal) dust
+and synchrotron emission from the Milky Way
+themselves create B-modes at the same angular scales as the
+primordial signal, and may substantially exceed it in amplitude.
+The cosmological signal and the foreground can be separated only
+thanks to their different frequency dependence---hence the need for
+multi-frequency measurements (tens to hundreds of GHz).
 
-%%uk:34de136d TODO
-\begin{keybox}{Урок BICEP2 (2014)}
-У березні 2014 року колаборація BICEP2 оголосила про детекцію
-первинних B-мод з $r \approx 0.2$~--- сенсаційний результат, що
-відповідав би прямому спостереженню гравітаційних хвиль з інфляції.
-Подальший спільний аналіз з даними Planck по пилу показав, що
-основну частину сигналу пояснює поляризоване випромінювання
-галактичного пилу, яке недооцінили на момент першої публікації
-\cite{bicep2_2014, planck_bicep2_joint_2015}. Цей епізод~--- стандартний
-приклад того, чому детекція B-мод вимагає впевненого контролю
-форграундів на кількох частотах, перш ніж заявляти про
-космологічне походження сигналу.
+%%uk:34de136d
+\begin{keybox}{The lesson of BICEP2 (2014)}
+In March 2014 the BICEP2 collaboration announced the detection of
+primordial B-modes with $r \approx 0.2$---a sensational result that
+would have corresponded to a direct observation of gravitational waves from inflation.
+A subsequent joint analysis with Planck dust data showed that
+most of the signal is explained by polarised emission of
+galactic dust, which had been underestimated at the time of the first publication
+\cite{bicep2_2014, planck_bicep2_joint_2015}. This episode is a standard
+example of why the detection of B-modes requires confident control of
+foregrounds at several frequencies before claiming a
+cosmological origin of the signal.
 \end{keybox}
 
-%%uk:156dc9fc TODO
-\textbf{Delensing.} Оскільки лінзові B-моди породжуються відомим
-(і вимірюваним незалежно) полем E-мод та гравітаційним потенціалом
-великомасштабної структури, їхній внесок можна статистично
-відняти~--- процедура, відома як \emph{delensing}. Це один із
-головних напрямів розвитку наступного покоління експериментів,
-оскільки без нього лінзовий B-сигнал стає ефективною підлогою
-чутливості до $r$ на рівні $r \sim 10^{-3}$.
+%%uk:156dc9fc
+\textbf{Delensing.} Since lensing B-modes are generated by a known
+(and independently measurable) field of E-modes and by the gravitational potential of
+large-scale structure, their contribution can be statistically
+subtracted---a procedure known as \emph{delensing}. This is one of the
+main directions of development of the next generation of experiments,
+since without it the lensing B-signal becomes an effective floor
+of sensitivity to $r$ at the level of $r \sim 10^{-3}$.
 
-%%uk:2bcb4902 TODO
+%%uk:2bcb4902
 %% --------------------------------------------------------
-\section{Огляд поточних і майбутніх експериментів}
+\section{Overview of current and future experiments}
 \label{subsec:experiments}
 %% --------------------------------------------------------
 
-%%uk:03db98c8 TODO
+%%uk:03db98c8
 \begin{center}
 \begin{tblr}{XXXX}
 \toprule
-Експеримент & Тип & Стан & Ціль по $r$ \\
+Experiment & Type & Status & Target for $r$ \\
 \midrule
-Planck & Супутник & Завершено (2018) & --- \\
-BICEP/Keck & Наземний & Діючий & $r < 0.036$ \cite{bicep_keck_2021} \\
-Simons Observatory & Наземний & Будується & $\sigma(r) \sim 0.002$--$0.003$ \\
-CMB-S4 & Наземний & Проєкт скасовано (2025); цілі переходять до SO/SPT-3G та наступних ініціатив & $\sigma(r) \sim 0.0005$ (початкова ціль) \\
-LiteBIRD & Супутник & Планується (2030-ті) & $\sigma(r) \sim 0.001$ \\
+Planck & Satellite & Completed (2018) & --- \\
+BICEP/Keck & Ground-based & Operating & $r < 0.036$ \cite{bicep_keck_2021} \\
+Simons Observatory & Ground-based & Under construction & $\sigma(r) \sim 0.002$--$0.003$ \\
+CMB-S4 & Ground-based & Project cancelled (2025); goals pass to SO/SPT-3G and subsequent initiatives & $\sigma(r) \sim 0.0005$ (initial goal) \\
+LiteBIRD & Satellite & Planned (2030s) & $\sigma(r) \sim 0.001$ \\
 \bottomrule
 \end{tblr}
 \end{center}
 
-%%uk:ae0886fd TODO
-Знайти первинні B-моди~--- означає отримати прямий доказ первинних гравітаційних хвиль
-і енергетичного масштабу інфляції.
-Поточна верхня межа: $r < 0.036$ (95\% CL, BICEP/Keck~2021 \cite{bicep_keck_2021}).
+%%uk:ae0886fd
+Finding primordial B-modes means obtaining direct proof of primordial gravitational waves
+and of the energy scale of inflation.
+The current upper limit: $r < 0.036$ (95\% CL, BICEP/Keck~2021 \cite{bicep_keck_2021}).
 
-%%uk:b4743c02 TODO
-Таким чином, CMB є повноцінним «двоканальним» джерелом інформації:
-температурний спектр обмежує скалярні збурення і параметри $\Lambda$CDM,
-а поляризаційні B-моди~--- єдиний прямий зонд тензорних збурень і
-енергетичного масштабу інфляції. Обидва канали разом утворюють
-найпотужніший інструмент для перевірки інфляційних моделей~---
-включно з тією, що розглядається у наступних розділах.
+%%uk:b4743c02
+Thus the CMB is a full-fledged ``two-channel'' source of information:
+the temperature spectrum constrains scalar perturbations and the $\Lambda$CDM parameters,
+while the polarisation B-modes are the only direct probe of tensor perturbations and of
+the energy scale of inflation. Together the two channels form the
+most powerful tool for testing inflationary models---%
+including the one considered in the following chapters.
 
 %%uk:fe3d7314
 %% --------------------------------------------------------
@@ -363,37 +363,37 @@ LiteBIRD & Супутник & Планується (2030-ті) & $\sigma(r) \sim
 \addcontentsline{toc}{section}{Problems}
 %% --------------------------------------------------------
 
-%%uk:04b6eb3d TODO
-\begin{problem}{Спін-2 характер поляризації}
-Розглянемо поворот локального базису на кут $\psi$, при якому
-параметри Стокса перетворюються за формулою~\eqref{eq:QU_rotation}.
+%%uk:04b6eb3d
+\begin{problem}{The spin-2 nature of polarisation}
+Consider a rotation of the local basis by an angle $\psi$, under which the
+Stokes parameters transform according to formula~\eqref{eq:QU_rotation}.
 \begin{enumerate}
-    \item Покажіть, що звичайна температура $\Theta_0$ (спін $0$)
-          не змінюється при такому повороті, тоді як $Q+iU$ отримує
-          фазовий множник $e^{-2i\psi}$.
-    \item Поясніть, чому саме множник $e^{\mp 2i\psi}$, а не
-          $e^{\mp i\psi}$, унеможливлює зображення поляризації
-          звичайною стрілкою (вектором).
-    \item Чому при $\psi = 180^\circ$ поляризаційний «штрих» переходить
-          сам у себе, а не у протилежний напрямок?
+    \item Show that the ordinary temperature $\Theta_0$ (spin $0$)
+          does not change under such a rotation, whereas $Q+iU$ acquires
+          the phase factor $e^{-2i\psi}$.
+    \item Explain why precisely the factor $e^{\mp 2i\psi}$, and not
+          $e^{\mp i\psi}$, makes it impossible to represent polarisation by
+          an ordinary arrow (vector).
+    \item Why does the polarisation ``dash'' go into itself at $\psi = 180^\circ$,
+          and not into the opposite direction?
 \end{enumerate}
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:00e6f2e4 TODO
-\begin{problem}{Парність $E$- і $B$-мод}
-Використовуючи означення~\eqref{eq:E_B_def} та властивість парності
-звичайних сферичних гармонік $Y_{\ell m}(-\hat{\mathbf n}) = (-1)^\ell
+%%uk:00e6f2e4
+\begin{problem}{The parity of $E$- and $B$-modes}
+Using the definition~\eqref{eq:E_B_def} and the parity property of
+ordinary spherical harmonics $Y_{\ell m}(-\hat{\mathbf n}) = (-1)^\ell
 Y_{\ell m}(\hat{\mathbf n})$:
 \begin{enumerate}
-    \item Обґрунтуйте, чому $a_{\ell m}^E$ має парність $(-1)^\ell$
-          (така сама, як у температури $a_{\ell m}^T$).
-    \item Обґрунтуйте, чому $a_{\ell m}^B$ отримує додатковий знак
-          і має парність $(-1)^{\ell+1}$.
-    \item Використовуючи ці результати, покажіть, чому статистично
-          ізотропний і паритетно-симетричний Всесвіт вимагає
+    \item Justify why $a_{\ell m}^E$ has parity $(-1)^\ell$
+          (the same as the temperature $a_{\ell m}^T$).
+    \item Justify why $a_{\ell m}^B$ acquires an additional sign
+          and has parity $(-1)^{\ell+1}$.
+    \item Using these results, show why a statistically
+          isotropic and parity-symmetric Universe requires
           $C_\ell^{TB} = C_\ell^{EB} = 0$.
 \end{enumerate}
 \end{problem}
@@ -401,42 +401,42 @@ Y_{\ell m}(\hat{\mathbf n})$:
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:ce156efc TODO
-\begin{problem}{Тензорно-скалярне відношення та енергетичний масштаб інфляції}
-Скористайтесь співвідношенням~\eqref{eq:r_energy_scale}.
+%%uk:ce156efc
+\begin{problem}{The tensor-to-scalar ratio and the energy scale of inflation}
+Use the relation~\eqref{eq:r_energy_scale}.
 \begin{enumerate}
-    \item Оцініть енергетичний масштаб інфляції $V^{1/4}$ для
-          поточної верхньої межі $r < 0.036$.
-    \item У скільки разів має покращитись чутливість до $r$
-          (порівняно з поточною межею), щоб знизити оцінку $V^{1/4}$
-          вдвічі?
-    \item Скориставшись consistency relation~\eqref{eq:consistency_relation},
-          оцініть $n_t$ для $r = 0.01$. Чи реалістично виміряти таке
-          значення $n_t$ окремо найближчим часом? Обґрунтуйте відповідь,
-          користуючись таблицею цілей експериментів вище.
+    \item Estimate the energy scale of inflation $V^{1/4}$ for
+          the current upper limit $r < 0.036$.
+    \item By what factor must the sensitivity to $r$ improve
+          (compared with the current limit) in order to lower the estimate of $V^{1/4}$
+          by half?
+    \item Using the consistency relation~\eqref{eq:consistency_relation},
+          estimate $n_t$ for $r = 0.01$. Is it realistic to measure such a
+          value of $n_t$ separately in the near future? Justify your answer
+          using the table of experimental targets above.
 \end{enumerate}
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:256f6a1c TODO
-\begin{problem}{Оптична глибина реіонізації з бампу EE}
-Бамп реіонізації в $C_\ell^{EE}$ на масштабах $\ell \lesssim 10$
-за амплітудою приблизно пропорційний $\tau^2$ (у наближенні малих
-$\tau$), тоді як внесок первинного плато Закса-Вольфа в $C_\ell^{TT}$
-на тих самих масштабах практично не залежить від $\tau$.
+%%uk:256f6a1c
+\begin{problem}{The optical depth of reionisation from the EE bump}
+The reionisation bump in $C_\ell^{EE}$ at scales $\ell \lesssim 10$
+is approximately proportional in amplitude to $\tau^2$ (in the approximation of small
+$\tau$), whereas the contribution of the primordial Sachs--Wolfe plateau in $C_\ell^{TT}$
+at the same scales is practically independent of $\tau$.
 \begin{enumerate}
-    \item Поясніть фізично, чому амплітуда $EE$-бампу залежить саме
-          від $\tau^2$, а не від $\tau$ лінійно (підказка: скільки
-          разів фотон повинен розсіятися, щоб набути поляризації
-          \emph{і} щоб цей ефект дійшов до спостерігача з правильною
-          статистичною вагою).
-    \item Чому вимірювання $\tau$ саме через поляризацію (а не лише
-          через форму $C_\ell^{TT}$) істотно зменшує вироджену
-          залежність між $\tau$ та амплітудою скалярних збурень $A_s$
-          у $\Lambda$CDM-підгонці?
-    \item Якою мірою помилка у вимірюванні $\tau$ впливає на оцінку
-          $r$, отриману з низько-$\ell$ частини спектра $C_\ell^{BB}$?
+    \item Explain physically why the amplitude of the $EE$ bump depends precisely
+          on $\tau^2$ and not linearly on $\tau$ (hint: how many
+          times must a photon scatter in order to acquire polarisation
+          \emph{and} for this effect to reach the observer with the correct
+          statistical weight).
+    \item Why does measuring $\tau$ precisely through polarisation (and not only
+          through the shape of $C_\ell^{TT}$) substantially reduce the degeneracy
+          between $\tau$ and the amplitude of scalar perturbations $A_s$
+          in a $\Lambda$CDM fit?
+    \item To what extent does an error in the measurement of $\tau$ affect the estimate of
+          $r$ obtained from the low-$\ell$ part of the spectrum $C_\ell^{BB}$?
 \end{enumerate}
 \end{problem}

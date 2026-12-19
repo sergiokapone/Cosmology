@@ -1,52 +1,52 @@
 %%uk:1c823e42
 % !TeX root = ../../Cosmology.tex
 
-%%uk:dddbd143 TODO
+%%uk:dddbd143
 %% --------------------------------------------------------
-\chapter{Ньютонівська космологія і закон збереження енергії}
+\chapter{Newtonian cosmology and the law of conservation of energy}
 \label{app:newton_energy}
 %% --------------------------------------------------------
 
-%%uk:5e0d772b TODO
-\section{Рівняння Фрідмана з ньютонівської механіки}
+%%uk:5e0d772b
+\section{The Friedmann equation from Newtonian mechanics}
 
-%%uk:82a82083 TODO
-Один із найцікавіших фактів у космології: перше рівняння Фрідмана
-можна \emph{вивести} з ньютонівської механіки~--- без жодної ЗТВ.
-Звичайно, це збіг лише частковий і має глибоке пояснення
-(теорема Біркгофа, про яку нижче), але педагогічна цінність
-такого підходу важко переоцінити.
+%%uk:82a82083
+One of the most interesting facts in cosmology: the first Friedmann equation
+can be \emph{derived} from Newtonian mechanics---without any general relativity.
+Of course, this coincidence is only partial and has a deep explanation
+(Birkhoff's theorem, discussed below), but the pedagogical value of
+such an approach can hardly be overestimated.
 
-%%uk:32e71d42 TODO
-\begin{keybox}{Про «евристичний» статус виводу}
-Слід підкреслити, що наведене нижче виведення є \emph{евристичним},
-а не строгим у рамках ньютонівської теорії. Класична механіка
-Ньютона, застосована до безмежного однорідного середовища,
-стикається з відомими труднощами~--- \emph{парадоксом Зелігера}
-(або парадоксом Неймана-Зелігера): у статичному безмежному
-Всесвіті гравітаційний потенціал розбігається, а сила, що діє
-на пробне тіло, стає невизначеною через умовно збіжний ряд.
-Сучасне розв'язання цієї проблеми полягає в тому, що закон
-всесвітнього тяжіння в космологічному контексті слід розуміти
-не як дію на відстані, а як локальне рівняння поля (рівняння
-Пуассона), де густина джерела $\rho$ відраховується від
-середнього космологічного значення. Строге ж обґрунтування
-однорідного ізотропного розширення дає лише загальна теорія
-відносності, яка усуває ці парадокси шляхом динамізації
-самого простору-часу. Наведений нижче вивід слід сприймати
-як наочну ілюстрацію, що дозволяє вгадати форму рівнянь
-Фрідмана, але не як альтернативу ЗТВ.
+%%uk:32e71d42
+\begin{keybox}{On the ``heuristic'' status of the derivation}
+It should be stressed that the derivation below is \emph{heuristic},
+not rigorous within Newtonian theory. Newtonian classical mechanics
+applied to an infinite homogeneous medium
+runs into well-known difficulties---the \emph{Seeliger paradox}
+(or the Neumann--Seeliger paradox): in a static infinite
+Universe the gravitational potential diverges, and the force acting
+on a test body becomes undefined because of a conditionally convergent series.
+The modern resolution of this problem is that the law
+of universal gravitation in the cosmological context should be understood
+not as action at a distance but as a local field equation (the
+Poisson equation), where the source density $\rho$ is measured from the
+mean cosmological value. A rigorous justification of
+homogeneous isotropic expansion is provided only by general
+relativity, which removes these paradoxes by making
+spacetime itself dynamical. The derivation below should be taken
+as a visual illustration that lets one guess the form of the
+Friedmann equations, but not as an alternative to general relativity.
 \end{keybox}
 
-%%uk:ee068094 TODO
-\textbf{Вирізаємо кулю.}
-Розглянемо однорідний ізотропний Всесвіт густиною $\rho(t)$.
-Вирізаємо уявну кулю радіусом $r = a(t)\,r_0$,
-де $r_0$~--- фіксована супутня координата.
-За теоремою Гаусса для ньютонівської гравітації,
-зовнішня оболонка не діє на внутрішню.
-Тому на пробну частинку масою $m$ на поверхні кулі діє лише
-гравітація внутрішньої маси:
+%%uk:ee068094
+\textbf{Cutting out a ball.}
+Consider a homogeneous isotropic Universe of density $\rho(t)$.
+We cut out an imaginary ball of radius $r = a(t)\,r_0$,
+where $r_0$ is a fixed comoving coordinate.
+By Gauss's theorem for Newtonian gravity,
+the outer shell does not act on the inner part.
+Therefore a test particle of mass $m$ on the surface of the ball is acted on only by the
+gravity of the interior mass
 \[
   M = \frac{4}{3}\pi r^3 \rho(t).
 \]
@@ -54,280 +54,280 @@
 %%uk:e00ddc9b
 \input{chapters/en/tikz/fig_newton_sphere.tikz}
 
-%%uk:d391377d TODO
-\textbf{Закон збереження енергії.}
-Повна механічна енергія частинки на поверхні:
+%%uk:d391377d
+\textbf{The law of conservation of energy.}
+The total mechanical energy of the particle on the surface is
 \[
   \frac{1}{2}m\dot{r}^2 - \frac{GmM}{r} = E = \text{const}.
 \]
-Підставляємо $r = a r_0$, $\dot{r} = \dot{a} r_0$,
+Substituting $r = a r_0$, $\dot{r} = \dot{a} r_0$,
 $M = \frac{4}{3}\pi a^3 r_0^3 \rho$:
 \[
   \frac{1}{2}m\dot{a}^2 r_0^2 - \frac{4\pi G}{3}\,m\rho\,a^2 r_0^2 = E.
 \]
-Ділимо на $\frac{1}{2}m a^2 r_0^2$ і вводимо $H = \dot{a}/a$:
+Dividing by $\frac{1}{2}m a^2 r_0^2$ and introducing $H = \dot{a}/a$:
 \begin{equation}\label{eq:newton_friedmann}
   \boxed{H^2 = \frac{8\pi G}{3}\,\rho + \frac{2E}{m r_0^2 a^2}.}
 \end{equation}
-Це і є \textbf{перше рівняння Фрідмана}~\eqref{eq:F1}
-з ідентифікацією $k = -2E/(m r_0^2)$\footnote{%
-На перший погляд $k$ залежить від радіуса довільної
-кулі $r_0$~--- але це не так. Повна енергія пробної
-частинки $E \propto m r_0^2$ (кінетична та потенціальна
-енергії обидві пропорційні $r_0^2$), тому відношення
-$E/(m r_0^2)$ не залежить від вибору $r_0$. Параметр
-$k$ є глобальною характеристикою геометрії Всесвіту,
-а не залежить від того, яку кулю ми вирізали.
-У ньютонівській картині $k$ --- це просто знак повної
-енергії на одиницю маси. У ЗТВ той самий параметр
-набуває геометричного змісту: він визначає знак
-просторової кривини і приймає лише значення $-1, 0, +1$.
+This is the \textbf{first Friedmann equation}~\eqref{eq:F1}
+with the identification $k = -2E/(m r_0^2)$\footnote{%
+At first glance $k$ depends on the radius of the arbitrary
+ball $r_0$---but this is not so. The total energy of the test
+particle $E \propto m r_0^2$ (the kinetic and potential
+energies are both proportional to $r_0^2$), so the ratio
+$E/(m r_0^2)$ does not depend on the choice of $r_0$. The parameter
+$k$ is a global characteristic of the geometry of the Universe,
+and does not depend on which ball we cut out.
+In the Newtonian picture $k$ is simply the sign of the total
+energy per unit mass. In general relativity the same parameter
+acquires a geometric meaning: it determines the sign of the
+spatial curvature and takes only the values $-1, 0, +1$.
 }:
 \begin{itemize}
-  \item $E < 0$ (зв'язана система) $\leftrightarrow$ $k = +1$ (замкнений Всесвіт),
-  \item $E = 0$ (параболічна орбіта) $\leftrightarrow$ $k = 0$ (плаский Всесвіт),
-  \item $E > 0$ (незв'язана система) $\leftrightarrow$ $k = -1$ (відкритий Всесвіт).
+  \item $E < 0$ (a bound system) $\leftrightarrow$ $k = +1$ (a closed Universe),
+  \item $E = 0$ (a parabolic orbit) $\leftrightarrow$ $k = 0$ (a flat Universe),
+  \item $E > 0$ (an unbound system) $\leftrightarrow$ $k = -1$ (an open Universe).
 \end{itemize}
 
-%%uk:63bc796e TODO
-\textbf{Друге рівняння Фрідмана.}
-Другий закон Ньютона для тієї ж частинки:
+%%uk:63bc796e
+\textbf{The second Friedmann equation.}
+Newton's second law for the same particle:
 \[
   m\ddot{r} = -\frac{GmM}{r^2} = -\frac{4\pi G}{3}\,m\rho\,r.
 \]
-Підставляємо $r = ar_0$:
+Substituting $r = ar_0$:
 \begin{equation}\label{eq:newton_acceleration}
   \frac{\ddot{a}}{a} = -\frac{4\pi G}{3}\,\rho.
 \end{equation}
-Порівняємо з релятивістським~\eqref{eq:F2}:
+Compare with the relativistic one~\eqref{eq:F2}:
 \[
   \frac{\ddot{a}}{a} = -\frac{4\pi G}{3}\,(\rho + 3p) + \frac{\Lambda}{3}.
 \]
-Різниця принципова: у ньютонівській версії \emph{немає тиску}.
-У ЗТВ тиск гравітує нарівні з масою~--- саме тому
-в сильних полях і при великих швидкостях ньютонівська
-космологія хибує. Для нерелятивістської матерії
-($p \ll \rho c^2$) обидва виразу збігаються.
+The difference is fundamental: in the Newtonian version there is \emph{no pressure}.
+In general relativity pressure gravitates on a par with mass---that is why
+in strong fields and at high velocities Newtonian
+cosmology fails. For nonrelativistic matter
+($p \ll \rho c^2$) both expressions coincide.
 
-%%uk:22c6eaa2 TODO
-\begin{keybox}{Небезпечний збіг для фотонів}
-Якщо продиференціювати рівняння~\eqref{eq:newton_friedmann}
-по часу і підставити $\rho \propto a^{-4}$ (радіація),
-формально отримаємо рівняння прискорення
+%%uk:22c6eaa2
+\begin{keybox}{A dangerous coincidence for photons}
+If one differentiates equation~\eqref{eq:newton_friedmann}
+with respect to time and substitutes $\rho \propto a^{-4}$ (radiation),
+one formally obtains the acceleration equation
 $\ddot{a}/a = -\frac{8\pi G}{3}\rho$
-(пор.\ з~\eqref{eq:newton_acceleration})~---
-що точно збігається з релятивістським результатом для
-випромінювання $-\frac{4\pi G}{3}(\rho + 3p) =
--\frac{8\pi G}{3}\rho$ при $p = \rho/3$.
+(cf.~\eqref{eq:newton_acceleration})---%
+which exactly coincides with the relativistic result for
+radiation $-\frac{4\pi G}{3}(\rho + 3p) =
+-\frac{8\pi G}{3}\rho$ at $p = \rho/3$.
 
-%%uk:819514c4 TODO
-Цей збіг не випадковий: перше рівняння Фрідмана справедливе для будь-якої компоненти, а його похідна разом із законом збереження $\dot\rho=-3H(\rho+p)$ дає друге. Але ньютонівські аргументи самі по собі тиск не вмикають.
-У ньютонівській механіці однорідний тиск не має
-гравітаційної маси~--- $\nabla p = 0$ у однорідному
-Всесвіті, тому тиск взагалі не впливає на прискорення
-кулі. Член $3p$ у релятивістському рівнянні~--- суто
-ефект ЗТВ: тиск безпосередньо викривляє простір-час
-через компоненту тензора енергії-імпульсу $T^{ii}$.
-Збіг коефіцієнтів є наслідком узгодженості першого рівняння із законом збереження, а не доказом ньютонівського походження члена $3p$.
+%%uk:819514c4
+This coincidence is not accidental: the first Friedmann equation holds for any component, and its derivative together with the conservation law $\dot\rho=-3H(\rho+p)$ gives the second. But Newtonian arguments by themselves do not switch pressure on.
+In Newtonian mechanics a homogeneous pressure has no
+gravitational mass---$\nabla p = 0$ in a homogeneous
+Universe, so pressure does not affect the acceleration of
+the ball at all. The term $3p$ in the relativistic equation is a purely
+general-relativistic effect: pressure directly curves spacetime
+through the component $T^{ii}$ of the energy--momentum tensor.
+The coincidence of coefficients is a consequence of the consistency of the first equation with the conservation law, and not a proof of the Newtonian origin of the term $3p$.
 
-%%uk:592453fe TODO
-\textit{Висновок:} ньютонівський підхід є строго
-легітимним лише для пилу ($p = 0$). Для радіації та
-інфлатона він дає правильну відповідь лише «за
-збігом обставин».
+%%uk:592453fe
+\textit{Conclusion:} the Newtonian approach is strictly
+legitimate only for dust ($p = 0$). For radiation and for the
+inflaton it gives the correct answer only ``by
+a coincidence of circumstances''.
 \end{keybox}
 
-%%uk:27cced6f TODO
-\textbf{Чому це працює? Теорема Біркгофа.}
-У ЗТВ існує точний аналог теореми Гаусса~---
-\emph{теорема Біркгофа}: метрика поза сферично-симетричним
-розподілом маси є метрикою Шварцшильда незалежно від того,
-чи пульсує ця маса. Це гарантує, що зовнішня оболонка справді
-не впливає на внутрішню, і ньютонівський аргумент виявляється
-точним у ЗТВ --- аж до ролі тиску і космологічної сталої.
+%%uk:27cced6f
+\textbf{Why does this work? Birkhoff's theorem.}
+In general relativity there is an exact analogue of Gauss's theorem---%
+\emph{Birkhoff's theorem}: the metric outside a spherically symmetric
+mass distribution is the Schwarzschild metric regardless of whether
+this mass pulsates. This guarantees that the outer shell really
+does not affect the interior, and the Newtonian argument turns out to be
+exact in general relativity---up to the role of pressure and the cosmological constant.
 
-%%uk:7b7d9a64 TODO
+%%uk:7b7d9a64
 %% --------------------------------------------------------
-\section{Закон збереження енергії в космології}
+\section{The law of conservation of energy in cosmology}
 %% --------------------------------------------------------
 
-%%uk:eb06c131 TODO
-\subsection*{У ньютонівській картині}
+%%uk:eb06c131
+\subsection*{In the Newtonian picture}
 
-%%uk:9dee33d2 TODO
-У виводі вище ми записали $E = \text{const}$ --- і це є
-буквальним законом збереження повної механічної енергії.
-Рівняння~\eqref{eq:newton_friedmann} є нічим іншим як
+%%uk:9dee33d2
+In the derivation above we wrote $E = \text{const}$---and this is
+literally the law of conservation of total mechanical energy.
+Equation~\eqref{eq:newton_friedmann} is nothing other than
 $T + U = E$.
 
-%%uk:3763389f TODO
-Однак при розширенні Всесвіту виникає парадокс: звідки береться
-кінетична енергія розльоту галактик? Відповідь ньютонівська:
-за рахунок гравітаційної потенціальної енергії.
-При $k = 0$ повна енергія нульова: кінетична і потенціальна
-точно компенсують одна одну.
+%%uk:3763389f
+However, in the expansion of the Universe a paradox arises: where does
+the kinetic energy of the recession of galaxies come from? The Newtonian answer:
+from the gravitational potential energy.
+For $k = 0$ the total energy is zero: the kinetic and potential
+energies exactly compensate each other.
 
-%%uk:9e560138 TODO
-\subsection*{У ЗТВ: рівняння збереження і його статус}
+%%uk:9e560138
+\subsection*{In general relativity: the conservation equation and its status}
 
-%%uk:04c29091 TODO
-Третє рівняння Фрідмана:
+%%uk:04c29091
+The third Friedmann equation:
 \[
   \dot\rho = -3H(\rho + p)
 \]
-виглядає як рівняння неперервності, але \emph{не є} законом
-збереження енергії у звичайному сенсі. Щоб це зрозуміти,
-запишемо його через об'єм $V \propto a^3$:
+looks like a continuity equation, but it is \emph{not} a law of
+conservation of energy in the ordinary sense. To understand this,
+let us write it through the volume $V \propto a^3$:
 \[
   \dot\rho + 3H\rho = -3Hp \quad\Rightarrow\quad
   \frac{d(\rho V)}{dt} = -p\,\frac{dV}{dt}.
 \]
-Ліва частина --- зміна повної енергії $E = \rho V$,
-права --- робота тиску $-p\,dV$.
-Це виглядає як перший закон термодинаміки $dE = -p\,dV$,
-і в цьому сенсі енергія «зберігається». Однак ця аналогія
-є математичною тотожністю~--- не причинно-наслідковим
-зв'язком. По-перше, права частина $-p\,dV$ не означає що
-«простір виконує роботу над речовиною»: це лише геометричний
-наслідок розширення метрики. По-друге, у космології немає
-«зовнішнього середовища»~--- Всесвіт не розширюється
-\emph{у щось}, тому класична термодинамічна інтерпретація
-роботи тиску тут принципово неповна. Фізична інтерпретація
-залежить від природи компоненти~--- як ми побачимо нижче.
+The left-hand side is the change of the total energy $E = \rho V$,
+the right-hand side is the work of pressure $-p\,dV$.
+This looks like the first law of thermodynamics $dE = -p\,dV$,
+and in this sense energy is ``conserved''. However, this analogy
+is a mathematical identity---not a causal
+relation. First, the right-hand side $-p\,dV$ does not mean that
+``space does work on matter'': it is only a geometric
+consequence of the expansion of the metric. Second, in cosmology there is no
+``external environment''---the Universe does not expand
+\emph{into} something, so the classical thermodynamic interpretation
+of the work of pressure is fundamentally incomplete here. The physical interpretation
+depends on the nature of the component---as we shall see below.
 
-%%uk:6522af93 TODO
-Але є тонкість: \textbf{для фотонів} ($p = \rho/3$,
-$\rho \propto a^{-4}$) повна енергія
+%%uk:6522af93
+But there is a subtlety: \textbf{for photons} ($p = \rho/3$,
+$\rho \propto a^{-4}$) the total energy
 $E = \rho V \propto a^{-4} \cdot a^3 = a^{-1}$
-\emph{спадає}. Куди йде ця енергія? Права частина
-$-p\,dV < 0$: фотони виконують додатну роботу над
-розширюваним об'ємом~--- і ця робота \emph{нікуди
-не акумулюється}. Вона просто розчиняється у геометрії
-простору, що розширюється.
+\emph{decreases}. Where does this energy go? The right-hand side
+$-p\,dV < 0$: photons do positive work on the
+expanding volume---and this work is \emph{not accumulated
+anywhere}. It simply dissolves into the geometry of the
+expanding space.
 
-%%uk:0f4b3f0c TODO
-Протилежна ситуація~--- \textbf{темна енергія}
-($p = -\rho$, $w = -1$): права частина
-$-p\,dV = +\rho\,dV > 0$, тобто при розширенні
-повна енергія $E = \rho V \propto a^3$ \emph{зростає}.
-Від'ємний тиск означає, що при розширенні об'єму
-$dV > 0$ права частина $-p\,dV = +\rho\,dV > 0$~---
-повна енергія зростає. Але це не «робота над зовнішнім
-середовищем»: у космології немає зовнішнього середовища.
-Математично це просто відображення того факту що
-густина $\rho \approx \text{const}$ при зростаючому
-об'ємі. Це зростання є наслідком сталості $\rho$; причиною ж прискорення
-є від'ємний тиск ($\rho+3p<0$).
+%%uk:0f4b3f0c
+The opposite situation is \textbf{dark energy}
+($p = -\rho$, $w = -1$): the right-hand side
+$-p\,dV = +\rho\,dV > 0$, that is, in the expansion the
+total energy $E = \rho V \propto a^3$ \emph{grows}.
+Negative pressure means that when the volume expands,
+$dV > 0$, the right-hand side $-p\,dV = +\rho\,dV > 0$---%
+the total energy grows. But this is not ``work on an external
+environment'': in cosmology there is no external environment.
+Mathematically this simply reflects the fact that the
+density $\rho \approx \text{const}$ while the volume grows.
+This growth is a consequence of the constancy of $\rho$; the cause of the acceleration
+is the negative pressure ($\rho+3p<0$).
 
-%%uk:4577825e TODO
-Для \textbf{інфлатона} під час інфляції ($w \approx -1$)
-діє та сама логіка що і для темної енергії: права
-частина $-p\,dV \approx +\rho\,dV > 0$, тому повна
-енергія $E = \rho V \propto a^3$ \emph{зростає} разом
-з об'ємом. Але тут є принципова відмінність від
-фотонів, яка знімає уявний парадокс: енергія інфлатона
-росте не тому, що простір «передає» йому роботу
-(гравітація не виконує роботу над полем у класичному
-розумінні). Вона росте тому, що густина потенціальної
-енергії поля $V(\phi) \approx \text{const}$ є
-фундаментальною властивістю самого вакуумного стану~---
-при розширенні створюється новий простір, який
-автоматично заповнюється тим самим полем з тією самою
-густиною енергії. Тому «накопичена» енергія плазми
-після розігріву походить не з роботи розширення, а
-з потенціалу скалярного поля~--- він і є справжнім
-джерелом енергії. Після закінчення інфляції інфлатон
-розпадається на звичайні частинки (розігрів), і саме
-ця потенційна енергія поля переходить у гарячу плазму.
+%%uk:4577825e
+For the \textbf{inflaton} during inflation ($w \approx -1$)
+the same logic applies as for dark energy: the right-hand
+side $-p\,dV \approx +\rho\,dV > 0$, so the total
+energy $E = \rho V \propto a^3$ \emph{grows} together
+with the volume. But there is a fundamental difference from
+photons, which removes the apparent paradox: the energy of the inflaton
+grows not because space ``hands over'' work to it
+(gravity does not do work on the field in the classical
+sense). It grows because the density of the potential
+energy of the field $V(\phi) \approx \text{const}$ is a
+fundamental property of the vacuum state itself---%
+in the expansion new space is created, which
+is automatically filled with the same field with the same
+energy density. Therefore the ``accumulated'' energy of the plasma
+after reheating comes not from the work of expansion but
+from the potential of the scalar field---it is the true
+source of energy. After the end of inflation the inflaton
+decays into ordinary particles (reheating), and it is
+this potential energy of the field that passes into the hot plasma.
 
-%%uk:6d2e5191 TODO
-\subsection*{Теорема Нетер і відсутність симетрії}
+%%uk:6d2e5191
+\subsection*{Noether's theorem and the absence of symmetry}
 
-%%uk:dd664603 TODO
-У класичній механіці закон збереження енергії є наслідком
-\textbf{теореми Нетер}: симетрії лагранжіана відносно
-часових зсувів ($t \to t + \varepsilon$) відповідає
-збережена величина~--- енергія.
+%%uk:dd664603
+In classical mechanics the law of conservation of energy is a consequence of
+\textbf{Noether's theorem}: the symmetry of the Lagrangian under
+time shifts ($t \to t + \varepsilon$) corresponds to a
+conserved quantity---energy.
 
-%%uk:97593f32 TODO
-У розширюваному Всесвіті ця симетрія \emph{порушена}:
-метрика FLRW явно залежить від часу через $a(t)$.
-Тому глобального закону збереження енергії немає~---
-і це не математична вада формалізму, а фізична реальність.
+%%uk:97593f32
+In an expanding Universe this symmetry is \emph{broken}:
+the FLRW metric depends explicitly on time through $a(t)$.
+Therefore there is no global law of conservation of energy---%
+and this is not a mathematical defect of the formalism but a physical reality.
 
-%%uk:3e59f5e9 TODO
-\begin{keybox}{Чи порушується закон збереження енергії у космології?}
-Точніше питання: \emph{чи існує глобальна енергія яка б
-зберігалась?} Відповідь~--- ні, і не тому що енергія
-«порушується», а тому що у викривленому просторі-часі
-FLRW \emph{немає способу однозначно визначити} таку
-величину. У загальній відносності закон збереження~---
-це локальне рівняння $\nabla_\mu T^{\mu\nu} = 0$,
-яке завжди виконується і дає рівняння~\eqref{eq:conservation_law}.
-Глобальна ж енергія не визначена бо немає єдиного
-вектора Кілінга часової трансляції\footnote{%
-\emph{Вектор Кілінга}~--- це векторне поле $\xi^\mu$,
-що задовольняє рівнянню $\nabla_{(\mu}\xi_{\nu)} = 0$.
-Фізичний зміст: поток вздовж $\xi^\mu$ є симетрією
-метрики, а збережена вздовж геодезичної величина
-$p_\mu \xi^\mu = \text{const}$ є відповідним інтегралом
-руху. Для статичного простору-часу існує вектор Кілінга
-$\xi^\mu = (1,\mathbf{0})$, якому відповідає збережена
-енергія. Метрика FLRW залежить від часу через $a(t)$~---
-тому такого вектора немає, і глобальна енергія не
-визначена.} для метрики FLRW
-(він існує лише для статичних просторів-часів).
+%%uk:3e59f5e9
+\begin{keybox}{Is the law of conservation of energy violated in cosmology?}
+A more precise question: \emph{does there exist a global energy that
+would be conserved?} The answer is no, and not because energy
+is ``violated'', but because in the curved spacetime
+FLRW there is \emph{no way to define unambiguously} such a
+quantity. In general relativity the conservation law
+is the local equation $\nabla_\mu T^{\mu\nu} = 0$,
+which always holds and gives equation~\eqref{eq:conservation_law}.
+The global energy is not defined because there is no single
+Killing vector of time translation\footnote{%
+A \emph{Killing vector} is a vector field $\xi^\mu$
+that satisfies the equation $\nabla_{(\mu}\xi_{\nu)} = 0$.
+Physical meaning: the flow along $\xi^\mu$ is a symmetry
+of the metric, and the quantity conserved along a geodesic,
+$p_\mu \xi^\mu = \text{const}$, is the corresponding integral
+of motion. For a static spacetime there exists a Killing vector
+$\xi^\mu = (1,\mathbf{0})$, to which the conserved
+energy corresponds. The FLRW metric depends on time through $a(t)$---%
+so there is no such vector, and the global energy is not
+defined.} for the FLRW metric
+(it exists only for static spacetimes).
 
-%%uk:fef1f8e5 TODO
-Отже, фотони справді «червоніють» і втрачають енергію.
-Ця енергія не переходить нікуди~--- вона просто зникає
-у геометрії простору, що розширюється.
-Саме тому космологія вимагає відмовитися від деяких
-інтуїтивних уявлень класичної фізики.
+%%uk:fef1f8e5
+Thus photons really do ``redden'' and lose energy.
+This energy does not go anywhere---it simply disappears
+into the geometry of the expanding space.
+This is precisely why cosmology requires giving up some
+intuitive notions of classical physics.
 \end{keybox}
 
-%%uk:2ed5a4ed TODO
-\subsection*{Практичний підсумок}
+%%uk:2ed5a4ed
+\subsection*{A practical summary}
 
-%%uk:c98d42a9 TODO
+%%uk:c98d42a9
 \begin{itemize}
-    \item \textbf{Ньютонівське виведення рівняння Фрідмана}
-          є коректним лише за умови постулювання
-          $r(t) \propto a(t)$ і дає правильну структуру
-          лише для пилу ($p=0$).
-    \item \textbf{Параметр кривини $k$} виникає як
-          $-2E/(mr_0^2)$ і не залежить від вибору $r_0$;
-          у ЗТВ він набуває лише значень $-1, 0, +1$.
-    \item \textbf{Друге рівняння Фрідмана в ньютонівській
-          версії} не містить тиску. Збіг для радіації
-          після диференціювання закону збереження є
-          \emph{випадковим}, а не фізичним.
-    \item \textbf{Рівняння неперервності}
-          $\dot\rho = -3H(\rho+p)$ є локальним законом
-          збереження $\nabla_\mu T^{\mu\nu}=0$, але не
-          виражає глобального збереження енергії через
-          відсутність вектора Кілінга в метриці FLRW.
-    \item \textbf{Аналогія $dE = -p\,dV$}~--- це
-          математичний наслідок, а не фізичний перший
-          закон термодинаміки; у космології немає
-          «зовнішнього середовища».
-    \item \textbf{Для фотонів} ($w=1/3$) повна енергія
-          $E = \rho V \propto a^{-1}$ спадає; ця енергія
-          не переходить нікуди, а «розчиняється» в
-          геометрії простору-часу.
-    \item \textbf{Для темної енергії та інфлатона}
-          ($w\approx -1$) густина енергії залишається
-          сталою, тому $E = \rho V \propto a^3$ зростає.
-          Джерело~--- потенціальна енергія поля $V(\phi)$,
-          а не робота розширення.
-    \item \textbf{Глобальна енергія у викривленому
-          просторі-часі} не є однозначно визначеною
-          величиною; тому твердження «енергія не
-          зберігається» слід розуміти як «немає способу
-          визначити глобальну енергію яка б зберігалась».
-    \item \textbf{Космологічне червоне зміщення}~--- це
-          порівняння частот у віддалених точках через
-          зміну масштабного фактора; збережена вздовж променя
-          величина~--- супутній імпульс фотона, а «втрата
-          енергії» залежить від вибору спостерігача.
+    \item \textbf{The Newtonian derivation of the Friedmann equation}
+          is correct only under the postulate
+          $r(t) \propto a(t)$ and gives the correct structure
+          only for dust ($p=0$).
+    \item \textbf{The curvature parameter $k$} arises as
+          $-2E/(mr_0^2)$ and does not depend on the choice of $r_0$;
+          in general relativity it takes only the values $-1, 0, +1$.
+    \item \textbf{The second Friedmann equation in the Newtonian
+          version} contains no pressure. The coincidence for radiation
+          after differentiating the conservation law is
+          \emph{accidental}, not physical.
+    \item \textbf{The continuity equation}
+          $\dot\rho = -3H(\rho+p)$ is the local conservation law
+          $\nabla_\mu T^{\mu\nu}=0$, but does not
+          express global conservation of energy because of the
+          absence of a Killing vector in the FLRW metric.
+    \item \textbf{The analogy $dE = -p\,dV$} is a
+          mathematical consequence, not a physical first
+          law of thermodynamics; in cosmology there is no
+          ``external environment''.
+    \item \textbf{For photons} ($w=1/3$) the total energy
+          $E = \rho V \propto a^{-1}$ decreases; this energy
+          does not go anywhere but ``dissolves'' into the
+          geometry of spacetime.
+    \item \textbf{For dark energy and the inflaton}
+          ($w\approx -1$) the energy density remains
+          constant, so $E = \rho V \propto a^3$ grows.
+          The source is the potential energy of the field $V(\phi)$,
+          not the work of expansion.
+    \item \textbf{Global energy in curved
+          spacetime} is not an unambiguously defined
+          quantity; therefore the statement ``energy is not
+          conserved'' should be understood as ``there is no way to
+          define a global energy that would be conserved''.
+    \item \textbf{The cosmological redshift} is a
+          comparison of frequencies at distant points through the
+          change of the scale factor; the quantity conserved along a ray
+          is the comoving momentum of the photon, and the ``loss of
+          energy'' depends on the choice of observer.
 \end{itemize}

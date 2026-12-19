@@ -1,33 +1,33 @@
 %%uk:1c823e42
 % !TeX root = ../../Cosmology.tex
 
-%%uk:c10dd07b TODO
+%%uk:c10dd07b
 %% --------------------------------------------------------
-\chapter{Ефект Закса-Вольфа та формування кутового спектра CMB}
+\chapter{The Sachs--Wolfe effect and the formation of the CMB angular spectrum}
 \label{sec:sachs_wolfe}
 %% --------------------------------------------------------
 
-%%uk:2620389c TODO
-Кутова анізотропія температури реліктового випромінювання (CMB), яку ми спостерігаємо сьогодні (рис.~\ref{fig:planck_map}), є безпосереднім реліктовим \enquote{знімком} стану раннього Всесвіту в епоху рекомбінації ($z_{\mathrm{rec}} \approx 1100$). Флуктуації температури на небесній сфері формуються внаслідок накладання кількох фізичних процесів, що відбувалися на поверхні останнього розсіяння (LSS).
+%%uk:2620389c
+The angular anisotropy of the temperature of the cosmic microwave background (CMB) that we observe today (Fig.~\ref{fig:planck_map}) is a direct relic \enquote{snapshot} of the state of the early Universe at the epoch of recombination ($z_{\mathrm{rec}} \approx 1100$). The temperature fluctuations on the celestial sphere are formed by the superposition of several physical processes that took place on the surface of last scattering (LSS).
 
-%%uk:3f9aefa8 TODO
+%%uk:3f9aefa8
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{planck_cmb_map.png}
-\caption{Карта температурних анізотропій CMB від місії
-         Planck~2018 \cite{planck_2018}. Кольори відображають
-         відхилення від середнього $T_0 = 2.725\,\mathrm{K}$
-         у діапазоні $\pm 300\,\mu\mathrm{K}$~--- спостережуваний
-         відбиток первинних флуктуацій інфлатона після
-         ${\sim}380\,000$ років еволюції.
-         Зображення: ESA and the Planck Collaboration
+\caption{Map of CMB temperature anisotropies from the
+         Planck~2018 mission \cite{planck_2018}. The colours show
+         deviations from the mean $T_0 = 2.725\,\mathrm{K}$
+         in the range $\pm 300\,\mu\mathrm{K}$---the observable
+         imprint of the primordial inflaton fluctuations after
+         ${\sim}380\,000$ years of evolution.
+         Image: ESA and the Planck Collaboration
          \cite{esa_planck_cmb_image}.}
 \label{fig:planck_map}
 \end{figure}
 
-%%uk:abd3f5fb TODO
+%%uk:abd3f5fb
 \medskip
-\noindent\textbf{Логічна карта розділу}
+\noindent\textbf{Logic map of the chapter}
 
 %%uk:e7dc026d
 % ------------------------------
@@ -36,11 +36,11 @@
 \begin{center}
 \begin{tikzpicture}[roadmap]
 
-%%uk:3114fe40 TODO
+%%uk:3114fe40
 \node[box] (Theta) {$\Theta_0(\eta_{\text{rec}})$};
 \node[box, right=of Theta] (Phi) {$\Phi$};
-\node[box, right=of Phi] (SW) {SW ефект};
-\node[box, right=of SW] (harm) {Гармоніки};
+\node[box, right=of Phi] (SW) {SW effect};
+\node[box, right=of SW] (harm) {Harmonics};
 \node[box, right=of harm, fill=red!5, draw=red!70!black] (Dl) {$\mathcal{D}_\ell^{TT}$};
 
 %%uk:3fd2520a
@@ -49,248 +49,248 @@
 \draw[arrow] (SW) -- (harm);
 \draw[arrow] (harm) -- (Dl);
 
-%%uk:8e0e5a3f TODO
-% Підписи зверху
-\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of Theta, align=center] {Заморожені\\ коливання};
-\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of Phi, align=center] {Гравітаційний\\потенціал};
-\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of SW, align=center] {Червоне\\зміщення};
-\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of harm, align=center] {Розклад за $Y_{\ell m}$};
-\node[font=\tiny\bfseries, text=red!70!black, above=0.1cm of Dl, align=center] {Кутовий спектр};
+%%uk:8e0e5a3f
+% Labels on top
+\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of Theta, align=center] {Frozen\\ oscillations};
+\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of Phi, align=center] {Gravitational\\potential};
+\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of SW, align=center] {Redshift};
+\node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of harm, align=center] {Expansion in $Y_{\ell m}$};
+\node[font=\tiny\bfseries, text=red!70!black, above=0.1cm of Dl, align=center] {Angular spectrum};
 
-%%uk:959091a4 TODO
-% Пояснення знизу
-\node[font=\scriptsize, gray, below=0.1cm of Theta, align=center] {акустичні\\осциляції};
-\node[font=\scriptsize, gray, below=0.1cm of Phi] {від $R_k$};
+%%uk:959091a4
+% Explanations below
+\node[font=\scriptsize, gray, below=0.1cm of Theta, align=center] {acoustic\\oscillations};
+\node[font=\scriptsize, gray, below=0.1cm of Phi] {from $R_k$};
 \node[font=\scriptsize, gray, below=0.1cm of SW] {$\Theta_0 + \Phi$};
 \node[font=\scriptsize, gray, below=0.1cm of harm] {$a_{\ell m}$};
-\node[font=\scriptsize, gray, below=0.1cm of Dl] {піки, плато};
+\node[font=\scriptsize, gray, below=0.1cm of Dl] {peaks, plateau};
 
 %%uk:c9074094
 \end{tikzpicture}
 \end{center}
 
-%%uk:f8b2a450 TODO
+%%uk:f8b2a450
 \medskip
-\noindent\textbf{Крок 1: $\Theta_0$ та $\Phi$ на поверхні останнього розсіяння.}
-Після рекомбінації ($z \approx 1100$) фотони вільно летять до нас.
-Їхня температура модулюється двома ефектами: внутрішньою
-температурною флуктуацією $\Theta_0$ (акустичні осциляції) та
-гравітаційним червоним зміщенням $\Phi$ при виході з потенціальних ям.
+\noindent\textbf{Step 1: $\Theta_0$ and $\Phi$ on the surface of last scattering.}
+After recombination ($z \approx 1100$) photons fly freely toward us.
+Their temperature is modulated by two effects: the intrinsic
+temperature fluctuation $\Theta_0$ (acoustic oscillations) and the
+gravitational redshift $\Phi$ on climbing out of potential wells.
 
-%%uk:7d16fedd TODO
+%%uk:7d16fedd
 \medskip
-\noindent\textbf{Крок 2: ефект Закса-Вольфа.}
-Комбінація $(\Theta_0 + \Phi)_{\text{rec}}$ є калібрувально-інваріантною
-і безпосередньо визначає температурну анізотропію на поверхні
-останнього розсіяння. На супергоризонтних масштабах вона дає
-плато; на субхабблових — акустичні піки.
+\noindent\textbf{Step 2: the Sachs--Wolfe effect.}
+The combination $(\Theta_0 + \Phi)_{\text{rec}}$ is gauge-invariant
+and directly determines the temperature anisotropy on the surface of
+last scattering. At super-horizon scales it gives
+a plateau; at sub-Hubble ones---acoustic peaks.
 
-%%uk:5b6fe685 TODO
+%%uk:5b6fe685
 \medskip
-\noindent\textbf{Крок 3: проекція на небесну сферу.}
-Розкладаємо карту $\delta T/T(\theta,\phi)$ за сферичними
-гармоніками $Y_{\ell m}(\theta,\phi)$. Коефіцієнти $a_{\ell m}$
-містять інформацію про всі масштаби.
+\noindent\textbf{Step 3: projection onto the celestial sphere.}
+We expand the map $\delta T/T(\theta,\phi)$ in spherical
+harmonics $Y_{\ell m}(\theta,\phi)$. The coefficients $a_{\ell m}$
+contain information about all scales.
 
-%%uk:b9a1bd1b TODO
+%%uk:b9a1bd1b
 \medskip
-\noindent\textbf{Крок 4: кутовий спектр потужності.}
-Усереднення за $m$ дає $C_\ell = \langle |a_{\ell m}|^2 \rangle$ —
-статистичну характеристику, інваріантну відносно орієнтації.
-Масштабований спектр $\mathcal{D}_\ell = \ell(\ell+1)C_\ell/(2\pi)$
-візуально виділяє акустичні піки.
+\noindent\textbf{Step 4: the angular power spectrum.}
+Averaging over $m$ gives $C_\ell = \langle |a_{\ell m}|^2 \rangle$ ---
+a statistical characteristic that is invariant with respect to orientation.
+The scaled spectrum $\mathcal{D}_\ell = \ell(\ell+1)C_\ell/(2\pi)$
+visually highlights the acoustic peaks.
 
-%%uk:ae438b20 TODO
+%%uk:ae438b20
 \medskip
-\noindent\textbf{Крок 5: баріонне завантаження.}
-Параметр $R = 3\rho_b/4\rho_\gamma$ асиметризує піки:
-непарні піки підсилюються відносно парних, що дозволяє
-виміряти $\Omega_b h^2$.
+\noindent\textbf{Step 5: baryon loading.}
+The parameter $R = 3\rho_b/4\rho_\gamma$ makes the peaks asymmetric:
+odd peaks are enhanced relative to even ones, which makes it possible to
+measure $\Omega_b h^2$.
 
-%%uk:61a2a1cf TODO
-З погляду релятивістської кінетичної теорії, повна варіація температури у заданому напрямку $\hat{\mathbf{n}}$ описується калібровочно-інваріантним рівнянням, що враховує як внутрішні властивості плазми, так і геометрію простору-часу \cite{hu_sugiyama_1995}:
+%%uk:61a2a1cf
+From the viewpoint of relativistic kinetic theory, the total variation of temperature in a given direction $\hat{\mathbf{n}}$ is described by a gauge-invariant equation that takes into account both the internal properties of the plasma and the geometry of spacetime \cite{hu_sugiyama_1995}:
 \begin{equation}\label{eq:cmb_sources_combined}
   \frac{\delta T}{T}(\hat{\mathbf{n}}) = \left( \Theta_0 + \Phi \right)_{\mathrm{rec}} + \left( \hat{\mathbf{n}} \cdot \mathbf{v}_b \right)_{\mathrm{rec}} + 2 \int_{\eta_{\mathrm{rec}}}^{\eta_0} \frac{\partial \Phi}{\partial \eta} \, d\eta,
 \end{equation}
-де $\Theta_0 = \delta_\gamma/4 = \delta T/T$ на поверхні останнього розсіяння (див.~\eqref{eq:Theta0_def}).
+where $\Theta_0 = \delta_\gamma/4 = \delta T/T$ on the surface of last scattering (see~\eqref{eq:Theta0_def}).
 
-%%uk:96bee4e8 TODO
-Тут перший доданок відображає \emph{ефект Закса-Вольфа}~---
-комбінацію монопольної компоненти збурення температури фотонів
-$\Theta_0$ (введеної у розділі~\ref{sec:bao})
-та гравітаційного червоного зміщення $\Phi$ при виході фотонів
-з потенціальних ям. Другий доданок відповідає за доплерівський
-зсув частоти через пекулярний рух баріонної компоненти зі
-швидкістю $\mathbf{v}_b$. Третій доданок є \emph{інтегральним
-ефектом Закса-Вольфа} (ISW)~--- він враховує еволюцію
-гравітаційних потенціалів $\dot{\Phi}$ вздовж траєкторії
-фотонів до спостерігача. ISW діє на двох епохах: одразу після рекомбінації
-радіація ще дає помітний внесок у густину ($\rho_r/\rho_m \approx 0.3$ при $z\approx1100$),
-тому потенціали ще змінюються~--- це ранній ISW, що підсилює
-перший пік на $\ell \sim 100$--$200$; а в сучасну епоху темна енергія
-прискорює розширення і потенціали знову змінюються~---
-це пізній ISW, який проявляється як слабкий підйом спектра
-при найменших $\ell \lesssim 10$.
+%%uk:96bee4e8
+Here the first term reflects the \emph{Sachs--Wolfe effect}---%
+the combination of the monopole component of the photon temperature perturbation
+$\Theta_0$ (introduced in Chapter~\ref{sec:bao})
+and the gravitational redshift $\Phi$ as photons climb out of
+potential wells. The second term is responsible for the Doppler
+shift of frequency due to the peculiar motion of the baryon component with
+velocity $\mathbf{v}_b$. The third term is the \emph{integrated
+Sachs--Wolfe effect} (ISW)---it accounts for the evolution of the
+gravitational potentials $\dot{\Phi}$ along the trajectory of the
+photons to the observer. The ISW acts in two epochs: right after recombination
+radiation still contributes noticeably to the density ($\rho_r/\rho_m \approx 0.3$ at $z\approx1100$),
+so the potentials still change---this is the early ISW, which enhances the
+first peak at $\ell \sim 100$--$200$; and in the present epoch dark energy
+accelerates the expansion and the potentials change again---%
+this is the late ISW, which shows up as a weak rise of the spectrum
+at the lowest $\ell \lesssim 10$.
 
-%%uk:990f9895 TODO
-Рівняння \eqref{eq:cmb_sources_combined} є фундаментальним, оскільки воно повністю описує локальну мікрофізику на реліктовому обрії. Проте безпосереднє зіставлення цього виразу з астрофізичними спостереженнями стикається з принциповою перешкодою: ми спроможні виміряти параметри плазми не в кожній тривимірній точці раннього Всесвіту, а лише фіксуємо двовимірну проекцію цих процесів на небесну сферу. Щобільше, конкретний візерунок гарячих і холодних плям у нашому куточку Космосу є випадковою реалізацією первинних квантових флуктуацій. Для перевірки теоретичних моделей нам потрібні не локальні значення $\delta T / T$ у конкретному напрямку, а об'єктивні статистичні характеристики, що є інваріантними відносно положення спостерігача. Саме ця потреба змушує перейти від конфігураційного простору до гармонічного аналізу сигналів на сфері.
+%%uk:990f9895
+Equation \eqref{eq:cmb_sources_combined} is fundamental because it fully describes the local microphysics on the relic horizon. However, a direct comparison of this expression with astrophysical observations runs into a fundamental obstacle: we are able to measure the parameters of the plasma not at every three-dimensional point of the early Universe, but only record the two-dimensional projection of these processes onto the celestial sphere. Moreover, the specific pattern of hot and cold spots in our corner of the Cosmos is a random realisation of the primordial quantum fluctuations. To test theoretical models we need not the local values of $\delta T / T$ in a specific direction but objective statistical characteristics that are invariant with respect to the position of the observer. It is this need that forces the transition from configuration space to the harmonic analysis of signals on the sphere.
 
-%%uk:1ec69bb1 TODO
+%%uk:1ec69bb1
 %% --------------------------------------------------------
-\section{Гармонічний аналіз та кутовий спектр потужності}
+\section{Harmonic analysis and the angular power spectrum}
 \label{subsec:harmonic_analysis}
 %% --------------------------------------------------------
 
-%%uk:4a021cd2 TODO
-Оскільки спостережуваний візерунок температурних флуктуацій $\Delta T(\theta,\phi) = T(\theta,\phi) - T_\text{avg} $ фіксується на двовимірній сфері, природним математичним базисом для його статистичного опису є розклад за ортонормованими \emph{сферичними гармоніками} $Y_{\ell m}(\theta,\phi)$:
+%%uk:4a021cd2
+Since the observed pattern of temperature fluctuations $\Delta T(\theta,\phi) = T(\theta,\phi) - T_\text{avg} $ is recorded on a two-dimensional sphere, the natural mathematical basis for its statistical description is the expansion in orthonormal \emph{spherical harmonics} $Y_{\ell m}(\theta,\phi)$:
 \begin{equation}\label{eq:spherical_decomp_integrated}
     \frac{\Delta T}{T}(\theta,\phi) = \sum_{\ell=0}^{\infty}\sum_{m=-\ell}^{\ell} a_{\ell m}\,Y_{\ell m}(\theta,\phi),
 \end{equation}
-де безрозмірні комплекснозначні коефіцієнти $a_{\ell m}$ відіграють роль амплітуд флуктуацій. Мультипольний момент $\ell$ визначає просторову частоту і є обернено пропорційним кутовому масштабу структури на небі: $\theta \approx 180^\circ/\ell$.
+where the dimensionless complex coefficients $a_{\ell m}$ play the role of the fluctuation amplitudes. The multipole moment $\ell$ determines the spatial frequency and is inversely proportional to the angular scale of the structure on the sky: $\theta \approx 180^\circ/\ell$.
 
-%%uk:350ade01 TODO
-Для побудови теорії, вільної від вибору конкретної системи координат чи орієнтації інструментів спостереження, вводять безрозмірний \emph{кутовий спектр потужності} $C_\ell$. Припускаючи статистичну ізотропію та однорідність первинних збурень, двоточковий корелятор коефіцієнтів усереднюється за всіма можливими проекціями $m$, повністю затираючи просторові координати:
+%%uk:350ade01
+To build a theory free of the choice of a particular coordinate system or orientation of the observing instruments, one introduces the dimensionless \emph{angular power spectrum} $C_\ell$. Assuming statistical isotropy and homogeneity of the primordial perturbations, the two-point correlator of the coefficients is averaged over all possible projections $m$, completely erasing the spatial coordinates:
 \begin{equation}
     \langle a_{\ell m} a_{\ell' m'}^* \rangle = C_\ell \, \delta_{\ell \ell'} \, \delta_{m m'}.
 \end{equation}
 
-%%uk:999fcfc9 TODO
-Проте в реальних експериментах (наприклад, у космічній місії \emph{Planck}) вимірюють флуктуації безпосередньо в термодинамічних одиницях температури (мікрокельвінах, $\mu\text{K}$). Крім того, на практиці замість сирого спектра $C_\ell$ прийнято оперувати \emph{масштабованим (або згладженим) кутовим спектром потужності} $\mathcal{D}_\ell^{TT}$, який означується як:
+%%uk:999fcfc9
+However, in real experiments (for example, in the space mission \emph{Planck}) fluctuations are measured directly in thermodynamic units of temperature (microkelvins, $\mu\text{K}$). In addition, in practice, instead of the raw spectrum $C_\ell$ it is customary to work with the \emph{scaled (or smoothed) angular power spectrum} $\mathcal{D}_\ell^{TT}$, defined as
 \begin{equation}\label{eq:Dl_definition}
     \mathcal{D}_\ell^{TT} \equiv \frac{\ell(\ell+1)}{2\pi} T_0^2 \, C_\ell^{TT},
 \end{equation}
-де $T_0 \approx 2.7255\text{ К}$ --- середня температура реліктового фону сьогодні. Множник $\ell(\ell+1)$ має глибокий фізичний зміст: він повністю компенсує спадання амплітуди великомасштабних флуктуацій, перетворюючи чисто геометричний ефект Закса-Вольфа на плоске плато в області малих мультиполів, що значно спрощує візуальний аналіз спектра.
+where $T_0 \approx 2.7255\text{ K}$ is the mean temperature of the relic background today. The factor $\ell(\ell+1)$ has a deep physical meaning: it completely compensates the decline of the amplitude of large-scale fluctuations, turning the purely geometric Sachs--Wolfe effect into a flat plateau in the region of low multipoles, which greatly simplifies the visual analysis of the spectrum.
 
-%%uk:22e473c6 TODO
-Прямий фізичний зв'язок між тривимірними модами первинних збурень у просторі Фур'є (що мають хвильове число $k$) та двовимірними мультиполями $\ell$ задається відстанню кутового діаметра $d_A$ до поверхні останнього розсіяння. З простої геометричної проекції плоскої хвилі довжиною $\lambda = 2\pi/k$ випливає наближене співвідношення:
+%%uk:22e473c6
+The direct physical relation between the three-dimensional modes of the primordial perturbations in Fourier space (with wavenumber $k$) and the two-dimensional multipoles $\ell$ is given by the angular-diameter distance $d_A$ to the surface of last scattering. From a simple geometric projection of a plane wave of wavelength $\lambda = 2\pi/k$ an approximate relation follows:
 \begin{equation}\label{eq:l_k_projection_main}
     \ell \approx k\cdot d_M,
 \end{equation}
-де $d_M = (1+z_*)\,d_A \approx 14$~Гпк~--- \emph{супутня} поперечна відстань до поверхні останнього розсіяння (з супутнім $k$ треба брати саме її, а не $d_A$).
+where $d_M = (1+z_*)\,d_A \approx 14$~Gpc is the \emph{comoving} transverse distance to the surface of last scattering (for a comoving $k$ it is precisely this that must be taken, not $d_A$).
 
-%%uk:6729ea87 TODO
-Строгий математичний перехід здійснюється через інтегрування за допомогою сферичних функцій Бесселя $j_\ell(kd_A)$:
+%%uk:6729ea87
+The rigorous mathematical transition is carried out by integration with spherical Bessel functions $j_\ell(kd_A)$:
 \begin{equation}\label{eq:bessel_integral_main}
     C_\ell \propto \int_0^{\infty}|\Theta_k(\eta_\text{rec})|^2\cdot j_\ell^2(kd_M)\cdot k^2\,dk.
 \end{equation}
-Кінематична властивість функції $j_\ell(x)$ полягає в тому, що вона є практично нульовою при $x < \ell$ і зазнає різкого локального сплеску саме в околі точки $x \approx \ell$, що математично легалізує та обґрунтовує наближення \eqref{eq:l_k_projection_main}.
+The kinematic property of the function $j_\ell(x)$ is that it is practically zero for $x < \ell$ and undergoes a sharp local burst precisely in the vicinity of the point $x \approx \ell$, which mathematically legitimises and justifies the approximation \eqref{eq:l_k_projection_main}.
 
-%%uk:230f976f TODO
+%%uk:230f976f
 %% --------------------------------------------------------
-\section{Від акустичних коливань до піків спектра}
+\section{From acoustic oscillations to the peaks of the spectrum}
 \label{subsec:acoustic_oscillations}
 %% --------------------------------------------------------
 
-%%uk:0a56ece0 TODO
-У розділі~\ref{sec:bao} ми показали, що фотон-баріонна
-плазма на субхабблових масштабах коливається як
-гармонічний осцилятор~\eqref{eq:Theta0_osc}, і що
-розв'язок для адіабатичних початкових умов має вигляд
+%%uk:0a56ece0
+In Chapter~\ref{sec:bao} we showed that the photon--baryon
+plasma at sub-Hubble scales oscillates as a
+harmonic oscillator~\eqref{eq:Theta0_osc}, and that the
+solution for adiabatic initial conditions has the form
 $\Theta_0(k,\eta) \approx \Theta_0(0)\cos(kc_s\eta)$
-(формула~\eqref{eq:Theta0_solution}).
+(formula~\eqref{eq:Theta0_solution}).
 
-%%uk:c32a6d85 TODO
-Рекомбінація діє як «стоп-кадр»: фаза коливань
-заморожується при $\eta = \eta_{\rm rec}$.
-Внесок кожної моди $k$ у кутову анізотропію визначається
-саме цією замороженою амплітудою, тому кутовий спектр
-потужності пропорційний її квадрату:
+%%uk:c32a6d85
+Recombination acts as a ``snapshot'': the phase of the oscillations
+is frozen at $\eta = \eta_{\rm rec}$.
+The contribution of each mode $k$ to the angular anisotropy is determined
+precisely by this frozen amplitude, so the angular power
+spectrum is proportional to its square:
 \begin{equation}\label{eq:Cl_cos2}
   C_\ell \propto \cos^2\!\left(kc_s\eta_{\rm rec}\right)
   \Big|_{k \approx \ell/d_M}.
 \end{equation}
-Екстремуми при $kc_s\eta_{\rm rec} = \pi, 2\pi, 3\pi,\ldots$
-дають серію \emph{акустичних піків} у спектрі
+The extrema at $kc_s\eta_{\rm rec} = \pi, 2\pi, 3\pi,\ldots$
+give a series of \emph{acoustic peaks} in the spectrum
 $\mathcal{D}_\ell^{TT}$.
 
-%%uk:93fdddb9 TODO
-На супергоризонтних масштабах ($k \ll aH$, тобто
-$\ell \lesssim 30$) коливань немає~--- домінує чисто
-геометричний ефект Закса-Вольфа.
-Для адіабатичних збурень у матеріально-домінованій епосі $\Theta_0 = -\tfrac{2}{3}\Phi$
-(у радіаційній було $-\Phi/2$), і ефективна температурна флуктуація при виході з ями:
+%%uk:93fdddb9
+At super-horizon scales ($k \ll aH$, that is,
+$\ell \lesssim 30$) there are no oscillations---the purely
+geometric Sachs--Wolfe effect dominates.
+For adiabatic perturbations in the matter-dominated epoch $\Theta_0 = -\tfrac{2}{3}\Phi$
+(in the radiation epoch it was $-\Phi/2$), and the effective temperature fluctuation on leaving the well is
 \begin{equation}
-  \left(\Theta_0 + \Phi\right)\Big|_{\text{супергоризонт}}
+  \left(\Theta_0 + \Phi\right)\Big|_{\text{super-horizon}}
   = \frac{1}{3}\Phi = \mathrm{const},
 \end{equation}
-що після множення на $\ell(\ell+1)$ у
-формулі~\eqref{eq:Dl_definition} дає \emph{горизонтальне
-плато} при малих $\ell$.
+which after multiplication by $\ell(\ell+1)$ in
+formula~\eqref{eq:Dl_definition} gives a \emph{horizontal
+plateau} at small $\ell$.
 
-%%uk:eb3e00d4 TODO
-Важливо: звукові хвилі не затерли первинний розподіл
-густини від інфлатона, а лише \emph{модулювали} його.
-Темна матерія не взаємодіє з фотонами~--- її потенціальні
-ями залишалися нерухомими, і баріон-фотонний газ
-коливався відносно цих застиглих центрів.
-Тому $\Theta_0(0)$ несе в собі первинний квантовий
-«відбиток» інфлатона.
+%%uk:eb3e00d4
+Important: sound waves did not erase the primordial density
+distribution from the inflaton but only \emph{modulated} it.
+Dark matter does not interact with photons---its potential
+wells remained motionless, and the baryon--photon gas
+oscillated relative to these frozen centres.
+Therefore $\Theta_0(0)$ carries the primordial quantum
+``imprint'' of the inflaton.
 
-%%uk:667c9ae3 TODO
+%%uk:667c9ae3
 %% --------------------------------------------------------
-\section{Ефект баріонного завантаження та порушення симетрії}
+\section{The baryon loading effect and the breaking of symmetry}
 \label{subsec:baryon_loading_effects}
 %% --------------------------------------------------------
 
-%%uk:449afbed TODO
-Наявність важкої баріонної компоненти, що описується параметром $R$, відображається на внутрішній симетрії фотонних осциляцій. Якщо повернутися до точного розв'язку неоднорідного рівняння \eqref{eq:Theta0_osc} зі збереженням гравітаційного члена у правій частині, виявляється, що присутність баріонів зміщує положення динамічної рівноваги (нуля) коливань осцилятора. Математично, загальний розв'язок для монополя температури набуває вигляду:
+%%uk:449afbed
+The presence of a heavy baryon component, described by the parameter $R$, is reflected in the internal symmetry of the photon oscillations. If we return to the exact solution of the inhomogeneous equation \eqref{eq:Theta0_osc}, keeping the gravitational term on the right-hand side, it turns out that the presence of baryons shifts the position of the dynamical equilibrium (zero) of the oscillator's oscillations. Mathematically, the general solution for the temperature monopole takes the form
 \begin{equation}\label{eq:shifted_oscillator_final_fixed}
     \Theta_0(\eta_\text{rec}) = \bigl[\Theta_0(0) + (1+R)\Phi\bigr]\cos\!\left(kc_s\eta_\text{rec}\right) - (1+R)\Phi,
 \end{equation}
-де $\Theta_0(0)$ --- початкове значення у $\eta=0$ (для адіабатичних умов у радіаційну епоху $\Theta_0(0)=-\Phi/2$), а $(1+R)\Phi$ --- зміщення рівноваги, зумовлене гравітаційним потенціалом.
+where $\Theta_0(0)$ is the initial value at $\eta=0$ (for adiabatic conditions in the radiation epoch $\Theta_0(0)=-\Phi/2$), and $(1+R)\Phi$ is the shift of the equilibrium caused by the gravitational potential.
 
-%%uk:c6f29d38 TODO
-З урахуванням ефекту Закса-Вольфа, повне ефективне збурення, яке виривається з потенціальної ями, визначається комбінацією $\Theta_0 + \Phi$. Підставляючи сюди розв'язок \eqref{eq:shifted_oscillator_final_fixed}, знаходимо:
+%%uk:c6f29d38
+Taking the Sachs--Wolfe effect into account, the total effective perturbation that escapes from the potential well is determined by the combination $\Theta_0 + \Phi$. Substituting the solution \eqref{eq:shifted_oscillator_final_fixed} here, we find
 \begin{equation}\label{eq:baryon_loading_shift_result}
     \left( \Theta_0 + \Phi \right)_{\mathrm{rec}} = \bigl[\Theta_0(0) + \Phi\bigr]\cos\!\left(kc_s\eta_\text{rec}\right) - R\Phi,
 \end{equation}
-де $\Theta_0(0)+\Phi = \Phi/2$ (радіаційні адіабатичні умови). Отже
+where $\Theta_0(0)+\Phi = \Phi/2$ (radiation adiabatic conditions). Hence
 \begin{equation*}
     \left( \Theta_0 + \Phi \right)_{\mathrm{rec}} = \frac{\Phi}{2}\Bigl[\cos(kc_s\eta_\text{rec}) - 2R\Bigr].
 \end{equation*}
 
-%%uk:bf0b9c48 TODO
-Безрозмірний зсув нуля $\Delta \equiv 2R$
-створює суттєву асиметрію між парними та непарними акустичними
-піками у спектрі потужності $\mathcal{D}_\ell^{TT}$.
-Оскільки $\Phi < 0$ у потенціальній ямі, амплітуда $\Phi/2$ від'ємна
-(холодна пляма при $\cos=+1$), а зсув $-R\Phi>0$ діє в бік стиснення (гарячіше):
+%%uk:bf0b9c48
+The dimensionless zero shift $\Delta \equiv 2R$
+creates a substantial asymmetry between the even and odd acoustic
+peaks in the power spectrum $\mathcal{D}_\ell^{TT}$.
+Since $\Phi < 0$ in a potential well, the amplitude $\Phi/2$ is negative
+(a cold spot at $\cos=+1$), and the shift $-R\Phi>0$ acts toward compression (hotter):
 \begin{itemize}
-    \item \textbf{Непарні піки (перший, третій тощо)}, $\cos = -1$, відповідають фазі максимального гравітаційного стиснення плазми всередині потенціальних ям. Зсув рівноваги діє синергетично з колапсом: $|\Theta_0+\Phi| = \tfrac{|\Phi|}{2}(1+\Delta)$. Кутова потужність пропорційна квадрату:
+    \item \textbf{Odd peaks (the first, third, etc.)}, $\cos = -1$, correspond to the phase of maximum gravitational compression of the plasma inside the potential wells. The shift of the equilibrium acts synergistically with the collapse: $|\Theta_0+\Phi| = \tfrac{|\Phi|}{2}(1+\Delta)$. The angular power is proportional to the square:
     \begin{equation}
-        \text{Потужність непарних піків} \propto (1+\Delta)^2.
+        \text{Power of odd peaks} \propto (1+\Delta)^2.
     \end{equation}
 
-%%uk:e0ffe780 TODO
-    \item \textbf{Парні піки (другий, четвертий тощо)}, $\cos = +1$, фіксують фазу розрідження. Зсув частково компенсує амплітуду: $|\Theta_0+\Phi| = \tfrac{|\Phi|}{2}|1-\Delta|$. Для потужності:
+%%uk:e0ffe780
+    \item \textbf{Even peaks (the second, fourth, etc.)}, $\cos = +1$, fix the rarefaction phase. The shift partially compensates the amplitude: $|\Theta_0+\Phi| = \tfrac{|\Phi|}{2}|1-\Delta|$. For the power:
     \begin{equation}
-        \text{Потужність парних піків} \propto (1-\Delta)^2.
+        \text{Power of even peaks} \propto (1-\Delta)^2.
     \end{equation}
 \end{itemize}
-(Це модель зі сталими $R$ і $\Phi$ й лише ілюструє знак ефекту; при $R\sim0.6$ лінійне наближення за $R$ непридатне, а реальне відношення висот перших піків $\sim 2$ формується з урахуванням радіаційного вимушення, затухання Сілка та еволюції $R(\eta)$.)
+(This is a model with constant $R$ and $\Phi$ and only illustrates the sign of the effect; at $R\sim0.6$ the linear approximation in $R$ is not applicable, and the real ratio of the heights of the first peaks $\sim 2$ is formed taking into account radiation driving, Silk damping and the evolution of $R(\eta)$.)
 
-%%uk:ec71200e TODO
-Оскільки і метричний потенціал $\Phi$, і початкове збурення плазми $\Theta_0(0)$ народилися з єдиного первинного скалярного поля, їхнє відношення є безрозмірною константою порядку одиниці. Якби у Всесвіті були відсутні баріони ($R=0 \implies \Delta = 0$), осцилятор коливався б симетрично відносно нуля, і перший та другий піки мали б абсолютно однакову висоту. Отже, прецизійне вимірювання відносної висоти перших двох піків спектра $\mathcal{D}_\ell^{TT}$ дозволяє астрофізикам з високою точністю \enquote{зважити} баріонний вміст Всесвіту, відокремивши його від внеску холодної темної матерії (див. рис.~\ref{fig:cmb_tt}).
+%%uk:ec71200e
+Since both the metric potential $\Phi$ and the initial perturbation of the plasma $\Theta_0(0)$ were born from a single primordial scalar field, their ratio is a dimensionless constant of order unity. If there were no baryons in the Universe ($R=0 \implies \Delta = 0$), the oscillator would oscillate symmetrically about zero, and the first and second peaks would have exactly the same height. Hence a precision measurement of the relative height of the first two peaks of the spectrum $\mathcal{D}_\ell^{TT}$ allows astrophysicists to \enquote{weigh} the baryon content of the Universe with high accuracy, separating it from the contribution of cold dark matter (see Fig.~\ref{fig:cmb_tt}).
 
-%%uk:fbe04a29 TODO
+%%uk:fbe04a29
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
 \begin{semilogxaxis} [
     width    = \linewidth,
     height  = \linewidth,
-    xlabel  = {Мультипольний момент $\ell$},
+    xlabel  = {Multipole moment $\ell$},
     ylabel  = {$\mathcal{D}_\ell^{TT}\ [\mu\mathrm{K}^2]$},
     yticklabel style={/pgf/number format/1000 sep={\,}},
     xmin    = 2,   xmax = 2600,
     ymin    = 0,   ymax = 6800,
-    % --- РЯТУЄМО ОСЬ Х ПІД \linewidth ---
+    % --- RESCUING THE X AXIS FOR \linewidth ---
     xtick = {2, 10, 30, 100, 500, 1000, 1500, 2000, 2500},
-    % Використовуємо компактний науковий формат, щоб мітки не зливалися на вузькому графіку:
+    % Use a compact scientific format so that the labels do not merge on the narrow plot:
     xticklabels = {2, 10, 30, 100, 500, , 1500},
-    % Трохи зменшуємо шрифт міток для осі Х та зміщуємо вниз, щоб сітка не заважала
+    % Slightly reduce the font of the X-axis labels and shift down so that the grid does not interfere
     ticklabel style = {font=\footnotesize, yshift=-1pt},
-    % Густа логарифмічна сітка
+    % Dense logarithmic grid
     minor xtick = {3,4,5,6,7,8,9,20,40,50,60,70,80,90,200,300,400,600,700,800,900,1100,1200,1300,1400,1600,1700,1800,1900,2100,2200,2300,2400},
     ytick   = {0, 1000, 2000, 3000, 4000, 5000, 6000},
     grid   = both,
@@ -314,7 +314,7 @@ $\ell \lesssim 30$) коливань немає~--- домінує чисто
     ] table[x=ell, y=Dl] {\theorydata};
     \addlegendentry{$\Lambda$CDM (CAMB, Planck\,2018 best-fit)}
 
-%%uk:f6aabd20 TODO
+%%uk:f6aabd20
     %--- Planck 2018 data with error bars ---
     \addplot[
         only marks,
@@ -330,34 +330,34 @@ $\ell \lesssim 30$) коливань немає~--- домінує чисто
         y error minus = errm,
         y error plus  = errp
     ] {\planckdata};
-    \addlegendentry{Planck\,2018 (збіновані дані TT)}
+    \addlegendentry{Planck\,2018 (binned TT data)}
 
-%%uk:57f2dfe1 TODO
+%%uk:57f2dfe1
     %--- Annotate acoustic peaks ---
-    \node[font=\tiny, text=gray!70, above] at (axis cs:220,5732) {1-й пік};
-    \node[font=\tiny, text=gray!70, above] at (axis cs:540,2592) {2-й пік};
-    \node[font=\tiny, text=gray!70, above] at (axis cs:810,2540) {3-й пік};
+    \node[font=\tiny, text=gray!70, above] at (axis cs:220,5732) {1st peak};
+    \node[font=\tiny, text=gray!70, above] at (axis cs:540,2592) {2nd peak};
+    \node[font=\tiny, text=gray!70, above] at (axis cs:810,2540) {3rd peak};
 
-%%uk:4d94402a TODO
+%%uk:4d94402a
     %--- Sachs-Wolfe plateau annotation ---
     \draw[->, gray!60, thin] (axis cs:6,1300) -- (axis cs:30,1100);
-    \node[font=\tiny, text=gray!70, anchor=south, align=center] at (axis cs:12,1350) {Плато\\Закса-Вольфа};
+    \node[font=\tiny, text=gray!70, anchor=south, align=center] at (axis cs:12,1350) {Sachs--Wolfe\\plateau};
 
-%%uk:c23a0f9d TODO
+%%uk:c23a0f9d
   \end{semilogxaxis}
 \end{tikzpicture}
-\caption{Кутовий спектр потужності температурної анізотропії реліктового випромінювання за даними космічної місії \emph{Planck 2018}. Суцільна червона лінія відповідає найкращему фіту стандартної космологічної моделі $\Lambda$CDM. Положення першого акустичного піка ($\ell \approx 220$) жорстко фіксує кутовий розмір звукового горизонту на момент рекомбінації, виступаючи чутливим індикатором просторової кривини Космосу ($\Omega_k \approx 0$). Відносна висота парних і непарних піків відображає ефект баріонного завантаження: відношення другого піка до першого дозволяє з високою точністю обчислити фізичну густину баріонів $\Omega_b h^2$, тоді як третій пік контролює густину холодної темної матерії $\Omega_c h^2$.}
+\caption{The angular power spectrum of the temperature anisotropy of the relic radiation from the data of the space mission \emph{Planck 2018}. The solid red line corresponds to the best fit of the standard cosmological model $\Lambda$CDM. The position of the first acoustic peak ($\ell \approx 220$) rigidly fixes the angular size of the sound horizon at the moment of recombination, serving as a sensitive indicator of the spatial curvature of the Cosmos ($\Omega_k \approx 0$). The relative height of the even and odd peaks reflects the baryon loading effect: the ratio of the second peak to the first allows one to compute the physical baryon density $\Omega_b h^2$ with high accuracy, while the third peak controls the cold dark matter density $\Omega_c h^2$.}
 \label{fig:cmb_tt}
 \end{figure}
 
-%%uk:47a24a0e TODO
+%%uk:47a24a0e
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
     width   = \linewidth,
     height  = \linewidth,
-    xlabel  = {Мультипольний момент $\ell$},
+    xlabel  = {Multipole moment $\ell$},
     ylabel  = {$\mathcal{D}_\ell^{TT}\ [\mu\mathrm{K}^2]$},
     xmin    = 2,   xmax = 80,
     ymin    = 650, ymax = 1150,
@@ -403,7 +403,7 @@ $\ell \lesssim 30$) коливань немає~--- домінує чисто
     ] {\planckdata};
     \addlegendentry{Planck\,2018}
 
-%%uk:0028764f TODO
+%%uk:0028764f
     %--- n_s = 1 horizontal reference (Harrison-Zeldovich) ---
     % Normalised at ell=10, D_ell=819
     \addplot[
@@ -413,7 +413,7 @@ $\ell \lesssim 30$) коливань немає~--- домінує чисто
         line width = 1.2pt,
         color   = gray!60,
     ] {819};
-    \addlegendentry{$n_s = 1$ (масштабоінваріантний)}
+    \addlegendentry{$n_s = 1$ (scale-invariant)}
 
 %%uk:5c7bf05a
     %--- n_s = 0.9649 (Planck best-fit) ---
@@ -443,31 +443,31 @@ $\ell \lesssim 30$) коливань немає~--- домінує чисто
         at (axis cs:3, 660)
         {$\mathcal{D}_\ell^{TT} \propto \ell^{\,n_s - 1}$};
 
-%%uk:8d28bf47 TODO
+%%uk:8d28bf47
     %--- Arrow pointing to SW plateau ---
     \draw[->, gray!60, thin] (axis cs:6, 1100) -- (axis cs:25, 1010);
     \node[font=\tiny, text=gray!70, anchor=south, align=center]
         at (axis cs:10, 1110)
-        {Плато\\Закса-Вольфа};
+        {Sachs--Wolfe\\plateau};
 
-%%uk:595202a4 TODO
+%%uk:595202a4
 \end{axis}
 \end{tikzpicture}
 \caption{%
-    Збільшений вигляд плато Закса--Вольфа ($2 \leq \ell \lesssim 80$)
-    кутового спектра потужності $\mathcal{D}_\ell^{TT}$
-    за даними місії \emph{Planck\,2018}~\cite{planck_2018}.
-    Штрихові лінії ілюструють нахил первинного спектра
+    A magnified view of the Sachs--Wolfe plateau ($2 \leq \ell \lesssim 80$)
+    of the angular power spectrum $\mathcal{D}_\ell^{TT}$
+    from the data of the \emph{Planck\,2018} mission~\cite{planck_2018}.
+    The dashed lines illustrate the slope of the primordial spectrum
     $\mathcal{D}_\ell^{TT} \propto \ell^{\,n_s - 1}$
-    для трьох значень спектрального індексу~$n_s$.
-    Горизонтальна лінія відповідає масштабоінваріантному спектру
-    Гарісона--Зельдовича ($n_s = 1$);
-    відхилення від неї для планківського значення
-    $n_s = 0.965 \pm 0.004$ підтверджує \emph{червоний нахил}
-    первинних скалярних збурень~--- базове передбачення
-    інфляційних моделей повільного кочення поля.
-    Усі криві нормовано в точці $\ell = 10$,
-    де $\mathcal{D}_{10}^{\Lambda\mathrm{CDM}} \approx 819\,\mu\mathrm{K}^2$.%
+    for three values of the spectral index~$n_s$.
+    The horizontal line corresponds to the scale-invariant
+    Harrison--Zeldovich spectrum ($n_s = 1$);
+    the deviation from it for the Planck value
+    $n_s = 0.965 \pm 0.004$ confirms the \emph{red tilt}
+    of the primordial scalar perturbations---a basic prediction
+    of slow-roll inflationary models.
+    All curves are normalised at the point $\ell = 10$,
+    where $\mathcal{D}_{10}^{\Lambda\mathrm{CDM}} \approx 819\,\mu\mathrm{K}^2$.%
 }
 \label{fig:ns_tilt}
 \end{figure}
@@ -478,123 +478,123 @@ $\ell \lesssim 30$) коливань немає~--- домінує чисто
 \addcontentsline{toc}{section}{Problems}
 %% --------------------------------------------------------
 
-%%uk:7df804ec TODO
-\begin{problem}{Ефект Закса-Вольфа та супергоризонтні масштаби}
-Для адіабатичних збурень на супергоризонтних масштабах
-($k \ll aH$) справедливе співвідношення $\Theta_0 = -\frac{2}{3}\Phi$.
+%%uk:7df804ec
+\begin{problem}{The Sachs--Wolfe effect and super-horizon scales}
+For adiabatic perturbations at super-horizon scales
+($k \ll aH$) the relation $\Theta_0 = -\frac{2}{3}\Phi$ holds.
 
-%%uk:e02bf6f5 TODO
+%%uk:e02bf6f5
 \begin{enumerate}
-    \item Покажіть, що комбінація $(\Theta_0 + \Phi)$ на цих масштабах
-          дорівнює $\frac{1}{3}\Phi$ і не залежить від часу.
-    \item Поясніть, чому цей результат призводить до горизонтального
-          плато в масштабованому кутовому спектрі $\mathcal{D}_\ell^{TT}$
-          при малих $\ell$ ($\ell \lesssim 30$).
-    \item Як зміниться цей висновок, якщо збурення не є адіабатичними?
+    \item Show that the combination $(\Theta_0 + \Phi)$ at these scales
+          equals $\frac{1}{3}\Phi$ and is independent of time.
+    \item Explain why this result leads to a horizontal
+          plateau in the scaled angular spectrum $\mathcal{D}_\ell^{TT}$
+          at small $\ell$ ($\ell \lesssim 30$).
+    \item How would this conclusion change if the perturbations were not adiabatic?
 \end{enumerate}
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:93cba417 TODO
-\begin{problem}{Від хвильового числа $k$ до мультиполя $\ell$}
-Кутовий розмір звукового горизонту на момент рекомбінації
-задається співвідношенням $\theta_s = r_s / d_M$, де
-$r_s \approx 147$ Мпк --- (супутній) звуковий горизонт, а
-$d_M$ --- супутня поперечна відстань до поверхні останнього розсіяння.
+%%uk:93cba417
+\begin{problem}{From the wavenumber $k$ to the multipole $\ell$}
+The angular size of the sound horizon at the moment of recombination
+is given by the relation $\theta_s = r_s / d_M$, where
+$r_s \approx 147$ Mpc is the (comoving) sound horizon, and
+$d_M$ is the comoving transverse distance to the surface of last scattering.
 
-%%uk:b7da1819 TODO
+%%uk:b7da1819
 \begin{enumerate}
-    \item У плоскому Всесвіті ($\Omega_k = 0$) супутня відстань до поверхні
-          останнього розсіяння дорівнює $d_M = \eta_0 - \eta_{\text{rec}} \approx 14$ Гпк
-          (а кутова відстань $d_A = d_M/(1+z_*)\approx 13$~Мпк).
-          Оцініть кутовий розмір звукового горизонту $\theta_s$ в радіанах
-          та градусах.
-    \item Використовуючи наближення $\ell \approx \pi / \theta_s$,
-          оцініть мультипольний номер $\ell$, що відповідає першому
-          акустичному піку. Порівняйте зі спостережуваним значенням
-          $\ell \approx 220$. Поясніть розбіжність: величина $\ell_A=\pi d_M/r_s\approx300$
-          є \emph{акустичною шкалою}, а перший пік зсунутий до $\ell_1\approx(1-\delta)\ell_A$
-          через фазовий зсув $\delta\approx0.25$ (вимушені коливання в змінному потенціалі, ефект Доплера, ранній ISW).
-    \item Чому наближення $\ell = k d_M$ працює добре для великих $\ell$,
-          але дає похибку для малих?
+    \item In a flat Universe ($\Omega_k = 0$) the comoving distance to the surface of
+          last scattering equals $d_M = \eta_0 - \eta_{\text{rec}} \approx 14$ Gpc
+          (and the angular-diameter distance $d_A = d_M/(1+z_*)\approx 13$~Mpc).
+          Estimate the angular size of the sound horizon $\theta_s$ in radians
+          and in degrees.
+    \item Using the approximation $\ell \approx \pi / \theta_s$,
+          estimate the multipole number $\ell$ corresponding to the first
+          acoustic peak. Compare it with the observed value
+          $\ell \approx 220$. Explain the discrepancy: the quantity $\ell_A=\pi d_M/r_s\approx300$
+          is the \emph{acoustic scale}, while the first peak is shifted to $\ell_1\approx(1-\delta)\ell_A$
+          because of a phase shift $\delta\approx0.25$ (driven oscillations in a time-varying potential, the Doppler effect, the early ISW).
+    \item Why does the approximation $\ell = k d_M$ work well for large $\ell$
+          but give an error for small ones?
 \end{enumerate}
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:bca3d5c2 TODO
-\begin{problem}{Баріонне завантаження та асиметрія піків}
-Точний розв'язок рівняння для $\Theta_0$ з урахуванням гравітаційного
-потенціалу дає:
+%%uk:bca3d5c2
+\begin{problem}{Baryon loading and the asymmetry of the peaks}
+The exact solution of the equation for $\Theta_0$ taking the gravitational
+potential into account gives
 \[
 (\Theta_0 + \Phi)_{\text{rec}} = [\Theta_0(0)+\Phi]\cos(k r_s) - R_b\Phi,
 \]
-де $r_s = \int_0^{\eta_{\text{rec}}} c_s\,d\eta$ --- звуковий горизонт,
-$R_b = 3\rho_b/4\rho_\gamma$ --- баріонне завантаження (щоб не плутати з $\mathcal{R}$).
+where $r_s = \int_0^{\eta_{\text{rec}}} c_s\,d\eta$ is the sound horizon,
+$R_b = 3\rho_b/4\rho_\gamma$ is the baryon loading (denoted so as not to confuse it with $\mathcal{R}$).
 
-%%uk:d7b3cd50 TODO
+%%uk:d7b3cd50
 \begin{enumerate}
-    \item Для парних піків $\cos(k r_s) = +1$, для непарних $\cos(k r_s) = -1$.
-          Покажіть, що відношення потужностей непарного та парного піків дорівнює
+    \item For even peaks $\cos(k r_s) = +1$, for odd ones $\cos(k r_s) = -1$.
+          Show that the ratio of the powers of an odd and an even peak equals
           \[
-          \frac{\mathcal{D}_{\text{непар}}}{\mathcal{D}_{\text{пар}}} =
+          \frac{\mathcal{D}_{\text{odd}}}{\mathcal{D}_{\text{even}}} =
           \left(\frac{1+\Delta}{1-\Delta}\right)^2,
           \]
-          де $\Delta = |R_b\Phi/(\Theta_0(0)+\Phi)|$.
-    \item Використовуючи $\Phi \approx -2/3\,\mathcal{R}$ та
-          $\Theta_0(0) \approx -\Phi/2$ (для адіабатичних збурень),
-          покажіть, що $\Delta = 2R_b$.
-    \item Для малих $R_b$ (наприклад $R_b=0.1$) обчисліть відношення потужностей
-          першого та другого піків. Чому при $R_b\approx 0.6$ ця проста формула
-          перестає працювати (що відбувається при $\Delta\ge1$)? Які ефекти, не враховані тут, формують реальне відношення $\sim2$ на рис.~\ref{fig:cmb_tt}?
+          where $\Delta = |R_b\Phi/(\Theta_0(0)+\Phi)|$.
+    \item Using $\Phi \approx -2/3\,\mathcal{R}$ and
+          $\Theta_0(0) \approx -\Phi/2$ (for adiabatic perturbations),
+          show that $\Delta = 2R_b$.
+    \item For small $R_b$ (for example $R_b=0.1$) compute the ratio of the powers
+          of the first and second peaks. Why does this simple formula stop working at $R_b\approx 0.6$
+          (what happens for $\Delta\ge1$)? Which effects, not accounted for here, form the real ratio $\sim2$ in Fig.~\ref{fig:cmb_tt}?
 \end{enumerate}
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:c1ecb296 TODO
-\begin{problem}{Спектральний індекс та нахил плато}
-У наближенні Закса-Вольфа ($\ell \lesssim 30$) масштабований
-кутовий спектр $\mathcal{D}_\ell^{TT}$ пов'язаний із первинним
-спектром $\mathcal{P}_\zeta(k)$ співвідношенням:
+%%uk:c1ecb296
+\begin{problem}{The spectral index and the slope of the plateau}
+In the Sachs--Wolfe approximation ($\ell \lesssim 30$) the scaled
+angular spectrum $\mathcal{D}_\ell^{TT}$ is related to the primordial
+spectrum $\mathcal{P}_\zeta(k)$ by the relation
 \[
 \mathcal{D}_\ell^{TT} \propto \ell(\ell+1) C_\ell^{SW} \propto \mathcal{P}_\zeta(k)\Big|_{k \approx \ell/d_A}.
 \]
 
-%%uk:ab23c052 TODO
+%%uk:ab23c052
 \begin{enumerate}
-    \item Припускаючи степеневий вигляд $\mathcal{P}_\zeta(k) = A_s (k/k_0)^{n_s-1}$,
-          покажіть, що $\mathcal{D}_\ell^{TT} \propto \ell^{\,n_s-1}$.
-    \item Використовуючи планківське значення $n_s = 0.965 \pm 0.004$,
-          обчисліть відношення $\mathcal{D}_{30}^{TT} / \mathcal{D}_{10}^{TT}$.
-    \item Чому відхилення $n_s$ від одиниці (так званий «червоний нахил»)
-          є важливим підтвердженням інфляційної парадигми?
+    \item Assuming a power-law form $\mathcal{P}_\zeta(k) = A_s (k/k_0)^{n_s-1}$,
+          show that $\mathcal{D}_\ell^{TT} \propto \ell^{\,n_s-1}$.
+    \item Using the Planck value $n_s = 0.965 \pm 0.004$,
+          compute the ratio $\mathcal{D}_{30}^{TT} / \mathcal{D}_{10}^{TT}$.
+    \item Why is the deviation of $n_s$ from unity (the so-called ``red tilt'')
+          an important confirmation of the inflationary paradigm?
 \end{enumerate}
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:b2a84e04 TODO
-\begin{problem}{Інтегральний ефект Закса-Вольфа (ISW)}
-Пізній ISW виникає, коли гравітаційний потенціал $\Phi$ змінюється
-в часі через домінування темної енергії:
+%%uk:b2a84e04
+\begin{problem}{The integrated Sachs--Wolfe effect (ISW)}
+The late ISW arises when the gravitational potential $\Phi$ changes
+in time because of the dominance of dark energy:
 \[
 \frac{\Delta T}{T}\Big|_{\text{ISW}} = 2 \int_{\eta_{\text{rec}}}^{\eta_0} \dot{\Phi}\,d\eta.
 \]
 
-%%uk:bf0829ad TODO
+%%uk:bf0829ad
 \begin{enumerate}
-    \item У матеріально-домінованому Всесвіті без темної енергії
-          $\Phi = \text{const}$. Чому тоді ISW-внесок відсутній?
-    \item Поясніть, чому пізній ISW проявляється лише на найменших
-          мультиполях ($\ell \lesssim 10$).
-    \item Запропонуйте спостережний тест, який дозволяє відокремити
-          ISW-внесок від інших ефектів (наприклад, за допомогою
-          крос-кореляції з даними великомасштабної структури).
+    \item In a matter-dominated Universe without dark energy
+          $\Phi = \text{const}$. Why then is there no ISW contribution?
+    \item Explain why the late ISW shows up only at the lowest
+          multipoles ($\ell \lesssim 10$).
+    \item Propose an observational test that makes it possible to separate the
+          ISW contribution from other effects (for example, by means of
+          cross-correlation with large-scale structure data).
 \end{enumerate}
 \end{problem}

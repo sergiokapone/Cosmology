@@ -1,34 +1,34 @@
 %%uk:1c823e42
 % !TeX root = ../../Cosmology.tex
 
-%%uk:d77ccdfc TODO
+%%uk:d77ccdfc
 %% --------------------------------------------------------
-\chapter{Інфлатон і його потенціал}
+\chapter{The inflaton and its potential}
 \label{sec:inflaton}
 %% --------------------------------------------------------
 
-%%uk:6fbfbd61 TODO
-У попередньому розділі ми показали, що прискорене розширення тривалістю
-$N \gtrsim 60$ $e$-foldів \emph{кінематично} розв'язує проблеми горизонту
-й плоскості та готує умови для народження первинних збурень. Також ми
-з'ясували (§\,\ref{sec:kinematics_bridge}), чому для цього потрібна не
-сувора космологічна стала $\Lambda$, а динамічне джерело з $w \approx -1$,
-здатне вчасно вимкнутися й розігріти Всесвіт.
+%%uk:6fbfbd61
+In the previous chapter we showed that accelerated expansion lasting
+$N \gtrsim 60$ $e$-folds \emph{kinematically} solves the horizon
+and flatness problems and prepares the conditions for the birth of primordial perturbations. We also
+found out (§\,\ref{sec:kinematics_bridge}) why this requires not a
+rigid cosmological constant $\Lambda$ but a dynamical source with $w \approx -1$
+that is able to switch off in time and reheat the Universe.
 
-%%uk:67ba7a98 TODO
-У межах квантової теорії поля найпростішим таким джерелом є
-\textbf{скалярне поле~--- інфлатон} $\phi(\mathbf{x}, t)$ із пологим
-потенціалом $V(\phi)$. Продовжуючи роботу в природних одиницях
-$\hbar = c = k_B = 1$ (введених у Розділі~2, де $[\phi] = \text{ГеВ}$,
-$[V] = \text{ГеВ}^4$, $M_{\rm Pl} \equiv (8\pi G)^{-1/2} \approx 2.435\times 10^{18}\ \text{ГеВ}$),
-ми побудуємо повну теорію фонової динаміки інфлатона, виведемо критерії
-повільного кочення (\emph{slow-roll}) та порівняємо провідні класи
-моделей~--- від хаотичної інфляції Лінде до $R^2$-гравітації Старобінського~---
-зі спостережними обмеженнями CMB.
+%%uk:67ba7a98
+Within quantum field theory the simplest such source is a
+\textbf{scalar field---the inflaton} $\phi(\mathbf{x}, t)$ with a flat
+potential $V(\phi)$. Continuing to work in natural units
+$\hbar = c = k_B = 1$ (introduced in Chapter~2, where $[\phi] = \text{GeV}$,
+$[V] = \text{GeV}^4$, $M_{\rm Pl} \equiv (8\pi G)^{-1/2} \approx 2.435\times 10^{18}\ \text{GeV}$),
+we shall build the complete theory of the background dynamics of the inflaton, derive the criteria of
+slow roll and compare the leading classes of
+models---from Linde's chaotic inflation to Starobinsky's $R^2$ gravity---%
+with the observational CMB constraints.
 
-%%uk:abd3f5fb TODO
+%%uk:abd3f5fb
 \medskip
-\noindent\textbf{Логічна карта розділу}
+\noindent\textbf{Logic map of the chapter}
 
 %%uk:bcfc5515
 \begin{center}
@@ -38,13 +38,13 @@ $[V] = \text{ГеВ}^4$, $M_{\rm Pl} \equiv (8\pi G)^{-1/2} \approx 2.435\times 
   box/.append style={minimum width=1.65cm, font=\footnotesize}
 ]
 
-%%uk:329124af TODO
+%%uk:329124af
 \node[box] (V) {$V(\phi)$};
 \node[box, right=of V] (params) {$\varepsilon,\eta_{\rm H}$\\$\epsilon_V,\eta_V$};
 \node[box, right=of params] (expansion) {$a\sim e^{Ht}$\\$N(\phi)$};
-\node[box, right=of expansion] (models) {Моделі\\ ($\phi^2, R^2$)};
+\node[box, right=of expansion] (models) {Models\\ ($\phi^2, R^2$)};
 \node[box, right=of models] (spectrum) {$A_s, n_s, r$};
-\node[box, right=of spectrum, fill=red!5, draw=red!70!black] (reheat) {Осциляції\\ та міст};
+\node[box, right=of spectrum, fill=red!5, draw=red!70!black] (reheat) {Oscillations\\ and bridge};
 
 %%uk:dc7cd79d
 \draw[arrow] (V) -- (params);
@@ -53,87 +53,87 @@ $[V] = \text{ГеВ}^4$, $M_{\rm Pl} \equiv (8\pi G)^{-1/2} \approx 2.435\times 
 \draw[arrow] (models) -- (spectrum);
 \draw[arrow] (spectrum) -- (reheat);
 
-%%uk:fcce3fd9 TODO
-% Підписи зверху
-\node[font=\tiny, gray, above=0.1cm of V] {Двигун};
+%%uk:fcce3fd9
+% Labels on top
+\node[font=\tiny, gray, above=0.1cm of V] {Engine};
 \node[font=\tiny, gray, above=0.1cm of params] {Slow-roll};
-\node[font=\tiny, gray, above=0.1cm of expansion] {Розширення};
-\node[font=\tiny, gray, above=0.1cm of models] {Зоопарк};
-\node[font=\tiny, gray, above=0.1cm of spectrum] {Обмеження};
-\node[font=\tiny, gray, above=0.1cm of reheat] {Далі: збурення};
+\node[font=\tiny, gray, above=0.1cm of expansion] {Expansion};
+\node[font=\tiny, gray, above=0.1cm of models] {Zoo};
+\node[font=\tiny, gray, above=0.1cm of spectrum] {Constraints};
+\node[font=\tiny, gray, above=0.1cm of reheat] {Next: perturbations};
 
 %%uk:c9074094
 \end{tikzpicture}
 \end{center}
 
-%%uk:fd1fcc55 TODO
+%%uk:fd1fcc55
 \medskip
-\noindent\textbf{Маршрут розділу в шести кроках:}
+\noindent\textbf{The route of the chapter in six steps:}
 \begin{enumerate}[leftmargin=*, itemsep=2pt]
-  \item \textbf{$V(\phi)$~--- двигун інфляції:} скалярне поле на пологому схилі
-        має малу кінетичну енергію ($\dot\phi^2/2 \ll V$) і забезпечує $p \approx -\rho$.
-  \item \textbf{Параметри повільного кочення:} безрозмірні $\varepsilon, \eta_{\rm H}$
-        (та їхні потенціальні аналоги $\epsilon_V, \eta_V$) повністю контролюють
-        прискорення й тривалість інфляції.
-  \item \textbf{Експоненціальне розширення й $N(\phi)$:} форма потенціалу прямо
-        визначає кількість $e$-foldів до кінця інфляції.
-  \item \textbf{Зоопарк моделей:} розберемо хаотичну інфляцію Лінде ($V\propto\phi^2$,
-        виключена), модель Старобінського ($R^2$-гравітація, «золотий стандарт»),
-        моделі з локальними особливостями (USR) та загальну рамку теорій Хорндеські.
-  \item \textbf{Зв'язок зі спостереженнями:} на вузькому вікні ${\sim}7\text{--}8$
-        $e$-foldів форма $V(\phi)$ кодується в $A_s, n_s, r$, які жорстко обмежують
-        \textit{Planck} та BICEP/Keck (строге виведення спектра~--- у розд.~\ref{sec:quantum}).
-  \item \textbf{Кінець інфляції:} біля мінімуму $V(\phi)$ поле переходить у режим
-        осциляцій, готуючи стадію розігріву (розд.~\ref{sec:reheating}), а ми
-        переходимо до Частини~II~--- теорії космологічних збурень.
+  \item \textbf{$V(\phi)$---the engine of inflation:} a scalar field on a flat slope
+        has a small kinetic energy ($\dot\phi^2/2 \ll V$) and provides $p \approx -\rho$.
+  \item \textbf{Slow-roll parameters:} the dimensionless $\varepsilon, \eta_{\rm H}$
+        (and their potential analogues $\epsilon_V, \eta_V$) completely control
+        the acceleration and the duration of inflation.
+  \item \textbf{Exponential expansion and $N(\phi)$:} the shape of the potential directly
+        determines the number of $e$-folds until the end of inflation.
+  \item \textbf{The zoo of models:} we shall examine Linde's chaotic inflation ($V\propto\phi^2$,
+        excluded), the Starobinsky model ($R^2$ gravity, the ``gold standard''),
+        models with local features (USR) and the general framework of Horndeski theories.
+  \item \textbf{Connection with observations:} in a narrow window of ${\sim}7\text{--}8$
+        $e$-folds the shape of $V(\phi)$ is encoded in $A_s, n_s, r$, which are tightly constrained by
+        \textit{Planck} and BICEP/Keck (the rigorous derivation of the spectrum is in Chapter~\ref{sec:quantum}).
+  \item \textbf{The end of inflation:} near the minimum of $V(\phi)$ the field passes to a regime of
+        oscillations, preparing the reheating stage (Chapter~\ref{sec:reheating}), and we
+        move on to Part~II---the theory of cosmological perturbations.
 \end{enumerate}
 
-%%uk:49d391b0 TODO
+%%uk:49d391b0
 %% --------------------------------------------------------
-\section{Механізм та рівняння динаміки інфлатона}
+\section{The mechanism and equations of inflaton dynamics}
 \label{subsec:inflaton_dynamics}
 %% --------------------------------------------------------
 
-%%uk:5ad16112 TODO
-\begin{keybox}{Як народилася ідея інфлатона: від фазових переходів до slow-roll}
-Алан Гут прийшов до інфляції у 1980--1981 роках не через проблему
-плоскості як таку, а через фізику \emph{фазових переходів} у теоріях
-Великого об'єднання (GUT). При температурі $T \sim 10^{15}$~ГеВ
-симетрія GUT спонтанно порушується: хіггсівське поле теорії «вибирає» мінімум
-потенціалу, як вода замерзає в лід. Якщо цей перехід є переходом
-\emph{першого роду}~--- через нуклеацію бульбашок істинного вакууму
-в морі хибного,~--- то хибний вакуум має від'ємний тиск $p = -\rho$
-і ненульову густину енергії, яка не розбавляється розширенням.
-Це дає рівняння стану $w = -1$ і прискорення $\ddot{a} > 0$.
-Гут назвав це \emph{репульсивною гравітацією хибного вакууму}~\cite{guth_1981}.
+%%uk:5ad16112
+\begin{keybox}{How the idea of the inflaton was born: from phase transitions to slow roll}
+Alan Guth came to inflation in 1980--1981 not through the flatness
+problem as such, but through the physics of \emph{phase transitions} in Grand Unified
+Theories (GUT). At a temperature $T \sim 10^{15}$~GeV
+the GUT symmetry is spontaneously broken: the Higgs field of the theory ``chooses'' a minimum of
+the potential, just as water freezes into ice. If this transition is of
+\emph{first order}---through nucleation of bubbles of the true vacuum
+in a sea of the false one---then the false vacuum has a negative pressure $p = -\rho$
+and a nonzero energy density that is not diluted by the expansion.
+This gives the equation of state $w = -1$ and the acceleration $\ddot{a} > 0$.
+Guth called this the \emph{repulsive gravity of the false vacuum}~\cite{guth_1981}.
 
-%%uk:554aaa33 TODO
-Однак у тій самій статті він відкрито визнав фундаментальну ваду
-власної моделі~--- \textbf{проблему виходу} (\emph{graceful exit
-problem}): бульбашки істинного вакууму нуклеюють і розширюються
-зі швидкістю світла, але простір між ними розширюється прискорено~---
-експоненціально. Бульбашки ніколи не встигають злитися в однорідний
-гарячий Всесвіт, що дає катастрофічно неоднорідну картину.
+%%uk:554aaa33
+However, in the same paper he openly admitted a fundamental flaw of
+his model---the \textbf{exit problem} (\emph{graceful exit
+problem}): bubbles of the true vacuum nucleate and expand
+at the speed of light, but the space between them expands with acceleration---
+exponentially. The bubbles never manage to merge into a homogeneous
+hot Universe, which gives a catastrophically inhomogeneous picture.
 
-%%uk:0a10fe4c TODO
-Розв'язок прийшов у 1982 році незалежно від Лінде~\cite{linde_1982}
-та Олбрехта зі Стейнхардтом~\cite{albrecht_1982}: якщо відмовитися
-від тунелювання через бар'єр і замінити його \emph{повільним
-коченням поля по пологому плато}, то поле природно досягає мінімуму,
-осцилює і розігріває Всесвіт. Проблема виходу знімається автоматично.
-Саме ця ідея~--- \emph{slow-roll}~--- і є предметом цього розділу.
+%%uk:0a10fe4c
+The solution came in 1982 independently from Linde~\cite{linde_1982}
+and from Albrecht with Steinhardt~\cite{albrecht_1982}: if one abandons
+tunnelling through a barrier and replaces it by the \emph{slow
+rolling of the field along a flat plateau}, then the field naturally reaches the minimum,
+oscillates and reheats the Universe. The exit problem is removed automatically.
+It is this idea---\emph{slow roll}---that is the subject of this chapter.
 \end{keybox}
 
-%%uk:76430292 TODO
-Найпростішою реалізацією цього механізму є однопольова модель, де прискорене
-розширення забезпечується однорідним скалярним полем~--- \textbf{інфлатоном}
-$\phi(t)$, яке повільно «котиться» вздовж пологого потенціалу $V(\phi)$
-(рис.~\ref{fig:slow_roll}). Фізична аналогія~--- рух важкої кульки по пологому
-схилу в густому в'язкому середовищі: кулька рухається повільно й рівномірно,
-не набираючи великої кінетичної енергії. Оскільки фоновий простір FLRW
-однорідний (і просторово плоский, $k = 0$), просторовими градієнтами поля
-на фоновому рівні нехтуємо (якщо вони й існували до інфляції, їхня густина
-енергії $(\nabla\phi)^2/(2a^2) \propto a^{-2}$ експоненціально вимивається).
+%%uk:76430292
+The simplest realisation of this mechanism is a single-field model in which the accelerated
+expansion is provided by a homogeneous scalar field---the \textbf{inflaton}
+$\phi(t)$, which slowly ``rolls'' along a flat potential $V(\phi)$
+(Fig.~\ref{fig:slow_roll}). The physical analogy is the motion of a heavy ball down a flat
+slope in a thick viscous medium: the ball moves slowly and uniformly,
+without gaining a large kinetic energy. Since the background FLRW space
+is homogeneous (and spatially flat, $k = 0$), we neglect the spatial gradients of the field
+at the background level (even if they existed before inflation, their energy density
+$(\nabla\phi)^2/(2a^2) \propto a^{-2}$ is exponentially washed out).
 
 %%uk:3a2a2fed
 %---------------------------------------------------------
@@ -144,23 +144,23 @@ $\phi(t)$, яке повільно «котиться» вздовж полог�
   \draw[-{Stealth}, thick] (0, 0) -- (6.2, 0) node[right] {$\phi$};
   \draw[-{Stealth}, thick] (0, 0) -- (0, 4.1) node[above] {$V(\phi)$};
 
-%%uk:0b1b92f9 TODO
-  % Зона slow-roll (легке тонування)
+%%uk:0b1b92f9
+  % Slow-roll zone (light tint)
   \fill[blue!5] (3.1, 0) rectangle (5.8, 3.65);
-  \node[font=\scriptsize\bfseries, text=accent] at (4.45, 3.82) {область slow-roll ($\epsilon_V \ll 1$)};
+  \node[font=\scriptsize\bfseries, text=accent] at (4.45, 3.82) {slow-roll region ($\epsilon_V \ll 1$)};
 
 %%uk:b3f31388
   % Потенціал із плато та мінімумом у x = 1.45
   \draw[theoryred, ultra thick, samples=120, domain=0.62:5.85]
     plot (\x, {2.65 * (1 - exp(-0.85 * (\x - 1.45)))^2 + 0.35});
 
-%%uk:bd6f9196 TODO
-  % Положення кульки на пологому схилі (x = 4.45)
+%%uk:bd6f9196
+  % Position of the ball on the flat slope (x = 4.45)
   \def\ballx{4.45}
   \pgfmathsetmacro{\bally}{2.65 * (1 - exp(-0.85 * (\ballx - 1.45)))^2 + 0.35 + 0.16}
   \shade[ball color=accent] (\ballx, \bally) circle (0.16);
   \draw[-{Stealth}, thick, accent] (\ballx - 0.25, \bally + 0.22) -- (\ballx - 1.15, \bally + 0.06);
-  \node[font=\scriptsize, text=accent, anchor=north] at (4.65, 2.00) {повільне кочення};
+  \node[font=\scriptsize, text=accent, anchor=north] at (4.65, 2.00) {slow roll};
 
 %%uk:97a5af5f
   % Точка кінця інфляції phi_end (на схилі, x = 2.45)
@@ -170,207 +170,207 @@ $\phi(t)$, яке повільно «котиться» вздовж полог�
   \node[below, font=\scriptsize] at (2.45, 0) {$\phi_{\rm end}$};
   \node[font=\tiny, text=gray!70!black, right=3pt] at (2.45, 0.72) {$\varepsilon = 1$};
 
-%%uk:1b92fd57 TODO
-  % Мінімум phi_min (x = 1.45) і осциляції (підпис чисто над ямою)
+%%uk:1b92fd57
+  % Minimum phi_min (x = 1.45) and oscillations (label right above the well)
   \draw[dashed, gray] (1.45, 0) -- (1.45, 0.35);
   \node[below, font=\scriptsize] at (1.45, 0) {$\phi_{\min}$};
   \draw[<->, >=stealth, thick, green!50!black] (1.12, 0.72) to[bend right=35] (1.82, 0.72);
-  \node[font=\tiny, text=green!40!black, align=center] at (1.48, 2.15) {осциляції\\(розігрів)};
+  \node[font=\tiny, text=green!40!black, align=center] at (1.48, 2.15) {oscillations\\(reheating)};
   \draw[-{Stealth}, thin, green!50!black] (1.48, 1.85) -- (1.48, 0.90);
 \end{tikzpicture}
-\caption{Схематична динаміка однопольового інфлатона: на пологому плато поле
-повільно котиться донизу ($\epsilon_V \ll 1$), при $\phi = \phi_{\rm end}$
-(ще на схилі!) досягає $\varepsilon = 1$ і прискорення припиняється, після
-чого поле проскакує мінімум $\phi_{\min}$ і переходить в осциляції.}
+\caption{Schematic dynamics of a single-field inflaton: on the flat plateau the field
+slowly rolls down ($\epsilon_V \ll 1$), at $\phi = \phi_{\rm end}$
+(still on the slope!) it reaches $\varepsilon = 1$ and the acceleration stops, after
+which the field overshoots the minimum $\phi_{\min}$ and passes to oscillations.}
 \label{fig:slow_roll}
 \end{figure}
 %---------------------------------------------------------
 
-%%uk:f11231db TODO
-Дія для мінімально зв'язаного скалярного поля $\phi$ у просторі-часі FLRW
-(у сигнатурі метрики $(-,+,+,+)$, що й пояснює знак мінус перед кінетичним
-доданком):
+%%uk:f11231db
+The action for a minimally coupled scalar field $\phi$ in FLRW spacetime
+(in the metric signature $(-,+,+,+)$, which explains the minus sign in front of the kinetic
+term) is
 \begin{equation}\label{eq:inflaton_action}
   S = \int d^4x\,\sqrt{-g}\left[-\frac{1}{2}g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi - V(\phi)\right].
 \end{equation}
-Для однорідного поля $\phi(t)$ у просторово плоскому Всесвіті ($k=0$) маємо
-$\sqrt{-g} = a^3$ і $g^{00} = -1$, тому густина лагранжіана зводиться до:
+For a homogeneous field $\phi(t)$ in a spatially flat Universe ($k=0$) we have
+$\sqrt{-g} = a^3$ and $g^{00} = -1$, so the Lagrangian density reduces to
 \begin{equation*}
   \mathcal{L} = a^3\!\left[\frac{\dot{\phi}^2}{2} - V(\phi)\right].
 \end{equation*}
-Рівняння Ейлера--Лагранжа $\frac{d}{dt}\frac{\partial\mathcal{L}}{\partial\dot{\phi}} - \frac{\partial\mathcal{L}}{\partial\phi} = 0$ дають
-$\frac{d}{dt}\bigl(a^3\dot{\phi}\bigr) + a^3 V'(\phi) = 0$, що після ділення
-на $a^3$ переходить у рівняння руху інфлатона\footnote{Це коваріантне рівняння
-Кляйна--Ґордона $\Box\phi - V'(\phi) = 0$ (для вільного масивного поля~---
-$(\Box - m^2)\phi = 0$), записане у метриці FLRW із сигнатурою $(-,+,+,+)$, де
+The Euler--Lagrange equation $\frac{d}{dt}\frac{\partial\mathcal{L}}{\partial\dot{\phi}} - \frac{\partial\mathcal{L}}{\partial\phi} = 0$ gives
+$\frac{d}{dt}\bigl(a^3\dot{\phi}\bigr) + a^3 V'(\phi) = 0$, which after division
+by $a^3$ becomes the equation of motion of the inflaton\footnote{This is the covariant
+Klein--Gordon equation $\Box\phi - V'(\phi) = 0$ (for a free massive field---%
+$(\Box - m^2)\phi = 0$), written in the FLRW metric with signature $(-,+,+,+)$, where
 $\Box\phi \equiv \frac{1}{\sqrt{-g}}\partial_\mu(\sqrt{-g}g^{\mu\nu}\partial_\nu\phi) = -(\ddot\phi + 3H\dot\phi)$.}:
 \begin{equation}\label{eq:klein_gordon}
   \ddot{\phi} + 3H\dot{\phi} + V'(\phi) = 0.
 \end{equation}
-Член $3H\dot{\phi}$ виникає з диференціювання об'ємного множника $a^3$
-($\frac{d}{dt}(a^3\dot{\phi}) = a^3(\ddot{\phi} + 3H\dot{\phi})$)~--- це і є
-\textbf{хаббловське тертя}, що відіграє роль в'язкого опору в механічній
-аналогії\footnote{У цьому та наступних розділах штрих у потенціалі $V'(\phi)$
-завжди позначає похідну за полем $\phi$ ($V' \equiv dV/d\phi$), на відміну
-від §\,\ref{sec:horizon}, де штрих позначав похідну за конформним часом~$\eta$.}.
+The term $3H\dot{\phi}$ arises from differentiating the volume factor $a^3$
+($\frac{d}{dt}(a^3\dot{\phi}) = a^3(\ddot{\phi} + 3H\dot{\phi})$)---this is the
+\textbf{Hubble friction}, which plays the role of viscous resistance in the mechanical
+analogy\footnote{In this and the following chapters the prime on the potential $V'(\phi)$
+always denotes the derivative with respect to the field $\phi$ ($V' \equiv dV/d\phi$), unlike
+§\,\ref{sec:horizon}, where the prime denoted the derivative with respect to conformal time~$\eta$.}.
 
-%%uk:272bc20a TODO
+%%uk:272bc20a
 %% --------------------------------------------------------
-\section{Динаміка повільного кочення (slow-roll) та де-сіт\-те\-рів\-ський розв'язок}
+\section{Slow-roll dynamics and the de~Sitter solution}
 \label{subsec:slowroll_dynamics}
 %% --------------------------------------------------------
 
-%%uk:3360de40 TODO
-Варіюючи дію~\eqref{eq:inflaton_action} за метрикою, знаходимо тензор
-енергії-імпульсу скалярного поля:
+%%uk:3360de40
+Varying the action~\eqref{eq:inflaton_action} with respect to the metric, we find the
+energy--momentum tensor of the scalar field:
 \begin{equation*}
   T_{\mu\nu} \equiv -\frac{2}{\sqrt{-g}}\frac{\delta S}{\delta g^{\mu\nu}}
              = \partial_\mu\phi\,\partial_\nu\phi
                - g_{\mu\nu}\!\left[\frac{1}{2}g^{\alpha\beta}\partial_\alpha\phi\,\partial_\beta\phi + V(\phi)\right].
 \end{equation*}
-Для однорідного фонового поля $\phi(t)$ (риска зверху надалі позначає
-однорідні фонові величини, щоб відрізняти їх від збурень у Частині~II)
-цей тензор набуває діагонального вигляду ідеальної рідини
-$T^\mu{}_\nu = \mathrm{diag}(-\bar\rho_\phi,\, \bar p_\phi,\, \bar p_\phi,\, \bar p_\phi)$, де:
+For a homogeneous background field $\phi(t)$ (the bar from now on denotes
+homogeneous background quantities, to distinguish them from the perturbations in Part~II)
+this tensor takes the diagonal perfect-fluid form
+$T^\mu{}_\nu = \mathrm{diag}(-\bar\rho_\phi,\, \bar p_\phi,\, \bar p_\phi,\, \bar p_\phi)$, where
 \begin{equation}\label{eq:inflaton_rho_p}
   \bar{\rho}_\phi = \frac{\dot{\phi}^2}{2} + V(\phi),
   \qquad
   \bar{p}_\phi   = \frac{\dot{\phi}^2}{2} - V(\phi).
 \end{equation}
-Звернімо увагу на вирішальний знак \textbf{мінус} перед $V(\phi)$ у тиску
-$\bar{p}_\phi$: він прямо випливає з того, що потенціал входить у дію як
-$-V(\phi) g_{\mu\nu}$ (тобто точно так само, як космологічна стала $\Lambda$).
-Коли кінетична енергія мала порівняно з потенціальною, маємо $\bar{p}_\phi \approx -\bar{\rho}_\phi$.
+Note the crucial \textbf{minus} sign in front of $V(\phi)$ in the pressure
+$\bar{p}_\phi$: it follows directly from the fact that the potential enters the action as
+$-V(\phi) g_{\mu\nu}$ (that is, exactly like the cosmological constant $\Lambda$).
+When the kinetic energy is small compared to the potential one, we have $\bar{p}_\phi \approx -\bar{\rho}_\phi$.
 
-%%uk:389298e0 TODO
-Пов'яжемо умову прискорення $\ddot{a} > 0$ зі швидкістю зміни параметра Хаббла
-$H \equiv \dot{a}/a$. Пряме диференціювання дає:
+%%uk:389298e0
+Let us relate the acceleration condition $\ddot{a} > 0$ to the rate of change of the Hubble parameter
+$H \equiv \dot{a}/a$. Direct differentiation gives
 \begin{equation*}
   \dot{H} = \frac{\ddot{a}}{a} - H^2
   \quad\Longleftrightarrow\quad
   \frac{\ddot{a}}{a} = H^2\bigl(1 - \varepsilon\bigr),
 \end{equation*}
-де введено перший безрозмірний \textbf{параметр повільного кочення} (параметр Хаббла):
+where we have introduced the first dimensionless \textbf{slow-roll parameter} (the Hubble parameter):
 \begin{equation}\label{eq:eps}
   \varepsilon \equiv -\frac{\dot{H}}{H^2} = -\frac{d\ln H}{dN}.
 \end{equation}
-Отже, інфляція ($\ddot{a} > 0$) триває тоді й лише тоді, коли $\varepsilon < 1$;
-при $\varepsilon \ll 1$ параметр Хаббла майже не змінюється за один $e$-fold
-($dN = H\,dt$). Щоб прискорення тривало досить довго (десятки $e$-foldів),
-малим має бути і відносне прискорення самого поля~--- його вимірює другий
-кінематичний параметр\footnote{У частині сучасних підручників (зокрема Baumann)
-другим параметром Хаббла називають $\eta \equiv \dot\varepsilon/(H\varepsilon) = 2(\varepsilon - \eta_{\rm H})$,
-а не $\eta_{\rm H} \equiv -\ddot\phi/(H\dot\phi)$ (конвенція Liddle--Parsons--Barrow).
-Обидва означення описують малою величиною сталість режиму slow-roll; тут і надалі
-користуємося $\eta_{\rm H}$ із~\eqref{eq:eta}.}:
+Hence inflation ($\ddot{a} > 0$) continues if and only if $\varepsilon < 1$;
+for $\varepsilon \ll 1$ the Hubble parameter hardly changes during one $e$-fold
+($dN = H\,dt$). For the acceleration to last long enough (tens of $e$-folds),
+the relative acceleration of the field itself must also be small---it is measured by the second
+kinematic parameter\footnote{In some modern textbooks (in particular Baumann)
+the second Hubble parameter is taken to be $\eta \equiv \dot\varepsilon/(H\varepsilon) = 2(\varepsilon - \eta_{\rm H})$,
+rather than $\eta_{\rm H} \equiv -\ddot\phi/(H\dot\phi)$ (the Liddle--Parsons--Barrow convention).
+Both definitions describe the constancy of the slow-roll regime by a small quantity; here and below we
+use $\eta_{\rm H}$ from~\eqref{eq:eta}.}:
 \begin{equation}\label{eq:eta}
   \eta_{\mathrm{H}} \equiv -\frac{\ddot{\phi}}{H\dot{\phi}}.
 \end{equation}
 
-%%uk:6d98d5d9 TODO
-Запишемо рівняння Фрідмана~\eqref{eq:F1} для плоского Всесвіту ($k=0$), у якому
-домінує інфлатон:
+%%uk:6d98d5d9
+Let us write the Friedmann equation~\eqref{eq:F1} for a flat Universe ($k=0$) dominated
+by the inflaton:
 \begin{equation}\label{eq:friedmann_inflaton}
   H^2 = \frac{1}{3M_{\mathrm{Pl}}^2}\left(\frac{\dot\phi^2}{2} + V(\phi)\right).
 \end{equation}
-Диференціюючи~\eqref{eq:friedmann_inflaton} за часом і підставляючи рівняння
-Кляйна--Ґордона~\eqref{eq:klein_gordon} (що еквівалентно рівнянню
-неперервності $\dot{\bar{\rho}}_\phi = -3H(\bar\rho_\phi + \bar p_\phi)$),
-маємо $6M_{\rm Pl}^2 H\dot H = \dot\phi(\ddot\phi + V') = -3H\dot\phi^2$, звідки:
+Differentiating~\eqref{eq:friedmann_inflaton} with respect to time and substituting the
+Klein--Gordon equation~\eqref{eq:klein_gordon} (which is equivalent to the continuity
+equation $\dot{\bar{\rho}}_\phi = -3H(\bar\rho_\phi + \bar p_\phi)$),
+we have $6M_{\rm Pl}^2 H\dot H = \dot\phi(\ddot\phi + V') = -3H\dot\phi^2$, whence
 \begin{equation}\label{eq:hdot_inflaton}
   \dot{H} = -\frac{1}{2M_{\mathrm{Pl}}^2}(\bar{\rho}_\phi + \bar{p}_\phi)
           = -\frac{\dot{\phi}^2}{2M_{\mathrm{Pl}}^2}.
 \end{equation}
-Підставивши~\eqref{eq:hdot_inflaton} у~\eqref{eq:eps}, знаходимо прозорий
-енергетичний зміст параметра $\varepsilon$ через кінетичну густину
-$K_\phi \equiv \dot\phi^2/2$ та рівняння стану $w_\phi \equiv \bar p_\phi/\bar\rho_\phi$:
+Substituting~\eqref{eq:hdot_inflaton} into~\eqref{eq:eps}, we find the transparent
+energy meaning of the parameter $\varepsilon$ in terms of the kinetic density
+$K_\phi \equiv \dot\phi^2/2$ and the equation of state $w_\phi \equiv \bar p_\phi/\bar\rho_\phi$:
 \begin{equation}\label{eq:epsilon_energy_ratio}
   \varepsilon = \frac{\dot\phi^2}{2H^2 M_{\mathrm{Pl}}^2}
               = 3\,\frac{K_\phi}{\bar{\rho}_\phi}
               = \frac{3}{2}\bigl(1 + w_\phi\bigr).
 \end{equation}
-Тотожність $\varepsilon = \frac{3}{2}(1 + w_\phi)$ миттєво зшиває кінематичну
-умову $w_\phi < -1/3$ із Розділу~2 з умовою $\varepsilon < 1$, а режим
-повільного кочення $\varepsilon \ll 1$ фізично означає $K_\phi \ll V(\phi)$.
+The identity $\varepsilon = \frac{3}{2}(1 + w_\phi)$ instantly matches the kinematic
+condition $w_\phi < -1/3$ from Chapter~2 with the condition $\varepsilon < 1$, and the
+slow-roll regime $\varepsilon \ll 1$ physically means $K_\phi \ll V(\phi)$.
 
-%%uk:50372093 TODO
-У \textbf{наближенні повільного кочення (slow-roll)} ($\varepsilon \ll 1$, $|\eta_{\rm H}| \ll 1$)
-динаміка радикально спрощується:
+%%uk:50372093
+In the \textbf{slow-roll approximation} ($\varepsilon \ll 1$, $|\eta_{\rm H}| \ll 1$)
+the dynamics is radically simplified:
 \begin{equation}\label{eq:sr_approximations}
   H^2 \approx \frac{V(\phi)}{3M_{\mathrm{Pl}}^2}, \qquad
   w_\phi = \frac{\dot\phi^2/2 - V}{\dot\phi^2/2 + V} \approx -1.
 \end{equation}
-Потенціал майже не встигає змінитися за один хаббловський час, тому
-$H \approx \mathrm{const}$, і простір розширюється квазіекспоненціально:
+The potential hardly has time to change during one Hubble time, so
+$H \approx \mathrm{const}$, and space expands quasi-exponentially:
 \begin{equation}\label{eq:a_exponential}
   a(t) \approx a_{\rm init}\,e^{H(t - t_{\rm init})}.
 \end{equation}
-Водночас умова $|\eta_{\rm H}| \ll 1$ означає $|\ddot\phi| \ll 3H|\dot\phi|$:
-рівняння руху~\eqref{eq:klein_gordon} втрачає другу похідну і зводиться до
-рівняння першого порядку~--- \textbf{динамічного атрактора}:
+At the same time the condition $|\eta_{\rm H}| \ll 1$ means $|\ddot\phi| \ll 3H|\dot\phi|$:
+the equation of motion~\eqref{eq:klein_gordon} loses its second derivative and reduces to a
+first-order equation---the \textbf{dynamical attractor}:
 \begin{equation}\label{eq:sr_attractor}
   3H\dot{\phi} \approx -V'(\phi).
 \end{equation}
-Чому це саме \emph{атрактор}? Якщо надати полю довільну початкову швидкість
-$\dot\phi_0$, відхилення від~\eqref{eq:sr_attractor} експоненціально затухає
-через хаббловське тертя ($\delta\dot\phi \propto a^{-3} = e^{-3N}$, див.\ задачу~3.2):
-система швидко «забуває» початкову швидкість і виходить на єдину граничну
-швидкість, задану лише локальним нахилом $V'(\phi)$.
+Why is it precisely an \emph{attractor}? If the field is given an arbitrary initial velocity
+$\dot\phi_0$, the deviation from~\eqref{eq:sr_attractor} decays exponentially
+through Hubble friction ($\delta\dot\phi \propto a^{-3} = e^{-3N}$, see Problem~3.2):
+the system quickly ``forgets'' the initial velocity and settles onto the unique limiting
+velocity determined only by the local slope $V'(\phi)$.
 
-%%uk:d456c870 TODO
-Завдяки атрактору~\eqref{eq:sr_attractor} можна виразити умови slow-roll
-виключно через локальну геометрію потенціалу $V(\phi)$, вводячи безрозмірні
-\textbf{потенціальні параметри повільного кочення}:
+%%uk:d456c870
+Thanks to the attractor~\eqref{eq:sr_attractor} the slow-roll conditions can be expressed
+solely through the local geometry of the potential $V(\phi)$ by introducing the dimensionless
+\textbf{potential slow-roll parameters}:
 \begin{equation}\label{eq:slow_roll_pot}
   \epsilon_V \equiv \frac{M_{\mathrm{Pl}}^2}{2}\left(\frac{V'}{V}\right)^2,
   \qquad
   \eta_V \equiv M_{\mathrm{Pl}}^2\,\frac{V''}{V}.
 \end{equation}
-У режимі slow-roll вони пов'язані з кінематичними параметрами~\eqref{eq:eps}--\eqref{eq:eta} як:
+In the slow-roll regime they are related to the kinematic parameters~\eqref{eq:eps}--\eqref{eq:eta} as
 \begin{equation}\label{eq:eps_eta_V}
   \varepsilon \approx \epsilon_V,
   \qquad
   \eta_{\mathrm{H}} \approx \eta_V - \epsilon_V.
 \end{equation}
-Перевіримо першу рівність: підставивши $\dot\phi \approx -V'/(3H)$ та
-$H^2 \approx V/(3M_{\rm Pl}^2)$ у~\eqref{eq:epsilon_energy_ratio}, отримуємо:
+Let us verify the first equality: substituting $\dot\phi \approx -V'/(3H)$ and
+$H^2 \approx V/(3M_{\rm Pl}^2)$ into~\eqref{eq:epsilon_energy_ratio}, we obtain
 \begin{equation*}
   \varepsilon = \frac{\dot\phi^2}{2H^2 M_{\mathrm{Pl}}^2}
   \approx \frac{(V')^2}{18 H^4 M_{\mathrm{Pl}}^2}
   \approx \frac{(V')^2}{18 M_{\mathrm{Pl}}^2}\left(\frac{3M_{\mathrm{Pl}}^2}{V}\right)^2
   = \frac{M_{\mathrm{Pl}}^2}{2}\left(\frac{V'}{V}\right)^2 \equiv \epsilon_V.
 \end{equation*}
-(Виведення другого співвідношення $\eta_{\rm H} \approx \eta_V - \epsilon_V$
-винесено в задачу~3.3.) Отже, для тривалої інфляції потенціал має бути
-надзвичайно пологим ($\epsilon_V \ll 1$, $|\eta_V| \ll 1$).
+(The derivation of the second relation $\eta_{\rm H} \approx \eta_V - \epsilon_V$
+is left to Problem~3.3.) Thus, for long-lasting inflation the potential must be
+extremely flat ($\epsilon_V \ll 1$, $|\eta_V| \ll 1$).
 
-%%uk:76f656d1 TODO
+%%uk:76f656d1
 \medskip\noindent
-\textbf{Кількість $e$-foldів через потенціал.}
-Для зв'язку конкретної моделі зі спостереженнями ключовою величиною є число
-$e$-foldів $N(\phi)$, що залишилися \emph{до кінця інфляції} (від моменту,
-коли поле має значення $\phi$, до моменту завершення $\phi_{\rm end}$).
-Оскільки $dt = d\phi/\dot\phi$, а в режимі slow-roll
-$H/\dot\phi \approx -3H^2/V' \approx -V/(M_{\rm Pl}^2 V')$, отримуємо робочу
-формулу:
+\textbf{The number of $e$-folds in terms of the potential.}
+To connect a specific model with observations, the key quantity is the number of
+$e$-folds $N(\phi)$ remaining \emph{until the end of inflation} (from the moment
+the field has the value $\phi$ to the moment of completion $\phi_{\rm end}$).
+Since $dt = d\phi/\dot\phi$, and in the slow-roll regime
+$H/\dot\phi \approx -3H^2/V' \approx -V/(M_{\rm Pl}^2 V')$, we obtain the working
+formula
 \begin{equation}\label{eq:N_potential}
   N(\phi) = \int_{t}^{t_{\rm end}} H\,dt'
           = \int_{\phi}^{\phi_{\rm end}} \frac{H}{\dot\phi}\,d\phi'
           \approx \frac{1}{M_{\rm Pl}^2}\int_{\phi_{\rm end}}^{\phi}\frac{V(\phi')}{V'(\phi')}\,d\phi'
           = \int_{\phi_{\rm end}}^{\phi}\frac{d\phi'}{M_{\rm Pl}\sqrt{2\epsilon_V(\phi')}}.
 \end{equation}
-(Тут і далі, коли $N$ входить у передбачення для $n_s$ і $r$, йдеться саме про
-число $e$-foldів $N_* \approx 50\text{--}60$ до кінця інфляції, у момент виходу
-масштабів CMB за горизонт; повна тривалість $N_{\rm tot}$ може бути значно більшою.)
+(Here and below, when $N$ enters the predictions for $n_s$ and $r$, what is meant is the
+number of $e$-folds $N_* \approx 50\text{--}60$ before the end of inflation, at the moment the
+CMB scales leave the horizon; the total duration $N_{\rm tot}$ may be much larger.)
 
-%%uk:6cf040da TODO
-\begin{keybox}{Забігаючи наперед: як $V(\phi)$ визначає спостережувані $A_s, n_s, r$}
-У Розділі~\ref{sec:quantum} ми строго виведемо з квантової теорії поля, як
-флуктуації інфлатона й метрики перетворюються на первинні спектри потужності
-скалярних збурень $\mathcal{P}_{\mathcal{R}}(k)$ та гравітаційних хвиль
-$\mathcal{P}_T(k)$. У першому наближенні slow-roll три головні спостережувані
-числа виражаються прямо через потенціал у точці $\phi_*$ (за $N_* \approx 50\text{--}60$
-$e$-foldів до кінця інфляції):
+%%uk:6cf040da
+\begin{keybox}{Looking ahead: how $V(\phi)$ determines the observables $A_s, n_s, r$}
+In Chapter~\ref{sec:quantum} we shall rigorously derive from quantum field theory how
+fluctuations of the inflaton and of the metric turn into the primordial power spectra
+of scalar perturbations $\mathcal{P}_{\mathcal{R}}(k)$ and of gravitational waves
+$\mathcal{P}_T(k)$. To first order in slow roll the three main observable
+numbers are expressed directly through the potential at the point $\phi_*$ (at $N_* \approx 50\text{--}60$
+$e$-folds before the end of inflation):
 \begin{equation}\label{eq:sr_observables_preview}
   A_s \equiv \mathcal{P}_{\mathcal{R}}(k_*) \approx \frac{V}{24\pi^2 M_{\rm Pl}^4\,\epsilon_V},
   \qquad
@@ -378,166 +378,166 @@ $e$-foldів до кінця інфляції):
   \qquad
   r \equiv \frac{\mathcal{P}_T}{\mathcal{P}_{\mathcal{R}}} \approx 16\epsilon_V.
 \end{equation}
-З~\eqref{eq:N_potential} і $r \approx 16\epsilon_V$ одразу випливає знаменита
-\textbf{межа Літа} (\emph{Lyth bound}): повне зміщення поля протягом вікна
-CMB ($\Delta N_{\rm CMB} \approx 7\text{--}8$) задовольняє
+From~\eqref{eq:N_potential} and $r \approx 16\epsilon_V$ the famous
+\textbf{Lyth bound} follows at once: the total field excursion during the CMB
+window ($\Delta N_{\rm CMB} \approx 7\text{--}8$) satisfies
 \[
   \frac{\Delta\phi}{M_{\rm Pl}} \approx \sqrt{2\epsilon_V}\,\Delta N_{\rm CMB}
   \approx \sqrt{\frac{r}{8}}\,\Delta N_{\rm CMB}.
 \]
-Отже, помітні первинні гравітаційні хвилі ($r \gtrsim 0.01$) неминуче
-вимагають великих (суперпланківських) зміщень поля $\Delta\phi \gtrsim M_{\rm Pl}$,
-тоді як плато-потенціали з малим $\epsilon_V$ автоматично дають мале $r$.
+Hence appreciable primordial gravitational waves ($r \gtrsim 0.01$) inevitably
+require large (super-Planckian) field excursions $\Delta\phi \gtrsim M_{\rm Pl}$,
+whereas plateau potentials with small $\epsilon_V$ automatically give small $r$.
 \end{keybox}
 
-%%uk:2dfa39b0 TODO
+%%uk:2dfa39b0
 \medskip\noindent
-\textbf{Кінець інфляції та перехід до осциляцій.}
-Інфляція завершується, коли поле виходить на крутий схил потенціалу і
-досягає $\varepsilon(\phi_{\rm end}) = 1$. Поширена помилка~--- вважати, що це
-стається в мінімумі $\phi_{\min}$; насправді з~\eqref{eq:epsilon_energy_ratio}
-рівність $3K_\phi/(K_\phi + V) = 1$ дає $K_\phi = \frac{1}{2}V$, що реалізується
-ще на схилі (рис.~\ref{fig:slow_roll}).
+\textbf{The end of inflation and the transition to oscillations.}
+Inflation ends when the field reaches a steep part of the potential and
+attains $\varepsilon(\phi_{\rm end}) = 1$. A common mistake is to think that this
+happens at the minimum $\phi_{\min}$; in fact, from~\eqref{eq:epsilon_energy_ratio}
+the equality $3K_\phi/(K_\phi + V) = 1$ gives $K_\phi = \frac{1}{2}V$, which is reached
+still on the slope (Fig.~\ref{fig:slow_roll}).
 
-%%uk:97b3c47c TODO
-У цій точці прискорення припиняється ($\ddot{a} = 0$), але поле за інерцією
-проскакує мінімум $\phi_{\min}$, піднімається по протилежному схилу й починає
-коливатися навколо мінімуму. Безпосередньо при $\varepsilon = 1$ власна частота
-коливань (маса квантів інфлатона у квадратичному мінімумі,
-$m_\phi \equiv \sqrt{V''(\phi_{\min})}$) ще порівнянна з темпом розширення
-($m_\phi / H_{\rm end} \sim 2\text{--}3$). Однак у міру того як хаббловське
-тертя $3H\dot\phi$ гасить амплітуду коливань, а темп розширення спадає
-($H \propto a^{-3/2}$), швидко встановлюється режим високочастотних когерентних
-осциляцій:
+%%uk:97b3c47c
+At this point the acceleration stops ($\ddot{a} = 0$), but by inertia the field
+overshoots the minimum $\phi_{\min}$, climbs the opposite slope and starts
+to oscillate about the minimum. Right at $\varepsilon = 1$ the natural frequency of
+oscillations (the mass of the inflaton quanta in the quadratic minimum,
+$m_\phi \equiv \sqrt{V''(\phi_{\min})}$) is still comparable to the expansion rate
+($m_\phi / H_{\rm end} \sim 2\text{--}3$). However, as the Hubble
+friction $3H\dot\phi$ damps the amplitude of the oscillations and the expansion rate falls
+($H \propto a^{-3/2}$), a regime of high-frequency coherent
+oscillations is quickly established:
 \begin{equation*}
   \omega \approx m_\phi \gg H.
 \end{equation*}
-Коли $\tau_{\rm osc} \sim m_\phi^{-1} \ll \tau_H \sim H^{-1}$, за один
-хаббловський час поле встигає здійснити багато повних коливань, що дозволяє
-усереднювати його рівняння стану за періодом (виходить $\langle w_\phi \rangle = 0$,
-як для холодної матерії). Саме ці осциляції запускають народження частинок і
-розігрів Всесвіту (розд.~\ref{sec:reheating}).
+When $\tau_{\rm osc} \sim m_\phi^{-1} \ll \tau_H \sim H^{-1}$, during one
+Hubble time the field manages to make many complete oscillations, which allows
+one to average its equation of state over a period (one obtains $\langle w_\phi \rangle = 0$,
+as for cold matter). It is these oscillations that trigger particle production and
+the reheating of the Universe (Chapter~\ref{sec:reheating}).
 
-%%uk:743503bf TODO
+%%uk:743503bf
 %% --------------------------------------------------------
-\section{Хаотична інфляція Лінде}
+\section{Linde's chaotic inflation}
 \label{sec:chaotic}
 %% --------------------------------------------------------
 
-%%uk:d29c9cea TODO
-Лінде~\cite{linde_1983} запропонував радикально простий погляд
-на початкові умови: значення $\phi$ у різних точках раннього
-Всесвіту є хаотичним~--- немає потреби в особливому «стартовому»
-стані чи фазовому переході. Найпростіший приклад~--- квадратичний потенціал:
+%%uk:d29c9cea
+Linde~\cite{linde_1983} proposed a radically simple view
+of the initial conditions: the values of $\phi$ at different points of the early
+Universe are chaotic---there is no need for a special ``starting''
+state or a phase transition. The simplest example is a quadratic potential:
 \begin{equation*}
   V(\phi) = \tfrac{1}{2}m^2\phi^2.
 \end{equation*}
-Де $\phi$ велике ($\phi \gg M_{\rm Pl}$, так що $\epsilon_V = 2M_{\rm Pl}^2/\phi^2 \ll 1$)~---
-там інфляція триває довго і породжує величезну однорідну «бульбашку».
-Де $\phi$ мале~--- інфляція швидко завершується. Наш спостережуваний Всесвіт~---
-лише частина однієї з таких областей.
+Where $\phi$ is large ($\phi \gg M_{\rm Pl}$, so that $\epsilon_V = 2M_{\rm Pl}^2/\phi^2 \ll 1$)---%
+there inflation lasts long and produces a huge homogeneous ``bubble''.
+Where $\phi$ is small, inflation ends quickly. Our observable Universe is
+only a part of one such region.
 
-%%uk:f2cdd426 TODO
-\emph{Природне запитання:} чи не ламає супер\-план\-ків\-ське значення поля
-($\phi \sim 15\,M_{\rm Pl}$ при $N = 60$) класичну ЗТВ? Важливо розрізняти
-значення поля $\phi$ і густину енергії $V(\phi)$: квантова гравітація стає
-сильною при $V \sim M_{\rm Pl}^4$ (планківська кривина простору-часу), тоді як
-у хаотичній інфляції $m \approx 6\times 10^{-6}\,M_{\rm Pl}$ і
-$V \sim 10^{-8}\,M_{\rm Pl}^4 \ll M_{\rm Pl}^4$. Тож класична метрика цілком
-коректна (хоча суперпланківські зміщення $\Delta\phi > M_{\rm Pl}$ справді
-чутливі до ультрафіолетових поправок у потенціалі).
+%%uk:f2cdd426
+\emph{A natural question:} does the super-Planckian value of the field
+($\phi \sim 15\,M_{\rm Pl}$ at $N = 60$) not break classical GR? It is important to distinguish
+the value of the field $\phi$ from the energy density $V(\phi)$: quantum gravity becomes
+strong at $V \sim M_{\rm Pl}^4$ (Planckian curvature of spacetime), whereas
+in chaotic inflation $m \approx 6\times 10^{-6}\,M_{\rm Pl}$ and
+$V \sim 10^{-8}\,M_{\rm Pl}^4 \ll M_{\rm Pl}^4$. So the classical metric is perfectly
+valid (although super-Planckian excursions $\Delta\phi > M_{\rm Pl}$ are indeed
+sensitive to ultraviolet corrections to the potential).
 
-%%uk:601d8072 TODO
+%%uk:601d8072
 \medskip\noindent
-\textbf{Структура всередині та між бульбашками.}
-Усередині «нашої бульбашки» інфляція загладила початкові неоднорідності, але
-залишила крихітні квантові флуктуації~--- зародки галактик і анізотропії CMB.
-Приведена до сьогодні ($a_0 = 1$) супутня протяжність нашої бульбашки після
-$N \sim 60$ $e$-foldів становить щонайменше сучасний радіус спостережуваного
-Всесвіту ($\sim 14$~Гпк $\approx 46$~млрд св.\ років), а при $N_{\rm tot} \gg 60$
-вона більша ще у $e^{N_{\rm tot} - 60}$ разів~--- тому більша її частина назавжди
-лежить за нашим горизонтом подій.
+\textbf{The structure inside and between bubbles.}
+Inside ``our bubble'' inflation smoothed out the initial inhomogeneities but
+left tiny quantum fluctuations---the seeds of galaxies and of the CMB anisotropy.
+Reduced to the present day ($a_0 = 1$), the comoving extent of our bubble after
+$N \sim 60$ $e$-folds is at least the present radius of the observable
+Universe ($\sim 14$~Gpc $\approx 46$~billion light years), and for $N_{\rm tot} \gg 60$
+it is larger by a further factor $e^{N_{\rm tot} - 60}$---so most of it
+lies forever beyond our event horizon.
 
-%%uk:60be3fce TODO
-Простір між окремими термалізованими бульбашками продовжує \emph{прискорено}
-розширюватись (існує де-сіттерівський горизонт подій). Через це дві незалежно
-утворені бульбашки розділені областю вічної інфляції й принципово не мають
-спільного майбутнього світлового конуса: у строгому сенсі ЗТВ вони є причинно
-відокремленими регіонами одного глобального простору-часу.
+%%uk:60be3fce
+The space between individual thermalised bubbles continues to expand with \emph{acceleration}
+(a de~Sitter event horizon exists). Because of this, two independently
+formed bubbles are separated by a region of eternal inflation and in principle have no
+common future light cone: in the strict sense of GR they are causally
+disconnected regions of a single global spacetime.
 
-%%uk:0b8dc383 TODO
+%%uk:0b8dc383
 \medskip\noindent
-\textbf{Вічна інфляція.}
-Як ми побачимо в розд.~\ref{sec:quantum}, квантові флуктуації легкого скалярного
-поля на масштабі горизонту Хаббла мають типову амплітуду
-$\delta\phi_{\rm quant} \sim H/(2\pi)$ за один $e$-fold. Водночас класичне
-зміщення поля вниз по схилу за $\Delta t = H^{-1}$ становить (з~\eqref{eq:epsilon_energy_ratio}):
+\textbf{Eternal inflation.}
+As we shall see in Chapter~\ref{sec:quantum}, quantum fluctuations of a light scalar
+field on the scale of the Hubble horizon have a typical amplitude
+$\delta\phi_{\rm quant} \sim H/(2\pi)$ per $e$-fold. At the same time the classical
+displacement of the field down the slope in $\Delta t = H^{-1}$ is (from~\eqref{eq:epsilon_energy_ratio}):
 $|\delta\phi_{\rm class}| \approx |\dot\phi|/H = \sqrt{2\varepsilon}\,M_{\rm Pl}$.
-Якщо квантовий стрибок перевищує класичний дрейф, поле може локально
-\emph{піднятися} назад по потенціалу:
+If the quantum jump exceeds the classical drift, the field can locally
+\emph{climb} back up the potential:
 \begin{equation*}
   \frac{H}{2\pi} \gtrsim \sqrt{2\varepsilon}\,M_{\rm Pl}
   \quad\Longleftrightarrow\quad
   \mathcal{P}_{\mathcal{R}} = \frac{H^2}{8\pi^2\varepsilon M_{\rm Pl}^2}
   \approx \frac{V(\phi)}{24\pi^2\varepsilon M_{\rm Pl}^4} \gtrsim 1.
 \end{equation*}
-Оскільки в режимі slow-roll $\varepsilon \ll 1$, умова самовідтворення
-$V(\phi)/\varepsilon \gtrsim 24\pi^2 M_{\rm Pl}^4$ виконується при
-густині енергії \emph{значно нижчій} за планківську (наприклад, для
-$\frac{1}{2}m^2\phi^2$ це $\phi_{\rm crit} \sim 2\times 10^3\,M_{\rm Pl}$,
-де $V \sim 10^{-4}\,M_{\rm Pl}^4 \ll M_{\rm Pl}^4$), тож напівкласичний опис
-залишається коректним. У таких областях інфляція глобально ніколи не
-зупиняється: поки одні регіони завершують інфляцію й термалізуються, інші
-породжують нові бульбашки~--- це \textbf{вічна інфляція}.
+Since in the slow-roll regime $\varepsilon \ll 1$, the self-reproduction condition
+$V(\phi)/\varepsilon \gtrsim 24\pi^2 M_{\rm Pl}^4$ is satisfied at an
+energy density \emph{much lower} than the Planckian one (for example, for
+$\frac{1}{2}m^2\phi^2$ this is $\phi_{\rm crit} \sim 2\times 10^3\,M_{\rm Pl}$,
+where $V \sim 10^{-4}\,M_{\rm Pl}^4 \ll M_{\rm Pl}^4$), so the semiclassical description
+remains valid. In such regions inflation never stops globally:
+while some regions finish inflation and thermalise, others
+produce new bubbles---this is \textbf{eternal inflation}.
 
-%%uk:6cc3341c TODO
-Строгий опис цього режиму дає стохастичний підхід Старобінського~\cite{starobinsky_1986}:
-короткохвильові квантові моди, виходячи за горизонт, діють на класичне
-довгохвильове поле як випадковий шум (рівняння Ланжевена), де класичний дрейф
-по схилу конкурує з квантовою дифузією. При достатньо великих значеннях поля
-(ще нижче планківської густини енергії) дифузія переважає, роблячи генерацію
-нових областей простору нескінченною.
+%%uk:6cc3341c
+A rigorous description of this regime is given by Starobinsky's stochastic approach~\cite{starobinsky_1986}:
+short-wavelength quantum modes, on leaving the horizon, act on the classical
+long-wavelength field as random noise (the Langevin equation), where the classical drift
+down the slope competes with quantum diffusion. At sufficiently large values of the field
+(still below the Planckian energy density) diffusion dominates, making the generation of
+new regions of space infinite.
 
-%%uk:46e0b668 TODO
+%%uk:46e0b668
 \medskip\noindent
-\textbf{Спостережний статус і сучасні узагальнення.}
-За формулами~\eqref{eq:N_potential}--\eqref{eq:sr_observables_preview}
-квадратичний потенціал $\frac{1}{2}m^2\phi^2$ дає $\epsilon_V = \eta_V \approx 1/(2N)$,
-звідки $n_s \approx 1 - 2/N \approx 0.967$, але $r \approx 8/N \approx 0.13$~---
-утричі вище за межу BICEP/Keck ($r < 0.036$, див.\ дод.~\ref{app:data}),
-тому конкретний потенціал $\phi^2$ виключений. Проте ідея хаотичного старту
-і вічної інфляції живе у класі моделей \textbf{$\alpha$-атракторів}~\cite{ferrara_2013,kallosh_2013}
-(потенціалів, що асимптотично виходять на експоненціальне плато при великих $\phi$,
-параметризоване числом $\alpha$) та в інфляції з немінімальним зв'язком із
-кривиною: плато різко знижує $\epsilon_V$ і $r$, повністю узгоджуючи теорію з даними.
+\textbf{Observational status and modern generalisations.}
+By formulas~\eqref{eq:N_potential}--\eqref{eq:sr_observables_preview}
+the quadratic potential $\frac{1}{2}m^2\phi^2$ gives $\epsilon_V = \eta_V \approx 1/(2N)$,
+whence $n_s \approx 1 - 2/N \approx 0.967$, but $r \approx 8/N \approx 0.13$---%
+three times above the BICEP/Keck limit ($r < 0.036$, see App.~\ref{app:data}),
+so the specific potential $\phi^2$ is excluded. However, the idea of a chaotic start
+and eternal inflation lives on in the class of \textbf{$\alpha$-attractor} models~\cite{ferrara_2013,kallosh_2013}
+(potentials that asymptotically approach an exponential plateau at large $\phi$,
+parametrised by a number $\alpha$) and in inflation with non-minimal coupling to
+curvature: a plateau sharply lowers $\epsilon_V$ and $r$, bringing the theory fully into agreement with the data.
 
-%%uk:ecc67501 TODO
-Разом із тим усі гладкі «успішні» моделі передбачають монотонний спектр
-на малих просторових масштабах ($k \gtrsim 1\,h\,\text{Мпк}^{-1}$, де
-$h \equiv H_0/(100\,\text{км/(с}\cdot\text{Мпк)})$), які майже не обмежені
-даними CMB. Саме на цих масштабах телескоп JWST у 2022--2023~роках зафіксував
-надлишок яскравих галактик при $z \sim 10$--$12$. Чи потребує він нової
-космології, поки що неясно: значну частину ефекту може пояснити астрофізика
-(спалахове зореутворення, мала запиленість)~\cite{finkelstein_2023,boylan_kolchin_2023}.
-Проте з погляду інфляції цікавим механізмом є локальне підсилення первинного
-спектра: якщо на потенціалі є плоска точка перегину~--- ділянка
-\textbf{ультра-повільного кочення (USR, \emph{ultra-slow roll})}, де
-$V'(\phi) \approx 0$,~--- класична швидкість $\dot\phi$ різко падає через
-хаббловське тертя ($\ddot\phi + 3H\dot\phi \approx 0 \Rightarrow \dot\phi \propto a^{-3}$),
-параметр $\varepsilon \propto \dot\phi^2$ стрімко зменшується, а амплітуда
-$\mathcal{P}_{\mathcal{R}} \propto H^2/\varepsilon$ утворює локальний пік~---
-\emph{зламаний спектр потужності} (рис.~\ref{fig:jwst_feature}).
-Спостережні тести цієї ідеї (JWST, первинні чорні діри, гравітаційні хвилі)
-детально розглядаються у розд.~\ref{sec:future_research}.
+%%uk:ecc67501
+At the same time all smooth ``successful'' models predict a monotonic spectrum
+at small spatial scales ($k \gtrsim 1\,h\,\text{Mpc}^{-1}$, where
+$h \equiv H_0/(100\,\text{km/(s}\cdot\text{Mpc)})$), which are hardly constrained by
+CMB data. It is on these scales that the JWST telescope in 2022--2023 detected
+an excess of bright galaxies at $z \sim 10$--$12$. Whether it requires a new
+cosmology is so far unclear: a significant part of the effect may be explained by astrophysics
+(bursty star formation, low dust content)~\cite{finkelstein_2023,boylan_kolchin_2023}.
+Nevertheless, from the viewpoint of inflation an interesting mechanism is a local enhancement of the primordial
+spectrum: if the potential has a flat inflection point---a stretch of
+\textbf{ultra-slow roll (USR)}, where
+$V'(\phi) \approx 0$,---the classical velocity $\dot\phi$ drops sharply because of
+Hubble friction ($\ddot\phi + 3H\dot\phi \approx 0 \Rightarrow \dot\phi \propto a^{-3}$),
+the parameter $\varepsilon \propto \dot\phi^2$ decreases rapidly, and the amplitude
+$\mathcal{P}_{\mathcal{R}} \propto H^2/\varepsilon$ forms a local peak---a
+\emph{broken power spectrum} (Fig.~\ref{fig:jwst_feature}).
+Observational tests of this idea (JWST, primordial black holes, gravitational waves)
+are considered in detail in Chapter~\ref{sec:future_research}.
 
-%%uk:b2c69efd TODO
+%%uk:b2c69efd
 %% --------------------------------------------------------
-%% РИСУНОК: МОДИФІКАЦІЯ ПОТЕНЦІАЛУ (USR) ТА ЗЛАМАНИЙ СПЕКТР
+%% FIGURE: MODIFICATION OF THE POTENTIAL (USR) AND THE BROKEN SPECTRUM
 %% --------------------------------------------------------
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}
-    % Лівий графік: Потенціал із плоскою точкою перегину (USR)
+    % Left plot: potential with a flat inflection point (USR)
     \begin{axis}[
         width=0.45\textwidth,
         height=5.5cm,
@@ -547,10 +547,10 @@ $\mathcal{P}_{\mathcal{R}} \propto H^2/\varepsilon$ утворює локаль�
         ymin=0, ymax=3.7,
         xmin=0.2, xmax=3.9,
         ticks=none,
-        title={Потенціал із плато USR},
+        title={Potential with a USR plateau},
         title style={font=\small\bfseries}
       ]
-      % Потенціал із майже горизонтальною терасою при x = 2 (V' ≈ 0)
+      % Potential with an almost horizontal terrace at x = 2 (V' ≈ 0)
       \addplot[very thick, color=accent, domain=0.4:3.6, samples=120, smooth]
         { 1.7 + 0.32*(x - 2)^3 + 0.08*(x - 2) };
 
@@ -560,19 +560,19 @@ $\mathcal{P}_{\mathcal{R}} \propto H^2/\varepsilon$ утворює локаль�
       \draw[dashed, gray] (axis cs:2.55,0) -- (axis cs:2.55,1.78);
       \draw[<->, >=stealth, gray] (axis cs:1.45,0.45) -- node[above, font=\scriptsize, text=black] {USR ($V'\!\approx 0$)} (axis cs:2.55,0.45);
 
-%%uk:28f47216 TODO
-      % Напрямок скочування поля (справа наліво)
+%%uk:28f47216
+      % Direction of the field rolling (right to left)
       \draw[-{Stealth}, thick, accent] (axis cs:3.30,2.72) -- (axis cs:2.75,2.08);
-      \node[font=\tiny, text=gray!70!black, anchor=west] at (axis cs:3.05,2.20) {рух $\phi$};
+      \node[font=\tiny, text=gray!70!black, anchor=west] at (axis cs:3.05,2.20) {motion of $\phi$};
 
-%%uk:8abfc9e5 TODO
-      % Вказівка на плато перегину
-      \node[above, font=\scriptsize, align=center] at (axis cs:1.55,2.65) {Плоска тераса\\(гальмування $\dot\phi$)};
+%%uk:8abfc9e5
+      % Pointer to the inflection plateau
+      \node[above, font=\scriptsize, align=center] at (axis cs:1.55,2.65) {Flat terrace\\(braking of $\dot\phi$)};
       \draw[-{Stealth}, thick, darkgray] (axis cs:1.75,2.55) -- (axis cs:2.0,1.82);
     \end{axis}
 
-%%uk:df694e03 TODO
-    % Правий графік: Зламаний спектр потужності
+%%uk:df694e03
+    % Right plot: broken power spectrum
     \begin{axis}[
         width=0.45\textwidth,
         height=5.5cm,
@@ -583,67 +583,67 @@ $\mathcal{P}_{\mathcal{R}} \propto H^2/\varepsilon$ утворює локаль�
         ymin=-0.5, ymax=4.5,
         xmin=0, xmax=5,
         ticks=none,
-        title={Первинний спектр потужності},
+        title={Primordial power spectrum},
         title style={font=\small\bfseries}
       ]
-      % Масштаби CMB (плато) та різкий пік на малих масштабах
+      % CMB scales (plateau) and a sharp peak at small scales
       \addplot[very thick, color=theoryred, domain=0:5, samples=150, smooth]
         {0.6 + 3.0*exp(-(x - 3.4)^2 / 0.18)};
 
-%%uk:4c3a45b2 TODO
-      % Позначення зон обмежень
+%%uk:4c3a45b2
+      % Marking the constraint zones
       \draw[dashed, gray] (axis cs:0,0.6) -- (axis cs:2.2,0.6);
       \node[above, font=\scriptsize, text=darkgray] at (axis cs:1.1,0.65) {CMB (\textit{Planck})};
-      \node[font=\tiny, text=gray!70!black] at (axis cs:1.1,-0.15) {великі масштаби};
+      \node[font=\tiny, text=gray!70!black] at (axis cs:1.1,-0.15) {large scales};
 
-%%uk:8c889d60 TODO
+%%uk:8c889d60
       \draw[dashed, gray] (axis cs:3.4,-0.5) -- (axis cs:3.4,3.6);
-      \node[above, font=\scriptsize, text=theoryred] at (axis cs:3.4,3.65) {Пік (JWST / PBH)};
-      \node[font=\tiny, text=gray!70!black] at (axis cs:3.9,-0.15) {малі масштаби};
+      \node[above, font=\scriptsize, text=theoryred] at (axis cs:3.4,3.65) {Peak (JWST / PBH)};
+      \node[font=\tiny, text=gray!70!black] at (axis cs:3.9,-0.15) {small scales};
     \end{axis}
   \end{tikzpicture}
-  \caption{Схематичний механізм генерації локального підсилення спектра.
-           Ліворуч: потенціал інфлатона з короткою плоскою точкою перегину
-           (USR~--- \emph{ultra-slow roll}), де $V' \approx 0$ і класична
-           швидкість $\dot\phi$ різко падає через хаббловське тертя.
-           Праворуч: спектр потужності збурень кривини $\mathcal{P}_{\mathcal{R}}(k)$,
-           який залишається майже плоским на великих масштабах CMB, але має
-           пік на малих масштабах (великі $k$).}
+  \caption{Schematic mechanism for generating a local enhancement of the spectrum.
+           Left: the inflaton potential with a short flat inflection point
+           (USR---\emph{ultra-slow roll}), where $V' \approx 0$ and the classical
+           velocity $\dot\phi$ drops sharply because of Hubble friction.
+           Right: the power spectrum of curvature perturbations $\mathcal{P}_{\mathcal{R}}(k)$,
+           which remains almost flat at large CMB scales but has
+           a peak at small scales (large $k$).}
   \label{fig:jwst_feature}
 \end{figure}
 
-%%uk:1535b7a0 TODO
+%%uk:1535b7a0
 %% --------------------------------------------------------
-\section{Форма потенціалу та обмеження спостережень}\label{sec:potential_shape}
+\section{The shape of the potential and observational constraints}\label{sec:potential_shape}
 %% --------------------------------------------------------
 
-%%uk:7befbe45 TODO
-Спостереження CMB дають нам інформацію не про весь потенціал $V(\phi)$, а
-лише про дуже вузький його відрізок. Місія \textit{Planck} надійно вимірює
-мультиполі від $\ell \sim 2$ до $\ell \sim 2500$, тобто діапазон масштабів
-$k_{\max}/k_{\min} \sim 10^3$. Оскільки умова виходу за горизонт $k = aH \propto e^N$,
-увесь цей діапазон відповідає вікну тривалістю лише
-$\Delta N_{\rm CMB} \approx \ln(10^3) \approx 7\text{--}8$ $e$-foldів із
-загальних $50\text{--}60$ (детальний вивід~--- дод.~\ref{sec:appendix_efolds}).
-Кожному кутовому масштабу на карті анізотропій CMB (див.\ розд.~\ref{sec:sachs_wolfe},
-рис.~\ref{fig:cmb_tt}) відповідає своє значення $\phi$ у межах цього вузького
-вікна.
+%%uk:7befbe45
+CMB observations give us information not about the whole potential $V(\phi)$, but
+only about a very narrow stretch of it. The \textit{Planck} mission reliably measures
+multipoles from $\ell \sim 2$ to $\ell \sim 2500$, that is, a range of scales
+$k_{\max}/k_{\min} \sim 10^3$. Since the horizon-exit condition is $k = aH \propto e^N$,
+this entire range corresponds to a window of only
+$\Delta N_{\rm CMB} \approx \ln(10^3) \approx 7\text{--}8$ $e$-folds out of the
+total $50\text{--}60$ (for a detailed derivation see App.~\ref{sec:appendix_efolds}).
+Each angular scale on the map of CMB anisotropies (see Chapter~\ref{sec:sachs_wolfe},
+Fig.~\ref{fig:cmb_tt}) corresponds to its own value of $\phi$ within this narrow
+window.
 
-%%uk:36d87962 TODO
-Сьогодні запропоновано понад 100 моделей інфляції. Більшість життєздатних
-моделей дають майже однаковий фіт на великих кутових масштабах CMB, але
-розходяться на малих масштабах ($k \gg 1\,\text{Мпк}^{-1}$), де спостережні
-обмеження значно слабші. Таблиця~\ref{tab:inflation_models} порівнює
-передбачення головних класів моделей із даними \textit{Planck}~2018~\cite{planck_2018}
-та BICEP/Keck~\cite{bicep_keck_2021}.
+%%uk:36d87962
+Today more than 100 models of inflation have been proposed. Most viable
+models give almost the same fit at large angular scales of the CMB but
+diverge at small scales ($k \gg 1\,\text{Mpc}^{-1}$), where the observational
+constraints are much weaker. Table~\ref{tab:inflation_models} compares the
+predictions of the main classes of models with the \textit{Planck}~2018~\cite{planck_2018}
+and BICEP/Keck~\cite{bicep_keck_2021} data.
 
-%%uk:a5b461f8 TODO
+%%uk:a5b461f8
 \begin{table}[ht]
 \centering\small
-\caption{Передбачення основних класів інфляційних моделей для $N = 50$--$60$
-         $e$-foldів до кінця інфляції. Спостережні межі:
+\caption{Predictions of the main classes of inflationary models for $N = 50$--$60$
+         $e$-folds before the end of inflation. Observational limits:
          $n_s = 0.9649 \pm 0.0042$ (68\% CL),
-         $r_{0.05} < 0.036$ (95\% CL при $k_* = 0.05\,\text{Мпк}^{-1}$)
+         $r_{0.05} < 0.036$ (95\% CL at $k_* = 0.05\,\text{Mpc}^{-1}$)
          \cite{planck_2018, bicep_keck_2021}.}
 \label{tab:inflation_models}
 \begin{tblr}{
@@ -651,151 +651,151 @@ $\Delta N_{\rm CMB} \approx \ln(10^3) \approx 7\text{--}8$ $e$-foldів із
   row{1}  = {c, m, font=\bfseries},
 }
 \toprule
-Модель & Потенціал $V(\phi)$ & $n_s$ & $r$ & Статус \\
+Model & Potential $V(\phi)$ & $n_s$ & $r$ & Status \\
 \midrule
-Старобінський ($R^2$) \cite{starobinsky_1980}
-  & плато~\eqref{eq:starobinsky_potential} & $1 - \frac{2}{N}$ & $\frac{12}{N^2}$
-  & узгоджується (§\,\ref{sec:starobinsky}) \\
-Хіггсова інфляція \cite{bezrukov_2008}
-  & плато (нем.\ зв'язок) & $\approx 0.965$ & $\approx 0.004$
-  & узгоджується \\
+Starobinsky ($R^2$) \cite{starobinsky_1980}
+  & plateau~\eqref{eq:starobinsky_potential} & $1 - \frac{2}{N}$ & $\frac{12}{N^2}$
+  & consistent (§\,\ref{sec:starobinsky}) \\
+Higgs inflation \cite{bezrukov_2008}
+  & plateau (non-minimal coupling) & $\approx 0.965$ & $\approx 0.004$
+  & consistent \\
 Natural inflation \cite{freese_1990}
   & $1 - \cos(\phi/f)$ & $0.95$--$0.97$ & $0.04$--$0.1$
-  & виключена ($>2\sigma$ за BK18) \\
-Хаотична, $\phi^2$ \cite{linde_1983}
+  & excluded ($>2\sigma$ by BK18) \\
+Chaotic, $\phi^2$ \cite{linde_1983}
   & $\frac{1}{2}m^2\phi^2$ & $1 - \frac{2}{N}$ & $\frac{8}{N}$
-  & виключена ($r \sim 0.13$) \\
-Аксіонна монодромія, $\phi^{4/3}$
+  & excluded ($r \sim 0.13$) \\
+Axion monodromy, $\phi^{4/3}$
   & $\lambda\phi^{4/3}$ & $1 - \frac{5}{3N}$ & $\frac{16}{3N}$
-  & виключена ($r \sim 0.09$) \\
-Зі сходинкою / USR
-  & плато + $\delta V$ & залежить від $k_{\rm break}$ & мале
-  & перевіряється \\
+  & excluded ($r \sim 0.09$) \\
+With a step / USR
+  & plateau + $\delta V$ & depends on $k_{\rm break}$ & small
+  & being tested \\
 \bottomrule
 \end{tblr}
 \end{table}
 
-%%uk:1b374a43 TODO
-Серед усіх моделей таблиці~\ref{tab:inflation_models} модель Старобінського
-займає особливе місце: при $N \approx 55$ вона дає $n_s \approx 0.964$ і
-$r \approx 0.004$, потрапляючи в самий центр довірчої області
-\textit{Planck}+BICEP/Keck\footnote{Новітні дані наземного телескопа CMB
-ACT~DR6 (2025) у комбінації з \textit{Planck} та баріонними акустичними
-осциляціями спектроскопічного огляду DESI (комбінація P-ACT-LB) дають дещо
-вищий $n_s \approx 0.974 \pm 0.003$, що створює помірну (${\sim}2\sigma$)
-напругу з класичною моделлю Старобінського. Чи є це реальним зсувом,
-залишається відкритим питанням (дані телескопа SPT разом із \textit{Planck}
-зберігають $n_s \approx 0.965$).}. Більше того, ця модель побудована без
-введення нового поля «руками»~--- лише через квантову модифікацію самої
-геометрії. Розберемо її детально.
+%%uk:1b374a43
+Among all the models in Table~\ref{tab:inflation_models} the Starobinsky model
+occupies a special place: at $N \approx 55$ it gives $n_s \approx 0.964$ and
+$r \approx 0.004$, falling right in the centre of the confidence region of
+\textit{Planck}+BICEP/Keck\footnote{The latest data from the ground-based CMB telescope
+ACT~DR6 (2025), combined with \textit{Planck} and the baryon acoustic
+oscillations of the DESI spectroscopic survey (the P-ACT-LB combination), give a somewhat
+higher $n_s \approx 0.974 \pm 0.003$, which creates a moderate (${\sim}2\sigma$)
+tension with the classical Starobinsky model. Whether this is a real shift
+remains an open question (data from the SPT telescope together with \textit{Planck}
+preserve $n_s \approx 0.965$).}. Moreover, this model is built without
+introducing a new field ``by hand''---only through a quantum modification of the
+geometry itself. Let us examine it in detail.
 
-%%uk:a6bd9bb4 TODO
+%%uk:a6bd9bb4
 %% --------------------------------------------------------
-\section{Модель Старобінського та $f(R)$ гравітація}
+\section{The Starobinsky model and $f(R)$ gravity}
 \label{sec:starobinsky}
 %% --------------------------------------------------------
 
-%%uk:b7fb8d96 TODO
-Історично перша модель інфляції, запропонована О.~Старобінським у
-1980~році~\cite{starobinsky_1980}, виникла з дослідження однопетльових
-квантових поправок полів матерії на викривленому фоні: перенормування
-тензора енергії-імпульсу природно генерує в гравітаційній дії квадратичні
-за кривиною доданки (зокрема $R^2$).
+%%uk:b7fb8d96
+The historically first model of inflation, proposed by A.~Starobinsky in
+1980~\cite{starobinsky_1980}, arose from a study of one-loop
+quantum corrections of matter fields on a curved background: the renormalisation of the
+energy--momentum tensor naturally generates in the gravitational action terms that are quadratic
+in curvature (in particular $R^2$).
 
-%%uk:1dcadcff TODO
+%%uk:1dcadcff
 %% --------------------------------------------------------
-\subsection*{Що таке $f(R)$ гравітація?}\label{sec:fR_gravity}
+\subsection*{What is $f(R)$ gravity?}\label{sec:fR_gravity}
 %% --------------------------------------------------------
 
-%%uk:a9e346ae TODO
-\begin{keybox}{Пропедевтика}
-Стандартна ЗТВ будується на дії Ейнштейна--Гільберта:
+%%uk:a9e346ae
+\begin{keybox}{Preliminaries}
+Standard GR is built on the Einstein--Hilbert action:
 \[
   S_\mathrm{EH} = \frac{M_\mathrm{Pl}^2}{2}\int d^4x\sqrt{-g}\,R,
 \]
-де $R$~--- скалярна кривина Річчі. Ця дія \emph{лінійна} за $R$.
-Природне узагальнення~--- замінити $R$ на нелінійну функцію $f(R)$:
+where $R$ is the Ricci scalar curvature. This action is \emph{linear} in $R$.
+A natural generalisation is to replace $R$ by a nonlinear function $f(R)$:
 \[
   S = \frac{M_\mathrm{Pl}^2}{2}\int d^4x\sqrt{-g}\,f(R).
 \]
 \end{keybox}
 
-%%uk:c5af8491 TODO
-Чи є це справді «новою» теорією гравітації, чи це стандартна ЗТВ із
-прихованим скалярним полем? Відповідь дає теорема про конформну еквівалентність.
+%%uk:c5af8491
+Is this really a ``new'' theory of gravity, or is it standard GR with a
+hidden scalar field? The answer is given by the theorem on conformal equivalence.
 
-%%uk:6c2929bb TODO
+%%uk:6c2929bb
 %% --------------------------------------------------------
-\subsection*{Теорема: $f(R) \;\leftrightarrow\;$ ЗТВ + скалярне поле}
+\subsection*{Theorem: $f(R) \;\leftrightarrow\;$ GR + a scalar field}
 %% --------------------------------------------------------
 
-%%uk:03294f57 TODO
-\begin{keybox}{Теорема (конформна еквівалентність)}
-Будь-яка фізично стійка $f(R)$-теорія гравітації з $f'(R) > 0$ (відсутність
-гравітона-духа) та $f''(R) > 0$ (відсутність тахіонної нестійкості) у
-\emph{йорданівському фреймі} (Jordan frame) математично еквівалентна
-стандартній ЗТВ із канонічним скалярним полем $\phi$ (\emph{скаляроном}) у
-\emph{ейнштейнівському фреймі} (Einstein frame).
+%%uk:03294f57
+\begin{keybox}{Theorem (conformal equivalence)}
+Any physically stable $f(R)$ theory of gravity with $f'(R) > 0$ (no
+ghost graviton) and $f''(R) > 0$ (no tachyonic instability) in the
+\emph{Jordan frame} is mathematically equivalent to
+standard GR with a canonical scalar field $\phi$ (the \emph{scalaron}) in the
+\emph{Einstein frame}.
 \end{keybox}
 
-%%uk:dd24b20e TODO
-\textbf{Покрокове виведення (перетворення Лежандра + конформне перемасштабування).}
+%%uk:dd24b20e
+\textbf{Step-by-step derivation (Legendre transformation + conformal rescaling).}
 
-%%uk:d63b2d35 TODO
+%%uk:d63b2d35
 \medskip
-\noindent\textit{Крок 1. Введення допоміжного поля.}
-За аналогією з перетворенням Лежандра в механіці запишемо $f(R)$-дію через
-допоміжне поле $\chi$:
+\noindent\textit{Step 1. Introducing an auxiliary field.}
+By analogy with the Legendre transformation in mechanics, we write the $f(R)$ action through an
+auxiliary field $\chi$:
 \begin{equation}\label{eq:fR_auxiliary}
   S = \frac{M_\mathrm{Pl}^2}{2}\int d^4x\sqrt{-g}\,
       \bigl[f(\chi) + f'(\chi)(R - \chi)\bigr].
 \end{equation}
-Варіювання за $\chi$ дає рівняння $f''(\chi)(R - \chi) = 0$. За умови
-$f''(\chi) \neq 0$ це фіксує $\chi = R$, тобто~\eqref{eq:fR_auxiliary} точно
-відтворює вихідну дію.
+Varying with respect to $\chi$ gives the equation $f''(\chi)(R - \chi) = 0$. Provided
+$f''(\chi) \neq 0$ this fixes $\chi = R$, that is,~\eqref{eq:fR_auxiliary} exactly
+reproduces the original action.
 
-%%uk:7969c6e7 TODO
+%%uk:7969c6e7
 \medskip
-\noindent\textit{Крок 2. Перейменування та йорданівський фрейм.}
-Введемо безрозмірне скалярне поле $\varphi \equiv f'(\chi) = f'(R) > 0$.
-Тоді дія~\eqref{eq:fR_auxiliary} набуває вигляду:
+\noindent\textit{Step 2. Renaming and the Jordan frame.}
+Let us introduce the dimensionless scalar field $\varphi \equiv f'(\chi) = f'(R) > 0$.
+Then the action~\eqref{eq:fR_auxiliary} takes the form
 \begin{equation}\label{eq:fR_jordan}
   S = \frac{M_\mathrm{Pl}^2}{2}\int d^4x\sqrt{-g}\,
       \bigl[\varphi R - U(\varphi)\bigr],
   \qquad
   U(\varphi) \equiv \chi(\varphi)\,\varphi - f\bigl(\chi(\varphi)\bigr).
 \end{equation}
-Це скалярно-тензорна теорія Бранса--Дікке з параметром кінетичного члена
-$\omega_\mathrm{BD} = 0$ у йорданівському фреймі: поле $\varphi$ напряму
-зв'язане з кривиною через множник $\varphi R$.
+This is a Brans--Dicke scalar--tensor theory with kinetic-term parameter
+$\omega_\mathrm{BD} = 0$ in the Jordan frame: the field $\varphi$ is directly
+coupled to curvature through the factor $\varphi R$.
 
-%%uk:de025d3c TODO
-\begin{keybox}{Що таке фрейми?}
-\emph{Йорданівський фрейм}~--- формулювання, у якому частинки матерії
-мінімально зв'язані з метрикою $g_{\mu\nu}$ (рухаються її геодезичними й мають
-сталі маси), але ефективна гравітаційна стала залежить від поля
+%%uk:de025d3c
+\begin{keybox}{What are frames?}
+The \emph{Jordan frame} is a formulation in which matter particles are
+minimally coupled to the metric $g_{\mu\nu}$ (they move along its geodesics and have
+constant masses), but the effective gravitational constant depends on the field
 ($G_{\rm eff} \propto 1/\varphi$).
-\emph{Ейнштейнівський фрейм}~--- переформулювання через конформне
-перемасштабування метрики $\tilde g_{\mu\nu} = \Omega^2(\varphi)\,g_{\mu\nu}$,
-у якому гравітація має стандартний вигляд Ейнштейна--Гільберта з
-$\frac{M_{\rm Pl}^2}{2}\tilde R$, а скалярне поле отримує канонічний кінетичний член.
+The \emph{Einstein frame} is a reformulation through a conformal
+rescaling of the metric $\tilde g_{\mu\nu} = \Omega^2(\varphi)\,g_{\mu\nu}$,
+in which gravity has the standard Einstein--Hilbert form with
+$\frac{M_{\rm Pl}^2}{2}\tilde R$, and the scalar field acquires a canonical kinetic term.
 \end{keybox}
 
-%%uk:317c6752 TODO
+%%uk:317c6752
 \medskip
-\noindent\textit{Крок 3. Конформне перетворення до ейнштейнівського фрейму.}
-Виконаємо конформне перетворення $\tilde{g}_{\mu\nu} = \varphi\, g_{\mu\nu}$
-($\Omega^2 = \varphi > 0$). У 4-вимірному просторі-часі маємо:
+\noindent\textit{Step 3. Conformal transformation to the Einstein frame.}
+Let us perform the conformal transformation $\tilde{g}_{\mu\nu} = \varphi\, g_{\mu\nu}$
+($\Omega^2 = \varphi > 0$). In 4-dimensional spacetime we have
 \begin{equation}\label{eq:conformal_transform}
   \sqrt{-\tilde{g}} = \varphi^2\sqrt{-g},
   \qquad
   \tilde{R} = \frac{1}{\varphi}\left(R - \frac{3\Box\varphi}{\varphi}
   + \frac{3(\partial\varphi)^2}{2\varphi^2}\right),
 \end{equation}
-де $\Box$ і 4-вимірна згортка $(\partial\varphi)^2 \equiv g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi$
-беруться в старій метриці $g_{\mu\nu}$. Виразивши $R$ із~\eqref{eq:conformal_transform}
-і перейшовши до $\tilde g_{\mu\nu}$ (використавши $\sqrt{-g} = \varphi^{-2}\sqrt{-\tilde g}$
-та $g^{\mu\nu} = \varphi\,\tilde g^{\mu\nu}$), отримаємо у дії~\eqref{eq:fR_jordan}:
+where $\Box$ and the 4-dimensional contraction $(\partial\varphi)^2 \equiv g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi$
+are taken in the old metric $g_{\mu\nu}$. Expressing $R$ from~\eqref{eq:conformal_transform}
+and passing to $\tilde g_{\mu\nu}$ (using $\sqrt{-g} = \varphi^{-2}\sqrt{-\tilde g}$
+and $g^{\mu\nu} = \varphi\,\tilde g^{\mu\nu}$), we obtain in the action~\eqref{eq:fR_jordan}
 \begin{equation*}
   \frac{M_{\rm Pl}^2}{2}\sqrt{-g}\,\bigl[\varphi R - U(\varphi)\bigr]
   = \sqrt{-\tilde g}\left[
@@ -805,10 +805,10 @@ $\frac{M_{\rm Pl}^2}{2}\tilde R$, а скалярне поле отримує к
       - \frac{M_{\rm Pl}^2}{2}\frac{U(\varphi)}{\varphi^2}
     \right].
 \end{equation*}
-Доданок із $\tilde\Box\ln\varphi$ є повною дивергенцією і випадає при
-інтегруванні (граничний член). Визначивши канонічно нормоване поле
-$\phi$ так, щоб $-\frac{3M_{\rm Pl}^2}{4}(\tilde\nabla\ln\varphi)^2 = -\frac{1}{2}(\tilde\nabla\phi)^2$,
-дістаємо стандартну дію ЗТВ зі скалярним полем в ейнштейнівському фреймі:
+The term with $\tilde\Box\ln\varphi$ is a total divergence and drops out on
+integration (a boundary term). Defining the canonically normalised field
+$\phi$ so that $-\frac{3M_{\rm Pl}^2}{4}(\tilde\nabla\ln\varphi)^2 = -\frac{1}{2}(\tilde\nabla\phi)^2$,
+we obtain the standard GR action with a scalar field in the Einstein frame:
 \begin{equation}\label{eq:fR_einstein}
   S = \int d^4x\sqrt{-\tilde{g}}\left[
       \frac{M_\mathrm{Pl}^2}{2}\tilde{R}
@@ -816,8 +816,8 @@ $\phi$ так, щоб $-\frac{3M_{\rm Pl}^2}{4}(\tilde\nabla\ln\varphi)^2 = -\fr
       - V(\phi)
       \right],
 \end{equation}
-де $(\tilde\nabla\phi)^2 \equiv \tilde g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi$,
-а канонічний \textbf{скалярон} $\phi$ і його потенціал $V(\phi)$ дорівнюють:
+where $(\tilde\nabla\phi)^2 \equiv \tilde g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi$,
+and the canonical \textbf{scalaron} $\phi$ and its potential $V(\phi)$ are
 \begin{equation}\label{eq:fR_canonical_field}
   \phi \equiv \sqrt{\frac{3}{2}}\,M_\mathrm{Pl}\ln\varphi
   = \sqrt{\frac{3}{2}}\,M_\mathrm{Pl}\ln f'(R),
@@ -826,50 +826,50 @@ $\phi$ так, щоб $-\frac{3M_{\rm Pl}^2}{4}(\tilde\nabla\ln\varphi)^2 = -\fr
             \frac{\chi f'(\chi) - f(\chi)}{[f'(\chi)]^2}.
 \end{equation}
 
-%%uk:3137f89c TODO
-\begin{keybox}{Фізичний зміст}
-У стандартній дії Ейнштейна--Гільберта другі похідні метрики входять у $R$
-лінійно й знімаються інтегруванням частинами, тому рівняння Ейнштейна мають
-другий порядок. У нелінійній дії $f(R)$ ($f''(R) \neq 0$) виникають квадрати
-других похідних, яких уже не прибрати~--- рівняння поля стають рівняннями
-четвертого порядку. Перехід в ейнштейнівський фрейм розщеплює їх на звичні
-рівняння другого порядку для метрики $\tilde g_{\mu\nu}$ і другого порядку для
-нового скалярного ступеня вільності~--- скалярона $\phi$.
+%%uk:3137f89c
+\begin{keybox}{Physical meaning}
+In the standard Einstein--Hilbert action the second derivatives of the metric enter $R$
+linearly and are removed by integration by parts, so the Einstein equations are
+of second order. In a nonlinear $f(R)$ action ($f''(R) \neq 0$) squares of
+second derivatives appear that can no longer be removed---the field equations become equations of
+fourth order. The transition to the Einstein frame splits them into the familiar
+second-order equations for the metric $\tilde g_{\mu\nu}$ and a second-order equation for the
+new scalar degree of freedom---the scalaron $\phi$.
 \end{keybox}
 
-%%uk:4c4f716d TODO
+%%uk:4c4f716d
 %% --------------------------------------------------------
-\subsection*{Застосування до моделі Старобінського}
+\subsection*{Application to the Starobinsky model}
 %% --------------------------------------------------------
 
-%%uk:229e907b TODO
-\textbf{Вихідна дія.} Модель Старобінського відповідає найпростішій
-квадратичній поправці:
+%%uk:229e907b
+\textbf{The original action.} The Starobinsky model corresponds to the simplest
+quadratic correction:
 \begin{equation}\label{eq:starobinsky_action}
   f(R) = R + \frac{R^2}{6M^2},
 \end{equation}
-де $M$~--- масовий параметр скалярона, що фіксується амплітудою первинного
-спектра $A_s$.
+where $M$ is the mass parameter of the scalaron, fixed by the amplitude of the primordial
+spectrum $A_s$.
 
-%%uk:ecf01cfe TODO
-\textbf{Потенціал скалярона.}
-Із~\eqref{eq:starobinsky_action} маємо $\varphi = f'(R) = 1 + R/(3M^2)$,
-звідки $R = 3M^2(\varphi - 1)$ і
+%%uk:ecf01cfe
+\textbf{The scalaron potential.}
+From~\eqref{eq:starobinsky_action} we have $\varphi = f'(R) = 1 + R/(3M^2)$,
+whence $R = 3M^2(\varphi - 1)$ and
 $U(\varphi) = R\varphi - f(R) = \frac{R^2}{6M^2} = \frac{3M^2}{2}(\varphi - 1)^2$.
-Підставляючи $U(\varphi)$ і $\varphi = e^{\sqrt{2/3}\,\phi/M_{\rm Pl}}$
-у~\eqref{eq:fR_canonical_field}, отримуємо:
+Substituting $U(\varphi)$ and $\varphi = e^{\sqrt{2/3}\,\phi/M_{\rm Pl}}$
+into~\eqref{eq:fR_canonical_field}, we obtain
 \begin{equation}\label{eq:starobinsky_potential}
   V(\phi) = \frac{3M^2 M_\mathrm{Pl}^2}{4}\left(1 - \frac{1}{\varphi}\right)^2
           = \frac{3M^2 M_\mathrm{Pl}^2}{4}
             \left(1 - e^{-\sqrt{2/3}\,\phi/M_\mathrm{Pl}}\right)^2.
 \end{equation}
-Чудово, що Хіггсова інфляція з великим немінімальним зв'язком $\xi h^2 R$
-($\xi \gg 1$) після конформного перетворення в ейнштейнівський фрейм зводиться
-до \emph{того самого} потенціалу плато~\eqref{eq:starobinsky_potential}~---
-саме тому в таблиці~\ref{tab:inflation_models} обидві моделі дають однакові
-передбачення для $n_s$ і $r$ (див.\ також задачу~3.6).
+Remarkably, Higgs inflation with a large non-minimal coupling $\xi h^2 R$
+($\xi \gg 1$) after the conformal transformation to the Einstein frame reduces
+to \emph{the same} plateau potential~\eqref{eq:starobinsky_potential}---%
+which is why in Table~\ref{tab:inflation_models} both models give identical
+predictions for $n_s$ and $r$ (see also Problem~3.6).
 
-%%uk:32d50b51 TODO
+%%uk:32d50b51
 %---------------------------------------------------------
 \begin{figure}[ht]
 \centering
@@ -880,7 +880,7 @@ $U(\varphi) = R\varphi - f(R) = \frac{R^2}{6M^2} = \frac{3M^2}{2}(\varphi - 1)^2
     xlabel={$\phi/M_{\mathrm{Pl}}$}, ylabel={$V(\phi)/V_0$},
     xmin=0, xmax=5.5, ymin=0, ymax=1.22,
     ticks=none,
-    title={Потенціал скалярона (модель Старобінського)}
+    title={Scalaron potential (Starobinsky model)}
   ]
     \addplot[ultra thick, color=accent, domain=0:5.5, samples=100]
       {(1 - exp(-sqrt(2/3)*x))^2};
@@ -888,34 +888,34 @@ $U(\varphi) = R\varphi - f(R) = \frac{R^2}{6M^2} = \frac{3M^2}{2}(\varphi - 1)^2
     \node[anchor=south east, font=\scriptsize, text=gray!80!black]
       at (axis cs:5.45,1.02) {$V_0 = \tfrac{3}{4}M^2M_\mathrm{Pl}^2$};
     \node[anchor=south east, font=\scriptsize, text=accent]
-      at (axis cs:4.7,0.72) {slow-roll плато};
+      at (axis cs:4.7,0.72) {slow-roll plateau};
     \draw[-{Stealth}, accent, thin] (axis cs:4.3,0.70) -- (axis cs:2.8,0.62);
   \end{axis}
 \end{tikzpicture}
-\caption{Потенціал скалярона~\eqref{eq:starobinsky_potential} при $\phi \ge 0$.
-На великих $\phi \gg M_{\rm Pl}$ потенціал експоненціально виходить на плато
-$V \to V_0$, забезпечуючи мале $r$. (При $\phi < 0$ потенціал круто зростає
-як $e^{2\sqrt{2/3}|\phi|/M_{\rm Pl}}$, утворюючи «стінку», від якої поле
-відбивається під час осциляцій навколо $\phi = 0$.)}
+\caption{The scalaron potential~\eqref{eq:starobinsky_potential} for $\phi \ge 0$.
+At large $\phi \gg M_{\rm Pl}$ the potential exponentially approaches the plateau
+$V \to V_0$, ensuring a small $r$. (For $\phi < 0$ the potential rises steeply
+as $e^{2\sqrt{2/3}|\phi|/M_{\rm Pl}}$, forming a ``wall'' from which the field
+bounces during oscillations around $\phi = 0$.)}
 \end{figure}
 %---------------------------------------------------------
 
-%%uk:102ca85d TODO
-\textbf{Slow-roll параметри та передбачення.}
-На плато ($\phi \gg M_{\rm Pl}$) введемо малий параметр
+%%uk:102ca85d
+\textbf{Slow-roll parameters and predictions.}
+On the plateau ($\phi \gg M_{\rm Pl}$) let us introduce a small parameter
 $x \equiv e^{-\sqrt{2/3}\,\phi/M_{\rm Pl}} \ll 1$.
-Тоді інтеграл~\eqref{eq:N_potential} дає
+Then the integral~\eqref{eq:N_potential} gives
 $N(\phi) \approx \frac{3}{4}\,e^{\sqrt{2/3}\,\phi/M_{\rm Pl}} = \frac{3}{4x}$,
-тобто $x \approx \frac{3}{4N}$ (детальний розрахунок~--- задача~3.5). Тоді
-потенціальні параметри~\eqref{eq:slow_roll_pot} становлять:
+that is, $x \approx \frac{3}{4N}$ (a detailed calculation is in Problem~3.5). Then
+the potential parameters~\eqref{eq:slow_roll_pot} are
 \begin{align}
   \epsilon_V &\approx \frac{4}{3}\,e^{-2\sqrt{2/3}\,\phi/M_\mathrm{Pl}}
              \approx \frac{3}{4N^2}, \\
   \eta_V     &\approx -\frac{4}{3}\,e^{-\sqrt{2/3}\,\phi/M_\mathrm{Pl}}
              \approx -\frac{1}{N}.
 \end{align}
-Підставляючи їх у~\eqref{eq:sr_observables_preview}, дістаємо передбачення
-для $N = 50\text{--}60$ (у рамках наведено значення для $N = 55$):
+Substituting them into~\eqref{eq:sr_observables_preview}, we obtain the predictions
+for $N = 50\text{--}60$ (the boxes give the values for $N = 55$):
 \begin{equation}
   \boxed{n_s \approx 1 - \frac{2}{N} \approx 0.964}
   \quad (0.960\text{--}0.967),
@@ -923,286 +923,286 @@ $N(\phi) \approx \frac{3}{4}\,e^{\sqrt{2/3}\,\phi/M_{\rm Pl}} = \frac{3}{4x}$,
   \boxed{r \approx \frac{12}{N^2} \approx 0.004}
   \quad (0.0033\text{--}0.0048).
 \end{equation}
-Обидва значення потрапляють у самий центр довірчої області
-\textit{Planck}~2018~\cite{planck_2018} і BICEP/Keck~\cite{bicep_keck_2021}~---
-саме тому модель Старобінського є «золотим стандартом» сучасної інфляції.
+Both values fall right in the centre of the confidence region of
+\textit{Planck}~2018~\cite{planck_2018} and BICEP/Keck~\cite{bicep_keck_2021}---%
+which is why the Starobinsky model is the ``gold standard'' of modern inflation.
 
-%%uk:b9c80445 TODO
+%%uk:b9c80445
 \medskip\noindent
-\textbf{Масштаб $M$ та енергія інфляції.}
-Амплітуда первинного спектра при $N = 55$ фіксує масу скалярона:
+\textbf{The scale $M$ and the energy of inflation.}
+The amplitude of the primordial spectrum at $N = 55$ fixes the scalaron mass:
 \begin{equation}
   A_s \approx \frac{N^2}{24\pi^2}\left(\frac{M}{M_{\rm Pl}}\right)^2 \approx 2.1\times 10^{-9}
   \;\Longrightarrow\;
-  M \approx 1.3\times 10^{-5}\,M_\mathrm{Pl} \approx 3.1\times 10^{13}\,\text{ГеВ}.
+  M \approx 1.3\times 10^{-5}\,M_\mathrm{Pl} \approx 3.1\times 10^{13}\,\text{GeV}.
 \end{equation}
-Характерний енергетичний масштаб інфляції на плато дорівнює:
+The characteristic energy scale of inflation on the plateau is
 \begin{equation*}
   V_0^{1/4} = \left(\frac{3}{4}\right)^{1/4}\sqrt{M M_{\rm Pl}}
-            \approx 8.1\times 10^{15}\ \text{ГеВ},
+            \approx 8.1\times 10^{15}\ \text{GeV},
 \end{equation*}
-що лежить трохи нижче масштабу Великого об'єднання (GUT, $\sim 10^{16}$~ГеВ)
-і добре задовольняє спостережну верхню межу BICEP/Keck ($V^{1/4} < 1.4\times 10^{16}$~ГеВ).
+which lies slightly below the Grand Unification scale (GUT, $\sim 10^{16}$~GeV)
+and comfortably satisfies the observational upper bound of BICEP/Keck ($V^{1/4} < 1.4\times 10^{16}$~GeV).
 
-%%uk:decd6cfe TODO
-\begin{keybox}{Концептуальне зауваження: фізична еквівалентність фреймів}
-На класичному рівні перехід між йорданівським та ейнштейнівським фреймами~---
-це точне математичне переформулювання (заміна польових змінних): якщо матерія
-мінімально зв'язана з \emph{йорданівською} метрикою $g_{\mu\nu}$, обидва фрейми
-дають тотожні безрозмірні фізичні спостережувані (зокрема $\mathcal{P}_{\mathcal{R}}(k)$,
-$n_s$ і $r$), просто по-різному розподіляючи залежність від $\phi$ між
-$G_{\rm eff}$ і масами частинок. Дискусійним залишається лише питання повної
-еквівалентності на квантовому рівні (міра функціонального інтеграла та
-перенормування).
+%%uk:decd6cfe
+\begin{keybox}{Conceptual remark: the physical equivalence of frames}
+At the classical level the transition between the Jordan and Einstein frames
+is an exact mathematical reformulation (a change of field variables): if matter
+is minimally coupled to the \emph{Jordan} metric $g_{\mu\nu}$, both frames
+give identical dimensionless physical observables (in particular $\mathcal{P}_{\mathcal{R}}(k)$,
+$n_s$ and $r$), merely distributing the dependence on $\phi$ differently between
+$G_{\rm eff}$ and the particle masses. Only the question of complete
+equivalence at the quantum level (the measure of the functional integral and
+renormalisation) remains debatable.
 \end{keybox}
 
-%%uk:1cf026aa TODO
+%%uk:1cf026aa
 %% --------------------------------------------------------
-\subsection*{Узагальнення: теорії Хорндеські (G-інфляція)}\label{sec:horndeski}
+\subsection*{A generalisation: Horndeski theories (G-inflation)}\label{sec:horndeski}
 %% --------------------------------------------------------
 
-%%uk:cb7f612f TODO
-У цьому розділі ми зустріли вже кілька зовні різних інфляційних сценаріїв:
-канонічний slow-roll, $f(R)$-гравітацію Старобінського та Хіггсову інфляцію
-з немінімальним зв'язком $\xi h^2 R$. Усі вони зводяться до метрики плюс
-одне скалярне поле й задовольняють принципову фізичну вимогу~--- їхні рівняння
-руху не перевищують \emph{другого} порядку за похідними.
-Чому це критично? За \textbf{теоремою Остроградського}, невироджена теорія
-з похідними вище другого порядку неминуче містить \emph{духа} (ступінь
-вільності з від'ємною кінетичною енергією), що робить вакуум миттєво
-нестійким.
+%%uk:cb7f612f
+In this chapter we have already met several seemingly different inflationary scenarios:
+canonical slow roll, Starobinsky's $f(R)$ gravity and Higgs inflation
+with the non-minimal coupling $\xi h^2 R$. All of them reduce to a metric plus
+one scalar field and satisfy a fundamental physical requirement---their equations of
+motion do not exceed \emph{second} order in derivatives.
+Why is this critical? By the \textbf{Ostrogradsky theorem}, a non-degenerate theory
+with derivatives higher than second order inevitably contains a \emph{ghost} (a degree of
+freedom with negative kinetic energy), which makes the vacuum instantly
+unstable.
 
-%%uk:9d125a86 TODO
-У 1974~році Г.~Хорндеські~\cite{horndeski_1974} довів загальну теорему,
-побудувавши \textbf{найзагальнішу 4-вимірну скалярно-тензорну теорію гравітації
-з рівняннями руху не вище другого порядку} (у космології її перевідкрили як
-узагальнені галілеони та \textbf{G-інфляцію}~\cite{kobayashi_2011}).
-Її дія задається сумою чотирьох лагранжіанів, параметризованих чотирма
-довільними функціями $G_2, G_3, G_4, G_5$ від поля $\phi$ та його кінетичної
-змінної $X \equiv -\frac{1}{2}g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi$:
+%%uk:9d125a86
+In 1974 G.~Horndeski~\cite{horndeski_1974} proved a general theorem by
+constructing the \textbf{most general 4-dimensional scalar--tensor theory of gravity
+with equations of motion of no higher than second order} (in cosmology it was rediscovered as
+generalised Galileons and \textbf{G-inflation}~\cite{kobayashi_2011}).
+Its action is given by a sum of four Lagrangians parametrised by four
+arbitrary functions $G_2, G_3, G_4, G_5$ of the field $\phi$ and its kinetic
+variable $X \equiv -\frac{1}{2}g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi$:
 \begin{equation}\label{eq:horndeski}
   S_{\rm H} = \int d^4x\sqrt{-g}\bigl(\mathcal{L}_2 + \mathcal{L}_3 + \mathcal{L}_4 + \mathcal{L}_5\bigr),
 \end{equation}
-де кожен блок має прозорий фізичний зміст (індекс ${}_{,X}$ позначає $\partial/\partial X$):
+where each block has a transparent physical meaning (the index ${}_{,X}$ denotes $\partial/\partial X$):
 \begin{itemize}
-  \item $\mathcal{L}_2 = G_2(\phi, X)$~--- \textbf{k-інфляція} (нелінійна
-        кінетична енергія): канонічний інфлатон відповідає $G_2 = X - V(\phi)$,
-        а загальне $G_2(\phi, X)$ дозволяє інфляцію навіть без пологого
-        потенціалу та змінює швидкість звуку збурень $c_s \neq 1$;
-  \item $\mathcal{L}_3 = -G_3(\phi, X)\,\Box\phi$~--- \textbf{кінетичне
-        гравітаційне плетіння} (\emph{kinetic gravity braiding}, кубічний
-        галілеон): підсилює гравітаційне тертя й дозволяє повільне кочення на
-        крутіших потенціалах;
-  \item $\mathcal{L}_4 = G_4(\phi, X)\,R + G_{4,X}\bigl[(\Box\phi)^2 - (\nabla_\mu\nabla_\nu\phi)^2\bigr]$~---
-        \textbf{немінімальний зв'язок із кривиною}: сюди як окремі випадки
-        потрапляють ЗТВ ($G_4 = M_{\rm Pl}^2/2$), $f(R)$ Старобінського
+  \item $\mathcal{L}_2 = G_2(\phi, X)$---\textbf{k-inflation} (nonlinear
+        kinetic energy): the canonical inflaton corresponds to $G_2 = X - V(\phi)$,
+        while a general $G_2(\phi, X)$ allows inflation even without a flat
+        potential and changes the sound speed of perturbations $c_s \neq 1$;
+  \item $\mathcal{L}_3 = -G_3(\phi, X)\,\Box\phi$---\textbf{kinetic
+        gravity braiding} (the cubic
+        Galileon): enhances the gravitational friction and allows slow roll on
+        steeper potentials;
+  \item $\mathcal{L}_4 = G_4(\phi, X)\,R + G_{4,X}\bigl[(\Box\phi)^2 - (\nabla_\mu\nabla_\nu\phi)^2\bigr]$---%
+        \textbf{non-minimal coupling to curvature}: as special cases this includes
+        GR ($G_4 = M_{\rm Pl}^2/2$), Starobinsky's $f(R)$
         ($G_4 = \frac{1}{2}M_{\rm Pl}^2\varphi$, $G_2 = -\frac{1}{2}M_{\rm Pl}^2 U(\varphi)$)
-        та Хіггсова інфляція ($G_4 = \frac{1}{2}(M_{\rm Pl}^2 + \xi h^2)$);
-  \item $\mathcal{L}_5 = G_5(\phi, X)\,G^{\mu\nu}\nabla_\mu\nabla_\nu\phi - \tfrac{1}{6}G_{5,X}\bigl[(\Box\phi)^3 - 3\Box\phi(\nabla_\mu\nabla_\nu\phi)^2 + 2(\nabla_\mu\nabla_\nu\phi)^3\bigr]$~---
-        кінетичний зв'язок із тензором Ейнштейна $G^{\mu\nu}$, що забезпечує
-        додаткове тертя на великих кривинах.
+        and Higgs inflation ($G_4 = \frac{1}{2}(M_{\rm Pl}^2 + \xi h^2)$);
+  \item $\mathcal{L}_5 = G_5(\phi, X)\,G^{\mu\nu}\nabla_\mu\nabla_\nu\phi - \tfrac{1}{6}G_{5,X}\bigl[(\Box\phi)^3 - 3\Box\phi(\nabla_\mu\nabla_\nu\phi)^2 + 2(\nabla_\mu\nabla_\nu\phi)^3\bigr]$---%
+        a kinetic coupling to the Einstein tensor $G^{\mu\nu}$, which provides
+        additional friction at large curvatures.
 \end{itemize}
 
-%%uk:81b189ac TODO
-\begin{keybox}{Спостережні підписи G-інфляції та урок GW170817}
-Теорії Хорндеські створюють єдину «карту» практично всіх однопольових моделей
-інфляції і дають виразні відмінності від канонічного slow-roll:
+%%uk:81b189ac
+\begin{keybox}{Observational signatures of G-inflation and the lesson of GW170817}
+Horndeski theories create a single ``map'' of practically all single-field models of
+inflation and give distinct differences from canonical slow roll:
 \begin{enumerate}
-  \item При $c_s < 1$ посилюються \emph{негаусівості} спектра CMB
-        ($f_{\rm NL} \sim c_s^{-2}$), які жорстко обмежує \textit{Planck}
+  \item For $c_s < 1$ the \emph{non-Gaussianity} of the CMB spectrum is enhanced
+        ($f_{\rm NL} \sim c_s^{-2}$), which is tightly constrained by \textit{Planck}
         ($c_s \gtrsim 0.02$).
-  \item Може порушуватися стандартне співвідношення узгодженості для гравітаційних
-        хвиль $r = -8 n_T$, аж до «синього» спектра тензорів ($n_T > 0$).
-  \item Подія \textbf{GW170817} (2017) зафіксувала збіг швидкості гравітаційних
-        хвиль зі швидкістю світла з точністю $|c_T - 1| \lesssim 10^{-15}$, що
-        майже виключило $G_{4,X}$ і $G_5$ для \emph{пізньої темної енергії}
-        ($z \approx 0$). Проте на високих енергіях інфляції ($E \sim 10^{15}$~ГеВ)
-        це обмеження напряму не діє, тому G-інфляція залишається активною
-        теоретичною рамкою.
+  \item The standard consistency relation for gravitational
+        waves $r = -8 n_T$ may be violated, up to a ``blue'' tensor spectrum ($n_T > 0$).
+  \item The event \textbf{GW170817} (2017) established that the speed of gravitational
+        waves coincides with the speed of light to within $|c_T - 1| \lesssim 10^{-15}$, which
+        almost excluded $G_{4,X}$ and $G_5$ for \emph{late-time dark energy}
+        ($z \approx 0$). However, at the high energies of inflation ($E \sim 10^{15}$~GeV)
+        this constraint does not apply directly, so G-inflation remains an active
+        theoretical framework.
 \end{enumerate}
 \end{keybox}
 
-%%uk:5810edbb TODO
+%%uk:5810edbb
 \medskip\noindent
-\textbf{Підсумок Частини~I і перехід до збурень.}
-На цьому завершується побудова однорідного фону: від метрики FLRW і моделі
-$\Lambda$CDM (розд.~\ref{sec:friedmann}) через кінематику інфляції
-(розд.~\ref{sec:inflation_kinematics}) ми дійшли до мікрофізичного двигуна~---
-інфлатона з пологим потенціалом. Однак ідеально однорідний Всесвіт був би
-порожнім і безструктурним. Унікальна сила інфляції полягає в тому, що вона
-неминуче народжує початкові неоднорідності з квантового вакууму~--- без
-жодного зовнішнього задання. Щоб обчислити їхній спектр (і строго вивести
-формули~\eqref{eq:sr_observables_preview}), у Частині~II ми спершу побудуємо
-математичну мову космологічних збурень метрики.
+\textbf{Summary of Part~I and the transition to perturbations.}
+This completes the construction of the homogeneous background: from the FLRW metric and the
+$\Lambda$CDM model (Chapter~\ref{sec:friedmann}) through the kinematics of inflation
+(Chapter~\ref{sec:inflation_kinematics}) we have arrived at the microphysical engine---%
+the inflaton with a flat potential. However, a perfectly homogeneous Universe would be
+empty and structureless. The unique strength of inflation is that it
+inevitably generates the initial inhomogeneities from the quantum vacuum---without
+any external specification. To compute their spectrum (and to rigorously derive
+formulas~\eqref{eq:sr_observables_preview}), in Part~II we shall first build the
+mathematical language of cosmological metric perturbations.
 
-%%uk:aa6e0b9f TODO
+%%uk:aa6e0b9f
 % ============================================================
-% Задачі до розділу 3: Інфлатон і його потенціал
-\section*{Задачі}
-\addcontentsline{toc}{section}{Задачі}
+% Problems for Chapter 3: The inflaton and its potential
+\section*{Problems}
+\addcontentsline{toc}{section}{Problems}
 % ============================================================
 
-%%uk:e9f4d7c7 TODO
-\begin{problem}{Точні співвідношення між $\varepsilon$, $w_\phi$ і кінцем інфляції}
-Для однорідного скалярного поля $\phi(t)$ із густиною~\eqref{eq:inflaton_rho_p}:
+%%uk:e9f4d7c7
+\begin{problem}{Exact relations between $\varepsilon$, $w_\phi$ and the end of inflation}
+For a homogeneous scalar field $\phi(t)$ with the density~\eqref{eq:inflaton_rho_p}:
 \begin{enumerate}
-  \item Використовуючи рівняння~\eqref{eq:friedmann_inflaton} і~\eqref{eq:hdot_inflaton}
-        без наближення slow-roll, доведіть точні тотожності:
+  \item Using equations~\eqref{eq:friedmann_inflaton} and~\eqref{eq:hdot_inflaton}
+        without the slow-roll approximation, prove the exact identities
         \[
           \varepsilon = \frac{3}{2}\bigl(1 + w_\phi\bigr),
           \qquad
           \varepsilon = \frac{3K_\phi}{K_\phi + V},
         \]
-        де $K_\phi \equiv \dot\phi^2/2$.
-  \item Перевірте, що $\varepsilon < 1 \Leftrightarrow w_\phi < -1/3$, і знайдіть
-        точне відношення $K_\phi / V$ у момент завершення інфляції ($\varepsilon = 1$).
+        where $K_\phi \equiv \dot\phi^2/2$.
+  \item Verify that $\varepsilon < 1 \Leftrightarrow w_\phi < -1/3$, and find the
+        exact ratio $K_\phi / V$ at the end of inflation ($\varepsilon = 1$).
 \end{enumerate}
-\textit{Відповідь:} п.~2: $K_\phi = \frac{1}{2}V$ (тобто кінетична енергія
-становить рівно $1/3$ від повної густини енергії $\bar\rho_\phi$).
+\textit{Answer:} part~2: $K_\phi = \frac{1}{2}V$ (that is, the kinetic energy
+is exactly $1/3$ of the total energy density $\bar\rho_\phi$).
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:7c836981 TODO
-\begin{problem}{Стійкість slow-roll атрактора}
-Розглянемо рівняння Кляйна--Ґордона $\ddot{\phi} + 3H\dot{\phi} + V'(\phi) = 0$.
+%%uk:7c836981
+\begin{problem}{Stability of the slow-roll attractor}
+Consider the Klein--Gordon equation $\ddot{\phi} + 3H\dot{\phi} + V'(\phi) = 0$.
 \begin{enumerate}
-  \item Поясніть, чому умова $|\eta_{\rm H}| \ll 1$ дозволяє знехтувати
-        доданком $\ddot{\phi}$ і перейти до рівняння атрактора
+  \item Explain why the condition $|\eta_{\rm H}| \ll 1$ allows one to neglect
+        the term $\ddot{\phi}$ and pass to the attractor equation
         $3H\dot{\phi}_{\rm sr} = -V'(\phi)$.
-  \item Щоб перевірити \emph{атракторність} цього розв'язку, підставте
-        $\dot\phi(t) = \dot\phi_{\rm sr} + \delta\dot\phi(t)$ у повне рівняння
-        (вважаючи $H$ та $V'$ майже сталими на короткому інтервалі часу) і
-        покажіть, що відхилення швидкості затухає як
+  \item To check that this solution is indeed an \emph{attractor}, substitute
+        $\dot\phi(t) = \dot\phi_{\rm sr} + \delta\dot\phi(t)$ into the full equation
+        (assuming $H$ and $V'$ to be almost constant over a short time interval) and
+        show that the velocity deviation decays as
         $\delta\dot\phi(t) \propto a^{-3} = e^{-3N}$.
-  \item Чому експоненціальне «забування» початкової швидкості $\dot\phi_0$
-        є принципово важливим для передбачуваності інфляції?
+  \item Why is the exponential ``forgetting'' of the initial velocity $\dot\phi_0$
+        fundamentally important for the predictivity of inflation?
 \end{enumerate}
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:5fe36c18 TODO
-\begin{problem}{Зв'язок між $\eta_{\rm H}$ та $\eta_V$}
-Кінематичний параметр $\eta_{\rm H} = -\ddot{\phi}/(H\dot{\phi})$ і потенціальний
-параметр $\eta_V = M_{\mathrm{Pl}}^2 V''/V$ не є тотожними навіть у режимі slow-roll.
+%%uk:5fe36c18
+\begin{problem}{The relation between $\eta_{\rm H}$ and $\eta_V$}
+The kinematic parameter $\eta_{\rm H} = -\ddot{\phi}/(H\dot{\phi})$ and the potential
+parameter $\eta_V = M_{\mathrm{Pl}}^2 V''/V$ are not identical even in the slow-roll regime.
 \begin{enumerate}
-  \item Продиференціюйте рівняння атрактора $3H\dot{\phi} \approx -V'(\phi)$ за часом.
-  \item Враховуючи $\dot{H} = -\dot{\phi}^2/(2M_{\mathrm{Pl}}^2)$ та
-        $H^2 \approx V/(3M_{\mathrm{Pl}}^2)$, виведіть співвідношення:
+  \item Differentiate the attractor equation $3H\dot{\phi} \approx -V'(\phi)$ with respect to time.
+  \item Taking into account $\dot{H} = -\dot{\phi}^2/(2M_{\mathrm{Pl}}^2)$ and
+        $H^2 \approx V/(3M_{\mathrm{Pl}}^2)$, derive the relation
         \[
           \eta_{\rm H} \approx \eta_V - \epsilon_V.
         \]
-  \item Наведіть контрприклад до наївного твердження $\eta_{\rm H} \approx \eta_V$,
-        обчисливши $\epsilon_V$, $\eta_V$ і $\eta_{\rm H}$ для потенціалу
+  \item Give a counterexample to the naive statement $\eta_{\rm H} \approx \eta_V$
+        by computing $\epsilon_V$, $\eta_V$ and $\eta_{\rm H}$ for the potential
         $V(\phi) = \frac{1}{2}m^2\phi^2$.
 \end{enumerate}
-\textit{Відповідь:} п.~3: для $\frac{1}{2}m^2\phi^2$ маємо
-$\epsilon_V = \eta_V = 2M_{\rm Pl}^2/\phi^2$, тому $\eta_{\rm H} \approx 0$
-(поле котиться майже рівномірно, $\dot\phi \approx \text{const}$).
+\textit{Answer:} part~3: for $\frac{1}{2}m^2\phi^2$ we have
+$\epsilon_V = \eta_V = 2M_{\rm Pl}^2/\phi^2$, so $\eta_{\rm H} \approx 0$
+(the field rolls almost uniformly, $\dot\phi \approx \text{const}$).
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:6ec47f40 TODO
-\begin{problem}{Кількість $e$-foldів і суперпланківське зміщення поля}
-Розглянемо інфляцію, що триває від $\phi_{\rm start}$ до $\phi_{\rm end}$
+%%uk:6ec47f40
+\begin{problem}{The number of $e$-folds and the super-Planckian field excursion}
+Consider inflation lasting from $\phi_{\rm start}$ to $\phi_{\rm end}$
 ($N = \int_{t_{\rm start}}^{t_{\rm end}} H\,dt$).
 \begin{enumerate}
-  \item Використовуючи $\dot{\phi} \approx -V'/(3H)$ та $H^2 \approx V/(3M_{\mathrm{Pl}}^2)$,
-        покажіть, що
+  \item Using $\dot{\phi} \approx -V'/(3H)$ and $H^2 \approx V/(3M_{\mathrm{Pl}}^2)$,
+        show that
         \[
           dN = \frac{H}{\dot{\phi}}\,d\phi \approx -\frac{1}{M_{\mathrm{Pl}}^2}\frac{V}{V'}\,d\phi,
           \qquad
           N \approx \frac{1}{M_{\mathrm{Pl}}^2}\int_{\phi_{\rm end}}^{\phi_{\rm start}}\frac{V}{V'}\,d\phi.
         \]
-  \item Для потенціалу $V(\phi) = \frac{1}{2}m^2\phi^2$ знайдіть $\phi_{\rm end}$
-        із умови $\epsilon_V(\phi_{\rm end}) = 1$ та виразіть $N$ через
-        $\phi_{\rm start}$ і $\phi_{\rm end}$.
-  \item Обчисліть $\phi_{\rm start}$ для $N = 60$.
+  \item For the potential $V(\phi) = \frac{1}{2}m^2\phi^2$ find $\phi_{\rm end}$
+        from the condition $\epsilon_V(\phi_{\rm end}) = 1$ and express $N$ through
+        $\phi_{\rm start}$ and $\phi_{\rm end}$.
+  \item Compute $\phi_{\rm start}$ for $N = 60$.
 \end{enumerate}
-\textit{Відповідь:} п.~2: $\phi_{\rm end} = \sqrt{2}\,M_{\rm Pl}$,
+\textit{Answer:} part~2: $\phi_{\rm end} = \sqrt{2}\,M_{\rm Pl}$,
 $N \approx \frac{\phi_{\rm start}^2 - \phi_{\rm end}^2}{4M_{\rm Pl}^2} = \frac{\phi_{\rm start}^2}{4M_{\rm Pl}^2} - \frac{1}{2}$;
-п.~3: $\phi_{\rm start} \approx \sqrt{242}\,M_{\rm Pl} \approx 15.6\,M_{\rm Pl}$.
+part~3: $\phi_{\rm start} \approx \sqrt{242}\,M_{\rm Pl} \approx 15.6\,M_{\rm Pl}$.
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:44428114 TODO
-\begin{problem}{Модель Старобінського: аналітичний розрахунок $n_s$, $r$ і $M$}
-Для потенціалу скалярона~\eqref{eq:starobinsky_potential}
-$V(\phi) = V_0\bigl(1 - e^{-\sqrt{2/3}\,\phi/M_{\rm Pl}}\bigr)^2$, де
+%%uk:44428114
+\begin{problem}{The Starobinsky model: analytic calculation of $n_s$, $r$ and $M$}
+For the scalaron potential~\eqref{eq:starobinsky_potential}
+$V(\phi) = V_0\bigl(1 - e^{-\sqrt{2/3}\,\phi/M_{\rm Pl}}\bigr)^2$, where
 $V_0 = \frac{3}{4}M^2 M_{\rm Pl}^2$:
 \begin{enumerate}
-  \item Позначивши $x \equiv e^{-\sqrt{2/3}\,\phi/M_{\rm Pl}} \ll 1$ на плато,
-        обчисліть потенціальні параметри $\epsilon_V$ та $\eta_V$ у провідному
-        порядку за $x$.
-  \item Обчисліть інтеграл~\eqref{eq:N_potential} і покажіть, що
-        $N(\phi) \approx \frac{3}{4x}$, звідки $\epsilon_V \approx \frac{3}{4N^2}$
-        і $\eta_V \approx -\frac{1}{N}$.
-  \item За формулами~\eqref{eq:sr_observables_preview} знайдіть $n_s$ і $r$
-        для $N = 55$, а з умови $A_s \approx 2.1\times 10^{-9}$ оцініть масу
-        скалярона $M$ та масштаб інфляції $V_0^{1/4}$ у ГеВ.
+  \item Denoting $x \equiv e^{-\sqrt{2/3}\,\phi/M_{\rm Pl}} \ll 1$ on the plateau,
+        compute the potential parameters $\epsilon_V$ and $\eta_V$ to leading
+        order in $x$.
+  \item Evaluate the integral~\eqref{eq:N_potential} and show that
+        $N(\phi) \approx \frac{3}{4x}$, whence $\epsilon_V \approx \frac{3}{4N^2}$
+        and $\eta_V \approx -\frac{1}{N}$.
+  \item Using formulas~\eqref{eq:sr_observables_preview} find $n_s$ and $r$
+        for $N = 55$, and from the condition $A_s \approx 2.1\times 10^{-9}$ estimate the mass of the
+        scalaron $M$ and the inflation scale $V_0^{1/4}$ in GeV.
 \end{enumerate}
-\textit{Відповідь:} п.~3: $n_s \approx 0.964$, $r \approx 0.0040$;
-$M \approx 1.3\times 10^{-5}\,M_{\rm Pl} \approx 3.1\times 10^{13}$~ГеВ,
-$V_0^{1/4} \approx 8.1\times 10^{15}$~ГеВ.
+\textit{Answer:} part~3: $n_s \approx 0.964$, $r \approx 0.0040$;
+$M \approx 1.3\times 10^{-5}\,M_{\rm Pl} \approx 3.1\times 10^{13}$~GeV,
+$V_0^{1/4} \approx 8.1\times 10^{15}$~GeV.
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:51c4c32e TODO
-\begin{problem}{Чому мінімально зв'язане поле Хіггса не може бути інфлатоном?}
-Потенціал Хіггса Стандартної моделі має вигляд
+%%uk:51c4c32e
+\begin{problem}{Why can a minimally coupled Higgs field not be the inflaton?}
+The Higgs potential of the Standard Model has the form
 $V(h) = \frac{\lambda}{4}\bigl(h^2 - v^2\bigr)^2$,
-де $v \approx 246$~ГеВ, $\lambda \approx 0.13$, а $M_{\mathrm{Pl}} \approx 2.435\times 10^{18}$~ГеВ.
+where $v \approx 246$~GeV, $\lambda \approx 0.13$, and $M_{\mathrm{Pl}} \approx 2.435\times 10^{18}$~GeV.
 \begin{enumerate}
-  \item При $h \gg v$ спростіть потенціал до $V(h) \approx \frac{\lambda}{4}h^4$
-        та знайдіть $\epsilon_V(h)$ і $h_{\rm end}$ (з $\epsilon_V = 1$).
-  \item Перевірте, що при $h \sim M_{\rm Pl}$ інфляція неможлива ($\epsilon_V > 1$).
-        Виразивши $h_*$ через $N = 60$ за формулою~\eqref{eq:N_potential},
-        обчисліть $r = 16\epsilon_V$.
-  \item За формулою $A_s \approx \frac{V}{24\pi^2 M_{\rm Pl}^4 \epsilon_V} \approx 2.1\times 10^{-9}$~\eqref{eq:sr_observables_preview}
-        оцініть необхідне значення константи самодії $\lambda$ і порівняйте з
-        експериментальним $\lambda \approx 0.13$.
-  \item Як додавання немінімального зв'язку $\frac{1}{2}\xi h^2 R$ ($\xi \gg 1$)
-        рятує модель? (\emph{Підказка:} проведіть аналогію з конформним
-        перетворенням~\eqref{eq:conformal_transform} при $\Omega^2 = 1 + \xi h^2/M_{\rm Pl}^2$,
-        що ділить потенціал на $\Omega^4$ і створює плато при великих $h$.)
+  \item For $h \gg v$ simplify the potential to $V(h) \approx \frac{\lambda}{4}h^4$
+        and find $\epsilon_V(h)$ and $h_{\rm end}$ (from $\epsilon_V = 1$).
+  \item Check that for $h \sim M_{\rm Pl}$ inflation is impossible ($\epsilon_V > 1$).
+        Expressing $h_*$ through $N = 60$ using formula~\eqref{eq:N_potential},
+        compute $r = 16\epsilon_V$.
+  \item Using the formula $A_s \approx \frac{V}{24\pi^2 M_{\rm Pl}^4 \epsilon_V} \approx 2.1\times 10^{-9}$~\eqref{eq:sr_observables_preview}
+        estimate the required value of the self-coupling constant $\lambda$ and compare it with the
+        experimental $\lambda \approx 0.13$.
+  \item How does adding a non-minimal coupling $\frac{1}{2}\xi h^2 R$ ($\xi \gg 1$)
+        rescue the model? (\emph{Hint:} draw an analogy with the conformal
+        transformation~\eqref{eq:conformal_transform} at $\Omega^2 = 1 + \xi h^2/M_{\rm Pl}^2$,
+        which divides the potential by $\Omega^4$ and creates a plateau at large $h$.)
 \end{enumerate}
-\textit{Відповідь:} п.~1: $\epsilon_V = 8M_{\rm Pl}^2/h^2$, $h_{\rm end} = \sqrt{8}\,M_{\rm Pl}$;
-п.~2: $h_* \approx \sqrt{8(N+1)}\,M_{\rm Pl} \approx 22\,M_{\rm Pl}$, $r \approx 16/(N+1) \approx 0.26$;
-п.~3: $\lambda \approx \frac{3\pi^2 A_s}{2(N+1)^3} \approx 1.4\times 10^{-13}$ (на 12 порядків менше за $0.13$!).
+\textit{Answer:} part~1: $\epsilon_V = 8M_{\rm Pl}^2/h^2$, $h_{\rm end} = \sqrt{8}\,M_{\rm Pl}$;
+part~2: $h_* \approx \sqrt{8(N+1)}\,M_{\rm Pl} \approx 22\,M_{\rm Pl}$, $r \approx 16/(N+1) \approx 0.26$;
+part~3: $\lambda \approx \frac{3\pi^2 A_s}{2(N+1)^3} \approx 1.4\times 10^{-13}$ (12 orders of magnitude smaller than $0.13$!).
 \end{problem}
 
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:7923561e TODO
-\begin{problem}{Хаотична інфляція $V = \frac{1}{2}m^2\phi^2$ та вічна інфляція}
-Для квадратичного потенціалу $V(\phi) = \frac{1}{2}m^2\phi^2$:
+%%uk:7923561e
+\begin{problem}{Chaotic inflation $V = \frac{1}{2}m^2\phi^2$ and eternal inflation}
+For the quadratic potential $V(\phi) = \frac{1}{2}m^2\phi^2$:
 \begin{enumerate}
-  \item Скориставшись результатом задачі~3.4, виразіть $\epsilon_V$, $\eta_V$,
-        $n_s = 1 + 2\eta_V - 6\epsilon_V$ та $r = 16\epsilon_V$ як функції $N$
-        і обчисліть їх для $N = 60$. Порівняйте з даними \textit{Planck} + BICEP/Keck
-        ($n_s = 0.9649 \pm 0.0042$, $r < 0.036$) і поясніть, який саме параметр
-        виключає цю модель.
-  \item Із формули $A_s \approx \frac{V}{24\pi^2 M_{\mathrm{Pl}}^4 \epsilon_V} \approx 2.1\times 10^{-9}$
-        при $N = 60$ знайдіть масу інфлатона $m$ в одиницях $M_{\mathrm{Pl}}$ та в ГеВ.
-  \item (\emph{Бонус.}) З умови вічної інфляції
+  \item Using the result of Problem~3.4, express $\epsilon_V$, $\eta_V$,
+        $n_s = 1 + 2\eta_V - 6\epsilon_V$ and $r = 16\epsilon_V$ as functions of $N$
+        and compute them for $N = 60$. Compare with the \textit{Planck} + BICEP/Keck data
+        ($n_s = 0.9649 \pm 0.0042$, $r < 0.036$) and explain which parameter
+        excludes this model.
+  \item From the formula $A_s \approx \frac{V}{24\pi^2 M_{\mathrm{Pl}}^4 \epsilon_V} \approx 2.1\times 10^{-9}$
+        at $N = 60$ find the inflaton mass $m$ in units of $M_{\mathrm{Pl}}$ and in GeV.
+  \item (\emph{Bonus.}) From the condition for eternal inflation
         $\mathcal{P}_{\mathcal{R}} = \frac{V}{24\pi^2\epsilon_V M_{\mathrm{Pl}}^4} \gtrsim 1$
-        оцініть критичне значення поля $\phi_{\rm crit}$ та відповідну густину
-        енергії $V(\phi_{\rm crit})/M_{\rm Pl}^4$.
+        estimate the critical value of the field $\phi_{\rm crit}$ and the corresponding energy
+        density $V(\phi_{\rm crit})/M_{\rm Pl}^4$.
 \end{enumerate}
-\textit{Відповідь:} п.~1: $\epsilon_V = \eta_V \approx \frac{1}{2N+1}$,
-$n_s \approx 1 - \frac{2}{N} \approx 0.967$ (узгоджується),
-$r \approx \frac{8}{N} \approx 0.13$ (виключає модель);
-п.~2: $m \approx 5.8\times 10^{-6}\,M_{\rm Pl} \approx 1.4\times 10^{13}$~ГеВ;
-п.~3: $\phi_{\rm crit} \approx 2.3\times 10^3\,M_{\rm Pl}$,
+\textit{Answer:} part~1: $\epsilon_V = \eta_V \approx \frac{1}{2N+1}$,
+$n_s \approx 1 - \frac{2}{N} \approx 0.967$ (consistent),
+$r \approx \frac{8}{N} \approx 0.13$ (excludes the model);
+part~2: $m \approx 5.8\times 10^{-6}\,M_{\rm Pl} \approx 1.4\times 10^{13}$~GeV;
+part~3: $\phi_{\rm crit} \approx 2.3\times 10^3\,M_{\rm Pl}$,
 $V(\phi_{\rm crit}) \approx 10^{-4}\,M_{\rm Pl}^4 \ll M_{\rm Pl}^4$.
 \end{problem}
