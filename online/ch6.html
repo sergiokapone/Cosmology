@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="generator" content="LaTeX Lwarp package" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Від інфлатона до CMB: космологічні нотатки — Квантові флуктуації і збурення</title>
+<link rel="stylesheet" type="text/css" href="assets/conspect.css" />
+<script>
+// Lwarp MathJax emulation code
+//
+// Based on code by Davide P. Cervone.
+// Equation numbering: https://github.com/mathjax/MathJax/issues/2427
+// Starred and ifnextchar macros: https://github.com/mathjax/MathJax/issues/2428
+// \left, \right delimiters: https://github.com/mathjax/MathJax/issues/2535
+//
+// Modified by Brian Dunn to adjust equation numbering and add subequations.
+//
+// LaTeX can use \seteqnumber{subequations?}{section}{number} before each equation.
+// subequations? is 0 usually, 1 if inside subequations.
+// section is a string printed as-is, or empty.
+// number is auto-incremented by MathJax between equations.
+//
+MathJax = {
+subequations: "0",
+section: "",
+loader: {
+load: ['[tex]/tagformat', '[tex]/textmacros'],
+},
+startup: {
+ready() {
+// These would be replaced by import commands if you wanted to make
+// a proper extension.
+const Configuration = MathJax._.input.tex.Configuration.Configuration;
+const CommandMap = MathJax._.input.tex.SymbolMap.CommandMap;
+const Macro = MathJax._.input.tex.Symbol.Macro;
+const TexError = MathJax._.input.tex.TexError.default;
+const ParseUtil = MathJax._.input.tex.ParseUtil.default;
+const expandable = MathJax._.util.Options.expandable;
+// Insert the replacement string into the TeX string, and check
+// that there haven't been too many maxro substitutions (prevents
+// infinite loops).
+const useArgument = (parser, text) => {
+parser.string = ParseUtil.addArgs(parser, text, parser.string.slice(parser.i));
+parser.i = 0;
+if (++parser.macroCount > parser.configuration.options.maxMacros) {
+throw new TexError('MaxMacroSub1',
+'MathJax maximum macro substitution count exceeded; ' +
+'is there a recursive macro call?');
+}
+}
+// Create the command map for:
+// \ifstar, \ifnextchar, \ifblank, \ifstrequal, \gsub, \seteqnumber
+new CommandMap('Lwarp-macros', {
+ifstar: 'IfstarFunction',
+ifnextchar: 'IfnextcharFunction',
+ifblank: 'IfblankFunction',
+ifstrequal: 'IfstrequalFunction',
+gsubstitute: 'GsubstituteFunction',
+seteqnumber: 'SeteqnumberFunction'
+}, {
+// This function implements an ifstar macro.
+IfstarFunction(parser, name) {
+const resultstar = parser.GetArgument(name);
+const resultnostar = parser.GetArgument(name);
+const star = parser.GetStar(); // true if there is a *
+useArgument(parser, star ? resultstar : resultnostar);
+},
+// This function implements an ifnextchar macro.
+IfnextcharFunction(parser, name) {
+let whichchar = parser.GetArgument(name);
+if (whichchar.match(/^(?:0x[0-9A-F]+|[0-9]+)$/i)) {
+// $ syntax highlighting
+whichchar = String.fromCodePoint(parseInt(whichchar));
+}
+const resultnextchar = parser.GetArgument(name);
+const resultnotnextchar = parser.GetArgument(name);
+const gotchar = (parser.GetNext() === whichchar);
+useArgument(parser, gotchar ? resultnextchar : resultnotnextchar);
+},
+// This function implements an ifblank macro.
+IfblankFunction(parser, name) {
+const blankarg = parser.GetArgument(name);
+const resultblank = parser.GetArgument(name);
+const resultnotblank = parser.GetArgument(name);
+const isblank = (blankarg.trim() == "");
+useArgument(parser, isblank ? resultblank : resultnotblank);
+},
+// This function implements an ifstrequal macro.
+IfstrequalFunction(parser, name) {
+const strequalfirst = parser.GetArgument(name);
+const strequalsecond = parser.GetArgument(name);
+const resultequal = parser.GetArgument(name);
+const resultnotequal = parser.GetArgument(name);
+const isequal = (strequalfirst == strequalsecond);
+useArgument(parser, isequal ? resultequal : resultnotequal);
+},
+// This function implements a gsub macro.
+GsubstituteFunction(parser, name) {
+const gsubfirst = parser.GetArgument(name);
+const gsubsecond = parser.GetArgument(name);
+const gsubthird = parser.GetArgument(name);
+let gsubresult=gsubfirst.replace(gsubsecond, gsubthird);
+useArgument(parser, gsubresult);
+},
+// This function modifies the equation numbers.
+SeteqnumberFunction(parser, name) {
+// Get the macro parameters
+const star = parser.GetStar(); // true if there is a *
+const optBrackets = parser.GetBrackets(name); // contents of optional brackets
+const newsubequations = parser.GetArgument(name); // the subequations argument
+const neweqsection = parser.GetArgument(name); // the eq section argument
+const neweqnumber = parser.GetArgument(name); // the eq number argument
+MathJax.config.subequations=newsubequations ; // a string with boolean meaning
+MathJax.config.section=neweqsection ; // a string with numeric meaning
+parser.tags.counter = parser.tags.allCounter = neweqnumber ;
+}
+});
+// Create the Lwarp-macros package
+Configuration.create('Lwarp-macros', {
+handler: {macro: ['Lwarp-macros']}
+});
+MathJax.startup.defaultReady();
+// For forward references:
+MathJax.startup.input[0].preFilters.add(({math}) => {
+if (math.inputData.recompile){
+MathJax.config.subequations = math.inputData.recompile.subequations;
+MathJax.config.section = math.inputData.recompile.section;
+}
+});
+MathJax.startup.input[0].postFilters.add(({math}) => {
+if (math.inputData.recompile){
+math.inputData.recompile.subequations = MathJax.config.subequations;
+math.inputData.recompile.section = MathJax.config.section;
+}
+});
+// For \left, \right with unicode-math:
+const {DelimiterMap} = MathJax._.input.tex.SymbolMap;
+const {Symbol} = MathJax._.input.tex.Symbol;
+const {MapHandler} = MathJax._.input.tex.MapHandler;
+const delimiter = MapHandler.getMap('delimiter');
+delimiter.add('\\lBrack', new Symbol('\\lBrack', '\u27E6'));
+delimiter.add('\\rBrack', new Symbol('\\rBrack', '\u27E7'));
+delimiter.add('\\lAngle', new Symbol('\\lAngle', '\u27EA'));
+delimiter.add('\\rAngle', new Symbol('\\rAngle', '\u27EB'));
+delimiter.add('\\lbrbrak', new Symbol('\\lbrbrak', '\u2772'));
+delimiter.add('\\rbrbrak', new Symbol('\\rbrbrak', '\u2773'));
+delimiter.add('\\lbag', new Symbol('\\lbag', '\u27C5'));
+delimiter.add('\\rbag', new Symbol('\\rbag', '\u27C6'));
+delimiter.add('\\llparenthesis', new Symbol('\\llparenthesis', '\u2987'));
+delimiter.add('\\rrparenthesis', new Symbol('\\rrparenthesis', '\u2988'));
+delimiter.add('\\llangle', new Symbol('\\llangle', '\u2989'));
+delimiter.add('\\rrangle', new Symbol('\\rrangle', '\u298A'));
+delimiter.add('\\Lbrbrak', new Symbol('\\Lbrbrak', '\u27EC'));
+delimiter.add('\\Rbrbrak', new Symbol('\\Rbrbrak', '\u27ED'));
+delimiter.add('\\lBrace', new Symbol('\\lBrace', '\u2983'));
+delimiter.add('\\rBrace', new Symbol('\\rBrace', '\u2984'));
+delimiter.add('\\lParen', new Symbol('\\lParen', '\u2985'));
+delimiter.add('\\rParen', new Symbol('\\rParen', '\u2986'));
+delimiter.add('\\lbrackubar', new Symbol('\\lbrackubar', '\u298B'));
+delimiter.add('\\rbrackubar', new Symbol('\\rbrackubar', '\u298C'));
+delimiter.add('\\lbrackultick', new Symbol('\\lbrackultick', '\u298D'));
+delimiter.add('\\rbracklrtick', new Symbol('\\rbracklrtick', '\u298E'));
+delimiter.add('\\lbracklltick', new Symbol('\\lbracklltick', '\u298F'));
+delimiter.add('\\rbrackurtick', new Symbol('\\rbrackurtick', '\u2990'));
+delimiter.add('\\langledot', new Symbol('\\langledot', '\u2991'));
+delimiter.add('\\rangledot', new Symbol('\\rangledot', '\u2992'));
+delimiter.add('\\lparenless', new Symbol('\\lparenless', '\u2993'));
+delimiter.add('\\rparengtr', new Symbol('\\rparengtr', '\u2994'));
+delimiter.add('\\Lparengtr', new Symbol('\\Lparengtr', '\u2995'));
+delimiter.add('\\Rparenless', new Symbol('\\Rparenless', '\u2996'));
+delimiter.add('\\lblkbrbrak', new Symbol('\\lblkbrbrak', '\u2997'));
+delimiter.add('\\rblkbrbrak', new Symbol('\\rblkbrbrak', '\u2998'));
+delimiter.add('\\lvzigzag', new Symbol('\\lvzigzag', '\u29D8'));
+delimiter.add('\\rvzigzag', new Symbol('\\rvzigzag', '\u29D9'));
+delimiter.add('\\Lvzigzag', new Symbol('\\Lvzigzag', '\u29DA'));
+delimiter.add('\\Rvzigzag', new Symbol('\\Rvzigzag', '\u29DB'));
+delimiter.add('\\lcurvyangle', new Symbol('\\lcurvyangle', '\u29FC'));
+delimiter.add('\\rcurvyangle', new Symbol('\\rcurvyangle', '\u29FD'));
+delimiter.add('\\Vvert', new Symbol('\\Vvert', '\u2980'));
+} // ready
+}, // startup
+tex: {
+packages: {'[+]': ['tagformat', 'Lwarp-macros', 'textmacros']},
+tags: "ams",
+tagformat: {
+number: function (n) {
+if(MathJax.config.subequations==0)
+return(MathJax.config.section + n);
+else
+return(MathJax.config.section + String.fromCharCode(96+n));
+},
+},
+}
+}
+</script>
+<script
+id="MathJax-script"
+src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+></script>
+<link rel="stylesheet" type="text/css" href="assets/antique.css" />
+<script defer src="assets/book.js"></script>
+</head>
+<body>
+<a id="main-html-autopage-98"></a>
+<div class="pagegrid">
+<div class="sitebar"><a href="../index.html#sims">Симуляції</a><a href="../Cosmology.pdf">PDF</a></div>
+<nav class="topnavigation"><a href="index.html" class="linkhome" >
+Головна</a></nav>
+<div class="sidetoccontainer">
+<nav class="sidetoc">
+<div class="sidetoctitle">
+<p>
+<span class="sidetocthetitle">Від інфлатона до CMB: космологічні нотатки</span>
+</p>
+<p>
+Зміст
+</p>
+</div>
+<div class="sidetoccontents">
+<p>
+<a href="index.html" class="linkhome" >
+Головна</a>
+</p>
+<p>
+<a href="ch1.html#autosec-6" class="tocchapter" >
+Передмова</a>
+</p>
+<p>
+<a href="ch2.html#autosec-9" class="tocpart" >
+<span class="sectionnumber">I</span>&#x2003;Фон</a>
+</p>
+<p>
+<a href="ch2.html#autosec-10" class="tocchapter" >
+<span class="sectionnumber">1</span>&#x2003;Фонова космологія: від метрики FLRW до ΛCDM</a>
+</p>
+<p>
+<a href="ch2.html#autosec-15" class="tocsection" >
+<span class="sectionnumber">1.1</span>&#x2003;Рівняння стану і закони розширення</a>
+</p>
+<p>
+<a href="ch2.html#autosec-18" class="tocsection" >
+<span class="sectionnumber">1.2</span>&#x2003;Конформний час і причинні горизонти</a>
+</p>
+<p>
+<a href="ch2.html#autosec-20" class="tocsection" >
+<span class="sectionnumber">1.3</span>&#x2003;Космологічний червоний зсув та космологічні відстані</a>
+</p>
+<p>
+<a href="ch2.html#autosec-29" class="tocsection" >
+<span class="sectionnumber">1.4</span>&#x2003;Параметри густини та модель ΛCDM</a>
+</p>
+<p>
+<a href="ch2.html#autosec-36" class="tocsection" >
+<span class="sectionnumber">1.5</span>&#x2003;Парадокс плоскості і проблема горизонту</a>
+</p>
+<p>
+<a href="ch2.html#autosec-39" class="tocsection" >
+Підсумок і відкриті питання</a>
+</p>
+<p>
+<a href="ch2.html#autosec-41" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch3.html#autosec-46" class="tocchapter" >
+<span class="sectionnumber">2</span>&#x2003;Кінематика інфляції</a>
+</p>
+<p>
+<a href="ch3.html#autosec-50" class="tocsection" >
+<span class="sectionnumber">2.1</span>&#x2003;Конформний час під час інфляції і горизонт Хаббла</a>
+</p>
+<p>
+<a href="ch3.html#autosec-54" class="tocsection" >
+<span class="sectionnumber">2.2</span>&#x2003;Проблема горизонту і умова її вирішення</a>
+</p>
+<p>
+<a href="ch3.html#autosec-58" class="tocsection" >
+<span class="sectionnumber">2.3</span>&#x2003;Проблема плоскості і єдність оцінки \(N\)</a>
+</p>
+<p>
+<a href="ch3.html#autosec-59" class="tocsection" >
+<span class="sectionnumber">2.4</span>&#x2003;Проблема первинних збурень</a>
+</p>
+<p>
+<a href="ch3.html#autosec-60" class="tocsection" >
+<span class="sectionnumber">2.5</span>&#x2003;Місток: від кінематики до мікрофізики</a>
+</p>
+<p>
+<a href="ch3.html#autosec-61" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch4.html#autosec-64" class="tocchapter" >
+<span class="sectionnumber">3</span>&#x2003;Інфлатон і його потенціал</a>
+</p>
+<p>
+<a href="ch4.html#autosec-68" class="tocsection" >
+<span class="sectionnumber">3.1</span>&#x2003;Механізм та рівняння динаміки інфлатона</a>
+</p>
+<p>
+<a href="ch4.html#autosec-73" class="tocsection" >
+<span class="sectionnumber">3.2</span>&#x2003;Динаміка повільного кочення (slow-roll) та де-сіттерівський розв’язок</a>
+</p>
+<p>
+<a href="ch4.html#autosec-75" class="tocsection" >
+<span class="sectionnumber">3.3</span>&#x2003;Хаотична інфляція Лінде</a>
+</p>
+<p>
+<a href="ch4.html#autosec-79" class="tocsection" >
+<span class="sectionnumber">3.4</span>&#x2003;Форма потенціалу та обмеження спостережень</a>
+</p>
+<p>
+<a href="ch4.html#autosec-83" class="tocsection" >
+<span class="sectionnumber">3.5</span>&#x2003;Модель Старобінського та \(f(R)\) гравітація</a>
+</p>
+<p>
+<a href="ch4.html#autosec-91" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch5.html#autosec-94" class="tocpart" >
+<span class="sectionnumber">II</span>&#x2003;Збурення</a>
+</p>
+<p>
+<a href="ch5.html#autosec-95" class="tocchapter" >
+<span class="sectionnumber">4</span>&#x2003;Збурення метрики: SVT-розклад<br />
+і калібрування</a>
+</p>
+<p>
+<a href="ch5.html#autosec-96" class="tocsection" >
+<span class="sectionnumber">4.1</span>&#x2003;Конформно-ньютонівське калібрування</a>
+</p>
+<p>
+<a href="ch5.html#autosec-97" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch6.html#autosec-100" class="tocchapter" >
+<span class="sectionnumber">5</span>&#x2003;Квантові флуктуації і збурення</a>
+</p>
+<p>
+<a href="ch6.html#autosec-104" class="tocsection" >
+<span class="sectionnumber">5.1</span>&#x2003;Скалярні флуктуації у просторі де-Сіттера</a>
+</p>
+<p>
+<a href="ch6.html#autosec-106" class="tocsection" >
+<span class="sectionnumber">5.2</span>&#x2003;Збурення кривини і первинний спектр</a>
+</p>
+<p>
+<a href="ch6.html#autosec-111" class="tocsection" >
+<span class="sectionnumber">5.3</span>&#x2003;Динаміка первинних гравітаційних хвиль</a>
+</p>
+<p>
+<a href="ch6.html#autosec-112" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch7.html#autosec-115" class="tocpart" >
+<span class="sectionnumber">III</span>&#x2003;Спостереження</a>
+</p>
+<p>
+<a href="ch7.html#autosec-116" class="tocchapter" >
+<span class="sectionnumber">6</span>&#x2003;Розігрів і народження матерії</a>
+</p>
+<p>
+<a href="ch7.html#autosec-120" class="tocsection" >
+<span class="sectionnumber">6.1</span>&#x2003;Прерозігрів та параметричний резонанс</a>
+</p>
+<p>
+<a href="ch7.html#autosec-121" class="tocsection" >
+<span class="sectionnumber">6.2</span>&#x2003;Пертурбативний розпад та термалізація</a>
+</p>
+<p>
+<a href="ch7.html#autosec-125" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch8.html#autosec-128" class="tocchapter" >
+<span class="sectionnumber">7</span>&#x2003;Гідродинаміка фотон-баріонної плазми та акустичні осциляції</a>
+</p>
+<p>
+<a href="ch8.html#autosec-132" class="tocsection" >
+<span class="sectionnumber">7.1</span>&#x2003;Рівняння руху матерії у збуреній метриці</a>
+</p>
+<p>
+<a href="ch8.html#autosec-146" class="tocsection" >
+<span class="sectionnumber">7.2</span>&#x2003;Рекомбінація, звуковий горизонт і BAO</a>
+</p>
+<p>
+<a href="ch8.html#autosec-150" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch9.html#autosec-153" class="tocchapter" >
+<span class="sectionnumber">8</span>&#x2003;Ефект Закса-Вольфа та формування кутового спектра CMB</a>
+</p>
+<p>
+<a href="ch9.html#autosec-158" class="tocsection" >
+<span class="sectionnumber">8.1</span>&#x2003;Гармонічний аналіз та кутовий спектр потужності</a>
+</p>
+<p>
+<a href="ch9.html#autosec-159" class="tocsection" >
+<span class="sectionnumber">8.2</span>&#x2003;Від акустичних коливань до піків спектра</a>
+</p>
+<p>
+<a href="ch9.html#autosec-160" class="tocsection" >
+<span class="sectionnumber">8.3</span>&#x2003;Ефект баріонного завантаження та порушення симетрії</a>
+</p>
+<p>
+<a href="ch9.html#autosec-167" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch10.html#autosec-170" class="tocchapter" >
+<span class="sectionnumber">9</span>&#x2003;Поляризація CMB</a>
+</p>
+<p>
+<a href="ch10.html#autosec-171" class="tocsection" >
+<span class="sectionnumber">9.1</span>&#x2003;Механізм поляризації: розсіяння Томсона</a>
+</p>
+<p>
+<a href="ch10.html#autosec-172" class="tocsection" >
+<span class="sectionnumber">9.2</span>&#x2003;Параметри Стокса та спін-2 характер поляризації</a>
+</p>
+<p>
+<a href="ch10.html#autosec-173" class="tocsection" >
+<span class="sectionnumber">9.3</span>&#x2003;E- і B-моди</a>
+</p>
+<p>
+<a href="ch10.html#autosec-179" class="tocsection" >
+<span class="sectionnumber">9.4</span>&#x2003;Кутові спектри поляризації</a>
+</p>
+<p>
+<a href="ch10.html#autosec-183" class="tocsection" >
+<span class="sectionnumber">9.5</span>&#x2003;Тензорно-скалярне відношення \(r\)</a>
+</p>
+<p>
+<a href="ch10.html#autosec-184" class="tocsection" >
+<span class="sectionnumber">9.6</span>&#x2003;Практичні виклики: фон, лінзування і delensing</a>
+</p>
+<p>
+<a href="ch10.html#autosec-185" class="tocsection" >
+<span class="sectionnumber">9.7</span>&#x2003;Огляд поточних і майбутніх експериментів</a>
+</p>
+<p>
+<a href="ch10.html#autosec-188" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch11.html#autosec-191" class="tocpart" >
+<span class="sectionnumber">IV</span>&#x2003;Невирішені проблеми</a>
+</p>
+<p>
+<a href="ch11.html#autosec-192" class="tocchapter" >
+<span class="sectionnumber">10</span>&#x2003;Перспективи та можливі напрями подальших досліджень</a>
+</p>
+<p>
+<a href="ch11.html#autosec-193" class="tocsection" >
+<span class="sectionnumber">10.1</span>&#x2003;Відкриті напруги в моделі ΛCDM</a>
+</p>
+<p>
+<a href="ch11.html#autosec-197" class="tocsection" >
+<span class="sectionnumber">10.2</span>&#x2003;Аномалія високих червоних зсувів за даними JWST</a>
+</p>
+<p>
+<a href="ch11.html#autosec-198" class="tocsection" >
+<span class="sectionnumber">10.3</span>&#x2003;Майбутні спостережні тести та обмеження</a>
+</p>
+<p>
+<a href="ch11.html#autosec-201" class="tocsection" >
+<span class="sectionnumber">10.4</span>&#x2003;Первинні чорні діри як наслідок зламу спектра</a>
+</p>
+<p>
+<a href="ch11.html#autosec-202" class="tocsection" >
+<span class="sectionnumber">10.5</span>&#x2003;Гравітаційно-хвильовий фон як спостережний тест</a>
+</p>
+<p>
+<a href="ch12.html#autosec-206" class="tocpart" >
+<span class="sectionnumber">V</span>&#x2003;Чисельні методи</a>
+</p>
+<p>
+<a href="ch12.html#autosec-207" class="tocchapter" >
+<span class="sectionnumber">11</span>&#x2003;Програмні пакети Python для космологічних досліджень</a>
+</p>
+<p>
+<a href="ch12.html#autosec-208" class="tocsection" >
+<span class="sectionnumber">11.1</span>&#x2003;Спостережні дані космічних місій на GitHub</a>
+</p>
+<p>
+<a href="ch13.html#autosec-217" class="tocchapter" >
+<span class="sectionnumber">12</span>&#x2003;Практичний посібник: від даних CMB до параметрів моделі</a>
+</p>
+<p>
+<a href="ch13.html#autosec-218" class="tocsection" >
+<span class="sectionnumber">12.1</span>&#x2003;Крок 1. Теоретичний спектр через CAMB</a>
+</p>
+<p>
+<a href="ch13.html#autosec-221" class="tocsection" >
+<span class="sectionnumber">12.2</span>&#x2003;Крок 2. Дані Planck і простий \(\mitchi ^2\)-фіт</a>
+</p>
+<p>
+<a href="ch13.html#autosec-226" class="tocsection" >
+<span class="sectionnumber">12.3</span>&#x2003;Крок 3. MCMC через Cobaya</a>
+</p>
+<p>
+<a href="ch13.html#autosec-232" class="tocsection" >
+<span class="sectionnumber">12.4</span>&#x2003;Крок 4. Читання результату</a>
+</p>
+<p>
+<a href="ch13.html#autosec-243" class="tocsection" >
+<span class="sectionnumber">12.5</span>&#x2003;Типові помилки початківця</a>
+</p>
+<p>
+<a href="ch13.html#autosec-244" class="tocsection" >
+<span class="sectionnumber">12.6</span>&#x2003;Що читати далі</a>
+</p>
+<p>
+<a href="ch14.html#autosec-247" class="tocchapter" >
+<span class="sectionnumber">А</span>&#x2003;Сучасні космологічні дані та параметри раннього Всесвіту</a>
+</p>
+<p>
+<a href="ch14.html#autosec-248" class="tocsection" >
+<span class="sectionnumber">А.1</span>&#x2003;Ключові параметри стандартної космологічної<br />
+моделі (ΛCDM)</a>
+</p>
+<p>
+<a href="ch14.html#autosec-251" class="tocsection" >
+<span class="sectionnumber">А.2</span>&#x2003;Параметри та обмеження на стадію інфляції</a>
+</p>
+<p>
+<a href="ch14.html#autosec-252" class="tocsection" >
+<span class="sectionnumber">А.3</span>&#x2003;Енергетичні та температурні характеристики стадії розігріву (Preheating / Reheating)</a>
+</p>
+<p>
+<a href="ch14.html#autosec-253" class="tocsection" >
+<span class="sectionnumber">А.4</span>&#x2003;Реліктовий фон та інші компоненти на сьогодні</a>
+</p>
+<p>
+<a href="ch15.html#autosec-256" class="tocchapter" >
+<span class="sectionnumber">Б</span>&#x2003;Математичний вивід тривалості інфляції та вікна спостережень СМВ</a>
+</p>
+<p>
+<a href="ch15.html#autosec-257" class="tocsection" >
+<span class="sectionnumber">Б.1</span>&#x2003;Вивід загальної тривалості інфляції (\(N_{\mathrm {total}}\))</a>
+</p>
+<p>
+<a href="ch15.html#autosec-258" class="tocsection" >
+<span class="sectionnumber">Б.2</span>&#x2003;Вивід меж вікна спостережень СМВ (\(N_{\mathrm {CMB}}\))</a>
+</p>
+<p>
+<a href="ch16.html#autosec-261" class="tocchapter" >
+<span class="sectionnumber">В</span>&#x2003;Ньютонівська космологія і закон збереження енергії</a>
+</p>
+<p>
+<a href="ch16.html#autosec-262" class="tocsection" >
+<span class="sectionnumber">В.1</span>&#x2003;Рівняння Фрідмана з ньютонівської механіки</a>
+</p>
+<p>
+<a href="ch16.html#autosec-267" class="tocsection" >
+<span class="sectionnumber">В.2</span>&#x2003;Закон збереження енергії в космології</a>
+</p>
+<p>
+<a href="ch17.html#autosec-275" class="tocchapter" >
+Словник термінів</a>
+</p>
+<p>
+<a href="ch18.html#autosec-279" class="tocchapter" >
+Література</a>
+</p>
+</div>
+</nav>
+</div>
+<main class="bodycontainer" data-pagefind-body data-pagefind-meta="title[data-title]" data-title="Квантові флуктуації і збурення">
+<section class="textbody">
+<h1 data-pagefind-ignore>Від інфлатона до CMB: космологічні нотатки</h1>
+<!--MathJax customizations:-->
+<div data-nosnippet
+style="display:none"
+>
+\(\newcommand{\footnotename}{footnote}\)
+\(\def \LWRfootnote {1}\)
+\(\newcommand {\footnote }[2][\LWRfootnote ]{{}^{\mathrm {#1}}}\)
+\(\newcommand {\footnotemark }[1][\LWRfootnote ]{{}^{\mathrm {#1}}}\)
+\(\let \LWRorighspace \hspace \)
+\(\renewcommand {\hspace }{\ifstar \LWRorighspace \LWRorighspace }\)
+\(\newcommand {\TextOrMath }[2]{#2}\)
+\(\newcommand {\mathnormal }[1]{{#1}}\)
+\(\newcommand \ensuremath [1]{#1}\)
+\(\newcommand {\LWRframebox }[2][]{\fbox {#2}} \newcommand {\framebox }[1][]{\LWRframebox } \)
+\(\newcommand {\setlength }[2]{}\)
+\(\newcommand {\addtolength }[2]{}\)
+\(\newcommand {\setcounter }[2]{}\)
+\(\newcommand {\addtocounter }[2]{}\)
+\(\newcommand {\arabic }[1]{}\)
+\(\newcommand {\number }[1]{}\)
+\(\newcommand {\noalign }[1]{\text {#1}\notag \\}\)
+\(\newcommand {\cline }[1]{}\)
+\(\newcommand {\directlua }[1]{\text {(directlua)}}\)
+\(\newcommand {\luatexdirectlua }[1]{\text {(directlua)}}\)
+\(\newcommand {\protect }{}\)
+\(\def \LWRabsorbnumber #1 {}\)
+\(\def \LWRabsorbquotenumber &quot;#1 {}\)
+\(\newcommand {\LWRabsorboption }[1][]{}\)
+\(\newcommand {\LWRabsorbtwooptions }[1][]{\LWRabsorboption }\)
+\(\def \mathchar {\ifnextchar &quot;\LWRabsorbquotenumber \LWRabsorbnumber }\)
+\(\def \mathcode #1={\mathchar }\)
+\(\let \delcode \mathcode \)
+\(\let \delimiter \mathchar \)
+\(\def \oe {\unicode {x0153}}\)
+\(\def \OE {\unicode {x0152}}\)
+\(\def \ae {\unicode {x00E6}}\)
+\(\def \AE {\unicode {x00C6}}\)
+\(\def \aa {\unicode {x00E5}}\)
+\(\def \AA {\unicode {x00C5}}\)
+\(\def \o {\unicode {x00F8}}\)
+\(\def \O {\unicode {x00D8}}\)
+\(\def \l {\unicode {x0142}}\)
+\(\def \L {\unicode {x0141}}\)
+\(\def \ss {\unicode {x00DF}}\)
+\(\def \SS {\unicode {x1E9E}}\)
+\(\def \dag {\unicode {x2020}}\)
+\(\def \ddag {\unicode {x2021}}\)
+\(\def \P {\unicode {x00B6}}\)
+\(\def \copyright {\unicode {x00A9}}\)
+\(\def \pounds {\unicode {x00A3}}\)
+\(\let \LWRref \ref \)
+\(\renewcommand {\ref }{\ifstar \LWRref \LWRref }\)
+\( \newcommand {\multicolumn }[3]{#3}\)
+\(\require {textcomp}\)
+\(\require {colortbl}\)
+\(\let \LWRorigcolumncolor \columncolor \)
+\(\renewcommand {\columncolor }[2][named]{\LWRorigcolumncolor [#1]{#2}\LWRabsorbtwooptions }\)
+\(\let \LWRorigrowcolor \rowcolor \)
+\(\renewcommand {\rowcolor }[2][named]{\LWRorigrowcolor [#1]{#2}\LWRabsorbtwooptions }\)
+\(\let \LWRorigcellcolor \cellcolor \)
+\(\renewcommand {\cellcolor }[2][named]{\LWRorigcellcolor [#1]{#2}\LWRabsorbtwooptions }\)
+\(\newcommand {\intertext }[1]{\text {#1}\notag \\}\)
+\(\let \Hat \hat \)
+\(\let \Check \check \)
+\(\let \Tilde \tilde \)
+\(\let \Acute \acute \)
+\(\let \Grave \grave \)
+\(\let \Dot \dot \)
+\(\let \Ddot \ddot \)
+\(\let \Breve \breve \)
+\(\let \Bar \bar \)
+\(\let \Vec \vec \)
+\(\let \symnormal \mathit \)
+\(\let \symliteral \mathrm \)
+\(\let \symbb \mathbb \)
+\(\let \symbbit \mathbb \)
+\(\let \symcal \mathcal \)
+\(\let \symscr \mathscr \)
+\(\let \symfrak \mathfrak \)
+\(\let \symsfup \mathsf \)
+\(\let \symsfit \mathit \)
+\(\let \symbfsf \mathbf \)
+\(\let \symbfup \mathbf \)
+\(\newcommand {\symbfit }[1]{\boldsymbol {#1}}\)
+\(\let \symbfcal \mathcal \)
+\(\let \symbfscr \mathscr \)
+\(\let \symbffrak \mathfrak \)
+\(\let \symbfsfup \mathbf \)
+\(\newcommand {\symbfsfit }[1]{\boldsymbol {#1}}\)
+\(\let \symup \mathrm \)
+\(\let \symbf \mathbf \)
+\(\let \symit \mathit \)
+\(\let \symtt \mathtt \)
+\(\let \symbffrac \mathbffrac \)
+\(\newcommand {\mathfence }[1]{\mathord {#1}}\)
+\(\newcommand {\mathover }[1]{#1}\)
+\(\newcommand {\mathunder }[1]{#1}\)
+\(\newcommand {\mathaccent }[1]{#1}\)
+\(\newcommand {\mathbotaccent }[1]{#1}\)
+\(\newcommand {\mathalpha }[1]{\mathord {#1}}\)
+\(\def\upAlpha{\unicode{x0391}}\)
+\(\def\upBeta{\unicode{x0392}}\)
+\(\def\upGamma{\unicode{x0393}}\)
+\(\def\upDigamma{\unicode{x03DC}}\)
+\(\def\upDelta{\unicode{x0394}}\)
+\(\def\upEpsilon{\unicode{x0395}}\)
+\(\def\upZeta{\unicode{x0396}}\)
+\(\def\upEta{\unicode{x0397}}\)
+\(\def\upTheta{\unicode{x0398}}\)
+\(\def\upVartheta{\unicode{x03F4}}\)
+\(\def\upIota{\unicode{x0399}}\)
+\(\def\upKappa{\unicode{x039A}}\)
+\(\def\upLambda{\unicode{x039B}}\)
+\(\def\upMu{\unicode{x039C}}\)
+\(\def\upNu{\unicode{x039D}}\)
+\(\def\upXi{\unicode{x039E}}\)
+\(\def\upOmicron{\unicode{x039F}}\)
+\(\def\upPi{\unicode{x03A0}}\)
+\(\def\upVarpi{\unicode{x03D6}}\)
+\(\def\upRho{\unicode{x03A1}}\)
+\(\def\upSigma{\unicode{x03A3}}\)
+\(\def\upTau{\unicode{x03A4}}\)
+\(\def\upUpsilon{\unicode{x03A5}}\)
+\(\def\upPhi{\unicode{x03A6}}\)
+\(\def\upChi{\unicode{x03A7}}\)
+\(\def\upPsi{\unicode{x03A8}}\)
+\(\def\upOmega{\unicode{x03A9}}\)
+\(\def\itAlpha{\unicode{x1D6E2}}\)
+\(\def\itBeta{\unicode{x1D6E3}}\)
+\(\def\itGamma{\unicode{x1D6E4}}\)
+\(\def\itDigamma{\mathit{\unicode{x03DC}}}\)
+\(\def\itDelta{\unicode{x1D6E5}}\)
+\(\def\itEpsilon{\unicode{x1D6E6}}\)
+\(\def\itZeta{\unicode{x1D6E7}}\)
+\(\def\itEta{\unicode{x1D6E8}}\)
+\(\def\itTheta{\unicode{x1D6E9}}\)
+\(\def\itVartheta{\unicode{x1D6F3}}\)
+\(\def\itIota{\unicode{x1D6EA}}\)
+\(\def\itKappa{\unicode{x1D6EB}}\)
+\(\def\itLambda{\unicode{x1D6EC}}\)
+\(\def\itMu{\unicode{x1D6ED}}\)
+\(\def\itNu{\unicode{x1D6EE}}\)
+\(\def\itXi{\unicode{x1D6EF}}\)
+\(\def\itOmicron{\unicode{x1D6F0}}\)
+\(\def\itPi{\unicode{x1D6F1}}\)
+\(\def\itRho{\unicode{x1D6F2}}\)
+\(\def\itSigma{\unicode{x1D6F4}}\)
+\(\def\itTau{\unicode{x1D6F5}}\)
+\(\def\itUpsilon{\unicode{x1D6F6}}\)
+\(\def\itPhi{\unicode{x1D6F7}}\)
+\(\def\itChi{\unicode{x1D6F8}}\)
+\(\def\itPsi{\unicode{x1D6F9}}\)
+\(\def\itOmega{\unicode{x1D6FA}}\)
+\(\def\upalpha{\unicode{x03B1}}\)
+\(\def\upbeta{\unicode{x03B2}}\)
+\(\def\upvarbeta{\unicode{x03D0}}\)
+\(\def\upgamma{\unicode{x03B3}}\)
+\(\def\updigamma{\unicode{x03DD}}\)
+\(\def\updelta{\unicode{x03B4}}\)
+\(\def\upepsilon{\unicode{x03F5}}\)
+\(\def\upvarepsilon{\unicode{x03B5}}\)
+\(\def\upzeta{\unicode{x03B6}}\)
+\(\def\upeta{\unicode{x03B7}}\)
+\(\def\uptheta{\unicode{x03B8}}\)
+\(\def\upvartheta{\unicode{x03D1}}\)
+\(\def\upiota{\unicode{x03B9}}\)
+\(\def\upkappa{\unicode{x03BA}}\)
+\(\def\upvarkappa{\unicode{x03F0}}\)
+\(\def\uplambda{\unicode{x03BB}}\)
+\(\def\upmu{\unicode{x03BC}}\)
+\(\def\upnu{\unicode{x03BD}}\)
+\(\def\upxi{\unicode{x03BE}}\)
+\(\def\upomicron{\unicode{x03BF}}\)
+\(\def\uppi{\unicode{x03C0}}\)
+\(\def\upvarpi{\unicode{x03D6}}\)
+\(\def\uprho{\unicode{x03C1}}\)
+\(\def\upvarrho{\unicode{x03F1}}\)
+\(\def\upsigma{\unicode{x03C3}}\)
+\(\def\upvarsigma{\unicode{x03C2}}\)
+\(\def\uptau{\unicode{x03C4}}\)
+\(\def\upupsilon{\unicode{x03C5}}\)
+\(\def\upphi{\unicode{x03D5}}\)
+\(\def\upvarphi{\unicode{x03C6}}\)
+\(\def\upchi{\unicode{x03C7}}\)
+\(\def\uppsi{\unicode{x03C8}}\)
+\(\def\upomega{\unicode{x03C9}}\)
+\(\def\italpha{\unicode{x1D6FC}}\)
+\(\def\itbeta{\unicode{x1D6FD}}\)
+\(\def\itvarbeta{\unicode{x03D0}}\)
+\(\def\itgamma{\unicode{x1D6FE}}\)
+\(\def\itdigamma{\mathit{\unicode{x03DD}}}\)
+\(\def\itdelta{\unicode{x1D6FF}}\)
+\(\def\itepsilon{\unicode{x1D716}}\)
+\(\def\itvarepsilon{\unicode{x1D700}}\)
+\(\def\itzeta{\unicode{x1D701}}\)
+\(\def\iteta{\unicode{x1D702}}\)
+\(\def\ittheta{\unicode{x1D703}}\)
+\(\def\itvartheta{\unicode{x1D717}}\)
+\(\def\itiota{\unicode{x1D704}}\)
+\(\def\itkappa{\unicode{x1D705}}\)
+\(\def\itvarkappa{\unicode{x1D718}}\)
+\(\def\itlambda{\unicode{x1D706}}\)
+\(\def\itmu{\unicode{x1D707}}\)
+\(\def\itnu{\unicode{x1D708}}\)
+\(\def\itxi{\unicode{x1D709}}\)
+\(\def\itomicron{\unicode{x1D70A}}\)
+\(\def\itpi{\unicode{x1D70B}}\)
+\(\def\itvarpi{\unicode{x1D71B}}\)
+\(\def\itrho{\unicode{x1D70C}}\)
+\(\def\itvarrho{\unicode{x1D71A}}\)
+\(\def\itsigma{\unicode{x1D70E}}\)
+\(\def\itvarsigma{\unicode{x1D70D}}\)
+\(\def\ittau{\unicode{x1D70F}}\)
+\(\def\itupsilon{\unicode{x1D710}}\)
+\(\def\itphi{\unicode{x1D719}}\)
+\(\def\itvarphi{\unicode{x1D711}}\)
+\(\def\itchi{\unicode{x1D712}}\)
+\(\def\itpsi{\unicode{x1D713}}\)
+\(\def\itomega{\unicode{x1D714}}\)
+\(\let \lparen (\)
+\(\let \rparen )\)
+\(\newcommand {\cuberoot }[1]{\,{}^3\!\!\sqrt {#1}}\,\)
+\(\newcommand {\fourthroot }[1]{\,{}^4\!\!\sqrt {#1}}\,\)
+\(\newcommand {\longdivision }[1]{\mathord {\unicode {x027CC}#1}}\)
+\(\newcommand {\mathcomma }{,}\)
+\(\newcommand {\mathcolon }{:}\)
+\(\newcommand {\mathsemicolon }{;}\)
+\(\newcommand {\overbracket }[1]{\mathinner {\overline {\ulcorner {#1}\urcorner }}}\)
+\(\newcommand {\underbracket }[1]{\mathinner {\underline {\llcorner {#1}\lrcorner }}}\)
+\(\newcommand {\overbar }[1]{\mathord {#1\unicode {x00305}}}\)
+\(\newcommand {\ovhook }[1]{\mathord {#1\unicode {x00309}}}\)
+\(\newcommand {\ocirc }[1]{\mathord {#1\unicode {x0030A}}}\)
+\(\newcommand {\candra }[1]{\mathord {#1\unicode {x00310}}}\)
+\(\newcommand {\oturnedcomma }[1]{\mathord {#1\unicode {x00312}}}\)
+\(\newcommand {\ocommatopright }[1]{\mathord {#1\unicode {x00315}}}\)
+\(\newcommand {\droang }[1]{\mathord {#1\unicode {x0031A}}}\)
+\(\newcommand {\leftharpoonaccent }[1]{\mathord {#1\unicode {x020D0}}}\)
+\(\newcommand {\rightharpoonaccent }[1]{\mathord {#1\unicode {x020D1}}}\)
+\(\newcommand {\vertoverlay }[1]{\mathord {#1\unicode {x020D2}}}\)
+\(\newcommand {\leftarrowaccent }[1]{\mathord {#1\unicode {x020D0}}}\)
+\(\newcommand {\annuity }[1]{\mathord {#1\unicode {x020E7}}}\)
+\(\newcommand {\widebridgeabove }[1]{\mathord {#1\unicode {x020E9}}}\)
+\(\newcommand {\asteraccent }[1]{\mathord {#1\unicode {x020F0}}}\)
+\(\newcommand {\threeunderdot }[1]{\mathord {#1\unicode {x020E8}}}\)
+\(\newcommand {\Bbbsum }{\mathop {\unicode {x2140}}\limits }\)
+\(\newcommand {\oiint }{\mathop {\unicode {x222F}}\limits }\)
+\(\newcommand {\oiiint }{\mathop {\unicode {x2230}}\limits }\)
+\(\newcommand {\intclockwise }{\mathop {\unicode {x2231}}\limits }\)
+\(\newcommand {\ointclockwise }{\mathop {\unicode {x2232}}\limits }\)
+\(\newcommand {\ointctrclockwise }{\mathop {\unicode {x2233}}\limits }\)
+\(\newcommand {\varointclockwise }{\mathop {\unicode {x2232}}\limits }\)
+\(\newcommand {\leftouterjoin }{\mathop {\unicode {x27D5}}\limits }\)
+\(\newcommand {\rightouterjoin }{\mathop {\unicode {x27D6}}\limits }\)
+\(\newcommand {\fullouterjoin }{\mathop {\unicode {x27D7}}\limits }\)
+\(\newcommand {\bigbot }{\mathop {\unicode {x27D8}}\limits }\)
+\(\newcommand {\bigtop }{\mathop {\unicode {x27D9}}\limits }\)
+\(\newcommand {\xsol }{\mathop {\unicode {x29F8}}\limits }\)
+\(\newcommand {\xbsol }{\mathop {\unicode {x29F9}}\limits }\)
+\(\newcommand {\bigcupdot }{\mathop {\unicode {x2A03}}\limits }\)
+\(\newcommand {\bigsqcap }{\mathop {\unicode {x2A05}}\limits }\)
+\(\newcommand {\conjquant }{\mathop {\unicode {x2A07}}\limits }\)
+\(\newcommand {\disjquant }{\mathop {\unicode {x2A08}}\limits }\)
+\(\newcommand {\bigtimes }{\mathop {\unicode {x2A09}}\limits }\)
+\(\newcommand {\modtwosum }{\mathop {\unicode {x2A0A}}\limits }\)
+\(\newcommand {\sumint }{\mathop {\unicode {x2A0B}}\limits }\)
+\(\newcommand {\intbar }{\mathop {\unicode {x2A0D}}\limits }\)
+\(\newcommand {\intBar }{\mathop {\unicode {x2A0E}}\limits }\)
+\(\newcommand {\fint }{\mathop {\unicode {x2A0F}}\limits }\)
+\(\newcommand {\cirfnint }{\mathop {\unicode {x2A10}}\limits }\)
+\(\newcommand {\awint }{\mathop {\unicode {x2A11}}\limits }\)
+\(\newcommand {\rppolint }{\mathop {\unicode {x2A12}}\limits }\)
+\(\newcommand {\scpolint }{\mathop {\unicode {x2A13}}\limits }\)
+\(\newcommand {\npolint }{\mathop {\unicode {x2A14}}\limits }\)
+\(\newcommand {\pointint }{\mathop {\unicode {x2A15}}\limits }\)
+\(\newcommand {\sqint }{\mathop {\unicode {x2A16}}\limits }\)
+\(\newcommand {\intlarhk }{\mathop {\unicode {x2A17}}\limits }\)
+\(\newcommand {\intx }{\mathop {\unicode {x2A18}}\limits }\)
+\(\newcommand {\intcap }{\mathop {\unicode {x2A19}}\limits }\)
+\(\newcommand {\intcup }{\mathop {\unicode {x2A1A}}\limits }\)
+\(\newcommand {\upint }{\mathop {\unicode {x2A1B}}\limits }\)
+\(\newcommand {\lowint }{\mathop {\unicode {x2A1C}}\limits }\)
+\(\newcommand {\bigtriangleleft }{\mathop {\unicode {x2A1E}}\limits }\)
+\(\newcommand {\zcmp }{\mathop {\unicode {x2A1F}}\limits }\)
+\(\newcommand {\zpipe }{\mathop {\unicode {x2A20}}\limits }\)
+\(\newcommand {\zproject }{\mathop {\unicode {x2A21}}\limits }\)
+\(\newcommand {\biginterleave }{\mathop {\unicode {x2AFC}}\limits }\)
+\(\newcommand {\bigtalloblong }{\mathop {\unicode {x2AFF}}\limits }\)
+\(\newcommand {\arabicmaj }{\mathop {\unicode {x1EEF0}}\limits }\)
+\(\newcommand {\arabichad }{\mathop {\unicode {x1EEF1}}\limits }\)
+\(\newcommand {\toprule }[1][]{\hline }\)
+\(\let \midrule \toprule \)
+\(\let \bottomrule \toprule \)
+\(\def \LWRbooktabscmidruleparen (#1)#2{}\)
+\(\newcommand {\LWRbooktabscmidrulenoparen }[1]{}\)
+\(\newcommand {\cmidrule }[1][]{\ifnextchar (\LWRbooktabscmidruleparen \LWRbooktabscmidrulenoparen }\)
+\(\newcommand {\morecmidrules }{}\)
+\(\newcommand {\specialrule }[3]{\hline }\)
+\(\newcommand {\addlinespace }[1][]{}\)
+\(\newcommand {\LWRsubmultirow }[2][]{#2}\)
+\(\newcommand {\LWRmultirow }[2][]{\LWRsubmultirow }\)
+\(\newcommand {\multirow }[2][]{\LWRmultirow }\)
+\(\newcommand {\mrowcell }{}\)
+\(\newcommand {\mcolrowcell }{}\)
+\(\newcommand {\STneed }[1]{}\)
+\(\newcommand {\mitalpha }{\alpha }\)
+\(\newcommand {\mitbeta }{\beta }\)
+\(\newcommand {\mitgamma }{\gamma }\)
+\(\newcommand {\mitdelta }{\delta }\)
+\(\newcommand {\mitepsilon }{\epsilon }\)
+\(\newcommand {\mitvarepsilon }{\varepsilon }\)
+\(\newcommand {\mitzeta }{\zeta }\)
+\(\newcommand {\miteta }{\eta }\)
+\(\newcommand {\mittheta }{\theta }\)
+\(\newcommand {\mitvartheta }{\vartheta }\)
+\(\newcommand {\mitiota }{\iota }\)
+\(\newcommand {\mitkappa }{\kappa }\)
+\(\newcommand {\mitlambda }{\lambda }\)
+\(\newcommand {\mitmu }{\mu }\)
+\(\newcommand {\mitnu }{\nu }\)
+\(\newcommand {\mitxi }{\xi }\)
+\(\newcommand {\mitpi }{\pi }\)
+\(\newcommand {\mitrho }{\rho }\)
+\(\newcommand {\mitsigma }{\sigma }\)
+\(\newcommand {\mittau }{\tau }\)
+\(\newcommand {\mitupsilon }{\upsilon }\)
+\(\newcommand {\mitphi }{\phi }\)
+\(\newcommand {\mitvarphi }{\varphi }\)
+\(\newcommand {\mitchi }{\chi }\)
+\(\newcommand {\mitpsi }{\psi }\)
+\(\newcommand {\mitomega }{\omega }\)
+\(\newcommand {\mitGamma }{\mathit {\Gamma }}\)
+\(\newcommand {\mitDelta }{\mathit {\Delta }}\)
+\(\newcommand {\mitTheta }{\mathit {\Theta }}\)
+\(\newcommand {\mitLambda }{\mathit {\Lambda }}\)
+\(\newcommand {\mitXi }{\mathit {\Xi }}\)
+\(\newcommand {\mitPi }{\mathit {\Pi }}\)
+\(\newcommand {\mitSigma }{\mathit {\Sigma }}\)
+\(\newcommand {\mitUpsilon }{\mathit {\Upsilon }}\)
+\(\newcommand {\mitPhi }{\mathit {\Phi }}\)
+\(\newcommand {\mitPsi }{\mathit {\Psi }}\)
+\(\newcommand {\mitOmega }{\mathit {\Omega }}\)
+\(\let \symsf \symsfup \)
+\(\def\Alpha{\unicode{x0391}}\)
+\(\def\Beta{\unicode{x0392}}\)
+\(\def\Gamma{\unicode{x0393}}\)
+\(\def\Digamma{\unicode{x03DC}}\)
+\(\def\Delta{\unicode{x0394}}\)
+\(\def\Epsilon{\unicode{x0395}}\)
+\(\def\Zeta{\unicode{x0396}}\)
+\(\def\Eta{\unicode{x0397}}\)
+\(\def\Theta{\unicode{x0398}}\)
+\(\def\Vartheta{\unicode{x03F4}}\)
+\(\def\Iota{\unicode{x0399}}\)
+\(\def\Kappa{\unicode{x039A}}\)
+\(\def\Lambda{\unicode{x039B}}\)
+\(\def\Mu{\unicode{x039C}}\)
+\(\def\Nu{\unicode{x039D}}\)
+\(\def\Xi{\unicode{x039E}}\)
+\(\def\Omicron{\unicode{x039F}}\)
+\(\def\Pi{\unicode{x03A0}}\)
+\(\def\Varpi{\unicode{x03D6}}\)
+\(\def\Rho{\unicode{x03A1}}\)
+\(\def\Sigma{\unicode{x03A3}}\)
+\(\def\Tau{\unicode{x03A4}}\)
+\(\def\Upsilon{\unicode{x03A5}}\)
+\(\def\Phi{\unicode{x03A6}}\)
+\(\def\Chi{\unicode{x03A7}}\)
+\(\def\Psi{\unicode{x03A8}}\)
+\(\def\Omega{\unicode{x03A9}}\)
+\(\def\alpha{\unicode{x1D6FC}}\)
+\(\def\beta{\unicode{x1D6FD}}\)
+\(\def\varbeta{\unicode{x03D0}}\)
+\(\def\gamma{\unicode{x1D6FE}}\)
+\(\def\digamma{\mathit{\unicode{x03DD}}}\)
+\(\def\delta{\unicode{x1D6FF}}\)
+\(\def\epsilon{\unicode{x1D716}}\)
+\(\def\varepsilon{\unicode{x1D700}}\)
+\(\def\zeta{\unicode{x1D701}}\)
+\(\def\eta{\unicode{x1D702}}\)
+\(\def\theta{\unicode{x1D703}}\)
+\(\def\vartheta{\unicode{x1D717}}\)
+\(\def\iota{\unicode{x1D704}}\)
+\(\def\kappa{\unicode{x1D705}}\)
+\(\def\varkappa{\unicode{x1D718}}\)
+\(\def\lambda{\unicode{x1D706}}\)
+\(\def\mu{\unicode{x1D707}}\)
+\(\def\nu{\unicode{x1D708}}\)
+\(\def\xi{\unicode{x1D709}}\)
+\(\def\omicron{\unicode{x1D70A}}\)
+\(\def\pi{\unicode{x1D70B}}\)
+\(\def\varpi{\unicode{x1D71B}}\)
+\(\def\rho{\unicode{x1D70C}}\)
+\(\def\varrho{\unicode{x1D71A}}\)
+\(\def\sigma{\unicode{x1D70E}}\)
+\(\def\varsigma{\unicode{x1D70D}}\)
+\(\def\tau{\unicode{x1D70F}}\)
+\(\def\upsilon{\unicode{x1D710}}\)
+\(\def\phi{\unicode{x1D719}}\)
+\(\def\varphi{\unicode{x1D711}}\)
+\(\def\chi{\unicode{x1D712}}\)
+\(\def\psi{\unicode{x1D713}}\)
+\(\def\omega{\unicode{x1D714}}\)
+</div>
+<!--
+...... chapter Квантові флуктуації і збурення ......
+-->
+<h3 id="autosec-100"><span class="sectionnumber">5</span>Квантові флуктуації і збурення</h3>
+<a id="main-html-autopage-100"></a>
+<a id="main-html-autofile-6"></a>
+<a id="sec:quantum"></a>
+<p>
+У §&#x202f;<a href="ch4.html#sec:inflaton">3</a> інфлатон розглядався як класичне однорідне поле \(\bar {\phi }(t)\), а у §&#x202f;<a href="ch5.html#sec:metric">4</a> ми побудували математичний апарат для опису збурень
+метрики. Тепер постає фундаментальне питання про їхнє походження.
+</p>
+<p>
+Будь-яке квантове поле неминуче флуктуює&nbsp;— навіть у вакуумному стані. Ці нульові коливання можна представити як сукупність хвиль (мод Фур’є) найрізноманітніших масштабів&nbsp;— від субмікроскопічних до космологічних, де кожна
+мода характеризується своїм хвильовим числом \(k\) та відповідною фізичною довжиною хвилі \(\lambda = 2\pi a(t)/k\). Під час інфляції ці нульові коливання існують скрізь, зокрема й у нашій майбутній області простору. Але стрімке
+інфляційне розширення розтягує фізичну довжину хвилі кожної моди (\(\lambda \propto a(t)\)). Щойно для моди з певним \(k\) виконується умова \(\lambda \approx cH^{-1}\), вона перетинає горизонт Хаббла. Протилежні фази цієї хвилі
+втрачають причинний контакт: вони більше не «взаємодіють» між собою, і часові осциляції припиняються. Амплітуда хвиль класично заморожується на тому значенні, яке мода мала в момент виходу з-під горизонту.
+</p>
+<p>
+Проте горизонт Хаббла не залишається фіксованим назавжди. Після закінчення інфляції та переходу до радіаційно-домінованої епохи закон розширення Всесвіту кардинально змінюється. Якщо під час інфляції масштабний фактор зростав
+прискорено (\(\ddot {a} &gt; 0\)), то у гарячу епоху, коли домінує релятивістська плазма, він сповільнюється як \(a(t) \propto t^{1/2}\). Відповідно, параметр Хаббла спадає як \(H = \dot {a}/a = 1/(2t)\). Це призводить до того, що
+співвідношення між сопутнім горизонтом Хаббла та масштабним фактором змінюється: під час інфляції \(d(aH)^{-1}/dt &lt; 0\) (горизонт стискається в сопутніх координатах), а після її закінчення
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{0}\)</span>
+<!--
+𝑑
+𝑑𝑡
+(
+1
+𝑎𝐻
+) > 0. (5.1) --><a id="eq:horizon_growth"></a><!--
+-->
+<p>
+\begin{equation}
+\frac {d}{dt}\left ( \frac {1}{aH} \right ) &gt; 0. \label {eq:horizon_growth}
+\end{equation}
+</p>
+<p>
+(Тут \(c=1\) в природних одиницях, що використовуються в усій главі.) На мові фізичних відстаней це означає, що реальний радіус горизонту \(R_H = 1/H \propto t\) зростає лінійно, випереджаючи ріст довжини хвилі збурень \(\lambda
+\propto t^{1/2}\). Внаслідок цієї нерівності раніше заморожені моди одна за одною знову повертаються під горизонт&nbsp;— і саме тут вони «розморожуються», знову починаючи осцилювати з тією самою амплітудою, яку отримали під час
+інфляції. Ця амплітуда стає початковою умовою для коливань гарячої фотон-баріонної плазми й зрештою відбивається в температурній анізотропії реліктового випромінювання (CMB) та великомасштабній структурі Всесвіту.
+</p>
+<p>
+Для того щоб кількісно описати цей складний процес і розрахувати конкретні спостережувані наслідки, реальні збурення розкладають за типами симетрії простору. Оскільки на ранніх етапах еволюції ці коливання залишаються вкрай малими
+відхиленнями від однорідного фону (як ми побачимо далі, їхня амплітуда становить усього близько однієї стотисячної долі від середньої густини, \(\delta \rho /\rho \sim 10^{-5}\)), їхній розвиток можна розглядати ізольовано в межах теорії
+збурень першого порядку.
+</p>
+<p>
+У лінійному наближенні квантові збурення поділяються на два незалежні класи:
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> <b>Флуктуації інфлатона</b> \(\delta \phi (\eta , \mathbf {x}) = \phi (\eta , \mathbf {x}) - \bar {\phi }(\eta , \mathbf {x})\)&nbsp;— породжують первинні скалярні збурення
+кривини, що стають «насінням» для формування галактик та їхніх скупчень.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> <b>Флуктуації метрики</b> \(h_{ij}(\eta , \mathbf {x})\)&nbsp;— тензорні збурення простору-часу, які інтерпретуються як первинні гравітаційні хвилі.
+</p>
+</li>
+</ul>
+<p>
+Ці два класи еволюціонують незалежно і залишають кардинально різні відбитки у поляризації реліктового випромінювання (так звані \(E\)- та \(B\)-моди, які ми детально розглянемо у §&#x202f;<a href="ch10.html#sec:pol">9</a>).
+</p>
+<p>
+<b>Логічна карта розділу.</b> Перш ніж заглибитись у математику, окреслимо маршрут&nbsp;— бо шлях від квантового вакууму до температурних плям CMB неочевидний і має кілька несподіваних поворотів.
+</p>
+<div class="center">
+<p>
+<span
+id="lateximage-main-html-11"
+class="lateximagesource"
+><!--
+𝛿𝜙𝑘
+Замерзання ℛ𝑘
+Φ𝑘
+𝛿𝑇
+𝑇
+Квантовий шум Вихід за горизонт Геометрична складка
+Гравітаційний
+потенціал Анізотропія CMB
+осцилює під горизонтом 𝑘 = 𝑎𝐻 калібрувально-інваріантний
+ℛ𝑘
+= const
+Φ𝑘
+= − 2
+3
+ℛ𝑘
+акустичні піки, плями
+--><img
+src="img/image-11.svg"
+alt="(-tikz-&nbsp;diagram)"
+style=""
+class="lateximage"
+></span>
+</p>
+</div>
+<p>
+<b>Крок 1: \(\delta \phi _k\) як квантовий шум.</b> Починаємо з найпростішого об’єкта&nbsp;— флуктуації самого поля інфлатона \(\delta \phi _k\). Це звичайний квантовий осцилятор у просторі де-Сіттера: під горизонтом він
+коливається, за горизонтом&nbsp;— замерзає з амплітудою \(H/\sqrt {2k^3}\). Саме тут народжується первинний шум.
+</p>
+<p>
+<b>Крок 2: чому не \(\delta \rho _k\), а \(\mathcal {R}_k\)&nbsp;— і чому це зручно.</b> Здавалося б, природна міра неоднорідності&nbsp;— це збурення густини \(\delta \rho _k\). Але \(\delta \rho _k\) залежить від вибору системи
+координат (калібрування): просто перейшовши в іншу систему відліку, можна штучно «знищити» або «створити» збурення. Натомість <em>супутнє збурення кривини</em>
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{1}\)</span>
+<!--
+ℛ𝑘
+≡ −Ψ𝑘
++
+𝐻
+̇̄
+𝜙
+𝛿𝜙𝑘
+-->
+<p>
+\begin{equation*}
+\mathcal {R}_k \equiv -\Psi _k + \frac {H}{\dot {\bar \phi }}\,\delta \phi _k
+\end{equation*}
+</p>
+<p>
+є калібрувально-інваріантним: воно однакове в будь-якій системі координат і описує реальну геометричну складку простору. Головна перевага: за горизонтом \(\mathcal {R}_k = \mathrm {const}\)&nbsp;— воно «замерзає» і не змінюється ні під
+час розігріву, ні при зміні рівняння стану. Це робить його ідеальним «конвертом», в якому первинна квантова інформація без втрат доставляється від інфляційної епохи до моменту входу мод під горизонт у гарячому Всесвіті.
+</p>
+<p>
+<b>Крок 3: від \(\mathcal {R}_k\) до спостережень.</b> Повернувшись під горизонт у <em>радіаційно-домінованій</em> епосі, \(\mathcal {R}_k\) породжує ньютонівський гравітаційний потенціал через співвідношення \(\Phi _k = -\frac
+{2}{3}\mathcal {R}_k\) (коефіцієнт \(2/3\) специфічний для радіаційної епохи; у матеріально-домінованій він інший). Цей потенціал запускає акустичні осциляції фотон-баріонної плазми&nbsp;— і саме їх ми бачимо у вигляді піків на спектрі
+CMB і температурних плям на карті Planck.
+</p>
+<p>
+Увесь цей ланцюжок&nbsp;— \(\delta \phi _k \;\to \; \mathcal {R}_k \;\to \; \Phi _k \;\to \; \delta T/T\)&nbsp;— і є темою цього розділу.
+</p>
+<!--
+...... section Скалярні флуктуації у просторі де-Сіттера ......
+-->
+<h4 id="autosec-104"><span class="sectionnumber">5.1&#x2003;</span>Скалярні флуктуації у просторі де-Сіттера</h4>
+<a id="main-html-autopage-104"></a>
+<a id="sec:desitter_fluct"></a>
+<p>
+Рівняння&nbsp;<span class="textup">(<a href="ch4.html#eq:klein_gordon">3.2</a>)</span> описує фонове поле \(\bar {\phi }(t)\). Лінеаризуємо його для малого збурення \(\delta \phi = \phi - \bar {\phi }\), нехтуючи членом
+\(V&apos;&apos;(\bar {\phi })\,\delta \phi \) у субхаббловому режимі (\(k^2 \gg \mathcal {H}^2\), де масою поля можна знехтувати), і переходимо до конформного часу \(\eta \) та Фур’є-простору. Використовуючи \(\dot {f} =
+f&apos;/a\) і \(\ddot {f} = (f&apos;&apos; - \mathcal {H}f&apos;)/a^2\)<sup>1</sup>, отримуємо для \(k\)-ї моди [<a href="ch18.html#LWR-ht-cite.0@mukhanov_2005">22</a>]:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{1}\)</span>
+<!--
+𝛿𝜙″
+𝑘
++ 2ℋ 𝛿𝜙′
+𝑘
++ 𝑘2 𝛿𝜙𝑘
+= 0, (5.2) --><a id="eq:fourier_field"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:fourier_field} \delta \phi _k&apos;&apos; + 2\mathcal {H}\,\delta \phi _k&apos; + k^2\,\delta \phi _k = 0,
+\end{equation}
+</p>
+<p>
+де штрих&nbsp;— похідна за конформним часом \(\eta \), \(k \equiv |\mathbf {k}|\)&nbsp;— хвильове число у сопутній системі координат (фізична довжина хвилі \(\lambda _\mathrm {phys} = a/k\) росте з часом, тоді як сопутне \(k\)
+залишається сталим). Поведінка кожної моди визначається співвідношенням між \(\lambda _\mathrm {phys}\) та горизонтом Хаббла \(H^{-1}\):
+</p>
+<ul class="itemize" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">•</span> <b>Субхаббловий режим (\(k \gg \mathcal {H}\)):</b> Для осцилюючої моди \(\delta \phi _k&apos; \sim k\,\delta \phi _k\), тому хаббловський член за порядком величини: \(2\mathcal
+{H}\delta \phi _k&apos; \sim \mathcal {H}k\,\delta \phi _k \ll k^2\delta \phi _k\), оскільки \(\mathcal {H} \ll k\). Рівняння&nbsp;<span class="textup">(<a href="ch6.html#eq:fourier_field">5.2</a>)</span> зводиться до
+звичайного гармонічного осцилятора:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{2}\)</span>
+<!--
+𝛿𝜙″
+𝑘
++ 𝑘2 𝛿𝜙𝑘
+≈ 0.
+-->
+<p>
+\begin{equation*}
+\delta \phi _k&apos;&apos; + k^2\,\delta \phi _k \approx 0.
+\end{equation*}
+</p>
+<p>
+Це рівняння вільного поля у пласкому просторі Мінковського&nbsp;— таке саме, як для фотона або будь-якого іншого квантового поля. Його квантовий вакуумний стан добре відомий: це стан з мінімальною енергією, де кожна мода \(k\)
+знаходиться у нульових коливаннях з амплітудою \(\sim 1/\sqrt {2k}\) (як амплітуда нульових коливань звичайного квантового осцилятора із частотою \(\omega = k\) у природній системі одиниць \(\hbar = c = 1\)). У розширюваному
+просторі де-Сіттера цей стан називається <em>вакуумом Банча-Девіса</em> [<a href="ch18.html#LWR-ht-cite.0@bunch_davies_1978">24</a>]&nbsp;— це природний вибір початкового стану: на достатньо малих масштабах (\(k \gg \mathcal
+{H}\)) кривина простору непомітна, і поле «не знає», що воно знаходиться в де-Сіттері. А отже, його вакуум збігається зі звичайним вакуумом Мінковського. Саме цей стан і є природною початковою умовою. Строго, осцилятором з частотою \(k\) є
+не \(\delta \phi _k\), а канонічна змінна \(v_k = a\,\delta \phi _k\), яка задовольняє \(v_k&apos;&apos; + (k^2 - a&apos;&apos;/a)v_k = 0\); при \(k \gg \mathcal {H}\) її вакуумне нормування \(|v_k| = 1/\sqrt {2k}\). Звідси
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{2}\)</span>
+<!--
+|𝛿𝜙𝑘
+(𝜂)| ∼
+1
+𝑎(𝜂)√2𝑘
+.
+-->
+<p>
+\begin{equation*}
+|\delta \phi _k(\eta )| \sim \frac {1}{a(\eta ) \sqrt {2k}}.
+\end{equation*}
+</p>
+<p>
+Множник \(1/a\) походить саме від хаббловського тертя \(2\mathcal {H}\delta \phi _k&apos;\) у&nbsp;<span class="textup">(<a href="ch6.html#eq:fourier_field">5.2</a>)</span>: воно не змінює частоту осциляцій, але кумулятивно
+зменшує їхню амплітуду (тому відкидати цей член можна лише для оцінки частоти, а не амплітуди).
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">•</span> <b>Суперхаббловий режим (\(k \ll \mathcal {H}\)):</b> Градієнтний член \(k^2\delta \phi _k\) стає нехтовно малим порівняно з \(\mathcal {H}^2\delta \phi _k\), і рівняння&nbsp;<span
+class="textup">(<a href="ch6.html#eq:fourier_field">5.2</a>)</span> перетворюється з осцилятора на рівняння згасання (тертя):
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{2}\)</span>
+<!--
+𝛿𝜙″
+𝑘
++ 2ℋ 𝛿𝜙′
+𝑘
+≈ 0.
+-->
+<p>
+\begin{equation*}
+\delta \phi _k&apos;&apos; + 2\mathcal {H}\,\delta \phi _k&apos; \approx 0.
+\end{equation*}
+</p>
+<p>
+Член \(k^2\) — це «пружина» осцилятора, яка змушує моду коливатися. Коли мода виходить за горизонт, \(k/\mathcal {H} \to 0\) і пружина «зникає». Фізично це означає, що протилежні фази хвилі більше не перебувають у причинному контакті
+через надто швидке розширення простору&nbsp;— хвиля замерзає. Розв’язок для домінуючої моди: \(\delta \phi _k = \mathrm {const}\). Мода «виходить за горизонт» і заморожується [<a
+href="ch18.html#LWR-ht-cite.0@hawking_1982">25</a>].
+</p>
+<div class="cb-math">
+<p>
+<b><i>Аналітичний розв’язок суперхабблової моди</i></b>
+</p>
+<p>
+Щоб зрозуміти, чому з рівняння другого порядку виникає константа, розв’яжемо суперхабблову систему \(\delta \phi _k&apos;&apos; + 2\mathcal {H}\,\delta \phi _k&apos; \approx 0\) аналітично. Зробимо заміну для швидкості зміни
+поля: \(Y(\eta ) \equiv \delta \phi _k&apos;\), що дає рівняння першого порядку \(Y&apos; + 2\mathcal {H}Y = 0\), або:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{2}\)</span>
+<!--
+𝑑𝑌
+𝑌
+= −2ℋ 𝑑𝜂.
+-->
+<p>
+\begin{equation*}
+\frac {dY}{Y} = -2\mathcal {H}\,d\eta .
+\end{equation*}
+</p>
+<p>
+Під час інфляції конформний параметр Хаббла змінюється як \(\mathcal {H} = -1/\eta \) (де конформний час \(\eta &lt; 0\) і прямує до нуля). Підставивши це, отримуємо \(dY/Y = 2\,d\eta /\eta \). Інтегрування дає:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{2}\)</span>
+<!--
+ln 𝑌 = 2 ln 𝜂 + const ⟹ 𝑌(𝜂) = 𝐶1
+𝜂2.
+-->
+<p>
+\begin{equation*}
+\ln Y = 2\ln \eta + \text {const} \implies Y(\eta ) = C_1 \eta ^2.
+\end{equation*}
+</p>
+<p>
+Тепер, щоб знайти саме поле \(\delta \phi _k\), проінтегруємо отриману швидкість ще раз:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{2}\)</span>
+<!--
+𝛿𝜙𝑘
+(𝜂) = ∫ 𝑌(𝜂) 𝑑𝜂 = ∫ 𝐶1
+𝜂2 𝑑𝜂 = 𝐴𝜂3 + 𝐵,
+-->
+<p>
+\begin{equation*}
+\delta \phi _k(\eta ) = \int Y(\eta )\,d\eta = \int C_1 \eta ^2\,d\eta = A\eta ^3 + B,
+\end{equation*}
+</p>
+<p>
+де \(A\) і \(B\)&nbsp;— сталі інтегрування. Перший доданок (\(A\eta ^3\)) за умов \(\eta \to 0\) стрімко згасає (<em>загасаюча мода</em>), тому глибоко за горизонтом від усього розв’язку залишається лише чиста константа (<em>домінуюча
+мода</em>): \(\delta \phi _k \approx B = \mathrm {const}\).
+</p>
+<p>
+Конкретне значення цієї константи \(B\) визначається в момент перетину горизонту (\(k = \mathcal {H} = a_* H\)), коли хвиля тільки-но замерзає. «Зшиваючи» цей результат із амплітудою швидких вакуумних коливань під горизонтом
+\(|\delta \phi _k| \sim 1/(a\sqrt {2k})\) у точці перетину, де масштабний фактор дорівнює \(a_* = k/H\), ми однозначно фіксуємо величину константи:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{2}\)</span>
+<!--
+𝐵 =
+1
+𝑎√2𝑘
+∣
+𝑎=𝑎∗
+=
+1
+(
+𝑘
+𝐻
+) √2𝑘
+=
+𝐻
+√2𝑘3
+.
+-->
+<p>
+\begin{equation*}
+B = \left . \frac {1}{a\sqrt {2k}} \right |_{a = a_*} = \frac {1}{\left (\dfrac {k}{H}\right )\sqrt {2k}} = \frac {H}{\sqrt {2k^3}}.
+\end{equation*}
+</p>
+<p>
+Таким чином, суперхабблова амплітуда поля є фіксованим «стоп-кадром» квантового шуму в мить його виходу за горизонт&nbsp;[<a href="ch18.html#LWR-ht-cite.0@guth_pi_1982">26</a>].
+</p>
+</div>
+<p>
+</p>
+</li>
+</ul>
+<p>
+З урахуванням значення для замороженої амплітуди \(|\delta \phi _k| \;\to \; \frac {H}{\sqrt {2k^3}}\), ми можемо розрахувати головну статистичну характеристику цього просторового квантового шуму&nbsp;— первинний
+<em>спектр потужності</em><sup>2</sup> флуктуацій&nbsp;[<a href="ch18.html#LWR-ht-cite.0@mukhanov_chibisov_1981">27</a>].
+</p>
+<p>
+Щоб побачити його математичний зміст, знайдемо повну дисперсію поля \(\langle \delta \phi ^2\rangle \), підсумувавши внески від усіх можливих фур’є-мод у тривимірному просторі хвильових векторів:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{2}\)</span>
+<!--
+⟨𝛿𝜙2⟩ = ∫
+∞
+0
+𝑑3𝑘
+(2𝜋)3
+|𝛿𝜙𝑘
+|2.
+-->
+<p>
+\begin{equation*}
+\langle \delta \phi ^2\rangle = \int _0^\infty \frac {d^3k}{(2\pi )^3} |\delta \phi _k|^2.
+\end{equation*}
+</p>
+<p>
+Перейдемо у сферичні координати (\(d^3k = 4\pi k^2 dk\)) та перепишемо інтеграл так, щоб виділити інтегрування за одиничним логарифмічним інтервалом масштабів \(d\ln k = dk/k\):
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{2}\)</span>
+<!--
+⟨𝛿𝜙2⟩ = ∫
+∞
+0
+4𝜋𝑘2𝑑𝑘
+(2𝜋)3
+|𝛿𝜙𝑘
+|2 = ∫
+∞
+0
+(
+𝑘3
+2𝜋2
+|𝛿𝜙𝑘
+|2)
+𝑑𝑘
+𝑘
+= ∫
+∞
+0
+𝒫
+𝛿𝜙
+(𝑘) 𝑑 ln 𝑘.
+-->
+<p>
+\begin{equation*}
+\langle \delta \phi ^2\rangle = \int _0^\infty \frac {4\pi k^2 dk}{(2\pi )^3} |\delta \phi _k|^2 = \int _0^\infty \left ( \frac {k^3}{2\pi ^2} |\delta \phi _k|^2 \right ) \frac {dk}{k} = \int _0^\infty \mathcal
+{P}_{\delta \phi }(k) \, d\ln k.
+\end{equation*}
+</p>
+<p>
+Величина у дужках, за визначенням, і є безрозмірним спектром потужності \(\mathcal {P}_{\delta \phi }(k)\). Підставляючи сюди вираз для нашої замороженої на горизонті амплітуди, отримуємо фінальний результат:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{2}\)</span>
+<!--
+𝒫
+𝛿𝜙
+(𝑘) ≡
+𝑘3
+2𝜋2
+|𝛿𝜙𝑘
+|2 =
+𝑘3
+2𝜋2
+(
+𝐻
+√2𝑘3
+)
+2
+= (
+𝐻
+2𝜋
+)
+2
+. (5.3) --><a id="eq:field_power_spec"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:field_power_spec} \mathcal {P}_{\delta \phi }(k) \equiv \frac {k^3}{2\pi ^2}|\delta \phi _k|^2 = \frac {k^3}{2\pi ^2} \left ( \frac {H}{\sqrt {2k^3}} \right )^{\!2} = \left (\frac {H}{2\pi }\right
+)^{\!2}.
+\end{equation}
+</p>
+<p>
+Дивовижний результат формули&nbsp;<span class="textup">(<a href="ch6.html#eq:field_power_spec">5.3</a>)</span> полягає в тому, що вся залежність від хвильового числа \(k\) повністю скоротилася (геометричний множник \(k^3\)
+ідеально компенсував об’ємний фактор \(k^3\) у знаменнику амплітуди). Це означає, що інфляція генерує <em>масштабно-інваріантний</em> спектр флуктуацій&nbsp;— амплітуда космологічного шуму є практично однаковою на будь-яких
+просторових масштабах. Цей результат відомий як <em>спектр Гаррісона–Зельдовича</em> [<a href="ch18.html#LWR-ht-cite.0@Harrison1970">28</a>, <a href="ch18.html#LWR-ht-cite.0@Zeldovich1972">29</a>]&nbsp;— перший
+теоретичний передбачений вигляд первинного спектра збурень.
+</p>
+<div class="cb-key">
+<p>
+<b><i>Зауваження: де-Сіттерівська температура і термодинамічний зміст спектра</i></b>
+</p>
+<p>
+Результат&nbsp;<span class="textup">(<a href="ch6.html#eq:field_power_spec">5.3</a>)</span> має значно глибший зміст, ніж просто вдале алгебраїчне скорочення степенів. Простір де-Сіттера має горизонт подій, обмеження доступу до
+інформації за яким, згідно з Гіббонсом і Гокінгом [<a href="ch18.html#LWR-ht-cite.0@gibbons_hawking_1977">30</a>], призводить до виникнення теплового випромінювання вакуумних флуктуацій із характерною температурою:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{3}\)</span>
+<!--
+𝑇dS
+=
+𝐻
+2𝜋
+.
+-->
+<p>
+\begin{equation*}
+T_\mathrm {dS} = \frac {H}{2\pi }.
+\end{equation*}
+</p>
+<p>
+Таким чином, комбінація \(H/(2\pi )\) у формулі&nbsp;<span class="textup">(<a href="ch6.html#eq:field_power_spec">5.3</a>)</span> є прямим наслідком квантової термодинаміки горизонту. Оскільки флуктуації всіх масштабів
+народжуються з однаковою ефективною «температурою» де-Сіттерівського вакууму, ми й отримуємо спектр, який майже не залежить від \(k\).
+</p>
+</div>
+<p>
+Проте тут слід зробити важливе фізичне уточнення щодо часу: під час реальної інфляції параметр Хаббла не є строгою константою, а повільно зменшується у режимі повільного скочування (<em>slow-roll</em>). Через це значення температури
+\(T_\mathrm {dS}\) (а отже, й параметра \(H\)) у формулі спектра береться індивідуально для кожної моди&nbsp;— <b>у момент її власного перетину горизонту (\(k = aH\))</b>. Моди великих просторових масштабів (малі \(k\)) виходять за
+горизонт раніше, коли величина \(H\) була більшою, а моди малих масштабів (великі \(k\))&nbsp;— пізніше, коли інфляція вже наближалася до фіналу і \(H\) трохи знизився. Саме цей динамічний ефект порушує ідеальну масштабну інваріантність
+і призводить до того, що первинний спектр реального Всесвіту набуває легкого «червоного нахилу» (спектральний індекс \(n_s \approx 0.965 \neq 1\)), що блискуче підтверджується сучасними спостереженнями реліктового випромінювання [<a
+href="ch18.html#LWR-ht-cite.0@planck_2018">3</a>].
+</p>
+<div role="note" class="footnotes">
+<a id="main-html-autopage-105"></a>
+<p>
+<sup>1</sup>&nbsp;З означення \(d\eta = dt/a\) маємо \(\dot {f} = f&apos;/a\). Диференціюємо ще раз: \(\ddot {f} = \dfrac {d}{dt}\!\left (\dfrac {f&apos;}{a}\right ) = \dfrac {f&apos;&apos;}{a^2} - \dfrac
+{a&apos;}{a^2}\dfrac {f&apos;}{a} = \dfrac {1}{a^2}(f&apos;&apos; - \mathcal {H}f&apos;)\).
+</p>
+<p>
+<sup>2</sup>&nbsp;Термін запозичений із теорії сигналів та спектрального аналізу. У математичній статистиці спектр потужності&nbsp;— це просто розподіл середнього квадрата відхилення (дисперсії) випадкового поля за просторовими
+масштабами \(k\).
+</p>
+</div>
+<!--
+...... section Збурення кривини і первинний спектр ......
+-->
+<h4 id="autosec-106"><span class="sectionnumber">5.2&#x2003;</span>Збурення кривини і первинний спектр</h4>
+<a id="main-html-autopage-106"></a>
+<a id="sec:curvature_pert"></a>
+<p>
+Досі ми розглядали флуктуації скалярного поля \(\delta \phi \) так, наче вони живуть у фіксованому просторі де-Сіттера. Проте у реальному Всесвіті поле інфлатона є головним джерелом гравітації: його густина енергії викривляє простір-час.
+Тому, згідно з рівняннями Ейнштейна, будь-які квантові коливання поля \(\delta \phi \) неминуче «продавлюють» геометрію Всесвіту, миттєво генеруючи збурення метрики.
+</p>
+<p>
+Оскільки поле і метрика жорстко зв’язані між собою гравітаційною взаємодією, розділити їх у чистому вигляді неможливо. Щобільше, сама величина збурення поля \(\delta \phi = \phi - \bar \phi \) залежить від того, як саме ми проведемо
+просторові перерізи (гіперповерхні) у чотиривимірному просторі-часі. Зміна системи координат (калібрування) може штучно створювати або знищувати збурення поля, що є суто математичним артефактом.
+</p>
+<!--
+...... subsection Фізичний механізм: як флуктуація поля народжує кривину ......
+-->
+<h5 id="autosec-107">Фізичний механізм: як флуктуація поля народжує кривину</h5>
+<a id="main-html-autopage-107"></a>
+<p>
+Щоб зрозуміти, як квантовий шум поля трансформується в геометрію, уявімо інфлатон як «космічний годинник», що своїм значенням \(\phi (t)\) відраховує час до кінця інфляції. Через квантові флуктуації цей годинник у різних точках простору
+йде неузгоджено. Величина \(\delta t = \delta \phi / \dot {\bar \phi }\) має фундаментальний сенс: це <em>локальна затримка в часі</em> (або «запізнення» поля у конкретній точці порівняно з середнім фоновим рухом).
+</p>
+<p>
+Оскільки Всесвіт стрімко розширюється з темпом Хаббла \(H\), у тих областях, де поле запізнилося (\(\delta \phi &gt; 0\)), інфляція триває трохи довше, і простір встигає локально розширитися в \(e^{H \delta t}\) разів сильніше. Це
+додаткове нерівномірне розтягнення простору геометрично означає лише одне&nbsp;— появу реальних складок просторової кривини: \(\mathcal {R} \sim H \delta t = \frac {H}{\dot {\bar \phi }}\delta \phi \).
+</p>
+<!--
+...... subsection Калібрувально-інваріантний опис ......
+-->
+<h5 id="autosec-108">Калібрувально-інваріантний опис</h5>
+<a id="main-html-autopage-108"></a>
+<p>
+Щоб позбутися координатної невизначеності та враховувати цей ефект на будь-яких масштабах, нам потрібна <em>калібрувально-інваріантна</em> величина, яка фізично об’єднує збурення поля та геометрії в один монолітний об’єкт. У
+конформно-ньютонівському калібруванні таке <em>супутнє збурення кривини<sup>3</sup></em> (comoving curvature perturbation) визначається як [<a href="ch18.html#LWR-ht-cite.0@bardeen_1980">23</a>]:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{3}\)</span>
+<!--
+ℛ𝑘
+≡ −Ψ𝑘
++
+𝐻
+̇̄
+𝜙
+𝛿𝜙𝑘
+. (5.4) --><a id="eq:R_definition"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:R_definition} \mathcal {R}_k \equiv -\Psi _k + \frac {H}{\dot {\bar \phi }}\,\delta \phi _k.
+\end{equation}
+</p>
+<p>
+Знак обрано так, що в супутньому калібруванні (\(\delta \phi =0\)) просторова метрика має вигляд \(g_{ij} = a^2(1+2\mathcal {R})\delta _{ij}\): \(\mathcal {R}&gt;0\) відповідає областям, де простір розтягнутий сильніше.
+</p>
+<p>
+Рівняння руху для \(\mathcal {R}_k\) у Фур’є-просторі має вигляд [<a href="ch18.html#LWR-ht-cite.0@mukhanov_2005">22</a>] (рівняння Муханова-Сасакі):
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{4}\)</span>
+<!--
+ℛ″
+𝑘
++
+2𝑧′
+𝑧
+ℛ′
+𝑘
++ 𝑘2ℛ𝑘
+= 0, 𝑧 ≡
+𝑎 ̇̄
+𝜙
+𝐻
+. (5.5) --><a id="eq:R_eom"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:R_eom} \mathcal {R}_k&apos;&apos; + \frac {2z&apos;}{z}\,\mathcal {R}_k&apos; + k^2\mathcal {R}_k = 0, \qquad z \equiv \frac {a\dot {\bar \phi }}{H}.
+\end{equation}
+</p>
+<div class="cb-math">
+<p>
+<b><i>Рівняння Муханова-Сасакі</i></b>
+</p>
+<p>
+Рівняння Муханова-Сасакі є результатом лінеаризації системи рівнянь Ейнштейна \(\delta G^\mu _\nu = 8\pi G \delta T^\mu _\nu \) першого порядку малості. Ми використовуємо загальну збурену метрику&nbsp;<span class="textup">(<a
+href="ch5.html#eq:perturbed_metric">4.2</a>)</span>, проте оскільки зараз розглядаються суто <em>скалярні збурення</em> (генеровані полем інфлатона), тензорний член гравітаційних хвиль покладається рівним нулю (\(h_{ij} = 0\)). Крім
+того, за відсутності анізотропного тиску скалярні потенціали тотожно рівні між собою: \(\Phi = \Psi \). У цьому боксі вирази з множником \(a^{-2}\) записано через конформну похідну поля, тобто \(\dot {\bar \phi }\) тут слід читати як
+\(\bar \phi &apos; = a\dot {\bar \phi }\) (тоді \(\mathcal {H}/\bar \phi &apos; = H/\dot {\bar \phi }\)).
+</p>
+<p>
+У Фур’є-просторі геометрична ліва частина (\(\delta G^\mu _\nu \)) та польова права частина (\(\delta T^\mu _\nu \)) для такої метрики мають наступну структуру компонент:
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> <b>Часова компонента (\(\delta G^0_0 = 8\pi G \delta T^0_0\)) — аналог рівняння Пуассона:</b>
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{5}\)</span>
+<!--
+𝛿𝐺0
+0
+=
+2
+𝑎2
+[𝑘2Ψ𝑘
++ 3ℋ(Ψ′
+𝑘
++ ℋΨ𝑘
+)] ,
+𝛿𝑇0
+0
+= −𝛿𝜌𝑘
+= −
+1
+𝑎2
+[ ̇̄
+𝜙𝛿𝜙′
+𝑘
+− ̇̄
+𝜙
+2
+Ψ𝑘
+− ( ̇̄
+𝜙
+′
++ 2ℋ ̇̄
+𝜙)𝛿𝜙𝑘
+] .
+-->
+<p>
+\begin{align*}
+\delta G^0_0 &amp;= \frac {2}{a^2} \left [ k^2\Psi _k + 3\mathcal {H}(\Psi _k&apos; + \mathcal {H}\Psi _k) \right ], \\ \delta T^0_0 &amp;= -\delta \rho _k = - \frac {1}{a^2} \left [ \dot {\bar {\phi }}\delta
+\phi _k&apos; - \dot {\bar {\phi }}^2\Psi _k - (\dot {\bar {\phi }}&apos; + 2\mathcal {H}\dot {\bar {\phi }})\delta \phi _k \right ].
+\end{align*}
+Тут ми врахували фонове рівняння руху поля&nbsp;<span class="textup">(<a href="ch4.html#eq:klein_gordon">3.2</a>)</span> (\(a^2 V_{,\phi } = -\dot {\bar {\phi }}&apos; - 2\mathcal {H}\dot {\bar {\phi }}\)). Ця рівність
+показує, як квантові неоднорідності густини енергії поля (\(\delta \rho _k\)) миттєво продавлюють просторову геометрію (\(k^2\Psi _k\)).
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> <b>Просторово-часова компонента (\(\delta G^0_i = 8\pi G \delta T^0_i\)) — баланс імпульсу:</b>
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{5}\)</span>
+<!--
+𝛿𝐺0
+𝑖
+=
+2
+𝑎2
+𝑖𝑘𝑖
+(Ψ′
+𝑘
++ ℋΨ𝑘
+),
+𝛿𝑇0
+𝑖
+=
+1
+𝑎2
+𝑖𝑘𝑖
+( ̇̄
+𝜙𝛿𝜙𝑘
+) .
+-->
+<p>
+\begin{align*}
+\delta G^0_i &amp;= \frac {2}{a^2} i k_i (\Psi _k&apos; + \mathcal {H}\Psi _k), \\ \delta T^0_i &amp;= \frac {1}{a^2} i k_i \left ( \dot {\bar {\phi }} \delta \phi _k \right ).
+\end{align*}
+Після скорочення загального хвильового множника \(ik_i\) це рівняння зводиться до прямого лінійного зв’язку між швидкістю зміни геометричного потенціалу та амплітудою поля: \(\Psi _k&apos; + \mathcal {H}\Psi _k = 4\pi G \dot
+{\bar {\phi }} \delta \phi _k\).
+</p>
+</li>
+</ul>
+<p>
+Оскільки \(\Psi _k\) та \(\delta \phi _k\) диференціально переплетені у цих компонентах ЗТВ, для розплутування системи використовують визначення&nbsp;<span class="textup">(<a href="ch6.html#eq:R_definition">5.4</a>)</span>.
+З просторово-часової компоненти маємо:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{5}\)</span>
+<!--
+Ψ′
+𝑘
++ ℋΨ𝑘
+= 4𝜋𝐺 ̇̄
+𝜙 𝛿𝜙𝑘
+⟹ Ψ𝑘
+=
+ℋ
+̇̄
+𝜙
+𝛿𝜙𝑘
+− ℛ𝑘
+-->
+<p>
+\begin{equation*}
+\Psi _k&apos; + \mathcal {H}\Psi _k = 4\pi G\,\dot {\bar \phi }\,\delta \phi _k \;\Longrightarrow \; \Psi _k = \frac {\mathcal {H}}{\dot {\bar \phi }}\,\delta \phi _k - \mathcal {R}_k
+\end{equation*}
+</p>
+<p>
+(останній крок&nbsp;— з означення&nbsp;<span class="textup">(<a href="ch6.html#eq:R_definition">5.4</a>)</span>). Підставляючи це у часову компоненту і застосовуючи закон збереження \(\nabla _\mu \delta T^{\mu \nu } = 0\),
+більшість членів скорочується завдяки фоновому рівнянню руху&nbsp;<span class="textup">(<a href="ch4.html#eq:klein_gordon">3.2</a>)</span>, і система зводиться до одного рівняння для \(\mathcal {R}_k\):
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{5}\)</span>
+<!--
+ℛ″
+𝑘
++ 2
+⎛
+⎜
+⎜
+⎝
+ℋ +
+̈̄
+𝜙
+̇̄
+𝜙
+−
+̇
+𝐻
+𝐻
+⎞
+⎟
+⎟
+⎠
+ℛ′
+𝑘
++ 𝑘2ℛ𝑘
+= 0.
+-->
+<p>
+\begin{equation*}
+\mathcal {R}_k&apos;&apos; + 2\left (\mathcal {H} + \frac {\ddot {\bar \phi }}{\dot {\bar \phi }} - \frac {\dot {H}}{H}\right )\mathcal {R}_k&apos; + k^2\mathcal {R}_k = 0.
+\end{equation*}
+</p>
+<p>
+Громіздкий коефіцієнт «космічного тертя» у дужках математично тотожний логарифмічній похідній \(2z&apos;/z\) від функції \(z \equiv \frac {a\dot {\bar \phi }}{H}\). Використовуючи раніше введені фонові характеристики
+інфлатона&nbsp;<span class="textup">(<a href="ch4.html#eq:inflaton_rho_p">3.3</a>)</span>, цю функцію можна записати у красивому термодинамічному вигляді:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{5}\)</span>
+<!--
+𝑧2 =
+𝑎2 ̇̄
+𝜙
+2
+𝐻2
+=
+𝑎2( ̄
+𝜌𝜙
++ ̄
+𝑝𝜙
+)
+𝐻2
+= 3𝑀2
+Pl
+𝑎2(1 + 𝑤𝜙
+),
+-->
+<p>
+\begin{equation*}
+z^2 = \frac {a^2 \dot {\bar {\phi }}^2}{H^2} = \frac {a^2 (\bar {\rho }_\phi + \bar {p}_\phi )}{H^2} = 3 M_{\mathrm {Pl}}^2 a^2 (1 + w_\phi ),
+\end{equation*}
+</p>
+<p>
+де \(w_\phi \equiv \bar {p}_\phi / \bar {\rho }_\phi \)&nbsp;— параметр рівняння стану поля. Заміна дужок на \(2z&apos;/z\) і дає фінальне компактне рівняння Муханова&nbsp;— Сасакі&nbsp;<span class="textup">(<a
+href="ch6.html#eq:R_eom">5.5</a>)</span>.
+</p>
+<p>
+Тепер фізичний зміст \(z\) стає очевидним: якщо Всесвіт заповнений чистою космологічною сталою (\(w_\phi = -1\)), то \(z = 0\), і \(\mathcal {R}\) не визначена&nbsp;— немає «годинника», який відлічував би час (формально \(\mathcal
+{P}_{\mathcal {R}} \propto 1/\varepsilon \to \infty \)). Фізично змістовна кривина \(\mathcal {R}_k\) існує лише тоді, коли \(1 + w_\phi \neq 0\), тобто коли інфлатон має кінетичну енергію і повільно скочується, а сама функція
+\(z\)&nbsp;— це «гідродинамічно скоригований» масштабний фактор.
+</p>
+</div>
+<div role="note" class="footnotes">
+<a id="main-html-autopage-109"></a>
+<p>
+<sup>3</sup>&nbsp;Не плутати зі скалярною кривиною Рімана \(R\) з рівнянь Ейнштейна: \(\mathcal {R}\) є безрозмірною амплітудою збурення метрики, тоді як \(R\) має розмірність \([\text {довжина}^{-2}]\).
+</p>
+</div>
+<!--
+...... subsection Еволюція розв'язків на різних масштабах: від кванту до класики ......
+-->
+<h5 id="autosec-110">Еволюція розв’язків на різних масштабах: від кванту до класики</h5>
+<a id="main-html-autopage-110"></a>
+<p>
+Рівняння&nbsp;<span class="textup">(<a href="ch6.html#eq:R_eom">5.5</a>)</span> спрощується канонічною заміною \(u_k \equiv z\mathcal {R}_k\), яка виносить «тертя» і зводить задачу до осцилятора зі змінною масою:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{5}\)</span>
+<!--
+𝑢𝑘
+(𝜂) ≡ 𝑧(𝜂)ℛ𝑘
+(𝜂). (5.6) --><a id="eq:u_definition"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:u_definition} u_k(\eta ) \equiv z(\eta ) \mathcal {R}_k(\eta ).
+\end{equation}
+</p>
+<p>
+У Фур’є-просторі еволюція рівняння&nbsp;<span class="textup">(<a href="ch6.html#eq:R_eom">5.5</a>)</span> приймає вигляд:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{6}\)</span>
+<!--
+𝑢″
+𝑘
++ (𝑘2 −
+𝑧″
+𝑧
+) 𝑢𝑘
+= 0, (5.7) --><a id="eq:R_eom_u"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:R_eom_u} u_k&apos;&apos; + \left ( k^2 - \frac {z&apos;&apos;}{z} \right ) u_k = 0,
+\end{equation}
+</p>
+<p>
+де штрих означає похідну за конформним часом \(\eta \). Поведінка розв’язків цього рівняння повністю визначається просторовим масштабом хвилі відносно причинного горизонту Хаббла \(\mathcal {H} = aH\). Залежно від співвідношення
+між геометричним та кінетичним членами у дужках, виділяють два фундаментальних режими еволюції збурень:
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> <b>Глибоко субхаббловий режим (\(k \gg \mathcal {H}\) або \(\lambda \ll H^{-1}\)):</b> На ранніх етапах інфляції довжина хвилі збурення \(\lambda \) є мізерною порівняно з радіусом
+причинності. У цьому режимі конформний фактор гравітаційного потенціалу у рівнянні Муханова–Сасакі є нехтовно малим порівняно з кінетичним членом: \(k^2 \gg |z&apos;&apos;/z| \approx 2/\eta ^2\). За цієї умови загальне рівняння
+руху для квантової змінної \(u_k\) спрощується до вигляду:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{7}\)</span>
+<!--
+𝑢″
+𝑘
++ 𝑘2𝑢𝑘
+≈ 0. (5.8) --><a id="eq:MS_sub_horizon"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:MS_sub_horizon} u_k&apos;&apos; + k^2 u_k \approx 0.
+\end{equation}
+</p>
+<p>
+Рівняння&nbsp;<span class="textup">(<a href="ch6.html#eq:MS_sub_horizon">5.8</a>)</span> за своєю структурою тотожне рівнянню звичайного гармонічного осцилятора у пласкому просторі-часі Мінковського. Його фундаментальним
+квантовим розв’язком, що задовольняє умове мінімуму енергії, є вакуумний стан Банча–Дейвіса:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{8}\)</span>
+<!--
+𝑢𝑘
+(𝜂) =
+1
+√2𝑘
+𝑒−𝑖𝑘𝜂. (5.9) --><a id="eq:bunch_davies"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:bunch_davies} u_k(\eta ) = \frac {1}{\sqrt {2k}} e^{-ik\eta }.
+\end{equation}
+</p>
+<p>
+У цьому режимі комплексна фаза хвилі стрімко обертається, а її квантове середнє значення дорівнює нулю.
+</p>
+<p>
+Метричні потенціали \(\Psi _k\) та \(\Phi _k\) тут є нехтовно малими. З лінеаризованих рівнянь Ейнштейна (аналога рівняння Пуассона) випливає, що високочастотні коливання інфлатона генерують потенціал амплітудою \(\Psi _k \sim \dot
+{\bar {\phi }}\delta \phi _k / (k M_{\mathrm {Pl}}^2)\). Пряме порівняння метричного та польового внесків у повному релятивістському визначенні кривизни показує їхнє відношення:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{9}\)</span>
+<!--
+Ψ𝑘
+ℋ
+̇̄
+𝜙
+𝛿𝜙𝑘
+∼
+̇̄
+𝜙
+2
+𝑀2
+Pl
+𝐻2
+⋅
+ℋ
+𝑘
+∼ 2𝜀 (
+ℋ
+𝑘
+) ≪ 1. (5.10) --><a id="eq:psi_suppression"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:psi_suppression} \frac {\Psi _k}{\frac {\mathcal {H}}{\dot {\bar {\phi }}}\delta \phi _k} \sim \frac {\dot {\bar {\phi }}^2}{M_{\mathrm {Pl}}^2 H^2} \cdot \frac {\mathcal {H}}{k} \sim 2\varepsilon
+\left (\frac {\mathcal {H}}{k}\right ) \ll 1.
+\end{equation}
+</p>
+<p>
+Формула&nbsp;<span class="textup">(<a href="ch6.html#eq:psi_suppression">5.10</a>)</span> демонструє подійне придушення гравітаційного відгуку: по-перше, через малість параметра повільного скочування (\(\varepsilon \ll 1\)), а
+по-друге&nbsp;— геометрично, оскільки мікроскопічна хвиля (\(k \gg \mathcal {H}\)) не встигає суттєво викривити простір на своїх масштабах. Фізично простір-час здається такій моді практично пласким. Тому, зважаючи на кінематичний
+зв’язок \(u_k \approx a\,\delta \phi _k\), збурення супутньої кривизни повністю зводиться до чистої коливальної вакуумної динаміки самого поля інфлатона [<a href="ch18.html#LWR-ht-cite.0@mukhanov_2005">22</a>]:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{10}\)</span>
+<!--
+ℛ𝑘
+≈
+𝐻
+̇̄
+𝜙
+𝛿𝜙𝑘
+. (5.11) --><a id="eq:curvature_perturbation_sub"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:curvature_perturbation_sub} \mathcal {R}_k \approx \frac {H}{\dot {\bar {\phi }}}\,\delta \phi _k.
+\end{equation}
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> <b>Суперхаббловий режим (\(k \ll \mathcal {H}\) або \(\lambda \gg H^{-1}\)):</b> Оскільки Всесвіт розширюється експоненціально, фізична довжина хвилі збурення зростає значно швидше за
+майже сталий радіус Хаббла \(c/H\). Мода перетинає горизонт (\(k \approx \mathcal {H}\)) і виходить за його межі. У суперхаббловому режимі член просторового градієнта \(k^2\mathcal {R}_k \to 0\). Якщо знехтувати цим членом, рівняння
+Муханова–Сасакі легко інтегрується в загальному вигляді:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{11}\)</span>
+<!--
+ℛ𝑘
+(𝜂) = 𝐶1
++ 𝐶2
+∫
+𝑑𝜂
+𝑧2(𝜂)
+, (5.12) --><a id="eq:R_integration"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:R_integration} \mathcal {R}_k(\eta ) = C_1 + C_2 \int \frac {d\eta }{z^2(\eta )},
+\end{equation}
+</p>
+<p>
+де \(z \equiv a \dot {\bar {\phi }} / H\) (тут і далі \(\dot {\bar \phi }\)&nbsp;— похідна за космічним часом). У наближенні повільного скочування швидкість поля \(\dot {\bar {\phi }}\) та параметр Хаббла \(H\) змінюються дуже
+повільно, тому \(z(\eta ) \propto a(\eta )\). Згадавши, що для де-Сіттерівського розширення масштабний фактор пов’язаний із конформним часом як \(a(\eta ) = -1/(H\eta )\), де \(\eta \in (-\infty , 0)\), ми можемо явно
+обчислити цей інтеграл:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{12}\)</span>
+<!--
+∫
+𝑑𝜂
+𝑧2
+∝ ∫
+𝑑𝜂
+𝑎2
+= ∫ 𝐻2𝜂2𝑑𝜂 =
+𝐻2𝜂3
+3
+∝
+1
+𝑎3
+. (5.13) --><a id="eq:R_integration_explicit"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:R_integration_explicit} \int \frac {d\eta }{z^2} \propto \int \frac {d\eta }{a^2} = \int H^2 \eta ^2 d\eta = \frac {H^2 \eta ^3}{3} \propto \frac {1}{a^3}.
+\end{equation}
+</p>
+<p>
+Підставляючи результат&nbsp;<span class="textup">(<a href="ch6.html#eq:R_integration_explicit">5.13</a>)</span> у загальний розв’язок&nbsp;<span class="textup">(<a href="ch6.html#eq:R_integration">5.12</a>)</span>,
+остаточно знаходимо часову еволюцію моди поза горизонтом:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{13}\)</span>
+<!--
+ℛ𝑘
+(𝜂) = 𝐶1
+(𝑘) + 𝐶2
+(𝑘) ⋅
+1
+𝑎3(𝜂)
+. (5.14) --><a id="eq:R_super_horizon_sol"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:R_super_horizon_sol} \mathcal {R}_k(\eta ) = C_1 (k) + C_2 (k) \cdot \frac {1}{a^3(\eta )}.
+\end{equation}
+</p>
+<p>
+Отже, поза горизонтом залишається лише стала мода&nbsp;— \(\mathcal {R}_k\) буквально «фотографує» квантовий шум у момент виходу за горизонт і зберігає цей знімок назавжди. (Застереження: це справедливо за умови \(z \propto a\),
+тобто в режимі повільного кочення. У фазі ультра-повільного кочення \(\dot {\bar \phi } \propto a^{-3}\), \(z \propto a^{-2}\), і «спадна» мода зростає&nbsp;— саме так USR підсилює спектр.)
+</p>
+<p>
+Математичний вигляд розв’язку&nbsp;<span class="textup">(<a href="ch6.html#eq:R_super_horizon_sol">5.14</a>)</span> має фундаментальний фізичний зміст, який кодує в собі поведінку збурень:
+</p>
+<ul class="itemize" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">•</span> <b>Загасаюча мода (\(\propto a^{-3}\)):</b> Другий член, що походить від конформного інтеграла, стрімко руйнується експоненціальним розширенням простору. Всього за кілька \(e\)-folds інфляції ця
+мода повністю обнуляється, не залишаючи жодного сліду в еволюції Всесвіту.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">•</span> <b>Зростаюча (стаціонарна) мода (\(C_1 = \mathrm {const}\)):</b> Перший член абсолютно не залежить від часу. Це означає, що амплітуда хвилі буквально <em>«заморожується»</em> на тому рівні,
+який вона мала в момент перетину горизонту Хаббла (\(k = aH\)).
+</p>
+</li>
+</ul>
+<p>
+Фізично це замерзання означає, що вершина і низина гігантської хвилі рознесені у просторі на відстань, більшу за радіус причинності \(c/H\). Локальні області простору більше не можуть обмінюватися світловими чи звуковими сигналами, а
+гідродинамічний тиск плазми принципово не здатний перерозподілити енергію та згладити збурення. Коливання повністю припиняються: комплексна фаза хвилі застигає. Квантова мода опиняється у сильно стиснутому стані, в якому
+некомутаційні поправки \([\hat {\mathcal {R}}_k, \hat {\mathcal {R}}_k&apos;] \sim \hbar \) стають нехтовно малими порівняно з класичною амплітудою&nbsp;— і мода ефективно поводиться як звичайне <em>класичне стохастичне
+гауссове поле</em>.
+</p>
+<p>
+Стабільність \(\mathcal {R}_k = \mathrm {const}\) поза горизонтом робить її абсолютно невразливою до будь-яких мікрофізичних процесів наприкінці інфляції, зокрема до радикальної зміни рівняння стану речовини під час розігріву
+(reheating) Всесвіту. <em>Це перетворює \(\mathcal {R}_k\) на ідеальну «сейфову» початкову умову, в якій Всесвіт без жодних втрат чи зашумлення переносить первинну інформацію від квантової епохи (\(t \sim 10^{-36}\) с) до моменту
+входу в гарячу фазу.</em>
+</p>
+</li>
+</ul>
+<div class="cb-key">
+<p>
+<b><i>Геометричний зв’язок Простору і Часу</i></b>
+</p>
+<p>
+Важливо уникати термінологічного ступору щодо природи збурення супутньої кривизни \(\mathcal {R}_k\). Безрозмірна величина \(\mathcal {R}_k\) сидить у <em>просторовій</em> частині метрики (\(g_{ij} \approx a^2(1+2\mathcal
+{R})\delta _{ij}\)), безпосередньо описуючи локальне розтягнення чи стиснення координатної сітки, що рухається разом із плазмою.
+</p>
+<p>
+Математичний зв’язок цієї величини зі справжньою геометричною кривизною розкривається через розрахунок тривимірного скаляра кривизни \(^{(3)}R\) у першому порядку теорії збурень:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{14}\)</span>
+<!--
+(3)𝑅 = −
+4
+𝑎2
+∇2ℛ
+Фур’є
+−
+−
+−
+→ (3)𝑅𝑘
+=
+4𝑘2
+𝑎2
+ℛ𝑘
+. (5.15) --><a id="eq:spatial_curvature"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:spatial_curvature} ^{(3)}R = -\frac {4}{a^2} \nabla ^2 \mathcal {R} \quad \xrightarrow {\text {Фур&apos;є}}\quad ^{(3)}R_k = \frac {4k^2}{a^2} \mathcal {R}_k.
+\end{equation}
+</p>
+<p>
+Рівняння&nbsp;<span class="textup">(<a href="ch6.html#eq:spatial_curvature">5.15</a>)</span> показує, що \(\mathcal {R}_k\) є просторовим «гравітаційним потенціалом», лапласіан якого (\(\nabla ^2 \equiv -k^2\)) задає реальне
+викривлення тривимірного простору.
+</p>
+<p>
+Проте в ЗТВ простір і час жорстко зчеплені рівняннями Ейнштейна (\(G_{\mu \nu } = 8\pi G T_{\mu \nu }\)). Тому просторова деформація геометрії поза горизонтом дзеркально відбивається у <em>часову</em> компоненту метрики (\(g_{00}
+\approx -(1+2\Phi )\)), миттєво генеруючи класичний ньютонівський гравітаційний потенціал \(\Phi _k\). На початковому етапі радіаційно-домінованої епохи (\(w=1/3\)) цей релятивістський зв’язок є строго фіксованим:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{15}\)</span>
+<!--
+Φ𝑘
+= −
+2
+3
+ℛ𝑘
+. (5.16) --><a id="eq:R_to_Phi"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:R_to_Phi} \Phi _k = -\frac {2}{3}\mathcal {R}_k.
+\end{equation}
+</p>
+<p>
+Знак «мінус» має глибокий фізичний сенс: там, де простір під час інфляції був сильніше розтягнутий (\(\mathcal {R}_k &gt; 0\)), виникає класична гравітаційна яма (\(\Phi _k &lt; 0\)). Щойно після закінчення інфляції відповідна мода знову
+увійде під горизонт, ця часова яма почне притягувати речовину, змушуючи фотон-баріонне желе стискатися і запускаючи акустичні осциляції.
+</p>
+</div>
+<p>
+Оскільки \(\mathcal {R}_k\) є класичною випадковою гауссовою величиною, ми описуємо її через статистичні характеристики. За визначенням, безрозмірний спектр потужності випадкового поля пов’язаний із середнім квадратом його
+Фур’є-мод як \(\mathcal {P}_X(k) \equiv \frac {k^3}{2\pi ^2} \langle |X_k|^2 \rangle \). Домножуючи співвідношення&nbsp;<span class="textup">(<a href="ch6.html#eq:curvature_perturbation_sub">5.11</a>)</span> на
+коефіцієнт \(\frac {k^3}{2\pi ^2}\) в момент перетину горизонту (\(k = aH\)), отримуємо прямий зв’язок між первинними спектрами поля та кривизни:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{16}\)</span>
+<!--
+𝒫ℛ
+(𝑘) =
+⎛
+⎜
+⎜
+⎝
+𝐻
+̇̄
+𝜙
+⎞
+⎟
+⎟
+⎠
+2
+𝒫
+𝛿𝜙
+(𝑘). (5.17) --><a id="eq:spec_relation"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:spec_relation} \mathcal {P}_{\mathcal {R}}(k) = \left (\frac {H}{\dot {\bar {\phi }}}\right )^{\!2} \mathcal {P}_{\delta \phi }(k).
+\end{equation}
+</p>
+<p>
+Підставляючи сюди спектр квантових флуктуацій вільного скалярного поля у просторі де Сіттера \(\mathcal {P}_{\delta \phi }(k) = (H/2\pi )^2\), остаточно знаходимо фундаментальну амплітуду первинних збурень кривизни:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{17}\)</span>
+<!--
+𝒫ℛ
+(𝑘) =
+𝐻4
+4𝜋2
+̇̄
+𝜙
+2
+∣
+∣
+∣
+∣
+∣𝑘=𝑎𝐻
+. (5.18) --><a id="eq:curvature_power_spec"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:curvature_power_spec} \mathcal {P}_{\mathcal {R}}(k) = \left . \frac {H^4}{4\pi ^2\dot {\bar {\phi }}^2} \right |_{k=aH}.
+\end{equation}
+</p>
+<p>
+Відхилення від суворо плоського (масштабно-інваріантного) спектру Гаррісона-Зельдовича параметризується спектральним індексом \(n_s\):
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{18}\)</span>
+<!--
+𝑛𝑠
+− 1 ≡
+𝑑 ln 𝒫ℛ
+𝑑 ln 𝑘
+= 2𝜂𝑉
+− 6𝜀, (5.19) --><a id="eq:ns"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:ns} n_s - 1 \equiv \frac {d\ln \mathcal {P}_{\mathcal {R}}}{d\ln k} = 2\eta _V - 6\varepsilon ,
+\end{equation}
+</p>
+<p>
+де \(\varepsilon \) та \(\eta _V\)&nbsp;— параметри повільного скочування <span class="textup">(<a href="ch4.html#eq:eps">3.4</a>)</span> та <span class="textup">(<a href="ch4.html#eq:eps_eta_V">3.13</a>)</span>, обчислені
+в момент виходу моди \(k\) за горизонт.
+</p>
+<div class="cb-key">
+<p>
+<b><i>Математичне виведення співвідношення для \(n_s\)</i></b>
+</p>
+<p>
+Оскільки мода перетинає горизонт при \(k = aH \approx \mathrm {const} \cdot a\), то диференціал хвильового числа прямо пов’язаний із числом \(e\)-folds: \(d\ln k \approx d\ln a = dN\). Тоді диференціюванням рівняння&nbsp;<span
+class="textup">(<a href="ch6.html#eq:curvature_power_spec">5.18</a>)</span> за числом \(e\)-folds маємо:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{19}\)</span>
+<!--
+𝑛𝑠
+− 1 =
+𝑑
+𝑑𝑁
+ln
+⎛
+⎜
+⎜
+⎜
+⎝
+𝐻4
+̇̄
+𝜙
+2
+⎞
+⎟
+⎟
+⎟
+⎠
+= 4
+̇
+𝐻
+𝐻2
+− 2
+̈̄
+𝜙
+𝐻 ̇̄
+𝜙
+= −4𝜀 + 2𝜂H
+.
+-->
+<p>
+\begin{equation*}
+n_s - 1 = \frac {d}{dN}\ln \! \left (\frac {H^4}{\dot {\bar \phi }^2}\right ) = 4\frac {\dot H}{H^2} - 2\frac {\ddot {\bar \phi }}{H\dot {\bar \phi }} = -4\varepsilon + 2\eta _\mathrm {H}.
+\end{equation*}
+</p>
+<p>
+Диференціюванням за часом рівняння класичного атрактора повільного скочування \(3H\dot {\bar \phi } \approx -V&apos;(\bar \phi )\) та враховуючи поправки другого порядку [<a
+href="ch18.html#LWR-ht-cite.0@mukhanov_2005">22</a>], знаходимо \(\ddot {\bar \phi }/(H\dot {\bar \phi }) = -V&apos;&apos;/(3H^2) - \dot H/H^2 = -\eta _V + \varepsilon \), тобто \(\eta _\mathrm {H} \approx \eta _V -
+\varepsilon \). Підставляючи це значення, остаточно отримуємо:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{19}\)</span>
+<!--
+𝑛𝑠
+− 1 = −4𝜀 + 2(𝜂𝑉
+− 𝜀) = 2𝜂𝑉
+− 6𝜀. □
+-->
+<p>
+\begin{equation*}
+n_s - 1 = -4\varepsilon + 2\bigl (\eta _V - \varepsilon \bigr ) = 2\eta _V - 6\varepsilon . \qquad \square
+\end{equation*}
+</p>
+</div>
+<p>
+Космічна обсерваторія <i>Planck</i> 2018 виміряла це значення з безпрецедентною точністю: \(n_s = 0.9649 \pm 0.0042\), що строго підтверджує динаміку повільного кочення (спектр є «червоним», тобто нахиленим, \(n_s &lt; 1\), що
+виключає статичні моделі) [<a href="ch18.html#LWR-ht-cite.0@planck_2018">3</a>].
+</p>
+<p>
+Проте, якщо на шляху інфлатона трапляються локальні аномалії потенціалу (наприклад, різкі зміни нахилу чи сходинки), швидкість кочення \(\dot {\bar \phi }\) може на короткий час стрімко впасти. Оскільки первинний спектр&nbsp;<span
+class="textup">(<a href="ch6.html#eq:curvature_power_spec">5.18</a>)</span> обернено пропорційний квадрату швидкості (\(\mathcal {P}_{\mathcal {R}} \propto \dot {\bar {\phi }}^{-2}\)), таке гальмування викликає локальний
+сплеск амплітуди флуктуацій, формуючи так званий <b>зламаний спектр</b>. Фізичні наслідки та феноменологічні обмеження таких аномалій ми детально розберемо у §&#x202f;<a href="ch11.html#sec:future_research">10</a>.
+</p>
+<p>
+Повернувшись назад під причинний горизонт Хаббла вже у постінфляційну гарячу епоху, ці стабільні класичні моди \(\mathcal {R}_k\) миттєво «вмикають» градієнти тиску і стають тими самими когерентними початковими умовами у фазі
+косинуса для гідродинаміки фотон-баріонної плазми, які ми детально вивчили у розділі про акустичні осциляції (BAO).
+</p>
+<!--
+...... section Динаміка первинних гравітаційних хвиль ......
+-->
+<h4 id="autosec-111"><span class="sectionnumber">5.3&#x2003;</span>Динаміка первинних гравітаційних хвиль</h4>
+<a id="main-html-autopage-111"></a>
+<a id="sec:tensor_gw"></a>
+<p>
+З’ясуємо, як еволюціонують тензорні збурення \(h_{ij}\). Підставляючи тензорну частину збуреної метрики у лінеаризовані рівняння Ейнштейна, отримуємо хвильове рівняння для кожної Фур’є-моди:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{19}\)</span>
+<!--
+ℎ″
+𝑖𝑗
++ 2ℋ ℎ′
+𝑖𝑗
++ 𝑘2 ℎ𝑖𝑗
+= 0. (5.20) --><a id="eq:tensor_wave_eq"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:tensor_wave_eq} h_{ij}&apos;&apos; + 2\mathcal {H}\,h_{ij}&apos; + k^2\,h_{ij} = 0.
+\end{equation}
+</p>
+<p>
+Його структура ідентична структурі рівнянь для скалярного поля (осцилятор із хаббловським тертям). Тому тензорні моди так само заморожуються за горизонтом, а їхній первинний спектр визначається виключно масштабом Хаббла під час
+інфляції [<a href="ch18.html#LWR-ht-cite.0@starobinsky_1979">31</a>]:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{20}\)</span>
+<!--
+𝒫ℎ
+(𝑘) =
+8
+𝑀2
+Pl
+(
+𝐻
+2𝜋
+)
+2
+=
+2𝐻2
+𝜋2𝑀2
+Pl
+. (5.21) --><a id="eq:tensor_power_spec"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:tensor_power_spec} \mathcal {P}_h(k) = \frac {8}{M_\mathrm {Pl}^2} \left (\frac {H}{2\pi }\right )^{\!2} = \frac {2H^2}{\pi ^2 M_\mathrm {Pl}^2}.
+\end{equation}
+</p>
+<p>
+Присутність планківської маси \(M_\mathrm {Pl}^{-2}\) підкреслює квантово-гравітаційну природу цих хвиль та слабкість їхньої взаємодії. Експериментально амплітуда тензорної моди шукається через \(B\)-моди поляризації реліктового
+випромінювання за допомогою тензорно-скалярного відношення \(r\):
+</p>
+<span class="hidden"> \(\seteqnumber{0}{5.}{21}\)</span>
+<!--
+𝑟 ≡
+𝒫ℎ
+(𝑘∗
+)
+𝒫ℛ
+(𝑘∗
+)
+= 16𝜀. (5.22) --><a id="eq:tensor_scalar_ratio"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:tensor_scalar_ratio} r \equiv \frac {\mathcal {P}_h(k_*)}{\mathcal {P}_{\mathcal {R}}(k_*)} = 16\varepsilon .
+\end{equation}
+</p>
+<p>
+Сучасне обмеження \(r &lt; 0.036\) [<a href="ch18.html#LWR-ht-cite.0@bicep_keck_2021">15</a>] жорстко лімітує енергетичний масштаб верхніх меж інфляції, відсікаючи великий клас теоретичних моделей. Детальний аналіз зв’язку між
+\(r\) та поляризацією наведено у §&#x202f;<a href="ch10.html#sec:pol">9</a>.
+</p>
+<div class="cb-key">
+<p>
+<b><i>Зауваження про квантово-класичний перехід скалярних і тензорних мод</i></b>
+</p>
+<p>
+Після виходу за горизонт обидва типи мод&nbsp;— скалярні \(\mathcal {R}_k\) і тензорні \(h_{ij}\)&nbsp;— поводяться як класичні стохастичні поля. Практичним механізмом є <em>стиснення квантового стану</em>: у просторі де-Сіттера
+дисперсія амплітудної квадратури зростає як \(e^{2Ht}\), тоді як спряжена фазова компонента пригнічується як \(e^{-2Ht}\). У такому граничному стані мода практично невідрізняється від класичного стохастичного поля&nbsp;— незалежно від
+того, чи відбулася повноцінна декогеренція [<a href="ch18.html#LWR-ht-cite.0@polarski_starobinsky_1996">32</a>, <a href="ch18.html#LWR-ht-cite.0@kiefer_polarski_1998">33</a>].
+</p>
+<p>
+Точний механізм переходу (вибір базису вказівників, роль довкілля) залишається відкритим концептуальним питанням. Проте це питання концептуальне, а не вимірювальне: гауссова статистика заморожених мод прекрасно узгоджується зі
+спостереженнями&nbsp;— зокрема з відсутністю первинної негауссовості за даними Planck&nbsp;2018&nbsp;[<a href="ch18.html#LWR-ht-cite.0@planck_2018">3</a>].
+</p>
+</div>
+<!--
+...... section Задачі ......
+-->
+<h4 id="autosec-112">Задачі</h4>
+<a id="main-html-autopage-112"></a>
+<div class="cb-problem">
+<p>
+<span class="probnum">№&#x202f;5.1</span> <b><i>Вихід моди за горизонт та заморожування амплітуди</i></b>
+</p>
+<p>
+Розглянемо квантову моду \(\delta \phi _k\) скалярного поля в де-Сіттерівському просторі.
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> Використовуючи рівняння <span class="textup">(<a href="ch6.html#eq:fourier_field">5.2</a>)</span> та наближення \(\mathcal {H} = -1/\eta \) (де \(\eta &lt; 0\)), покажіть, що в
+суперхаббловому режимі (\(k \ll \mathcal {H}\)) розв’язок має вигляд \(\delta \phi _k = A + B\eta ^3\).
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> Чому домінуючою є мода \(\delta \phi _k = \mathrm {const}\)? Поясніть фізично, чому амплітуда заморожується після перетину горизонту.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">3.</span> Оцініть момент виходу моди за горизонт \(k = aH\) через конформний час \(\eta \). Який зв’язок між \(k\) та \(\eta _*\) у точці перетину?
+</p>
+</li>
+</ul>
+</div>
+<div class="cb-problem">
+<p>
+<span class="probnum">№&#x202f;5.2</span> <b><i>Спектр потужності та де-Сіттерівська температура</i></b>
+</p>
+<p>
+Спектр потужності флуктуацій інфлатона на суперхабблових масштабах дорівнює \(\mathcal {P}_{\delta \phi }(k) = (H/2\pi )^2\).
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> Поясніть, чому цей спектр називається <em>масштабно-інваріантним</em>. Якби залежність була \(\mathcal {P}_{\delta \phi } \propto k^{n_s-1}\), то яке значення \(n_s\) відповідає масштабній
+інваріантності?
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> Де-Сіттерівська температура Гіббонса–Гокінга дорівнює \(T_{\mathrm {dS}} = H/(2\pi )\). Як цей факт пов’язаний із спектром \(\mathcal {P}_{\delta \phi }\)?
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">3.</span> Чому в реальному Всесвіті \(n_s \approx 0.965 \neq 1\)? Яка фізична причина порушення масштабної інваріантності?
+</p>
+</li>
+</ul>
+</div>
+<div class="cb-problem">
+<p>
+<span class="probnum">№&#x202f;5.3</span> <b><i>Збурення кривини та його збереження за горизонтом</i></b>
+</p>
+<p>
+Супутнє збурення кривини визначається як \(\mathcal {R}_k = -\Psi _k + \frac {H}{\dot {\bar \phi }}\delta \phi _k\).
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> На субхабблових масштабах (\(k \gg \mathcal {H}\)) можна знехтувати \(\Psi _k\). Чому це наближення виправдане? Як спрощується \(\mathcal {R}_k\) у цьому випадку?
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> У суперхаббловому режимі (\(k \ll \mathcal {H}\)) доведіть, що \(\mathcal {R}_k = \mathrm {const}\), використовуючи рівняння Муханова-Сасакі <span class="textup">(<a
+href="ch6.html#eq:R_eom">5.5</a>)</span> та той факт, що \(z \propto a\) зростає.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">3.</span> Чому збереження \(\mathcal {R}_k\) за горизонтом є критично важливим для зв’язку інфляції зі спостереженнями CMB?
+</p>
+</li>
+</ul>
+</div>
+<div class="cb-problem">
+<p>
+<span class="probnum">№&#x202f;5.4</span> <b><i>Тензорні збурення та параметр \(r\)</i></b>
+</p>
+<p>
+Тензорні збурення (первинні гравітаційні хвилі) мають спектр потужності \(\mathcal {P}_h = 2H^2/(\pi ^2 M_{\mathrm {Pl}}^2)\), а тензорно-скалярне відношення визначається як \(r = \mathcal {P}_h / \mathcal {P}_{\mathcal {R}}\).
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> Використовуючи \(\mathcal {P}_{\mathcal {R}} = H^4/(4\pi ^2\dot {\bar \phi }^2)\) та \(\varepsilon = \dot {\phi }^2/(2H^2 M_{\mathrm {Pl}}^2)\), доведіть, що \(r = 16\varepsilon \).
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> Сучасне обмеження \(r &lt; 0.036\) (BICEP/Keck + Planck). Яку верхню межу на енергетичний масштаб інфляції \(V^{1/4}\) це дає? (Підказка: \(H^2 \approx V/(3M_{\mathrm {Pl}}^2)\).)
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">3.</span> Чому виявлення \(B\)-мод поляризації CMB, викликаних \(r \gtrsim 0.001\), вважається «святим граалем» космології?
+</p>
+</li>
+</ul>
+</div>
+<div class="cb-problem">
+<p>
+<span class="probnum">№&#x202f;5.5</span> <b><i>Квантово-класичний перехід та стиснені стани</i></b>
+</p>
+<p>
+У просторі де-Сіттера кожна суперхаббловська мода еволюціонує у <em>стиснутий когерентний стан</em>. Для такої моди дисперсія однієї квадратурної компоненти зростає як \(e^{2Ht}\), а спряженої — спадає як \(e^{-2Ht}\).
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> Чому зростання дисперсії однієї з квадратур дозволяє говорити про <em>класичну</em> поведінку моди? (Підказка: згадайте співвідношення невизначеностей Гайзенберга.)
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> Чи є цей перехід <em>декогеренцією</em> у звичайному сенсі? Чому автори [<a href="ch18.html#LWR-ht-cite.0@polarski_starobinsky_1996">32</a>] стверджують, що стиснення саме по собі вже
+достатнє для класичності?
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">3.</span> Який експериментальний факт підтверджує, що збурення справді поводяться як класичне стохастичне поле, а не як квантова суперпозиція?
+</p>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<nav class="botnavigation"><a href="index.html" class="linkhome" >
+Головна</a></nav>
+</div><!-- grid -->
+</body>
+</html>

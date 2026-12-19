@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="generator" content="LaTeX Lwarp package" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Від інфлатона до CMB: космологічні нотатки — Практичний посібник: від даних CMB до параметрів моделі</title>
+<link rel="stylesheet" type="text/css" href="assets/conspect.css" />
+<script>
+// Lwarp MathJax emulation code
+//
+// Based on code by Davide P. Cervone.
+// Equation numbering: https://github.com/mathjax/MathJax/issues/2427
+// Starred and ifnextchar macros: https://github.com/mathjax/MathJax/issues/2428
+// \left, \right delimiters: https://github.com/mathjax/MathJax/issues/2535
+//
+// Modified by Brian Dunn to adjust equation numbering and add subequations.
+//
+// LaTeX can use \seteqnumber{subequations?}{section}{number} before each equation.
+// subequations? is 0 usually, 1 if inside subequations.
+// section is a string printed as-is, or empty.
+// number is auto-incremented by MathJax between equations.
+//
+MathJax = {
+subequations: "0",
+section: "",
+loader: {
+load: ['[tex]/tagformat', '[tex]/textmacros'],
+},
+startup: {
+ready() {
+// These would be replaced by import commands if you wanted to make
+// a proper extension.
+const Configuration = MathJax._.input.tex.Configuration.Configuration;
+const CommandMap = MathJax._.input.tex.SymbolMap.CommandMap;
+const Macro = MathJax._.input.tex.Symbol.Macro;
+const TexError = MathJax._.input.tex.TexError.default;
+const ParseUtil = MathJax._.input.tex.ParseUtil.default;
+const expandable = MathJax._.util.Options.expandable;
+// Insert the replacement string into the TeX string, and check
+// that there haven't been too many maxro substitutions (prevents
+// infinite loops).
+const useArgument = (parser, text) => {
+parser.string = ParseUtil.addArgs(parser, text, parser.string.slice(parser.i));
+parser.i = 0;
+if (++parser.macroCount > parser.configuration.options.maxMacros) {
+throw new TexError('MaxMacroSub1',
+'MathJax maximum macro substitution count exceeded; ' +
+'is there a recursive macro call?');
+}
+}
+// Create the command map for:
+// \ifstar, \ifnextchar, \ifblank, \ifstrequal, \gsub, \seteqnumber
+new CommandMap('Lwarp-macros', {
+ifstar: 'IfstarFunction',
+ifnextchar: 'IfnextcharFunction',
+ifblank: 'IfblankFunction',
+ifstrequal: 'IfstrequalFunction',
+gsubstitute: 'GsubstituteFunction',
+seteqnumber: 'SeteqnumberFunction'
+}, {
+// This function implements an ifstar macro.
+IfstarFunction(parser, name) {
+const resultstar = parser.GetArgument(name);
+const resultnostar = parser.GetArgument(name);
+const star = parser.GetStar(); // true if there is a *
+useArgument(parser, star ? resultstar : resultnostar);
+},
+// This function implements an ifnextchar macro.
+IfnextcharFunction(parser, name) {
+let whichchar = parser.GetArgument(name);
+if (whichchar.match(/^(?:0x[0-9A-F]+|[0-9]+)$/i)) {
+// $ syntax highlighting
+whichchar = String.fromCodePoint(parseInt(whichchar));
+}
+const resultnextchar = parser.GetArgument(name);
+const resultnotnextchar = parser.GetArgument(name);
+const gotchar = (parser.GetNext() === whichchar);
+useArgument(parser, gotchar ? resultnextchar : resultnotnextchar);
+},
+// This function implements an ifblank macro.
+IfblankFunction(parser, name) {
+const blankarg = parser.GetArgument(name);
+const resultblank = parser.GetArgument(name);
+const resultnotblank = parser.GetArgument(name);
+const isblank = (blankarg.trim() == "");
+useArgument(parser, isblank ? resultblank : resultnotblank);
+},
+// This function implements an ifstrequal macro.
+IfstrequalFunction(parser, name) {
+const strequalfirst = parser.GetArgument(name);
+const strequalsecond = parser.GetArgument(name);
+const resultequal = parser.GetArgument(name);
+const resultnotequal = parser.GetArgument(name);
+const isequal = (strequalfirst == strequalsecond);
+useArgument(parser, isequal ? resultequal : resultnotequal);
+},
+// This function implements a gsub macro.
+GsubstituteFunction(parser, name) {
+const gsubfirst = parser.GetArgument(name);
+const gsubsecond = parser.GetArgument(name);
+const gsubthird = parser.GetArgument(name);
+let gsubresult=gsubfirst.replace(gsubsecond, gsubthird);
+useArgument(parser, gsubresult);
+},
+// This function modifies the equation numbers.
+SeteqnumberFunction(parser, name) {
+// Get the macro parameters
+const star = parser.GetStar(); // true if there is a *
+const optBrackets = parser.GetBrackets(name); // contents of optional brackets
+const newsubequations = parser.GetArgument(name); // the subequations argument
+const neweqsection = parser.GetArgument(name); // the eq section argument
+const neweqnumber = parser.GetArgument(name); // the eq number argument
+MathJax.config.subequations=newsubequations ; // a string with boolean meaning
+MathJax.config.section=neweqsection ; // a string with numeric meaning
+parser.tags.counter = parser.tags.allCounter = neweqnumber ;
+}
+});
+// Create the Lwarp-macros package
+Configuration.create('Lwarp-macros', {
+handler: {macro: ['Lwarp-macros']}
+});
+MathJax.startup.defaultReady();
+// For forward references:
+MathJax.startup.input[0].preFilters.add(({math}) => {
+if (math.inputData.recompile){
+MathJax.config.subequations = math.inputData.recompile.subequations;
+MathJax.config.section = math.inputData.recompile.section;
+}
+});
+MathJax.startup.input[0].postFilters.add(({math}) => {
+if (math.inputData.recompile){
+math.inputData.recompile.subequations = MathJax.config.subequations;
+math.inputData.recompile.section = MathJax.config.section;
+}
+});
+// For \left, \right with unicode-math:
+const {DelimiterMap} = MathJax._.input.tex.SymbolMap;
+const {Symbol} = MathJax._.input.tex.Symbol;
+const {MapHandler} = MathJax._.input.tex.MapHandler;
+const delimiter = MapHandler.getMap('delimiter');
+delimiter.add('\\lBrack', new Symbol('\\lBrack', '\u27E6'));
+delimiter.add('\\rBrack', new Symbol('\\rBrack', '\u27E7'));
+delimiter.add('\\lAngle', new Symbol('\\lAngle', '\u27EA'));
+delimiter.add('\\rAngle', new Symbol('\\rAngle', '\u27EB'));
+delimiter.add('\\lbrbrak', new Symbol('\\lbrbrak', '\u2772'));
+delimiter.add('\\rbrbrak', new Symbol('\\rbrbrak', '\u2773'));
+delimiter.add('\\lbag', new Symbol('\\lbag', '\u27C5'));
+delimiter.add('\\rbag', new Symbol('\\rbag', '\u27C6'));
+delimiter.add('\\llparenthesis', new Symbol('\\llparenthesis', '\u2987'));
+delimiter.add('\\rrparenthesis', new Symbol('\\rrparenthesis', '\u2988'));
+delimiter.add('\\llangle', new Symbol('\\llangle', '\u2989'));
+delimiter.add('\\rrangle', new Symbol('\\rrangle', '\u298A'));
+delimiter.add('\\Lbrbrak', new Symbol('\\Lbrbrak', '\u27EC'));
+delimiter.add('\\Rbrbrak', new Symbol('\\Rbrbrak', '\u27ED'));
+delimiter.add('\\lBrace', new Symbol('\\lBrace', '\u2983'));
+delimiter.add('\\rBrace', new Symbol('\\rBrace', '\u2984'));
+delimiter.add('\\lParen', new Symbol('\\lParen', '\u2985'));
+delimiter.add('\\rParen', new Symbol('\\rParen', '\u2986'));
+delimiter.add('\\lbrackubar', new Symbol('\\lbrackubar', '\u298B'));
+delimiter.add('\\rbrackubar', new Symbol('\\rbrackubar', '\u298C'));
+delimiter.add('\\lbrackultick', new Symbol('\\lbrackultick', '\u298D'));
+delimiter.add('\\rbracklrtick', new Symbol('\\rbracklrtick', '\u298E'));
+delimiter.add('\\lbracklltick', new Symbol('\\lbracklltick', '\u298F'));
+delimiter.add('\\rbrackurtick', new Symbol('\\rbrackurtick', '\u2990'));
+delimiter.add('\\langledot', new Symbol('\\langledot', '\u2991'));
+delimiter.add('\\rangledot', new Symbol('\\rangledot', '\u2992'));
+delimiter.add('\\lparenless', new Symbol('\\lparenless', '\u2993'));
+delimiter.add('\\rparengtr', new Symbol('\\rparengtr', '\u2994'));
+delimiter.add('\\Lparengtr', new Symbol('\\Lparengtr', '\u2995'));
+delimiter.add('\\Rparenless', new Symbol('\\Rparenless', '\u2996'));
+delimiter.add('\\lblkbrbrak', new Symbol('\\lblkbrbrak', '\u2997'));
+delimiter.add('\\rblkbrbrak', new Symbol('\\rblkbrbrak', '\u2998'));
+delimiter.add('\\lvzigzag', new Symbol('\\lvzigzag', '\u29D8'));
+delimiter.add('\\rvzigzag', new Symbol('\\rvzigzag', '\u29D9'));
+delimiter.add('\\Lvzigzag', new Symbol('\\Lvzigzag', '\u29DA'));
+delimiter.add('\\Rvzigzag', new Symbol('\\Rvzigzag', '\u29DB'));
+delimiter.add('\\lcurvyangle', new Symbol('\\lcurvyangle', '\u29FC'));
+delimiter.add('\\rcurvyangle', new Symbol('\\rcurvyangle', '\u29FD'));
+delimiter.add('\\Vvert', new Symbol('\\Vvert', '\u2980'));
+} // ready
+}, // startup
+tex: {
+packages: {'[+]': ['tagformat', 'Lwarp-macros', 'textmacros']},
+tags: "ams",
+tagformat: {
+number: function (n) {
+if(MathJax.config.subequations==0)
+return(MathJax.config.section + n);
+else
+return(MathJax.config.section + String.fromCharCode(96+n));
+},
+},
+}
+}
+</script>
+<script
+id="MathJax-script"
+src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+></script>
+<link rel="stylesheet" type="text/css" href="assets/antique.css" />
+<script defer src="assets/book.js"></script>
+</head>
+<body>
+<a id="main-html-autopage-215"></a>
+<div class="pagegrid">
+<div class="sitebar"><a href="../index.html#sims">Симуляції</a><a href="../Cosmology.pdf">PDF</a></div>
+<nav class="topnavigation"><a href="index.html" class="linkhome" >
+Головна</a></nav>
+<div class="sidetoccontainer">
+<nav class="sidetoc">
+<div class="sidetoctitle">
+<p>
+<span class="sidetocthetitle">Від інфлатона до CMB: космологічні нотатки</span>
+</p>
+<p>
+Зміст
+</p>
+</div>
+<div class="sidetoccontents">
+<p>
+<a href="index.html" class="linkhome" >
+Головна</a>
+</p>
+<p>
+<a href="ch1.html#autosec-6" class="tocchapter" >
+Передмова</a>
+</p>
+<p>
+<a href="ch2.html#autosec-9" class="tocpart" >
+<span class="sectionnumber">I</span>&#x2003;Фон</a>
+</p>
+<p>
+<a href="ch2.html#autosec-10" class="tocchapter" >
+<span class="sectionnumber">1</span>&#x2003;Фонова космологія: від метрики FLRW до ΛCDM</a>
+</p>
+<p>
+<a href="ch2.html#autosec-15" class="tocsection" >
+<span class="sectionnumber">1.1</span>&#x2003;Рівняння стану і закони розширення</a>
+</p>
+<p>
+<a href="ch2.html#autosec-18" class="tocsection" >
+<span class="sectionnumber">1.2</span>&#x2003;Конформний час і причинні горизонти</a>
+</p>
+<p>
+<a href="ch2.html#autosec-20" class="tocsection" >
+<span class="sectionnumber">1.3</span>&#x2003;Космологічний червоний зсув та космологічні відстані</a>
+</p>
+<p>
+<a href="ch2.html#autosec-29" class="tocsection" >
+<span class="sectionnumber">1.4</span>&#x2003;Параметри густини та модель ΛCDM</a>
+</p>
+<p>
+<a href="ch2.html#autosec-36" class="tocsection" >
+<span class="sectionnumber">1.5</span>&#x2003;Парадокс плоскості і проблема горизонту</a>
+</p>
+<p>
+<a href="ch2.html#autosec-39" class="tocsection" >
+Підсумок і відкриті питання</a>
+</p>
+<p>
+<a href="ch2.html#autosec-41" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch3.html#autosec-46" class="tocchapter" >
+<span class="sectionnumber">2</span>&#x2003;Кінематика інфляції</a>
+</p>
+<p>
+<a href="ch3.html#autosec-50" class="tocsection" >
+<span class="sectionnumber">2.1</span>&#x2003;Конформний час під час інфляції і горизонт Хаббла</a>
+</p>
+<p>
+<a href="ch3.html#autosec-54" class="tocsection" >
+<span class="sectionnumber">2.2</span>&#x2003;Проблема горизонту і умова її вирішення</a>
+</p>
+<p>
+<a href="ch3.html#autosec-58" class="tocsection" >
+<span class="sectionnumber">2.3</span>&#x2003;Проблема плоскості і єдність оцінки \(N\)</a>
+</p>
+<p>
+<a href="ch3.html#autosec-59" class="tocsection" >
+<span class="sectionnumber">2.4</span>&#x2003;Проблема первинних збурень</a>
+</p>
+<p>
+<a href="ch3.html#autosec-60" class="tocsection" >
+<span class="sectionnumber">2.5</span>&#x2003;Місток: від кінематики до мікрофізики</a>
+</p>
+<p>
+<a href="ch3.html#autosec-61" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch4.html#autosec-64" class="tocchapter" >
+<span class="sectionnumber">3</span>&#x2003;Інфлатон і його потенціал</a>
+</p>
+<p>
+<a href="ch4.html#autosec-68" class="tocsection" >
+<span class="sectionnumber">3.1</span>&#x2003;Механізм та рівняння динаміки інфлатона</a>
+</p>
+<p>
+<a href="ch4.html#autosec-73" class="tocsection" >
+<span class="sectionnumber">3.2</span>&#x2003;Динаміка повільного кочення (slow-roll) та де-сіттерівський розв’язок</a>
+</p>
+<p>
+<a href="ch4.html#autosec-75" class="tocsection" >
+<span class="sectionnumber">3.3</span>&#x2003;Хаотична інфляція Лінде</a>
+</p>
+<p>
+<a href="ch4.html#autosec-79" class="tocsection" >
+<span class="sectionnumber">3.4</span>&#x2003;Форма потенціалу та обмеження спостережень</a>
+</p>
+<p>
+<a href="ch4.html#autosec-83" class="tocsection" >
+<span class="sectionnumber">3.5</span>&#x2003;Модель Старобінського та \(f(R)\) гравітація</a>
+</p>
+<p>
+<a href="ch4.html#autosec-91" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch5.html#autosec-94" class="tocpart" >
+<span class="sectionnumber">II</span>&#x2003;Збурення</a>
+</p>
+<p>
+<a href="ch5.html#autosec-95" class="tocchapter" >
+<span class="sectionnumber">4</span>&#x2003;Збурення метрики: SVT-розклад<br />
+і калібрування</a>
+</p>
+<p>
+<a href="ch5.html#autosec-96" class="tocsection" >
+<span class="sectionnumber">4.1</span>&#x2003;Конформно-ньютонівське калібрування</a>
+</p>
+<p>
+<a href="ch5.html#autosec-97" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch6.html#autosec-100" class="tocchapter" >
+<span class="sectionnumber">5</span>&#x2003;Квантові флуктуації і збурення</a>
+</p>
+<p>
+<a href="ch6.html#autosec-104" class="tocsection" >
+<span class="sectionnumber">5.1</span>&#x2003;Скалярні флуктуації у просторі де-Сіттера</a>
+</p>
+<p>
+<a href="ch6.html#autosec-106" class="tocsection" >
+<span class="sectionnumber">5.2</span>&#x2003;Збурення кривини і первинний спектр</a>
+</p>
+<p>
+<a href="ch6.html#autosec-111" class="tocsection" >
+<span class="sectionnumber">5.3</span>&#x2003;Динаміка первинних гравітаційних хвиль</a>
+</p>
+<p>
+<a href="ch6.html#autosec-112" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch7.html#autosec-115" class="tocpart" >
+<span class="sectionnumber">III</span>&#x2003;Спостереження</a>
+</p>
+<p>
+<a href="ch7.html#autosec-116" class="tocchapter" >
+<span class="sectionnumber">6</span>&#x2003;Розігрів і народження матерії</a>
+</p>
+<p>
+<a href="ch7.html#autosec-120" class="tocsection" >
+<span class="sectionnumber">6.1</span>&#x2003;Прерозігрів та параметричний резонанс</a>
+</p>
+<p>
+<a href="ch7.html#autosec-121" class="tocsection" >
+<span class="sectionnumber">6.2</span>&#x2003;Пертурбативний розпад та термалізація</a>
+</p>
+<p>
+<a href="ch7.html#autosec-125" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch8.html#autosec-128" class="tocchapter" >
+<span class="sectionnumber">7</span>&#x2003;Гідродинаміка фотон-баріонної плазми та акустичні осциляції</a>
+</p>
+<p>
+<a href="ch8.html#autosec-132" class="tocsection" >
+<span class="sectionnumber">7.1</span>&#x2003;Рівняння руху матерії у збуреній метриці</a>
+</p>
+<p>
+<a href="ch8.html#autosec-146" class="tocsection" >
+<span class="sectionnumber">7.2</span>&#x2003;Рекомбінація, звуковий горизонт і BAO</a>
+</p>
+<p>
+<a href="ch8.html#autosec-150" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch9.html#autosec-153" class="tocchapter" >
+<span class="sectionnumber">8</span>&#x2003;Ефект Закса-Вольфа та формування кутового спектра CMB</a>
+</p>
+<p>
+<a href="ch9.html#autosec-158" class="tocsection" >
+<span class="sectionnumber">8.1</span>&#x2003;Гармонічний аналіз та кутовий спектр потужності</a>
+</p>
+<p>
+<a href="ch9.html#autosec-159" class="tocsection" >
+<span class="sectionnumber">8.2</span>&#x2003;Від акустичних коливань до піків спектра</a>
+</p>
+<p>
+<a href="ch9.html#autosec-160" class="tocsection" >
+<span class="sectionnumber">8.3</span>&#x2003;Ефект баріонного завантаження та порушення симетрії</a>
+</p>
+<p>
+<a href="ch9.html#autosec-167" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch10.html#autosec-170" class="tocchapter" >
+<span class="sectionnumber">9</span>&#x2003;Поляризація CMB</a>
+</p>
+<p>
+<a href="ch10.html#autosec-171" class="tocsection" >
+<span class="sectionnumber">9.1</span>&#x2003;Механізм поляризації: розсіяння Томсона</a>
+</p>
+<p>
+<a href="ch10.html#autosec-172" class="tocsection" >
+<span class="sectionnumber">9.2</span>&#x2003;Параметри Стокса та спін-2 характер поляризації</a>
+</p>
+<p>
+<a href="ch10.html#autosec-173" class="tocsection" >
+<span class="sectionnumber">9.3</span>&#x2003;E- і B-моди</a>
+</p>
+<p>
+<a href="ch10.html#autosec-179" class="tocsection" >
+<span class="sectionnumber">9.4</span>&#x2003;Кутові спектри поляризації</a>
+</p>
+<p>
+<a href="ch10.html#autosec-183" class="tocsection" >
+<span class="sectionnumber">9.5</span>&#x2003;Тензорно-скалярне відношення \(r\)</a>
+</p>
+<p>
+<a href="ch10.html#autosec-184" class="tocsection" >
+<span class="sectionnumber">9.6</span>&#x2003;Практичні виклики: фон, лінзування і delensing</a>
+</p>
+<p>
+<a href="ch10.html#autosec-185" class="tocsection" >
+<span class="sectionnumber">9.7</span>&#x2003;Огляд поточних і майбутніх експериментів</a>
+</p>
+<p>
+<a href="ch10.html#autosec-188" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch11.html#autosec-191" class="tocpart" >
+<span class="sectionnumber">IV</span>&#x2003;Невирішені проблеми</a>
+</p>
+<p>
+<a href="ch11.html#autosec-192" class="tocchapter" >
+<span class="sectionnumber">10</span>&#x2003;Перспективи та можливі напрями подальших досліджень</a>
+</p>
+<p>
+<a href="ch11.html#autosec-193" class="tocsection" >
+<span class="sectionnumber">10.1</span>&#x2003;Відкриті напруги в моделі ΛCDM</a>
+</p>
+<p>
+<a href="ch11.html#autosec-197" class="tocsection" >
+<span class="sectionnumber">10.2</span>&#x2003;Аномалія високих червоних зсувів за даними JWST</a>
+</p>
+<p>
+<a href="ch11.html#autosec-198" class="tocsection" >
+<span class="sectionnumber">10.3</span>&#x2003;Майбутні спостережні тести та обмеження</a>
+</p>
+<p>
+<a href="ch11.html#autosec-201" class="tocsection" >
+<span class="sectionnumber">10.4</span>&#x2003;Первинні чорні діри як наслідок зламу спектра</a>
+</p>
+<p>
+<a href="ch11.html#autosec-202" class="tocsection" >
+<span class="sectionnumber">10.5</span>&#x2003;Гравітаційно-хвильовий фон як спостережний тест</a>
+</p>
+<p>
+<a href="ch12.html#autosec-206" class="tocpart" >
+<span class="sectionnumber">V</span>&#x2003;Чисельні методи</a>
+</p>
+<p>
+<a href="ch12.html#autosec-207" class="tocchapter" >
+<span class="sectionnumber">11</span>&#x2003;Програмні пакети Python для космологічних досліджень</a>
+</p>
+<p>
+<a href="ch12.html#autosec-208" class="tocsection" >
+<span class="sectionnumber">11.1</span>&#x2003;Спостережні дані космічних місій на GitHub</a>
+</p>
+<p>
+<a href="ch13.html#autosec-217" class="tocchapter" >
+<span class="sectionnumber">12</span>&#x2003;Практичний посібник: від даних CMB до параметрів моделі</a>
+</p>
+<p>
+<a href="ch13.html#autosec-218" class="tocsection" >
+<span class="sectionnumber">12.1</span>&#x2003;Крок 1. Теоретичний спектр через CAMB</a>
+</p>
+<p>
+<a href="ch13.html#autosec-221" class="tocsection" >
+<span class="sectionnumber">12.2</span>&#x2003;Крок 2. Дані Planck і простий \(\mitchi ^2\)-фіт</a>
+</p>
+<p>
+<a href="ch13.html#autosec-226" class="tocsection" >
+<span class="sectionnumber">12.3</span>&#x2003;Крок 3. MCMC через Cobaya</a>
+</p>
+<p>
+<a href="ch13.html#autosec-232" class="tocsection" >
+<span class="sectionnumber">12.4</span>&#x2003;Крок 4. Читання результату</a>
+</p>
+<p>
+<a href="ch13.html#autosec-243" class="tocsection" >
+<span class="sectionnumber">12.5</span>&#x2003;Типові помилки початківця</a>
+</p>
+<p>
+<a href="ch13.html#autosec-244" class="tocsection" >
+<span class="sectionnumber">12.6</span>&#x2003;Що читати далі</a>
+</p>
+<p>
+<a href="ch14.html#autosec-247" class="tocchapter" >
+<span class="sectionnumber">А</span>&#x2003;Сучасні космологічні дані та параметри раннього Всесвіту</a>
+</p>
+<p>
+<a href="ch14.html#autosec-248" class="tocsection" >
+<span class="sectionnumber">А.1</span>&#x2003;Ключові параметри стандартної космологічної<br />
+моделі (ΛCDM)</a>
+</p>
+<p>
+<a href="ch14.html#autosec-251" class="tocsection" >
+<span class="sectionnumber">А.2</span>&#x2003;Параметри та обмеження на стадію інфляції</a>
+</p>
+<p>
+<a href="ch14.html#autosec-252" class="tocsection" >
+<span class="sectionnumber">А.3</span>&#x2003;Енергетичні та температурні характеристики стадії розігріву (Preheating / Reheating)</a>
+</p>
+<p>
+<a href="ch14.html#autosec-253" class="tocsection" >
+<span class="sectionnumber">А.4</span>&#x2003;Реліктовий фон та інші компоненти на сьогодні</a>
+</p>
+<p>
+<a href="ch15.html#autosec-256" class="tocchapter" >
+<span class="sectionnumber">Б</span>&#x2003;Математичний вивід тривалості інфляції та вікна спостережень СМВ</a>
+</p>
+<p>
+<a href="ch15.html#autosec-257" class="tocsection" >
+<span class="sectionnumber">Б.1</span>&#x2003;Вивід загальної тривалості інфляції (\(N_{\mathrm {total}}\))</a>
+</p>
+<p>
+<a href="ch15.html#autosec-258" class="tocsection" >
+<span class="sectionnumber">Б.2</span>&#x2003;Вивід меж вікна спостережень СМВ (\(N_{\mathrm {CMB}}\))</a>
+</p>
+<p>
+<a href="ch16.html#autosec-261" class="tocchapter" >
+<span class="sectionnumber">В</span>&#x2003;Ньютонівська космологія і закон збереження енергії</a>
+</p>
+<p>
+<a href="ch16.html#autosec-262" class="tocsection" >
+<span class="sectionnumber">В.1</span>&#x2003;Рівняння Фрідмана з ньютонівської механіки</a>
+</p>
+<p>
+<a href="ch16.html#autosec-267" class="tocsection" >
+<span class="sectionnumber">В.2</span>&#x2003;Закон збереження енергії в космології</a>
+</p>
+<p>
+<a href="ch17.html#autosec-275" class="tocchapter" >
+Словник термінів</a>
+</p>
+<p>
+<a href="ch18.html#autosec-279" class="tocchapter" >
+Література</a>
+</p>
+</div>
+</nav>
+</div>
+<main class="bodycontainer" data-pagefind-body data-pagefind-meta="title[data-title]" data-title="Практичний посібник: від даних CMB до параметрів моделі">
+<section class="textbody">
+<h1 data-pagefind-ignore>Від інфлатона до CMB: космологічні нотатки</h1>
+<!--MathJax customizations:-->
+<div data-nosnippet
+style="display:none"
+>
+\(\newcommand{\footnotename}{footnote}\)
+\(\def \LWRfootnote {1}\)
+\(\newcommand {\footnote }[2][\LWRfootnote ]{{}^{\mathrm {#1}}}\)
+\(\newcommand {\footnotemark }[1][\LWRfootnote ]{{}^{\mathrm {#1}}}\)
+\(\let \LWRorighspace \hspace \)
+\(\renewcommand {\hspace }{\ifstar \LWRorighspace \LWRorighspace }\)
+\(\newcommand {\TextOrMath }[2]{#2}\)
+\(\newcommand {\mathnormal }[1]{{#1}}\)
+\(\newcommand \ensuremath [1]{#1}\)
+\(\newcommand {\LWRframebox }[2][]{\fbox {#2}} \newcommand {\framebox }[1][]{\LWRframebox } \)
+\(\newcommand {\setlength }[2]{}\)
+\(\newcommand {\addtolength }[2]{}\)
+\(\newcommand {\setcounter }[2]{}\)
+\(\newcommand {\addtocounter }[2]{}\)
+\(\newcommand {\arabic }[1]{}\)
+\(\newcommand {\number }[1]{}\)
+\(\newcommand {\noalign }[1]{\text {#1}\notag \\}\)
+\(\newcommand {\cline }[1]{}\)
+\(\newcommand {\directlua }[1]{\text {(directlua)}}\)
+\(\newcommand {\luatexdirectlua }[1]{\text {(directlua)}}\)
+\(\newcommand {\protect }{}\)
+\(\def \LWRabsorbnumber #1 {}\)
+\(\def \LWRabsorbquotenumber &quot;#1 {}\)
+\(\newcommand {\LWRabsorboption }[1][]{}\)
+\(\newcommand {\LWRabsorbtwooptions }[1][]{\LWRabsorboption }\)
+\(\def \mathchar {\ifnextchar &quot;\LWRabsorbquotenumber \LWRabsorbnumber }\)
+\(\def \mathcode #1={\mathchar }\)
+\(\let \delcode \mathcode \)
+\(\let \delimiter \mathchar \)
+\(\def \oe {\unicode {x0153}}\)
+\(\def \OE {\unicode {x0152}}\)
+\(\def \ae {\unicode {x00E6}}\)
+\(\def \AE {\unicode {x00C6}}\)
+\(\def \aa {\unicode {x00E5}}\)
+\(\def \AA {\unicode {x00C5}}\)
+\(\def \o {\unicode {x00F8}}\)
+\(\def \O {\unicode {x00D8}}\)
+\(\def \l {\unicode {x0142}}\)
+\(\def \L {\unicode {x0141}}\)
+\(\def \ss {\unicode {x00DF}}\)
+\(\def \SS {\unicode {x1E9E}}\)
+\(\def \dag {\unicode {x2020}}\)
+\(\def \ddag {\unicode {x2021}}\)
+\(\def \P {\unicode {x00B6}}\)
+\(\def \copyright {\unicode {x00A9}}\)
+\(\def \pounds {\unicode {x00A3}}\)
+\(\let \LWRref \ref \)
+\(\renewcommand {\ref }{\ifstar \LWRref \LWRref }\)
+\( \newcommand {\multicolumn }[3]{#3}\)
+\(\require {textcomp}\)
+\(\require {colortbl}\)
+\(\let \LWRorigcolumncolor \columncolor \)
+\(\renewcommand {\columncolor }[2][named]{\LWRorigcolumncolor [#1]{#2}\LWRabsorbtwooptions }\)
+\(\let \LWRorigrowcolor \rowcolor \)
+\(\renewcommand {\rowcolor }[2][named]{\LWRorigrowcolor [#1]{#2}\LWRabsorbtwooptions }\)
+\(\let \LWRorigcellcolor \cellcolor \)
+\(\renewcommand {\cellcolor }[2][named]{\LWRorigcellcolor [#1]{#2}\LWRabsorbtwooptions }\)
+\(\newcommand {\intertext }[1]{\text {#1}\notag \\}\)
+\(\let \Hat \hat \)
+\(\let \Check \check \)
+\(\let \Tilde \tilde \)
+\(\let \Acute \acute \)
+\(\let \Grave \grave \)
+\(\let \Dot \dot \)
+\(\let \Ddot \ddot \)
+\(\let \Breve \breve \)
+\(\let \Bar \bar \)
+\(\let \Vec \vec \)
+\(\let \symnormal \mathit \)
+\(\let \symliteral \mathrm \)
+\(\let \symbb \mathbb \)
+\(\let \symbbit \mathbb \)
+\(\let \symcal \mathcal \)
+\(\let \symscr \mathscr \)
+\(\let \symfrak \mathfrak \)
+\(\let \symsfup \mathsf \)
+\(\let \symsfit \mathit \)
+\(\let \symbfsf \mathbf \)
+\(\let \symbfup \mathbf \)
+\(\newcommand {\symbfit }[1]{\boldsymbol {#1}}\)
+\(\let \symbfcal \mathcal \)
+\(\let \symbfscr \mathscr \)
+\(\let \symbffrak \mathfrak \)
+\(\let \symbfsfup \mathbf \)
+\(\newcommand {\symbfsfit }[1]{\boldsymbol {#1}}\)
+\(\let \symup \mathrm \)
+\(\let \symbf \mathbf \)
+\(\let \symit \mathit \)
+\(\let \symtt \mathtt \)
+\(\let \symbffrac \mathbffrac \)
+\(\newcommand {\mathfence }[1]{\mathord {#1}}\)
+\(\newcommand {\mathover }[1]{#1}\)
+\(\newcommand {\mathunder }[1]{#1}\)
+\(\newcommand {\mathaccent }[1]{#1}\)
+\(\newcommand {\mathbotaccent }[1]{#1}\)
+\(\newcommand {\mathalpha }[1]{\mathord {#1}}\)
+\(\def\upAlpha{\unicode{x0391}}\)
+\(\def\upBeta{\unicode{x0392}}\)
+\(\def\upGamma{\unicode{x0393}}\)
+\(\def\upDigamma{\unicode{x03DC}}\)
+\(\def\upDelta{\unicode{x0394}}\)
+\(\def\upEpsilon{\unicode{x0395}}\)
+\(\def\upZeta{\unicode{x0396}}\)
+\(\def\upEta{\unicode{x0397}}\)
+\(\def\upTheta{\unicode{x0398}}\)
+\(\def\upVartheta{\unicode{x03F4}}\)
+\(\def\upIota{\unicode{x0399}}\)
+\(\def\upKappa{\unicode{x039A}}\)
+\(\def\upLambda{\unicode{x039B}}\)
+\(\def\upMu{\unicode{x039C}}\)
+\(\def\upNu{\unicode{x039D}}\)
+\(\def\upXi{\unicode{x039E}}\)
+\(\def\upOmicron{\unicode{x039F}}\)
+\(\def\upPi{\unicode{x03A0}}\)
+\(\def\upVarpi{\unicode{x03D6}}\)
+\(\def\upRho{\unicode{x03A1}}\)
+\(\def\upSigma{\unicode{x03A3}}\)
+\(\def\upTau{\unicode{x03A4}}\)
+\(\def\upUpsilon{\unicode{x03A5}}\)
+\(\def\upPhi{\unicode{x03A6}}\)
+\(\def\upChi{\unicode{x03A7}}\)
+\(\def\upPsi{\unicode{x03A8}}\)
+\(\def\upOmega{\unicode{x03A9}}\)
+\(\def\itAlpha{\unicode{x1D6E2}}\)
+\(\def\itBeta{\unicode{x1D6E3}}\)
+\(\def\itGamma{\unicode{x1D6E4}}\)
+\(\def\itDigamma{\mathit{\unicode{x03DC}}}\)
+\(\def\itDelta{\unicode{x1D6E5}}\)
+\(\def\itEpsilon{\unicode{x1D6E6}}\)
+\(\def\itZeta{\unicode{x1D6E7}}\)
+\(\def\itEta{\unicode{x1D6E8}}\)
+\(\def\itTheta{\unicode{x1D6E9}}\)
+\(\def\itVartheta{\unicode{x1D6F3}}\)
+\(\def\itIota{\unicode{x1D6EA}}\)
+\(\def\itKappa{\unicode{x1D6EB}}\)
+\(\def\itLambda{\unicode{x1D6EC}}\)
+\(\def\itMu{\unicode{x1D6ED}}\)
+\(\def\itNu{\unicode{x1D6EE}}\)
+\(\def\itXi{\unicode{x1D6EF}}\)
+\(\def\itOmicron{\unicode{x1D6F0}}\)
+\(\def\itPi{\unicode{x1D6F1}}\)
+\(\def\itRho{\unicode{x1D6F2}}\)
+\(\def\itSigma{\unicode{x1D6F4}}\)
+\(\def\itTau{\unicode{x1D6F5}}\)
+\(\def\itUpsilon{\unicode{x1D6F6}}\)
+\(\def\itPhi{\unicode{x1D6F7}}\)
+\(\def\itChi{\unicode{x1D6F8}}\)
+\(\def\itPsi{\unicode{x1D6F9}}\)
+\(\def\itOmega{\unicode{x1D6FA}}\)
+\(\def\upalpha{\unicode{x03B1}}\)
+\(\def\upbeta{\unicode{x03B2}}\)
+\(\def\upvarbeta{\unicode{x03D0}}\)
+\(\def\upgamma{\unicode{x03B3}}\)
+\(\def\updigamma{\unicode{x03DD}}\)
+\(\def\updelta{\unicode{x03B4}}\)
+\(\def\upepsilon{\unicode{x03F5}}\)
+\(\def\upvarepsilon{\unicode{x03B5}}\)
+\(\def\upzeta{\unicode{x03B6}}\)
+\(\def\upeta{\unicode{x03B7}}\)
+\(\def\uptheta{\unicode{x03B8}}\)
+\(\def\upvartheta{\unicode{x03D1}}\)
+\(\def\upiota{\unicode{x03B9}}\)
+\(\def\upkappa{\unicode{x03BA}}\)
+\(\def\upvarkappa{\unicode{x03F0}}\)
+\(\def\uplambda{\unicode{x03BB}}\)
+\(\def\upmu{\unicode{x03BC}}\)
+\(\def\upnu{\unicode{x03BD}}\)
+\(\def\upxi{\unicode{x03BE}}\)
+\(\def\upomicron{\unicode{x03BF}}\)
+\(\def\uppi{\unicode{x03C0}}\)
+\(\def\upvarpi{\unicode{x03D6}}\)
+\(\def\uprho{\unicode{x03C1}}\)
+\(\def\upvarrho{\unicode{x03F1}}\)
+\(\def\upsigma{\unicode{x03C3}}\)
+\(\def\upvarsigma{\unicode{x03C2}}\)
+\(\def\uptau{\unicode{x03C4}}\)
+\(\def\upupsilon{\unicode{x03C5}}\)
+\(\def\upphi{\unicode{x03D5}}\)
+\(\def\upvarphi{\unicode{x03C6}}\)
+\(\def\upchi{\unicode{x03C7}}\)
+\(\def\uppsi{\unicode{x03C8}}\)
+\(\def\upomega{\unicode{x03C9}}\)
+\(\def\italpha{\unicode{x1D6FC}}\)
+\(\def\itbeta{\unicode{x1D6FD}}\)
+\(\def\itvarbeta{\unicode{x03D0}}\)
+\(\def\itgamma{\unicode{x1D6FE}}\)
+\(\def\itdigamma{\mathit{\unicode{x03DD}}}\)
+\(\def\itdelta{\unicode{x1D6FF}}\)
+\(\def\itepsilon{\unicode{x1D716}}\)
+\(\def\itvarepsilon{\unicode{x1D700}}\)
+\(\def\itzeta{\unicode{x1D701}}\)
+\(\def\iteta{\unicode{x1D702}}\)
+\(\def\ittheta{\unicode{x1D703}}\)
+\(\def\itvartheta{\unicode{x1D717}}\)
+\(\def\itiota{\unicode{x1D704}}\)
+\(\def\itkappa{\unicode{x1D705}}\)
+\(\def\itvarkappa{\unicode{x1D718}}\)
+\(\def\itlambda{\unicode{x1D706}}\)
+\(\def\itmu{\unicode{x1D707}}\)
+\(\def\itnu{\unicode{x1D708}}\)
+\(\def\itxi{\unicode{x1D709}}\)
+\(\def\itomicron{\unicode{x1D70A}}\)
+\(\def\itpi{\unicode{x1D70B}}\)
+\(\def\itvarpi{\unicode{x1D71B}}\)
+\(\def\itrho{\unicode{x1D70C}}\)
+\(\def\itvarrho{\unicode{x1D71A}}\)
+\(\def\itsigma{\unicode{x1D70E}}\)
+\(\def\itvarsigma{\unicode{x1D70D}}\)
+\(\def\ittau{\unicode{x1D70F}}\)
+\(\def\itupsilon{\unicode{x1D710}}\)
+\(\def\itphi{\unicode{x1D719}}\)
+\(\def\itvarphi{\unicode{x1D711}}\)
+\(\def\itchi{\unicode{x1D712}}\)
+\(\def\itpsi{\unicode{x1D713}}\)
+\(\def\itomega{\unicode{x1D714}}\)
+\(\let \lparen (\)
+\(\let \rparen )\)
+\(\newcommand {\cuberoot }[1]{\,{}^3\!\!\sqrt {#1}}\,\)
+\(\newcommand {\fourthroot }[1]{\,{}^4\!\!\sqrt {#1}}\,\)
+\(\newcommand {\longdivision }[1]{\mathord {\unicode {x027CC}#1}}\)
+\(\newcommand {\mathcomma }{,}\)
+\(\newcommand {\mathcolon }{:}\)
+\(\newcommand {\mathsemicolon }{;}\)
+\(\newcommand {\overbracket }[1]{\mathinner {\overline {\ulcorner {#1}\urcorner }}}\)
+\(\newcommand {\underbracket }[1]{\mathinner {\underline {\llcorner {#1}\lrcorner }}}\)
+\(\newcommand {\overbar }[1]{\mathord {#1\unicode {x00305}}}\)
+\(\newcommand {\ovhook }[1]{\mathord {#1\unicode {x00309}}}\)
+\(\newcommand {\ocirc }[1]{\mathord {#1\unicode {x0030A}}}\)
+\(\newcommand {\candra }[1]{\mathord {#1\unicode {x00310}}}\)
+\(\newcommand {\oturnedcomma }[1]{\mathord {#1\unicode {x00312}}}\)
+\(\newcommand {\ocommatopright }[1]{\mathord {#1\unicode {x00315}}}\)
+\(\newcommand {\droang }[1]{\mathord {#1\unicode {x0031A}}}\)
+\(\newcommand {\leftharpoonaccent }[1]{\mathord {#1\unicode {x020D0}}}\)
+\(\newcommand {\rightharpoonaccent }[1]{\mathord {#1\unicode {x020D1}}}\)
+\(\newcommand {\vertoverlay }[1]{\mathord {#1\unicode {x020D2}}}\)
+\(\newcommand {\leftarrowaccent }[1]{\mathord {#1\unicode {x020D0}}}\)
+\(\newcommand {\annuity }[1]{\mathord {#1\unicode {x020E7}}}\)
+\(\newcommand {\widebridgeabove }[1]{\mathord {#1\unicode {x020E9}}}\)
+\(\newcommand {\asteraccent }[1]{\mathord {#1\unicode {x020F0}}}\)
+\(\newcommand {\threeunderdot }[1]{\mathord {#1\unicode {x020E8}}}\)
+\(\newcommand {\Bbbsum }{\mathop {\unicode {x2140}}\limits }\)
+\(\newcommand {\oiint }{\mathop {\unicode {x222F}}\limits }\)
+\(\newcommand {\oiiint }{\mathop {\unicode {x2230}}\limits }\)
+\(\newcommand {\intclockwise }{\mathop {\unicode {x2231}}\limits }\)
+\(\newcommand {\ointclockwise }{\mathop {\unicode {x2232}}\limits }\)
+\(\newcommand {\ointctrclockwise }{\mathop {\unicode {x2233}}\limits }\)
+\(\newcommand {\varointclockwise }{\mathop {\unicode {x2232}}\limits }\)
+\(\newcommand {\leftouterjoin }{\mathop {\unicode {x27D5}}\limits }\)
+\(\newcommand {\rightouterjoin }{\mathop {\unicode {x27D6}}\limits }\)
+\(\newcommand {\fullouterjoin }{\mathop {\unicode {x27D7}}\limits }\)
+\(\newcommand {\bigbot }{\mathop {\unicode {x27D8}}\limits }\)
+\(\newcommand {\bigtop }{\mathop {\unicode {x27D9}}\limits }\)
+\(\newcommand {\xsol }{\mathop {\unicode {x29F8}}\limits }\)
+\(\newcommand {\xbsol }{\mathop {\unicode {x29F9}}\limits }\)
+\(\newcommand {\bigcupdot }{\mathop {\unicode {x2A03}}\limits }\)
+\(\newcommand {\bigsqcap }{\mathop {\unicode {x2A05}}\limits }\)
+\(\newcommand {\conjquant }{\mathop {\unicode {x2A07}}\limits }\)
+\(\newcommand {\disjquant }{\mathop {\unicode {x2A08}}\limits }\)
+\(\newcommand {\bigtimes }{\mathop {\unicode {x2A09}}\limits }\)
+\(\newcommand {\modtwosum }{\mathop {\unicode {x2A0A}}\limits }\)
+\(\newcommand {\sumint }{\mathop {\unicode {x2A0B}}\limits }\)
+\(\newcommand {\intbar }{\mathop {\unicode {x2A0D}}\limits }\)
+\(\newcommand {\intBar }{\mathop {\unicode {x2A0E}}\limits }\)
+\(\newcommand {\fint }{\mathop {\unicode {x2A0F}}\limits }\)
+\(\newcommand {\cirfnint }{\mathop {\unicode {x2A10}}\limits }\)
+\(\newcommand {\awint }{\mathop {\unicode {x2A11}}\limits }\)
+\(\newcommand {\rppolint }{\mathop {\unicode {x2A12}}\limits }\)
+\(\newcommand {\scpolint }{\mathop {\unicode {x2A13}}\limits }\)
+\(\newcommand {\npolint }{\mathop {\unicode {x2A14}}\limits }\)
+\(\newcommand {\pointint }{\mathop {\unicode {x2A15}}\limits }\)
+\(\newcommand {\sqint }{\mathop {\unicode {x2A16}}\limits }\)
+\(\newcommand {\intlarhk }{\mathop {\unicode {x2A17}}\limits }\)
+\(\newcommand {\intx }{\mathop {\unicode {x2A18}}\limits }\)
+\(\newcommand {\intcap }{\mathop {\unicode {x2A19}}\limits }\)
+\(\newcommand {\intcup }{\mathop {\unicode {x2A1A}}\limits }\)
+\(\newcommand {\upint }{\mathop {\unicode {x2A1B}}\limits }\)
+\(\newcommand {\lowint }{\mathop {\unicode {x2A1C}}\limits }\)
+\(\newcommand {\bigtriangleleft }{\mathop {\unicode {x2A1E}}\limits }\)
+\(\newcommand {\zcmp }{\mathop {\unicode {x2A1F}}\limits }\)
+\(\newcommand {\zpipe }{\mathop {\unicode {x2A20}}\limits }\)
+\(\newcommand {\zproject }{\mathop {\unicode {x2A21}}\limits }\)
+\(\newcommand {\biginterleave }{\mathop {\unicode {x2AFC}}\limits }\)
+\(\newcommand {\bigtalloblong }{\mathop {\unicode {x2AFF}}\limits }\)
+\(\newcommand {\arabicmaj }{\mathop {\unicode {x1EEF0}}\limits }\)
+\(\newcommand {\arabichad }{\mathop {\unicode {x1EEF1}}\limits }\)
+\(\newcommand {\toprule }[1][]{\hline }\)
+\(\let \midrule \toprule \)
+\(\let \bottomrule \toprule \)
+\(\def \LWRbooktabscmidruleparen (#1)#2{}\)
+\(\newcommand {\LWRbooktabscmidrulenoparen }[1]{}\)
+\(\newcommand {\cmidrule }[1][]{\ifnextchar (\LWRbooktabscmidruleparen \LWRbooktabscmidrulenoparen }\)
+\(\newcommand {\morecmidrules }{}\)
+\(\newcommand {\specialrule }[3]{\hline }\)
+\(\newcommand {\addlinespace }[1][]{}\)
+\(\newcommand {\LWRsubmultirow }[2][]{#2}\)
+\(\newcommand {\LWRmultirow }[2][]{\LWRsubmultirow }\)
+\(\newcommand {\multirow }[2][]{\LWRmultirow }\)
+\(\newcommand {\mrowcell }{}\)
+\(\newcommand {\mcolrowcell }{}\)
+\(\newcommand {\STneed }[1]{}\)
+\(\newcommand {\mitalpha }{\alpha }\)
+\(\newcommand {\mitbeta }{\beta }\)
+\(\newcommand {\mitgamma }{\gamma }\)
+\(\newcommand {\mitdelta }{\delta }\)
+\(\newcommand {\mitepsilon }{\epsilon }\)
+\(\newcommand {\mitvarepsilon }{\varepsilon }\)
+\(\newcommand {\mitzeta }{\zeta }\)
+\(\newcommand {\miteta }{\eta }\)
+\(\newcommand {\mittheta }{\theta }\)
+\(\newcommand {\mitvartheta }{\vartheta }\)
+\(\newcommand {\mitiota }{\iota }\)
+\(\newcommand {\mitkappa }{\kappa }\)
+\(\newcommand {\mitlambda }{\lambda }\)
+\(\newcommand {\mitmu }{\mu }\)
+\(\newcommand {\mitnu }{\nu }\)
+\(\newcommand {\mitxi }{\xi }\)
+\(\newcommand {\mitpi }{\pi }\)
+\(\newcommand {\mitrho }{\rho }\)
+\(\newcommand {\mitsigma }{\sigma }\)
+\(\newcommand {\mittau }{\tau }\)
+\(\newcommand {\mitupsilon }{\upsilon }\)
+\(\newcommand {\mitphi }{\phi }\)
+\(\newcommand {\mitvarphi }{\varphi }\)
+\(\newcommand {\mitchi }{\chi }\)
+\(\newcommand {\mitpsi }{\psi }\)
+\(\newcommand {\mitomega }{\omega }\)
+\(\newcommand {\mitGamma }{\mathit {\Gamma }}\)
+\(\newcommand {\mitDelta }{\mathit {\Delta }}\)
+\(\newcommand {\mitTheta }{\mathit {\Theta }}\)
+\(\newcommand {\mitLambda }{\mathit {\Lambda }}\)
+\(\newcommand {\mitXi }{\mathit {\Xi }}\)
+\(\newcommand {\mitPi }{\mathit {\Pi }}\)
+\(\newcommand {\mitSigma }{\mathit {\Sigma }}\)
+\(\newcommand {\mitUpsilon }{\mathit {\Upsilon }}\)
+\(\newcommand {\mitPhi }{\mathit {\Phi }}\)
+\(\newcommand {\mitPsi }{\mathit {\Psi }}\)
+\(\newcommand {\mitOmega }{\mathit {\Omega }}\)
+\(\let \symsf \symsfup \)
+\(\def\Alpha{\unicode{x0391}}\)
+\(\def\Beta{\unicode{x0392}}\)
+\(\def\Gamma{\unicode{x0393}}\)
+\(\def\Digamma{\unicode{x03DC}}\)
+\(\def\Delta{\unicode{x0394}}\)
+\(\def\Epsilon{\unicode{x0395}}\)
+\(\def\Zeta{\unicode{x0396}}\)
+\(\def\Eta{\unicode{x0397}}\)
+\(\def\Theta{\unicode{x0398}}\)
+\(\def\Vartheta{\unicode{x03F4}}\)
+\(\def\Iota{\unicode{x0399}}\)
+\(\def\Kappa{\unicode{x039A}}\)
+\(\def\Lambda{\unicode{x039B}}\)
+\(\def\Mu{\unicode{x039C}}\)
+\(\def\Nu{\unicode{x039D}}\)
+\(\def\Xi{\unicode{x039E}}\)
+\(\def\Omicron{\unicode{x039F}}\)
+\(\def\Pi{\unicode{x03A0}}\)
+\(\def\Varpi{\unicode{x03D6}}\)
+\(\def\Rho{\unicode{x03A1}}\)
+\(\def\Sigma{\unicode{x03A3}}\)
+\(\def\Tau{\unicode{x03A4}}\)
+\(\def\Upsilon{\unicode{x03A5}}\)
+\(\def\Phi{\unicode{x03A6}}\)
+\(\def\Chi{\unicode{x03A7}}\)
+\(\def\Psi{\unicode{x03A8}}\)
+\(\def\Omega{\unicode{x03A9}}\)
+\(\def\alpha{\unicode{x1D6FC}}\)
+\(\def\beta{\unicode{x1D6FD}}\)
+\(\def\varbeta{\unicode{x03D0}}\)
+\(\def\gamma{\unicode{x1D6FE}}\)
+\(\def\digamma{\mathit{\unicode{x03DD}}}\)
+\(\def\delta{\unicode{x1D6FF}}\)
+\(\def\epsilon{\unicode{x1D716}}\)
+\(\def\varepsilon{\unicode{x1D700}}\)
+\(\def\zeta{\unicode{x1D701}}\)
+\(\def\eta{\unicode{x1D702}}\)
+\(\def\theta{\unicode{x1D703}}\)
+\(\def\vartheta{\unicode{x1D717}}\)
+\(\def\iota{\unicode{x1D704}}\)
+\(\def\kappa{\unicode{x1D705}}\)
+\(\def\varkappa{\unicode{x1D718}}\)
+\(\def\lambda{\unicode{x1D706}}\)
+\(\def\mu{\unicode{x1D707}}\)
+\(\def\nu{\unicode{x1D708}}\)
+\(\def\xi{\unicode{x1D709}}\)
+\(\def\omicron{\unicode{x1D70A}}\)
+\(\def\pi{\unicode{x1D70B}}\)
+\(\def\varpi{\unicode{x1D71B}}\)
+\(\def\rho{\unicode{x1D70C}}\)
+\(\def\varrho{\unicode{x1D71A}}\)
+\(\def\sigma{\unicode{x1D70E}}\)
+\(\def\varsigma{\unicode{x1D70D}}\)
+\(\def\tau{\unicode{x1D70F}}\)
+\(\def\upsilon{\unicode{x1D710}}\)
+\(\def\phi{\unicode{x1D719}}\)
+\(\def\varphi{\unicode{x1D711}}\)
+\(\def\chi{\unicode{x1D712}}\)
+\(\def\psi{\unicode{x1D713}}\)
+\(\def\omega{\unicode{x1D714}}\)
+</div>
+<!--
+...... chapter Практичний посібник: від даних CMB до параметрів моделі ......
+-->
+<h3 id="autosec-217"><span class="sectionnumber">12</span>Практичний посібник: від даних CMB до параметрів моделі</h3>
+<a id="main-html-autopage-217"></a>
+<a id="main-html-autofile-13"></a>
+<a id="sec:practical"></a>
+<p>
+Цей додаток відповідає на одне питання: як людина, що прочитала цей конспект, може взяти реальні дані Planck і власноруч витягти з них космологічні параметри? Нижче&nbsp;— покроковий маршрут від встановлення пакетів до трикутного
+графіка posterior-розподілів.
+</p>
+<p>
+Маршрут складається з чотирьох кроків:
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> Порахувати теоретичний спектр \(C_\ell ^{TT}\) за допомогою CAMB.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> Завантажити дані Planck і реалізувати простий \(\chi ^2\)-фіт вручну.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">3.</span> Підключити байєсівський семплер Cobaya і запустити MCMC.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">4.</span> Прочитати результат: posterior-розподіли і довірчі контури.
+</p>
+</li>
+</ul>
+<!--
+...... section Крок 1. Теоретичний спектр через CAMB ......
+-->
+<h4 id="autosec-218"><span class="sectionnumber">12.1&#x2003;</span>Крок 1. Теоретичний спектр через CAMB</h4>
+<a id="main-html-autopage-218"></a>
+<p>
+Встановлення:
+</p>
+<div class="fancyvrb">
+<pre class="verbatim">
+pip<span
+class="textcolor"
+style="color:#BABABA"
+> </span>install<span
+class="textcolor"
+style="color:#BABABA"
+> </span>camb
+</pre>
+</div>
+<p>
+Мінімальний скрипт, який рахує \(\mathcal {D}_\ell ^{TT} = \ell (\ell +1)C_\ell ^{TT}/(2\pi )\) для стандартної моделі \(\Lambda \)CDM з параметрами Planck&nbsp;2018:
+</p>
+<div class="fancyvrb">
+<pre class="verbatim">
+<span
+class="textcolor"
+style="color:#008000"
+><b>import</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>camb</b></span>
+<span
+class="textcolor"
+style="color:#008000"
+><b>import</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>numpy</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>as</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>np</b></span>
+<span
+class="textcolor"
+style="color:#008000"
+><b>import</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>matplotlib.pyplot</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>as</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>plt</b></span>
+<span
+class="textcolor"
+style="color:#3D7A7A"
+><i># --- Задаємо параметри моделі ---</i></span>
+pars <span
+class="textcolor"
+style="color:#666666"
+>=</span> camb<span
+class="textcolor"
+style="color:#666666"
+>.</span>CAMBparams()
+pars<span
+class="textcolor"
+style="color:#666666"
+>.</span>set_cosmology(
+H0<span
+class="textcolor"
+style="color:#666666"
+>=</span><span
+class="textcolor"
+style="color:#666666"
+>67.36</span>, <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># параметр Хаббла [км/с/Мпк]</i></span>
+ombh2<span
+class="textcolor"
+style="color:#666666"
+>=</span><span
+class="textcolor"
+style="color:#666666"
+>0.02237</span>, <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># фізична густина баріонів Omega_b h^2</i></span>
+omch2<span
+class="textcolor"
+style="color:#666666"
+>=</span><span
+class="textcolor"
+style="color:#666666"
+>0.1200</span>, <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># фізична густина темної матерії Omega_c h^2</i></span>
+tau<span
+class="textcolor"
+style="color:#666666"
+>=</span><span
+class="textcolor"
+style="color:#666666"
+>0.0544</span>, <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># оптична глибина реіонізації</i></span>
+)
+pars<span
+class="textcolor"
+style="color:#666666"
+>.</span>InitPower<span
+class="textcolor"
+style="color:#666666"
+>.</span>set_params(
+As<span
+class="textcolor"
+style="color:#666666"
+>=</span><span
+class="textcolor"
+style="color:#666666"
+>2.1e-9</span>, <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># амплітуда первинних збурень</i></span>
+ns<span
+class="textcolor"
+style="color:#666666"
+>=</span><span
+class="textcolor"
+style="color:#666666"
+>0.9649</span>, <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># спектральний індекс</i></span>
+)
+pars<span
+class="textcolor"
+style="color:#666666"
+>.</span>set_for_lmax(<span
+class="textcolor"
+style="color:#666666"
+>2500</span>)
+<span
+class="textcolor"
+style="color:#3D7A7A"
+><i># --- Рахуємо спектр ---</i></span>
+results <span
+class="textcolor"
+style="color:#666666"
+>=</span> camb<span
+class="textcolor"
+style="color:#666666"
+>.</span>get_results(pars)
+powers <span
+class="textcolor"
+style="color:#666666"
+>=</span> results<span
+class="textcolor"
+style="color:#666666"
+>.</span>get_cmb_power_spectra(pars, CMB_unit<span
+class="textcolor"
+style="color:#666666"
+>=</span><span
+class="textcolor"
+style="color:#BA2121"
+>&apos;muK&apos;</span>)
+Dl_TT <span
+class="textcolor"
+style="color:#666666"
+>=</span> powers[<span
+class="textcolor"
+style="color:#BA2121"
+>&apos;total&apos;</span>][:, <span
+class="textcolor"
+style="color:#666666"
+>0</span>] <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># D_ell^TT [мкК^2]</i></span>
+ells <span
+class="textcolor"
+style="color:#666666"
+>=</span> np<span
+class="textcolor"
+style="color:#666666"
+>.</span>arange(<span
+class="textcolor"
+style="color:#008000"
+>len</span>(Dl_TT))
+<span
+class="textcolor"
+style="color:#3D7A7A"
+><i># --- Малюємо ---</i></span>
+plt<span
+class="textcolor"
+style="color:#666666"
+>.</span>figure(figsize<span
+class="textcolor"
+style="color:#666666"
+>=</span>(<span
+class="textcolor"
+style="color:#666666"
+>8</span>, <span
+class="textcolor"
+style="color:#666666"
+>4</span>))
+plt<span
+class="textcolor"
+style="color:#666666"
+>.</span>plot(ells[<span
+class="textcolor"
+style="color:#666666"
+>2</span>:], Dl_TT[<span
+class="textcolor"
+style="color:#666666"
+>2</span>:])
+plt<span
+class="textcolor"
+style="color:#666666"
+>.</span>xlabel(<span
+class="textcolor"
+style="color:#BA2121"
+>r</span><span
+class="textcolor"
+style="color:#BA2121"
+>&apos;$\ell$&apos;</span>)
+plt<span
+class="textcolor"
+style="color:#666666"
+>.</span>ylabel(<span
+class="textcolor"
+style="color:#BA2121"
+>r</span><span
+class="textcolor"
+style="color:#BA2121"
+>&apos;$\mathcal</span><span
+class="textcolor"
+style="color:#A35978"
+><b>{D}</b></span><span
+class="textcolor"
+style="color:#BA2121"
+>_\ell^</span><span
+class="textcolor"
+style="color:#A35978"
+><b>{TT}</b></span><span
+class="textcolor"
+style="color:#BA2121"
+>\ [\mu\mathrm</span><span
+class="textcolor"
+style="color:#A35978"
+><b>{K}</b></span><span
+class="textcolor"
+style="color:#BA2121"
+>^2]$&apos;</span>)
+plt<span
+class="textcolor"
+style="color:#666666"
+>.</span>xscale(<span
+class="textcolor"
+style="color:#BA2121"
+>&apos;log&apos;</span>)
+plt<span
+class="textcolor"
+style="color:#666666"
+>.</span>tight_layout()
+plt<span
+class="textcolor"
+style="color:#666666"
+>.</span>savefig(<span
+class="textcolor"
+style="color:#BA2121"
+>&apos;spectrum_lcdm.pdf&apos;</span>)
+</pre>
+</div>
+<p>
+Якщо все встановлено правильно, ви отримаєте графік з трьома добре видимими акустичними піками&nbsp;— той самий спектр, що і на рис.&nbsp;<a href="ch9.html#fig:cmb_tt">8.2</a>.
+</p>
+<p>
+<i>Зауваження про одиниці.</i> CAMB повертає \(\mathcal {D}_\ell = \ell (\ell +1)C_\ell /(2\pi )\) у мкК\(^2\). Саме в цих одиницях публікуються дані Planck, тому порівняння пряме.
+</p>
+<!--
+...... section Крок 2. Дані Planck і простий -фіт ......
+-->
+<h4 id="autosec-221"><span class="sectionnumber">12.2&#x2003;</span>Крок 2. Дані Planck і простий \(\chi ^2\)-фіт</h4>
+<a id="main-html-autopage-221"></a>
+<!--
+...... subsection Завантаження даних ......
+-->
+<h5 id="autosec-222"><span class="sectionnumber">12.2.1&#x2003;</span>Завантаження даних</h5>
+<a id="main-html-autopage-222"></a>
+<p>
+Офіційні дані Planck&nbsp;2018 доступні на сервері <a href="https://pla.esac.esa.int/" target="_blank" >ESA</a>. Для початку достатньо бінованих TT-даних з файлу <kbd>COM_PowerSpect_CMB-TT-binned_R3.01.txt</kbd> (колонки:
+\(\ell \), \(\mathcal {D}_\ell \), \(\sigma ^-\), \(\sigma ^+\)).
+</p>
+<div class="fancyvrb">
+<pre class="verbatim">
+<span
+class="textcolor"
+style="color:#008000"
+><b>import</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>numpy</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>as</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>np</b></span>
+data <span
+class="textcolor"
+style="color:#666666"
+>=</span> np<span
+class="textcolor"
+style="color:#666666"
+>.</span>loadtxt(<span
+class="textcolor"
+style="color:#BA2121"
+>&apos;COM_PowerSpect_CMB-TT-binned_R3.01.txt&apos;</span>)
+ell_data <span
+class="textcolor"
+style="color:#666666"
+>=</span> data[:, <span
+class="textcolor"
+style="color:#666666"
+>0</span>]
+Dl_data <span
+class="textcolor"
+style="color:#666666"
+>=</span> data[:, <span
+class="textcolor"
+style="color:#666666"
+>1</span>]
+sigma_m <span
+class="textcolor"
+style="color:#666666"
+>=</span> data[:, <span
+class="textcolor"
+style="color:#666666"
+>2</span>] <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># нижня похибка</i></span>
+sigma_p <span
+class="textcolor"
+style="color:#666666"
+>=</span> data[:, <span
+class="textcolor"
+style="color:#666666"
+>3</span>] <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># верхня похибка</i></span>
+sigma <span
+class="textcolor"
+style="color:#666666"
+>=</span> <span
+class="textcolor"
+style="color:#666666"
+>0.5</span> <span
+class="textcolor"
+style="color:#666666"
+>*</span> (sigma_m <span
+class="textcolor"
+style="color:#666666"
+>+</span> sigma_p) <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># симетризована похибка</i></span>
+</pre>
+</div>
+<!--
+...... subsection Проста -статистика ......
+-->
+<h5 id="autosec-224"><span class="sectionnumber">12.2.2&#x2003;</span>Проста \(\chi ^2\)-статистика</h5>
+<a id="main-html-autopage-224"></a>
+<p>
+Щоб зрозуміти принцип, реалізуємо наївний \(\chi ^2\)-фіт вручну&nbsp;— без likelihood Planck, але з правильною фізичною логікою:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{12.}{0}\)</span>
+<!--
+𝜒2(𝜃) = ∑
+ℓ
+[𝒟data
+ℓ
+− 𝒟theory
+ℓ
+(𝜃)]2
+𝜎2
+ℓ
+, (12.1) --><a id="eq:chi2"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:chi2} \chi ^2(\theta ) = \sum _\ell \frac {\bigl [\mathcal {D}_\ell ^{\rm data} - \mathcal {D}_\ell ^{\rm theory}(\theta )\bigr ]^2} {\sigma _\ell ^2},
+\end{equation}
+</p>
+<p>
+де \(\theta = \{H_0, \Omega _b h^2, \Omega _c h^2, \tau , A_s, n_s\}\).
+</p>
+<div class="fancyvrb">
+<pre class="verbatim">
+<span
+class="textcolor"
+style="color:#008000"
+><b>from</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>scipy.optimize</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>import</b></span> minimize
+<span
+class="textcolor"
+style="color:#008000"
+><b>from</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>scipy.interpolate</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>import</b></span> interp1d
+<span
+class="textcolor"
+style="color:#008000"
+><b>def</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+>get_theory</span>(H0, ombh2, omch2, tau, As, ns):
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#BA2121"
+><i>"""Повертає D_ell^TT на точках ell_data."""</i></span>
+pars <span
+class="textcolor"
+style="color:#666666"
+>=</span> camb<span
+class="textcolor"
+style="color:#666666"
+>.</span>CAMBparams()
+pars<span
+class="textcolor"
+style="color:#666666"
+>.</span>set_cosmology(H0<span
+class="textcolor"
+style="color:#666666"
+>=</span>H0, ombh2<span
+class="textcolor"
+style="color:#666666"
+>=</span>ombh2,
+omch2<span
+class="textcolor"
+style="color:#666666"
+>=</span>omch2, tau<span
+class="textcolor"
+style="color:#666666"
+>=</span>tau)
+pars<span
+class="textcolor"
+style="color:#666666"
+>.</span>InitPower<span
+class="textcolor"
+style="color:#666666"
+>.</span>set_params(As<span
+class="textcolor"
+style="color:#666666"
+>=</span>As, ns<span
+class="textcolor"
+style="color:#666666"
+>=</span>ns)
+pars<span
+class="textcolor"
+style="color:#666666"
+>.</span>set_for_lmax(<span
+class="textcolor"
+style="color:#008000"
+>int</span>(ell_data<span
+class="textcolor"
+style="color:#666666"
+>.</span>max()) <span
+class="textcolor"
+style="color:#666666"
+>+</span> <span
+class="textcolor"
+style="color:#666666"
+>50</span>)
+results <span
+class="textcolor"
+style="color:#666666"
+>=</span> camb<span
+class="textcolor"
+style="color:#666666"
+>.</span>get_results(pars)
+powers <span
+class="textcolor"
+style="color:#666666"
+>=</span> results<span
+class="textcolor"
+style="color:#666666"
+>.</span>get_cmb_power_spectra(
+pars, CMB_unit<span
+class="textcolor"
+style="color:#666666"
+>=</span><span
+class="textcolor"
+style="color:#BA2121"
+>&apos;muK&apos;</span>)
+Dl_full <span
+class="textcolor"
+style="color:#666666"
+>=</span> powers[<span
+class="textcolor"
+style="color:#BA2121"
+>&apos;total&apos;</span>][:, <span
+class="textcolor"
+style="color:#666666"
+>0</span>]
+ells_full <span
+class="textcolor"
+style="color:#666666"
+>=</span> np<span
+class="textcolor"
+style="color:#666666"
+>.</span>arange(<span
+class="textcolor"
+style="color:#008000"
+>len</span>(Dl_full))
+interp <span
+class="textcolor"
+style="color:#666666"
+>=</span> interp1d(ells_full, Dl_full,
+kind<span
+class="textcolor"
+style="color:#666666"
+>=</span><span
+class="textcolor"
+style="color:#BA2121"
+>&apos;linear&apos;</span>, fill_value<span
+class="textcolor"
+style="color:#666666"
+>=</span><span
+class="textcolor"
+style="color:#BA2121"
+>&apos;extrapolate&apos;</span>)
+<span
+class="textcolor"
+style="color:#008000"
+><b>return</b></span> interp(ell_data)
+<span
+class="textcolor"
+style="color:#008000"
+><b>def</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+>chi2</span>(params):
+H0, ombh2, omch2, tau, log_As, ns <span
+class="textcolor"
+style="color:#666666"
+>=</span> params
+As <span
+class="textcolor"
+style="color:#666666"
+>=</span> np<span
+class="textcolor"
+style="color:#666666"
+>.</span>exp(log_As) <span
+class="textcolor"
+style="color:#666666"
+>*</span> <span
+class="textcolor"
+style="color:#666666"
+>1e-10</span>
+Dl_th <span
+class="textcolor"
+style="color:#666666"
+>=</span> get_theory(H0, ombh2, omch2, tau, As, ns)
+<span
+class="textcolor"
+style="color:#008000"
+><b>return</b></span> np<span
+class="textcolor"
+style="color:#666666"
+>.</span>sum(((Dl_data <span
+class="textcolor"
+style="color:#666666"
+>-</span> Dl_th) <span
+class="textcolor"
+style="color:#666666"
+>/</span> sigma)<span
+class="textcolor"
+style="color:#666666"
+>**</span><span
+class="textcolor"
+style="color:#666666"
+>2</span>)
+<span
+class="textcolor"
+style="color:#3D7A7A"
+><i># Стартова точка --- значення Planck 2018</i></span>
+x0 <span
+class="textcolor"
+style="color:#666666"
+>=</span> [<span
+class="textcolor"
+style="color:#666666"
+>67.36</span>, <span
+class="textcolor"
+style="color:#666666"
+>0.02237</span>, <span
+class="textcolor"
+style="color:#666666"
+>0.1200</span>, <span
+class="textcolor"
+style="color:#666666"
+>0.0544</span>, np<span
+class="textcolor"
+style="color:#666666"
+>.</span>log(<span
+class="textcolor"
+style="color:#666666"
+>21.0</span>), <span
+class="textcolor"
+style="color:#666666"
+>0.9649</span>]
+result <span
+class="textcolor"
+style="color:#666666"
+>=</span> minimize(chi2, x0, method<span
+class="textcolor"
+style="color:#666666"
+>=</span><span
+class="textcolor"
+style="color:#BA2121"
+>&apos;Nelder-Mead&apos;</span>,
+options<span
+class="textcolor"
+style="color:#666666"
+>=</span>{<span
+class="textcolor"
+style="color:#BA2121"
+>&apos;maxiter&apos;</span>: <span
+class="textcolor"
+style="color:#666666"
+>500</span>, <span
+class="textcolor"
+style="color:#BA2121"
+>&apos;xatol&apos;</span>: <span
+class="textcolor"
+style="color:#666666"
+>1e-5</span>, <span
+class="textcolor"
+style="color:#BA2121"
+>&apos;fatol&apos;</span>: <span
+class="textcolor"
+style="color:#666666"
+>1e-2</span>})
+<span
+class="textcolor"
+style="color:#008000"
+>print</span>(<span
+class="textcolor"
+style="color:#BA2121"
+>"Best-fit params:"</span>, result<span
+class="textcolor"
+style="color:#666666"
+>.</span>x)
+<span
+class="textcolor"
+style="color:#008000"
+>print</span>(<span
+class="textcolor"
+style="color:#BA2121"
+>"chi2_min / N_dof:"</span>, result<span
+class="textcolor"
+style="color:#666666"
+>.</span>fun <span
+class="textcolor"
+style="color:#666666"
+>/</span> <span
+class="textcolor"
+style="color:#008000"
+>len</span>(ell_data))
+</pre>
+</div>
+<p>
+<i>Застереження.</i> Цей \(\chi ^2\) є наближенням: справжня likelihood Planck враховує некомутативність похибок і міжмультипольні кореляції. Для публікаційних результатів використовують офіційний пакет <kbd>clik</kbd> або
+<kbd>candl</kbd>. Але для розуміння принципу цього достатньо.
+</p>
+<!--
+...... section Крок 3. MCMC через Cobaya ......
+-->
+<h4 id="autosec-226"><span class="sectionnumber">12.3&#x2003;</span>Крок 3. MCMC через Cobaya</h4>
+<a id="main-html-autopage-226"></a>
+<p>
+\(\chi ^2\)-мінімізація дає одну точку в просторі параметрів. MCMC дає повний posterior-розподіл&nbsp;— тобто відповідає на питання «наскільки добре параметр визначений?»
+</p>
+<!--
+...... subsection Що таке MCMC в двох словах ......
+-->
+<h5 id="autosec-227"><span class="sectionnumber">12.3.1&#x2003;</span>Що таке MCMC в двох словах</h5>
+<a id="main-html-autopage-227"></a>
+<p>
+Алгоритм Метрополіса–Гастінгса будує ланцюжок точок \(\theta _1, \theta _2, \ldots , \theta _N\) у просторі параметрів так, що їхня щільність пропорційна posterior-розподілу \(P(\theta | {\rm data}) \propto \mathcal {L}({\rm
+data}|\theta ) \cdot \pi (\theta )\), де \(\pi (\theta )\)&nbsp;— prior (попереднє знання про параметри). Після збіжності ланцюжка гістограма \(\theta _i\) і є posterior.
+</p>
+<!--
+...... subsection Встановлення і конфігурація ......
+-->
+<h5 id="autosec-228"><span class="sectionnumber">12.3.2&#x2003;</span>Встановлення і конфігурація</h5>
+<a id="main-html-autopage-228"></a>
+<div class="fancyvrb">
+<pre class="verbatim">
+pip install cobaya
+cobaya<span
+class="textcolor"
+style="color:#666666"
+>-</span>install camb <span
+class="textcolor"
+style="color:#666666"
+>--</span>packages<span
+class="textcolor"
+style="color:#666666"
+>-</span>path <span
+class="textcolor"
+style="color:#666666"
+>./</span>packages
+</pre>
+</div>
+<p>
+Конфігурація у форматі YAML (<kbd>lcdm_fit.yaml</kbd>):
+</p>
+<div class="fancyvrb">
+<pre class="verbatim">
+likelihood:
+planck_2018_highl_plik<span
+class="textcolor"
+style="color:#666666"
+>.</span>TT:
+path: <span
+class="textcolor"
+style="color:#666666"
+>./</span>packages<span
+class="textcolor"
+style="color:#666666"
+>/</span>data<span
+class="textcolor"
+style="color:#666666"
+>/</span>planck_2018
+theory:
+camb:
+path: <span
+class="textcolor"
+style="color:#666666"
+>./</span>packages<span
+class="textcolor"
+style="color:#666666"
+>/</span>code<span
+class="textcolor"
+style="color:#666666"
+>/</span>CAMB
+params:
+H0:
+prior: {<span
+class="textcolor"
+style="color:#008000"
+>min</span>: <span
+class="textcolor"
+style="color:#666666"
+>60</span>, <span
+class="textcolor"
+style="color:#008000"
+>max</span>: <span
+class="textcolor"
+style="color:#666666"
+>80</span>}
+ref: {mean: <span
+class="textcolor"
+style="color:#666666"
+>67.36</span>, std: <span
+class="textcolor"
+style="color:#666666"
+>0.5</span>}
+latex: H_0
+ombh2:
+prior: {<span
+class="textcolor"
+style="color:#008000"
+>min</span>: <span
+class="textcolor"
+style="color:#666666"
+>0.018</span>, <span
+class="textcolor"
+style="color:#008000"
+>max</span>: <span
+class="textcolor"
+style="color:#666666"
+>0.026</span>}
+ref: {mean: <span
+class="textcolor"
+style="color:#666666"
+>0.02237</span>, std: <span
+class="textcolor"
+style="color:#666666"
+>0.0002</span>}
+latex: \Omega_b h<span
+class="textcolor"
+style="color:#666666"
+>^</span><span
+class="textcolor"
+style="color:#666666"
+>2</span>
+omch2:
+prior: {<span
+class="textcolor"
+style="color:#008000"
+>min</span>: <span
+class="textcolor"
+style="color:#666666"
+>0.10</span>, <span
+class="textcolor"
+style="color:#008000"
+>max</span>: <span
+class="textcolor"
+style="color:#666666"
+>0.14</span>}
+ref: {mean: <span
+class="textcolor"
+style="color:#666666"
+>0.1200</span>, std: <span
+class="textcolor"
+style="color:#666666"
+>0.001</span>}
+latex: \Omega_c h<span
+class="textcolor"
+style="color:#666666"
+>^</span><span
+class="textcolor"
+style="color:#666666"
+>2</span>
+tau:
+prior: {dist: norm, loc: <span
+class="textcolor"
+style="color:#666666"
+>0.0544</span>, scale: <span
+class="textcolor"
+style="color:#666666"
+>0.0073</span>} <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># без low-ell EE tau не обмежене</i></span>
+ref: {mean: <span
+class="textcolor"
+style="color:#666666"
+>0.0544</span>, std: <span
+class="textcolor"
+style="color:#666666"
+>0.007</span>}
+latex: \tau
+logA:
+prior: {<span
+class="textcolor"
+style="color:#008000"
+>min</span>: <span
+class="textcolor"
+style="color:#666666"
+>2.5</span>, <span
+class="textcolor"
+style="color:#008000"
+>max</span>: <span
+class="textcolor"
+style="color:#666666"
+>3.5</span>}
+ref: {mean: <span
+class="textcolor"
+style="color:#666666"
+>3.044</span>, std: <span
+class="textcolor"
+style="color:#666666"
+>0.014</span>}
+drop: true
+latex: \ln(<span
+class="textcolor"
+style="color:#666666"
+>10</span><span
+class="textcolor"
+style="color:#666666"
+>^</span>{<span
+class="textcolor"
+style="color:#666666"
+>10</span>}A_s)
+ns:
+prior: {<span
+class="textcolor"
+style="color:#008000"
+>min</span>: <span
+class="textcolor"
+style="color:#666666"
+>0.9</span>, <span
+class="textcolor"
+style="color:#008000"
+>max</span>: <span
+class="textcolor"
+style="color:#666666"
+>1.05</span>}
+ref: {mean: <span
+class="textcolor"
+style="color:#666666"
+>0.9649</span>, std: <span
+class="textcolor"
+style="color:#666666"
+>0.004</span>}
+latex: n_s
+As:
+value: <span
+class="textcolor"
+style="color:#BA2121"
+>"lambda logA: 1e-10*np.exp(logA)"</span>
+latex: A_s
+sampler:
+mcmc:
+Rminus1_stop: <span
+class="textcolor"
+style="color:#666666"
+>0.01</span> <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># критерій збіжності Gelman-Rubin</i></span>
+max_samples: <span
+class="textcolor"
+style="color:#666666"
+>10000</span>
+output: chains<span
+class="textcolor"
+style="color:#666666"
+>/</span>lcdm
+</pre>
+</div>
+<p>
+Запуск:
+</p>
+<div class="fancyvrb">
+<pre class="verbatim">
+cobaya<span
+class="textcolor"
+style="color:#666666"
+>-</span>run lcdm_fit<span
+class="textcolor"
+style="color:#666666"
+>.</span>yaml
+</pre>
+</div>
+<p>
+<i>Критерій збіжності.</i> Параметр <kbd>Rminus1_stop: 0.01</kbd> означає критерій Гелмана–Рубіна \(\hat {R} - 1 &lt; 0.01\): якщо кілька паралельних ланцюжків дають однаковий розподіл, семплювання вважається збіжним.
+Типовий час на ноутбуці&nbsp;— кілька годин для TT-likelihood.
+</p>
+<!--
+...... section Крок 4. Читання результату ......
+-->
+<h4 id="autosec-232"><span class="sectionnumber">12.4&#x2003;</span>Крок 4. Читання результату</h4>
+<a id="main-html-autopage-232"></a>
+<!--
+...... subsection Трикутний графік (corner plot) ......
+-->
+<h5 id="autosec-233"><span class="sectionnumber">12.4.1&#x2003;</span>Трикутний графік (corner plot)</h5>
+<a id="main-html-autopage-233"></a>
+<div class="fancyvrb">
+<pre class="verbatim">
+pip install getdist
+<span
+class="textcolor"
+style="color:#008000"
+><b>from</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>getdist</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>import</b></span> plots, MCSamples
+<span
+class="textcolor"
+style="color:#008000"
+><b>import</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>getdist.plots</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>as</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>gdplt</b></span>
+<span
+class="textcolor"
+style="color:#3D7A7A"
+><i># Зчитуємо chain</i></span>
+<span
+class="textcolor"
+style="color:#008000"
+><b>from</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+><b>getdist</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>import</b></span> loadMCSamples
+samples <span
+class="textcolor"
+style="color:#666666"
+>=</span> loadMCSamples(<span
+class="textcolor"
+style="color:#BA2121"
+>&apos;chains/lcdm&apos;</span>,
+settings<span
+class="textcolor"
+style="color:#666666"
+>=</span>{<span
+class="textcolor"
+style="color:#BA2121"
+>&apos;ignore_rows&apos;</span>: <span
+class="textcolor"
+style="color:#666666"
+>0.3</span>}) <span
+class="textcolor"
+style="color:#3D7A7A"
+><i># відкидаємо burn-in</i></span>
+<span
+class="textcolor"
+style="color:#3D7A7A"
+><i># Трикутний графік для трьох параметрів</i></span>
+g <span
+class="textcolor"
+style="color:#666666"
+>=</span> gdplt<span
+class="textcolor"
+style="color:#666666"
+>.</span>get_subplot_plotter()
+g<span
+class="textcolor"
+style="color:#666666"
+>.</span>triangle_plot(
+[samples],
+[<span
+class="textcolor"
+style="color:#BA2121"
+>&apos;H0&apos;</span>, <span
+class="textcolor"
+style="color:#BA2121"
+>&apos;ns&apos;</span>, <span
+class="textcolor"
+style="color:#BA2121"
+>&apos;ombh2&apos;</span>],
+filled<span
+class="textcolor"
+style="color:#666666"
+>=</span><span
+class="textcolor"
+style="color:#008000"
+><b>True</b></span>,
+contour_colors<span
+class="textcolor"
+style="color:#666666"
+>=</span>[<span
+class="textcolor"
+style="color:#BA2121"
+>&apos;steelblue&apos;</span>]
+)
+g<span
+class="textcolor"
+style="color:#666666"
+>.</span>export(<span
+class="textcolor"
+style="color:#BA2121"
+>&apos;posterior_triangle.pdf&apos;</span>)
+</pre>
+</div>
+<p>
+Результат&nbsp;— матриця графіків: на діагоналі маргіналізовані 1D posterior-розподіли кожного параметра, поза діагоналлю&nbsp;— 2D контури довіри (68&percnt; і 95&percnt;).
+</p>
+<!--
+...... subsection Як читати posterior ......
+-->
+<h5 id="autosec-235"><span class="sectionnumber">12.4.2&#x2003;</span>Як читати posterior</h5>
+<a id="main-html-autopage-235"></a>
+<ul class="itemize" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">•</span> <b>Ширина 1D posterior</b>&nbsp;— це невизначеність параметра: чим вужча, тим краще дані його обмежують.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">•</span> <b>Нахил 2D контура</b>&nbsp;— кореляція між параметрами. Класичний приклад: \(H_0\) і \(\Omega _m\) антикорельовані через CMB&nbsp;— їхній добуток \(\Omega _m h^2\) визначений краще ніж
+кожен окремо.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">•</span> <b>Зміщення центра</b>&nbsp;— якщо ваш best-fit далеко від таблиці Planck&nbsp;2018, перевірте likelihood і prior.
+</p>
+</li>
+</ul>
+<!--
+...... subsection Похідні параметри: , , ......
+-->
+<h5 id="autosec-236"><span class="sectionnumber">12.4.3&#x2003;</span>Похідні параметри: \(\Omega _m\), \(\sigma _8\), \(S_8\)</h5>
+<a id="main-html-autopage-236"></a>
+<p>
+MCMC семплює базові шість параметрів \(\{H_0, \Omega _b h^2, \Omega _c h^2, \tau , A_s, n_s\}\). Але фізично цікавіші часто є <em>похідні</em> параметри&nbsp;— функції базових. Cobaya вміє рахувати їх автоматично і включати в
+chain.
+</p>
+<p>
+<b>Параметри матерії.</b> Повна густину матерії \(\Omega _m = \Omega _b + \Omega _c\) виводиться з базових через:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{12.}{1}\)</span>
+<!--
+Ω𝑚
+=
+Ω𝑏
+ℎ2 + Ω𝑐
+ℎ2
+(𝐻0
+/100)2
+. (12.2)
+-->
+<p>
+\begin{equation}
+\Omega _m = \frac {\Omega _b h^2 + \Omega _c h^2}{(H_0/100)^2}.
+\end{equation}
+</p>
+<p>
+У конфігурації Cobaya:
+</p>
+<div class="fancyvrb">
+<pre class="verbatim">
+<span
+class="textcolor"
+style="color:#008000"
+><b>params</b></span>:
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>omegam</b></span>:
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>derived</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span>&gt;
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#870000"
+>lambda ombh2, omch2, H0:</span>
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#870000"
+>(ombh2 + omch2) / (H0/100)**2</span>
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>latex</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span>\Omega_m
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>omegab</b></span>:
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>derived</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#BA2121"
+>"lambda</span><span
+class="textcolor"
+style="color:#1A177D"
+> </span><span
+class="textcolor"
+style="color:#BA2121"
+>ombh2,</span><span
+class="textcolor"
+style="color:#1A177D"
+> </span><span
+class="textcolor"
+style="color:#BA2121"
+>H0:</span><span
+class="textcolor"
+style="color:#1A177D"
+> </span><span
+class="textcolor"
+style="color:#BA2121"
+>ombh2</span><span
+class="textcolor"
+style="color:#1A177D"
+> </span><span
+class="textcolor"
+style="color:#BA2121"
+>/</span><span
+class="textcolor"
+style="color:#1A177D"
+> </span><span
+class="textcolor"
+style="color:#BA2121"
+>(H0/100)**2"</span>
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>latex</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span>\Omega_b
+</pre>
+</div>
+<p>
+<b>Параметр \(\sigma _8\).</b> Стандартне відхилення флуктуацій густини матерії на масштабі \(8\,h^{-1}\)&nbsp;Мпк&nbsp;— це ключовий параметр для порівняння з даними слабкого лінзування і підрахунку скупчень. CAMB рахує його
+сам:
+</p>
+<div class="fancyvrb">
+<pre class="verbatim">
+<span
+class="textcolor"
+style="color:#008000"
+><b>params</b></span>:
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>sigma8</b></span>:
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>derived</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span>true<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#3D7A7A"
+><i># CAMB повертає автоматично</i></span>
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>latex</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span>\sigma_8
+</pre>
+</div>
+<p>
+<b>Параметр \(S_8\).</b> Комбінація, яка найкраще вимірюється слабким лінзуванням&nbsp;— вона «ортогональна» до \(H_0\) і тому є незалежним тестом моделі:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{12.}{2}\)</span>
+<!--
+𝑆8
+≡ 𝜎8
+√Ω𝑚
+0.3
+. (12.3)
+-->
+<p>
+\begin{equation}
+S_8 \equiv \sigma _8\sqrt {\frac {\Omega _m}{0.3}}.
+\end{equation}
+</p>
+<div class="fancyvrb">
+<pre class="verbatim">
+<span
+class="textcolor"
+style="color:#008000"
+><b>params</b></span>:
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>S8</b></span>:
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>derived</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#BA2121"
+>"lambda</span><span
+class="textcolor"
+style="color:#1A177D"
+> </span><span
+class="textcolor"
+style="color:#BA2121"
+>sigma8,</span><span
+class="textcolor"
+style="color:#1A177D"
+> </span><span
+class="textcolor"
+style="color:#BA2121"
+>omegam:</span><span
+class="textcolor"
+style="color:#1A177D"
+> </span><span
+class="textcolor"
+style="color:#BA2121"
+>sigma8*(omegam/0.3)**0.5"</span>
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>latex</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span>S_8
+</pre>
+</div>
+<p>
+Після запуску MCMC всі ці параметри з’являться в chain і getdist покаже їхні posterior-розподіли поряд з базовими. Класичне питання: чи узгоджується \(S_8\) з Planck і з даними слабкого лінзування DES/KiDS? Саме ця <em>\(S_8\)-tension</em>
+(\(\sim 2\)–\(3\sigma \)) є другою відкритою суперечністю \(\Lambda \)CDM після Hubble tension.
+</p>
+<!--
+...... subsection Модифікований спектр: зламаний первинний спектр ......
+-->
+<h5 id="autosec-240"><span class="sectionnumber">12.4.4&#x2003;</span>Модифікований спектр: зламаний первинний спектр</h5>
+<a id="main-html-autopage-240"></a>
+<p>
+Щоб перевірити модель зі зламом, достатньо замінити стандартний первинний спектр у CAMB. Додаємо два нових параметри: \(k_{\rm break}\)&nbsp;— положення зламу, \(\Delta n\)&nbsp;— стрибок спектрального індексу:
+</p>
+<div class="fancyvrb">
+<pre class="verbatim">
+<span
+class="textcolor"
+style="color:#008000"
+><b>def</b></span><span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#0000FF"
+>broken_pk</span>(k, As, ns, k_break, delta_n):
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#BA2121"
+><i>"""Первинний спектр зі зламом."""</i></span>
+pk <span
+class="textcolor"
+style="color:#666666"
+>=</span> As <span
+class="textcolor"
+style="color:#666666"
+>*</span> (k <span
+class="textcolor"
+style="color:#666666"
+>/</span> <span
+class="textcolor"
+style="color:#666666"
+>0.05</span>) <span
+class="textcolor"
+style="color:#666666"
+>**</span> (ns <span
+class="textcolor"
+style="color:#666666"
+>-</span> <span
+class="textcolor"
+style="color:#666666"
+>1</span>)
+pk[k <span
+class="textcolor"
+style="color:#666666"
+>&gt;</span> k_break] <span
+class="textcolor"
+style="color:#666666"
+>*=</span> (k[k <span
+class="textcolor"
+style="color:#666666"
+>&gt;</span> k_break] <span
+class="textcolor"
+style="color:#666666"
+>/</span> k_break) <span
+class="textcolor"
+style="color:#666666"
+>**</span> delta_n
+<span
+class="textcolor"
+style="color:#008000"
+><b>return</b></span> pk
+</pre>
+</div>
+<p>
+У конфігурації Cobaya додаємо нові параметри:
+</p>
+<div class="fancyvrb">
+<pre class="verbatim">
+<span
+class="textcolor"
+style="color:#008000"
+><b>params</b></span>:
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>k_break</b></span>:
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>prior</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span>{<span
+class="textcolor"
+style="color:#008000"
+><b>min</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#1A177D"
+>0.01</span>,<span
+class="textcolor"
+style="color:#008000"
+><b> max</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#1A177D"
+>1.0</span>}<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#3D7A7A"
+><i># [1/Мпк]</i></span>
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>ref</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span>{<span
+class="textcolor"
+style="color:#008000"
+><b>mean</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#1A177D"
+>0.1</span>,<span
+class="textcolor"
+style="color:#008000"
+><b> std</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#1A177D"
+>0.02</span>}
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>latex</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span>k_{\rm break}
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>delta_n</b></span>:
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>prior</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span>{<span
+class="textcolor"
+style="color:#008000"
+><b>min</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#1A177D"
+>-1.0</span>,<span
+class="textcolor"
+style="color:#008000"
+><b> max</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#1A177D"
+>1.0</span>}
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>ref</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span>{<span
+class="textcolor"
+style="color:#008000"
+><b>mean</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#1A177D"
+>0.0</span>,<span
+class="textcolor"
+style="color:#008000"
+><b> std</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#1A177D"
+>0.1</span>}
+<span
+class="textcolor"
+style="color:#BABABA"
+> </span><span
+class="textcolor"
+style="color:#008000"
+><b>latex</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+> </span>\Delta n
+</pre>
+</div>
+<p>
+Якщо posterior для \(\Delta n\) зміститься від нуля більш ніж на \(2\sigma \)&nbsp;— це свідчення на користь нестандартного спектра.
+</p>
+<!--
+...... section Типові помилки початківця ......
+-->
+<h4 id="autosec-243"><span class="sectionnumber">12.5&#x2003;</span>Типові помилки початківця</h4>
+<a id="main-html-autopage-243"></a>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> <b>Забути про burn-in.</b> Перші \(\sim 30\%\) кроків ланцюжка&nbsp;— це «прогрів», їх треба відкидати (<kbd>ignore_rows: 0.3</kbd> у getdist).
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> <b>Занадто широкий prior.</b> Якщо prior охоплює фізично безглузді значення (\(\tau &lt; 0\), \(H_0 &lt; 40\)), семплер витрачає час на нефізичні регіони. Prior має відображати реальне фізичне
+знання.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">3.</span> <b>Перевіряти \(\hat {R}-1\), а не тільки візуально.</b> Красивий графік не гарантує збіжність. Cobaya виводить \(\hat {R}-1\) в лог&nbsp;— він має бути \(&lt; 0.01\).
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">4.</span> <b>Неправильні одиниці в CAMB.</b> За замовчуванням <kbd>get_cmb_power_spectra</kbd> повертає \(\mathcal {D}_\ell =\ell (\ell +1)C_\ell /2\pi \) (для сирих \(C_\ell \) потрібен
+<kbd>raw_cl=True</kbd>). Завжди передавайте <kbd>CMB_unit='muK'</kbd> і перевіряйте, в яких одиницях порівнюєте теорію з даними.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">5.</span> <b>Порівнювати \(\chi ^2\), а не \(\Delta \chi ^2\).</b> Абсолютне значення \(\chi ^2\) залежить від нормування даних. Для порівняння двох моделей важливий \(\Delta \chi ^2 = \chi ^2_{\rm
+model} - \chi ^2_{\Lambda CDM}\) і критерій AIC/BIC для штрафування зайвих параметрів.
+</p>
+</li>
+</ul>
+<!--
+...... section Що читати далі ......
+-->
+<h4 id="autosec-244"><span class="sectionnumber">12.6&#x2003;</span>Що читати далі</h4>
+<a id="main-html-autopage-244"></a>
+<ul class="itemize" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">•</span> <b>Документація CAMB:</b> <a href="https://camb.readthedocs.io" target="_blank" >https://camb.readthedocs.io</a>&nbsp;— повний опис всіх параметрів і прикладів.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">•</span> <b>Документація Cobaya:</b> <a href="https://cobaya.readthedocs.io" target="_blank" >https://cobaya.readthedocs.io</a>&nbsp;— включно з туторіалом по Planck likelihood.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">•</span> <b>Lesgourgues&nbsp;(2011)</b> [<a href="ch18.html#LWR-ht-cite.0@lesgourgues_2011">60</a>]&nbsp;— детальний опис фізики за кодом CLASS.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">•</span> <b>Lewis &amp; Bridle&nbsp;(2002)</b> [<a href="ch18.html#LWR-ht-cite.0@lewis_2002">61</a>]&nbsp;— оригінальна стаття про CosmoMC, де пояснена ідея MCMC для космологічних параметрів.
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">•</span> <b>Planck&nbsp;2018 likelihood paper</b> [<a href="ch18.html#LWR-ht-cite.0@planck_2018_like">62</a>]&nbsp;— як влаштована офіційна likelihood і що таке <kbd>Plik</kbd>.
+</p>
+</li>
+</ul>
+</section>
+</main>
+<nav class="botnavigation"><a href="index.html" class="linkhome" >
+Головна</a></nav>
+</div><!-- grid -->
+</body>
+</html>

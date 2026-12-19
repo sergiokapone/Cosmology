@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="generator" content="LaTeX Lwarp package" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Від інфлатона до CMB: космологічні нотатки — Спостереження</title>
+<link rel="stylesheet" type="text/css" href="assets/conspect.css" />
+<script>
+// Lwarp MathJax emulation code
+//
+// Based on code by Davide P. Cervone.
+// Equation numbering: https://github.com/mathjax/MathJax/issues/2427
+// Starred and ifnextchar macros: https://github.com/mathjax/MathJax/issues/2428
+// \left, \right delimiters: https://github.com/mathjax/MathJax/issues/2535
+//
+// Modified by Brian Dunn to adjust equation numbering and add subequations.
+//
+// LaTeX can use \seteqnumber{subequations?}{section}{number} before each equation.
+// subequations? is 0 usually, 1 if inside subequations.
+// section is a string printed as-is, or empty.
+// number is auto-incremented by MathJax between equations.
+//
+MathJax = {
+subequations: "0",
+section: "",
+loader: {
+load: ['[tex]/tagformat', '[tex]/textmacros'],
+},
+startup: {
+ready() {
+// These would be replaced by import commands if you wanted to make
+// a proper extension.
+const Configuration = MathJax._.input.tex.Configuration.Configuration;
+const CommandMap = MathJax._.input.tex.SymbolMap.CommandMap;
+const Macro = MathJax._.input.tex.Symbol.Macro;
+const TexError = MathJax._.input.tex.TexError.default;
+const ParseUtil = MathJax._.input.tex.ParseUtil.default;
+const expandable = MathJax._.util.Options.expandable;
+// Insert the replacement string into the TeX string, and check
+// that there haven't been too many maxro substitutions (prevents
+// infinite loops).
+const useArgument = (parser, text) => {
+parser.string = ParseUtil.addArgs(parser, text, parser.string.slice(parser.i));
+parser.i = 0;
+if (++parser.macroCount > parser.configuration.options.maxMacros) {
+throw new TexError('MaxMacroSub1',
+'MathJax maximum macro substitution count exceeded; ' +
+'is there a recursive macro call?');
+}
+}
+// Create the command map for:
+// \ifstar, \ifnextchar, \ifblank, \ifstrequal, \gsub, \seteqnumber
+new CommandMap('Lwarp-macros', {
+ifstar: 'IfstarFunction',
+ifnextchar: 'IfnextcharFunction',
+ifblank: 'IfblankFunction',
+ifstrequal: 'IfstrequalFunction',
+gsubstitute: 'GsubstituteFunction',
+seteqnumber: 'SeteqnumberFunction'
+}, {
+// This function implements an ifstar macro.
+IfstarFunction(parser, name) {
+const resultstar = parser.GetArgument(name);
+const resultnostar = parser.GetArgument(name);
+const star = parser.GetStar(); // true if there is a *
+useArgument(parser, star ? resultstar : resultnostar);
+},
+// This function implements an ifnextchar macro.
+IfnextcharFunction(parser, name) {
+let whichchar = parser.GetArgument(name);
+if (whichchar.match(/^(?:0x[0-9A-F]+|[0-9]+)$/i)) {
+// $ syntax highlighting
+whichchar = String.fromCodePoint(parseInt(whichchar));
+}
+const resultnextchar = parser.GetArgument(name);
+const resultnotnextchar = parser.GetArgument(name);
+const gotchar = (parser.GetNext() === whichchar);
+useArgument(parser, gotchar ? resultnextchar : resultnotnextchar);
+},
+// This function implements an ifblank macro.
+IfblankFunction(parser, name) {
+const blankarg = parser.GetArgument(name);
+const resultblank = parser.GetArgument(name);
+const resultnotblank = parser.GetArgument(name);
+const isblank = (blankarg.trim() == "");
+useArgument(parser, isblank ? resultblank : resultnotblank);
+},
+// This function implements an ifstrequal macro.
+IfstrequalFunction(parser, name) {
+const strequalfirst = parser.GetArgument(name);
+const strequalsecond = parser.GetArgument(name);
+const resultequal = parser.GetArgument(name);
+const resultnotequal = parser.GetArgument(name);
+const isequal = (strequalfirst == strequalsecond);
+useArgument(parser, isequal ? resultequal : resultnotequal);
+},
+// This function implements a gsub macro.
+GsubstituteFunction(parser, name) {
+const gsubfirst = parser.GetArgument(name);
+const gsubsecond = parser.GetArgument(name);
+const gsubthird = parser.GetArgument(name);
+let gsubresult=gsubfirst.replace(gsubsecond, gsubthird);
+useArgument(parser, gsubresult);
+},
+// This function modifies the equation numbers.
+SeteqnumberFunction(parser, name) {
+// Get the macro parameters
+const star = parser.GetStar(); // true if there is a *
+const optBrackets = parser.GetBrackets(name); // contents of optional brackets
+const newsubequations = parser.GetArgument(name); // the subequations argument
+const neweqsection = parser.GetArgument(name); // the eq section argument
+const neweqnumber = parser.GetArgument(name); // the eq number argument
+MathJax.config.subequations=newsubequations ; // a string with boolean meaning
+MathJax.config.section=neweqsection ; // a string with numeric meaning
+parser.tags.counter = parser.tags.allCounter = neweqnumber ;
+}
+});
+// Create the Lwarp-macros package
+Configuration.create('Lwarp-macros', {
+handler: {macro: ['Lwarp-macros']}
+});
+MathJax.startup.defaultReady();
+// For forward references:
+MathJax.startup.input[0].preFilters.add(({math}) => {
+if (math.inputData.recompile){
+MathJax.config.subequations = math.inputData.recompile.subequations;
+MathJax.config.section = math.inputData.recompile.section;
+}
+});
+MathJax.startup.input[0].postFilters.add(({math}) => {
+if (math.inputData.recompile){
+math.inputData.recompile.subequations = MathJax.config.subequations;
+math.inputData.recompile.section = MathJax.config.section;
+}
+});
+// For \left, \right with unicode-math:
+const {DelimiterMap} = MathJax._.input.tex.SymbolMap;
+const {Symbol} = MathJax._.input.tex.Symbol;
+const {MapHandler} = MathJax._.input.tex.MapHandler;
+const delimiter = MapHandler.getMap('delimiter');
+delimiter.add('\\lBrack', new Symbol('\\lBrack', '\u27E6'));
+delimiter.add('\\rBrack', new Symbol('\\rBrack', '\u27E7'));
+delimiter.add('\\lAngle', new Symbol('\\lAngle', '\u27EA'));
+delimiter.add('\\rAngle', new Symbol('\\rAngle', '\u27EB'));
+delimiter.add('\\lbrbrak', new Symbol('\\lbrbrak', '\u2772'));
+delimiter.add('\\rbrbrak', new Symbol('\\rbrbrak', '\u2773'));
+delimiter.add('\\lbag', new Symbol('\\lbag', '\u27C5'));
+delimiter.add('\\rbag', new Symbol('\\rbag', '\u27C6'));
+delimiter.add('\\llparenthesis', new Symbol('\\llparenthesis', '\u2987'));
+delimiter.add('\\rrparenthesis', new Symbol('\\rrparenthesis', '\u2988'));
+delimiter.add('\\llangle', new Symbol('\\llangle', '\u2989'));
+delimiter.add('\\rrangle', new Symbol('\\rrangle', '\u298A'));
+delimiter.add('\\Lbrbrak', new Symbol('\\Lbrbrak', '\u27EC'));
+delimiter.add('\\Rbrbrak', new Symbol('\\Rbrbrak', '\u27ED'));
+delimiter.add('\\lBrace', new Symbol('\\lBrace', '\u2983'));
+delimiter.add('\\rBrace', new Symbol('\\rBrace', '\u2984'));
+delimiter.add('\\lParen', new Symbol('\\lParen', '\u2985'));
+delimiter.add('\\rParen', new Symbol('\\rParen', '\u2986'));
+delimiter.add('\\lbrackubar', new Symbol('\\lbrackubar', '\u298B'));
+delimiter.add('\\rbrackubar', new Symbol('\\rbrackubar', '\u298C'));
+delimiter.add('\\lbrackultick', new Symbol('\\lbrackultick', '\u298D'));
+delimiter.add('\\rbracklrtick', new Symbol('\\rbracklrtick', '\u298E'));
+delimiter.add('\\lbracklltick', new Symbol('\\lbracklltick', '\u298F'));
+delimiter.add('\\rbrackurtick', new Symbol('\\rbrackurtick', '\u2990'));
+delimiter.add('\\langledot', new Symbol('\\langledot', '\u2991'));
+delimiter.add('\\rangledot', new Symbol('\\rangledot', '\u2992'));
+delimiter.add('\\lparenless', new Symbol('\\lparenless', '\u2993'));
+delimiter.add('\\rparengtr', new Symbol('\\rparengtr', '\u2994'));
+delimiter.add('\\Lparengtr', new Symbol('\\Lparengtr', '\u2995'));
+delimiter.add('\\Rparenless', new Symbol('\\Rparenless', '\u2996'));
+delimiter.add('\\lblkbrbrak', new Symbol('\\lblkbrbrak', '\u2997'));
+delimiter.add('\\rblkbrbrak', new Symbol('\\rblkbrbrak', '\u2998'));
+delimiter.add('\\lvzigzag', new Symbol('\\lvzigzag', '\u29D8'));
+delimiter.add('\\rvzigzag', new Symbol('\\rvzigzag', '\u29D9'));
+delimiter.add('\\Lvzigzag', new Symbol('\\Lvzigzag', '\u29DA'));
+delimiter.add('\\Rvzigzag', new Symbol('\\Rvzigzag', '\u29DB'));
+delimiter.add('\\lcurvyangle', new Symbol('\\lcurvyangle', '\u29FC'));
+delimiter.add('\\rcurvyangle', new Symbol('\\rcurvyangle', '\u29FD'));
+delimiter.add('\\Vvert', new Symbol('\\Vvert', '\u2980'));
+} // ready
+}, // startup
+tex: {
+packages: {'[+]': ['tagformat', 'Lwarp-macros', 'textmacros']},
+tags: "ams",
+tagformat: {
+number: function (n) {
+if(MathJax.config.subequations==0)
+return(MathJax.config.section + n);
+else
+return(MathJax.config.section + String.fromCharCode(96+n));
+},
+},
+}
+}
+</script>
+<script
+id="MathJax-script"
+src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+></script>
+<link rel="stylesheet" type="text/css" href="assets/antique.css" />
+<script defer src="assets/book.js"></script>
+</head>
+<body>
+<a id="main-html-autopage-113"></a>
+<div class="pagegrid">
+<div class="sitebar"><a href="../index.html#sims">Симуляції</a><a href="../Cosmology.pdf">PDF</a></div>
+<nav class="topnavigation"><a href="index.html" class="linkhome" >
+Головна</a></nav>
+<div class="sidetoccontainer">
+<nav class="sidetoc">
+<div class="sidetoctitle">
+<p>
+<span class="sidetocthetitle">Від інфлатона до CMB: космологічні нотатки</span>
+</p>
+<p>
+Зміст
+</p>
+</div>
+<div class="sidetoccontents">
+<p>
+<a href="index.html" class="linkhome" >
+Головна</a>
+</p>
+<p>
+<a href="ch1.html#autosec-6" class="tocchapter" >
+Передмова</a>
+</p>
+<p>
+<a href="ch2.html#autosec-9" class="tocpart" >
+<span class="sectionnumber">I</span>&#x2003;Фон</a>
+</p>
+<p>
+<a href="ch2.html#autosec-10" class="tocchapter" >
+<span class="sectionnumber">1</span>&#x2003;Фонова космологія: від метрики FLRW до ΛCDM</a>
+</p>
+<p>
+<a href="ch2.html#autosec-15" class="tocsection" >
+<span class="sectionnumber">1.1</span>&#x2003;Рівняння стану і закони розширення</a>
+</p>
+<p>
+<a href="ch2.html#autosec-18" class="tocsection" >
+<span class="sectionnumber">1.2</span>&#x2003;Конформний час і причинні горизонти</a>
+</p>
+<p>
+<a href="ch2.html#autosec-20" class="tocsection" >
+<span class="sectionnumber">1.3</span>&#x2003;Космологічний червоний зсув та космологічні відстані</a>
+</p>
+<p>
+<a href="ch2.html#autosec-29" class="tocsection" >
+<span class="sectionnumber">1.4</span>&#x2003;Параметри густини та модель ΛCDM</a>
+</p>
+<p>
+<a href="ch2.html#autosec-36" class="tocsection" >
+<span class="sectionnumber">1.5</span>&#x2003;Парадокс плоскості і проблема горизонту</a>
+</p>
+<p>
+<a href="ch2.html#autosec-39" class="tocsection" >
+Підсумок і відкриті питання</a>
+</p>
+<p>
+<a href="ch2.html#autosec-41" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch3.html#autosec-46" class="tocchapter" >
+<span class="sectionnumber">2</span>&#x2003;Кінематика інфляції</a>
+</p>
+<p>
+<a href="ch3.html#autosec-50" class="tocsection" >
+<span class="sectionnumber">2.1</span>&#x2003;Конформний час під час інфляції і горизонт Хаббла</a>
+</p>
+<p>
+<a href="ch3.html#autosec-54" class="tocsection" >
+<span class="sectionnumber">2.2</span>&#x2003;Проблема горизонту і умова її вирішення</a>
+</p>
+<p>
+<a href="ch3.html#autosec-58" class="tocsection" >
+<span class="sectionnumber">2.3</span>&#x2003;Проблема плоскості і єдність оцінки \(N\)</a>
+</p>
+<p>
+<a href="ch3.html#autosec-59" class="tocsection" >
+<span class="sectionnumber">2.4</span>&#x2003;Проблема первинних збурень</a>
+</p>
+<p>
+<a href="ch3.html#autosec-60" class="tocsection" >
+<span class="sectionnumber">2.5</span>&#x2003;Місток: від кінематики до мікрофізики</a>
+</p>
+<p>
+<a href="ch3.html#autosec-61" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch4.html#autosec-64" class="tocchapter" >
+<span class="sectionnumber">3</span>&#x2003;Інфлатон і його потенціал</a>
+</p>
+<p>
+<a href="ch4.html#autosec-68" class="tocsection" >
+<span class="sectionnumber">3.1</span>&#x2003;Механізм та рівняння динаміки інфлатона</a>
+</p>
+<p>
+<a href="ch4.html#autosec-73" class="tocsection" >
+<span class="sectionnumber">3.2</span>&#x2003;Динаміка повільного кочення (slow-roll) та де-сіттерівський розв’язок</a>
+</p>
+<p>
+<a href="ch4.html#autosec-75" class="tocsection" >
+<span class="sectionnumber">3.3</span>&#x2003;Хаотична інфляція Лінде</a>
+</p>
+<p>
+<a href="ch4.html#autosec-79" class="tocsection" >
+<span class="sectionnumber">3.4</span>&#x2003;Форма потенціалу та обмеження спостережень</a>
+</p>
+<p>
+<a href="ch4.html#autosec-83" class="tocsection" >
+<span class="sectionnumber">3.5</span>&#x2003;Модель Старобінського та \(f(R)\) гравітація</a>
+</p>
+<p>
+<a href="ch4.html#autosec-91" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch5.html#autosec-94" class="tocpart" >
+<span class="sectionnumber">II</span>&#x2003;Збурення</a>
+</p>
+<p>
+<a href="ch5.html#autosec-95" class="tocchapter" >
+<span class="sectionnumber">4</span>&#x2003;Збурення метрики: SVT-розклад<br />
+і калібрування</a>
+</p>
+<p>
+<a href="ch5.html#autosec-96" class="tocsection" >
+<span class="sectionnumber">4.1</span>&#x2003;Конформно-ньютонівське калібрування</a>
+</p>
+<p>
+<a href="ch5.html#autosec-97" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch6.html#autosec-100" class="tocchapter" >
+<span class="sectionnumber">5</span>&#x2003;Квантові флуктуації і збурення</a>
+</p>
+<p>
+<a href="ch6.html#autosec-104" class="tocsection" >
+<span class="sectionnumber">5.1</span>&#x2003;Скалярні флуктуації у просторі де-Сіттера</a>
+</p>
+<p>
+<a href="ch6.html#autosec-106" class="tocsection" >
+<span class="sectionnumber">5.2</span>&#x2003;Збурення кривини і первинний спектр</a>
+</p>
+<p>
+<a href="ch6.html#autosec-111" class="tocsection" >
+<span class="sectionnumber">5.3</span>&#x2003;Динаміка первинних гравітаційних хвиль</a>
+</p>
+<p>
+<a href="ch6.html#autosec-112" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch7.html#autosec-115" class="tocpart" >
+<span class="sectionnumber">III</span>&#x2003;Спостереження</a>
+</p>
+<p>
+<a href="ch7.html#autosec-116" class="tocchapter" >
+<span class="sectionnumber">6</span>&#x2003;Розігрів і народження матерії</a>
+</p>
+<p>
+<a href="ch7.html#autosec-120" class="tocsection" >
+<span class="sectionnumber">6.1</span>&#x2003;Прерозігрів та параметричний резонанс</a>
+</p>
+<p>
+<a href="ch7.html#autosec-121" class="tocsection" >
+<span class="sectionnumber">6.2</span>&#x2003;Пертурбативний розпад та термалізація</a>
+</p>
+<p>
+<a href="ch7.html#autosec-125" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch8.html#autosec-128" class="tocchapter" >
+<span class="sectionnumber">7</span>&#x2003;Гідродинаміка фотон-баріонної плазми та акустичні осциляції</a>
+</p>
+<p>
+<a href="ch8.html#autosec-132" class="tocsection" >
+<span class="sectionnumber">7.1</span>&#x2003;Рівняння руху матерії у збуреній метриці</a>
+</p>
+<p>
+<a href="ch8.html#autosec-146" class="tocsection" >
+<span class="sectionnumber">7.2</span>&#x2003;Рекомбінація, звуковий горизонт і BAO</a>
+</p>
+<p>
+<a href="ch8.html#autosec-150" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch9.html#autosec-153" class="tocchapter" >
+<span class="sectionnumber">8</span>&#x2003;Ефект Закса-Вольфа та формування кутового спектра CMB</a>
+</p>
+<p>
+<a href="ch9.html#autosec-158" class="tocsection" >
+<span class="sectionnumber">8.1</span>&#x2003;Гармонічний аналіз та кутовий спектр потужності</a>
+</p>
+<p>
+<a href="ch9.html#autosec-159" class="tocsection" >
+<span class="sectionnumber">8.2</span>&#x2003;Від акустичних коливань до піків спектра</a>
+</p>
+<p>
+<a href="ch9.html#autosec-160" class="tocsection" >
+<span class="sectionnumber">8.3</span>&#x2003;Ефект баріонного завантаження та порушення симетрії</a>
+</p>
+<p>
+<a href="ch9.html#autosec-167" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch10.html#autosec-170" class="tocchapter" >
+<span class="sectionnumber">9</span>&#x2003;Поляризація CMB</a>
+</p>
+<p>
+<a href="ch10.html#autosec-171" class="tocsection" >
+<span class="sectionnumber">9.1</span>&#x2003;Механізм поляризації: розсіяння Томсона</a>
+</p>
+<p>
+<a href="ch10.html#autosec-172" class="tocsection" >
+<span class="sectionnumber">9.2</span>&#x2003;Параметри Стокса та спін-2 характер поляризації</a>
+</p>
+<p>
+<a href="ch10.html#autosec-173" class="tocsection" >
+<span class="sectionnumber">9.3</span>&#x2003;E- і B-моди</a>
+</p>
+<p>
+<a href="ch10.html#autosec-179" class="tocsection" >
+<span class="sectionnumber">9.4</span>&#x2003;Кутові спектри поляризації</a>
+</p>
+<p>
+<a href="ch10.html#autosec-183" class="tocsection" >
+<span class="sectionnumber">9.5</span>&#x2003;Тензорно-скалярне відношення \(r\)</a>
+</p>
+<p>
+<a href="ch10.html#autosec-184" class="tocsection" >
+<span class="sectionnumber">9.6</span>&#x2003;Практичні виклики: фон, лінзування і delensing</a>
+</p>
+<p>
+<a href="ch10.html#autosec-185" class="tocsection" >
+<span class="sectionnumber">9.7</span>&#x2003;Огляд поточних і майбутніх експериментів</a>
+</p>
+<p>
+<a href="ch10.html#autosec-188" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch11.html#autosec-191" class="tocpart" >
+<span class="sectionnumber">IV</span>&#x2003;Невирішені проблеми</a>
+</p>
+<p>
+<a href="ch11.html#autosec-192" class="tocchapter" >
+<span class="sectionnumber">10</span>&#x2003;Перспективи та можливі напрями подальших досліджень</a>
+</p>
+<p>
+<a href="ch11.html#autosec-193" class="tocsection" >
+<span class="sectionnumber">10.1</span>&#x2003;Відкриті напруги в моделі ΛCDM</a>
+</p>
+<p>
+<a href="ch11.html#autosec-197" class="tocsection" >
+<span class="sectionnumber">10.2</span>&#x2003;Аномалія високих червоних зсувів за даними JWST</a>
+</p>
+<p>
+<a href="ch11.html#autosec-198" class="tocsection" >
+<span class="sectionnumber">10.3</span>&#x2003;Майбутні спостережні тести та обмеження</a>
+</p>
+<p>
+<a href="ch11.html#autosec-201" class="tocsection" >
+<span class="sectionnumber">10.4</span>&#x2003;Первинні чорні діри як наслідок зламу спектра</a>
+</p>
+<p>
+<a href="ch11.html#autosec-202" class="tocsection" >
+<span class="sectionnumber">10.5</span>&#x2003;Гравітаційно-хвильовий фон як спостережний тест</a>
+</p>
+<p>
+<a href="ch12.html#autosec-206" class="tocpart" >
+<span class="sectionnumber">V</span>&#x2003;Чисельні методи</a>
+</p>
+<p>
+<a href="ch12.html#autosec-207" class="tocchapter" >
+<span class="sectionnumber">11</span>&#x2003;Програмні пакети Python для космологічних досліджень</a>
+</p>
+<p>
+<a href="ch12.html#autosec-208" class="tocsection" >
+<span class="sectionnumber">11.1</span>&#x2003;Спостережні дані космічних місій на GitHub</a>
+</p>
+<p>
+<a href="ch13.html#autosec-217" class="tocchapter" >
+<span class="sectionnumber">12</span>&#x2003;Практичний посібник: від даних CMB до параметрів моделі</a>
+</p>
+<p>
+<a href="ch13.html#autosec-218" class="tocsection" >
+<span class="sectionnumber">12.1</span>&#x2003;Крок 1. Теоретичний спектр через CAMB</a>
+</p>
+<p>
+<a href="ch13.html#autosec-221" class="tocsection" >
+<span class="sectionnumber">12.2</span>&#x2003;Крок 2. Дані Planck і простий \(\mitchi ^2\)-фіт</a>
+</p>
+<p>
+<a href="ch13.html#autosec-226" class="tocsection" >
+<span class="sectionnumber">12.3</span>&#x2003;Крок 3. MCMC через Cobaya</a>
+</p>
+<p>
+<a href="ch13.html#autosec-232" class="tocsection" >
+<span class="sectionnumber">12.4</span>&#x2003;Крок 4. Читання результату</a>
+</p>
+<p>
+<a href="ch13.html#autosec-243" class="tocsection" >
+<span class="sectionnumber">12.5</span>&#x2003;Типові помилки початківця</a>
+</p>
+<p>
+<a href="ch13.html#autosec-244" class="tocsection" >
+<span class="sectionnumber">12.6</span>&#x2003;Що читати далі</a>
+</p>
+<p>
+<a href="ch14.html#autosec-247" class="tocchapter" >
+<span class="sectionnumber">А</span>&#x2003;Сучасні космологічні дані та параметри раннього Всесвіту</a>
+</p>
+<p>
+<a href="ch14.html#autosec-248" class="tocsection" >
+<span class="sectionnumber">А.1</span>&#x2003;Ключові параметри стандартної космологічної<br />
+моделі (ΛCDM)</a>
+</p>
+<p>
+<a href="ch14.html#autosec-251" class="tocsection" >
+<span class="sectionnumber">А.2</span>&#x2003;Параметри та обмеження на стадію інфляції</a>
+</p>
+<p>
+<a href="ch14.html#autosec-252" class="tocsection" >
+<span class="sectionnumber">А.3</span>&#x2003;Енергетичні та температурні характеристики стадії розігріву (Preheating / Reheating)</a>
+</p>
+<p>
+<a href="ch14.html#autosec-253" class="tocsection" >
+<span class="sectionnumber">А.4</span>&#x2003;Реліктовий фон та інші компоненти на сьогодні</a>
+</p>
+<p>
+<a href="ch15.html#autosec-256" class="tocchapter" >
+<span class="sectionnumber">Б</span>&#x2003;Математичний вивід тривалості інфляції та вікна спостережень СМВ</a>
+</p>
+<p>
+<a href="ch15.html#autosec-257" class="tocsection" >
+<span class="sectionnumber">Б.1</span>&#x2003;Вивід загальної тривалості інфляції (\(N_{\mathrm {total}}\))</a>
+</p>
+<p>
+<a href="ch15.html#autosec-258" class="tocsection" >
+<span class="sectionnumber">Б.2</span>&#x2003;Вивід меж вікна спостережень СМВ (\(N_{\mathrm {CMB}}\))</a>
+</p>
+<p>
+<a href="ch16.html#autosec-261" class="tocchapter" >
+<span class="sectionnumber">В</span>&#x2003;Ньютонівська космологія і закон збереження енергії</a>
+</p>
+<p>
+<a href="ch16.html#autosec-262" class="tocsection" >
+<span class="sectionnumber">В.1</span>&#x2003;Рівняння Фрідмана з ньютонівської механіки</a>
+</p>
+<p>
+<a href="ch16.html#autosec-267" class="tocsection" >
+<span class="sectionnumber">В.2</span>&#x2003;Закон збереження енергії в космології</a>
+</p>
+<p>
+<a href="ch17.html#autosec-275" class="tocchapter" >
+Словник термінів</a>
+</p>
+<p>
+<a href="ch18.html#autosec-279" class="tocchapter" >
+Література</a>
+</p>
+</div>
+</nav>
+</div>
+<main class="bodycontainer" data-pagefind-body data-pagefind-meta="title[data-title]" data-title="Спостереження">
+<section class="textbody">
+<h1 data-pagefind-ignore>Від інфлатона до CMB: космологічні нотатки</h1>
+<!--MathJax customizations:-->
+<div data-nosnippet
+style="display:none"
+>
+\(\newcommand{\footnotename}{footnote}\)
+\(\def \LWRfootnote {1}\)
+\(\newcommand {\footnote }[2][\LWRfootnote ]{{}^{\mathrm {#1}}}\)
+\(\newcommand {\footnotemark }[1][\LWRfootnote ]{{}^{\mathrm {#1}}}\)
+\(\let \LWRorighspace \hspace \)
+\(\renewcommand {\hspace }{\ifstar \LWRorighspace \LWRorighspace }\)
+\(\newcommand {\TextOrMath }[2]{#2}\)
+\(\newcommand {\mathnormal }[1]{{#1}}\)
+\(\newcommand \ensuremath [1]{#1}\)
+\(\newcommand {\LWRframebox }[2][]{\fbox {#2}} \newcommand {\framebox }[1][]{\LWRframebox } \)
+\(\newcommand {\setlength }[2]{}\)
+\(\newcommand {\addtolength }[2]{}\)
+\(\newcommand {\setcounter }[2]{}\)
+\(\newcommand {\addtocounter }[2]{}\)
+\(\newcommand {\arabic }[1]{}\)
+\(\newcommand {\number }[1]{}\)
+\(\newcommand {\noalign }[1]{\text {#1}\notag \\}\)
+\(\newcommand {\cline }[1]{}\)
+\(\newcommand {\directlua }[1]{\text {(directlua)}}\)
+\(\newcommand {\luatexdirectlua }[1]{\text {(directlua)}}\)
+\(\newcommand {\protect }{}\)
+\(\def \LWRabsorbnumber #1 {}\)
+\(\def \LWRabsorbquotenumber &quot;#1 {}\)
+\(\newcommand {\LWRabsorboption }[1][]{}\)
+\(\newcommand {\LWRabsorbtwooptions }[1][]{\LWRabsorboption }\)
+\(\def \mathchar {\ifnextchar &quot;\LWRabsorbquotenumber \LWRabsorbnumber }\)
+\(\def \mathcode #1={\mathchar }\)
+\(\let \delcode \mathcode \)
+\(\let \delimiter \mathchar \)
+\(\def \oe {\unicode {x0153}}\)
+\(\def \OE {\unicode {x0152}}\)
+\(\def \ae {\unicode {x00E6}}\)
+\(\def \AE {\unicode {x00C6}}\)
+\(\def \aa {\unicode {x00E5}}\)
+\(\def \AA {\unicode {x00C5}}\)
+\(\def \o {\unicode {x00F8}}\)
+\(\def \O {\unicode {x00D8}}\)
+\(\def \l {\unicode {x0142}}\)
+\(\def \L {\unicode {x0141}}\)
+\(\def \ss {\unicode {x00DF}}\)
+\(\def \SS {\unicode {x1E9E}}\)
+\(\def \dag {\unicode {x2020}}\)
+\(\def \ddag {\unicode {x2021}}\)
+\(\def \P {\unicode {x00B6}}\)
+\(\def \copyright {\unicode {x00A9}}\)
+\(\def \pounds {\unicode {x00A3}}\)
+\(\let \LWRref \ref \)
+\(\renewcommand {\ref }{\ifstar \LWRref \LWRref }\)
+\( \newcommand {\multicolumn }[3]{#3}\)
+\(\require {textcomp}\)
+\(\require {colortbl}\)
+\(\let \LWRorigcolumncolor \columncolor \)
+\(\renewcommand {\columncolor }[2][named]{\LWRorigcolumncolor [#1]{#2}\LWRabsorbtwooptions }\)
+\(\let \LWRorigrowcolor \rowcolor \)
+\(\renewcommand {\rowcolor }[2][named]{\LWRorigrowcolor [#1]{#2}\LWRabsorbtwooptions }\)
+\(\let \LWRorigcellcolor \cellcolor \)
+\(\renewcommand {\cellcolor }[2][named]{\LWRorigcellcolor [#1]{#2}\LWRabsorbtwooptions }\)
+\(\newcommand {\intertext }[1]{\text {#1}\notag \\}\)
+\(\let \Hat \hat \)
+\(\let \Check \check \)
+\(\let \Tilde \tilde \)
+\(\let \Acute \acute \)
+\(\let \Grave \grave \)
+\(\let \Dot \dot \)
+\(\let \Ddot \ddot \)
+\(\let \Breve \breve \)
+\(\let \Bar \bar \)
+\(\let \Vec \vec \)
+\(\let \symnormal \mathit \)
+\(\let \symliteral \mathrm \)
+\(\let \symbb \mathbb \)
+\(\let \symbbit \mathbb \)
+\(\let \symcal \mathcal \)
+\(\let \symscr \mathscr \)
+\(\let \symfrak \mathfrak \)
+\(\let \symsfup \mathsf \)
+\(\let \symsfit \mathit \)
+\(\let \symbfsf \mathbf \)
+\(\let \symbfup \mathbf \)
+\(\newcommand {\symbfit }[1]{\boldsymbol {#1}}\)
+\(\let \symbfcal \mathcal \)
+\(\let \symbfscr \mathscr \)
+\(\let \symbffrak \mathfrak \)
+\(\let \symbfsfup \mathbf \)
+\(\newcommand {\symbfsfit }[1]{\boldsymbol {#1}}\)
+\(\let \symup \mathrm \)
+\(\let \symbf \mathbf \)
+\(\let \symit \mathit \)
+\(\let \symtt \mathtt \)
+\(\let \symbffrac \mathbffrac \)
+\(\newcommand {\mathfence }[1]{\mathord {#1}}\)
+\(\newcommand {\mathover }[1]{#1}\)
+\(\newcommand {\mathunder }[1]{#1}\)
+\(\newcommand {\mathaccent }[1]{#1}\)
+\(\newcommand {\mathbotaccent }[1]{#1}\)
+\(\newcommand {\mathalpha }[1]{\mathord {#1}}\)
+\(\def\upAlpha{\unicode{x0391}}\)
+\(\def\upBeta{\unicode{x0392}}\)
+\(\def\upGamma{\unicode{x0393}}\)
+\(\def\upDigamma{\unicode{x03DC}}\)
+\(\def\upDelta{\unicode{x0394}}\)
+\(\def\upEpsilon{\unicode{x0395}}\)
+\(\def\upZeta{\unicode{x0396}}\)
+\(\def\upEta{\unicode{x0397}}\)
+\(\def\upTheta{\unicode{x0398}}\)
+\(\def\upVartheta{\unicode{x03F4}}\)
+\(\def\upIota{\unicode{x0399}}\)
+\(\def\upKappa{\unicode{x039A}}\)
+\(\def\upLambda{\unicode{x039B}}\)
+\(\def\upMu{\unicode{x039C}}\)
+\(\def\upNu{\unicode{x039D}}\)
+\(\def\upXi{\unicode{x039E}}\)
+\(\def\upOmicron{\unicode{x039F}}\)
+\(\def\upPi{\unicode{x03A0}}\)
+\(\def\upVarpi{\unicode{x03D6}}\)
+\(\def\upRho{\unicode{x03A1}}\)
+\(\def\upSigma{\unicode{x03A3}}\)
+\(\def\upTau{\unicode{x03A4}}\)
+\(\def\upUpsilon{\unicode{x03A5}}\)
+\(\def\upPhi{\unicode{x03A6}}\)
+\(\def\upChi{\unicode{x03A7}}\)
+\(\def\upPsi{\unicode{x03A8}}\)
+\(\def\upOmega{\unicode{x03A9}}\)
+\(\def\itAlpha{\unicode{x1D6E2}}\)
+\(\def\itBeta{\unicode{x1D6E3}}\)
+\(\def\itGamma{\unicode{x1D6E4}}\)
+\(\def\itDigamma{\mathit{\unicode{x03DC}}}\)
+\(\def\itDelta{\unicode{x1D6E5}}\)
+\(\def\itEpsilon{\unicode{x1D6E6}}\)
+\(\def\itZeta{\unicode{x1D6E7}}\)
+\(\def\itEta{\unicode{x1D6E8}}\)
+\(\def\itTheta{\unicode{x1D6E9}}\)
+\(\def\itVartheta{\unicode{x1D6F3}}\)
+\(\def\itIota{\unicode{x1D6EA}}\)
+\(\def\itKappa{\unicode{x1D6EB}}\)
+\(\def\itLambda{\unicode{x1D6EC}}\)
+\(\def\itMu{\unicode{x1D6ED}}\)
+\(\def\itNu{\unicode{x1D6EE}}\)
+\(\def\itXi{\unicode{x1D6EF}}\)
+\(\def\itOmicron{\unicode{x1D6F0}}\)
+\(\def\itPi{\unicode{x1D6F1}}\)
+\(\def\itRho{\unicode{x1D6F2}}\)
+\(\def\itSigma{\unicode{x1D6F4}}\)
+\(\def\itTau{\unicode{x1D6F5}}\)
+\(\def\itUpsilon{\unicode{x1D6F6}}\)
+\(\def\itPhi{\unicode{x1D6F7}}\)
+\(\def\itChi{\unicode{x1D6F8}}\)
+\(\def\itPsi{\unicode{x1D6F9}}\)
+\(\def\itOmega{\unicode{x1D6FA}}\)
+\(\def\upalpha{\unicode{x03B1}}\)
+\(\def\upbeta{\unicode{x03B2}}\)
+\(\def\upvarbeta{\unicode{x03D0}}\)
+\(\def\upgamma{\unicode{x03B3}}\)
+\(\def\updigamma{\unicode{x03DD}}\)
+\(\def\updelta{\unicode{x03B4}}\)
+\(\def\upepsilon{\unicode{x03F5}}\)
+\(\def\upvarepsilon{\unicode{x03B5}}\)
+\(\def\upzeta{\unicode{x03B6}}\)
+\(\def\upeta{\unicode{x03B7}}\)
+\(\def\uptheta{\unicode{x03B8}}\)
+\(\def\upvartheta{\unicode{x03D1}}\)
+\(\def\upiota{\unicode{x03B9}}\)
+\(\def\upkappa{\unicode{x03BA}}\)
+\(\def\upvarkappa{\unicode{x03F0}}\)
+\(\def\uplambda{\unicode{x03BB}}\)
+\(\def\upmu{\unicode{x03BC}}\)
+\(\def\upnu{\unicode{x03BD}}\)
+\(\def\upxi{\unicode{x03BE}}\)
+\(\def\upomicron{\unicode{x03BF}}\)
+\(\def\uppi{\unicode{x03C0}}\)
+\(\def\upvarpi{\unicode{x03D6}}\)
+\(\def\uprho{\unicode{x03C1}}\)
+\(\def\upvarrho{\unicode{x03F1}}\)
+\(\def\upsigma{\unicode{x03C3}}\)
+\(\def\upvarsigma{\unicode{x03C2}}\)
+\(\def\uptau{\unicode{x03C4}}\)
+\(\def\upupsilon{\unicode{x03C5}}\)
+\(\def\upphi{\unicode{x03D5}}\)
+\(\def\upvarphi{\unicode{x03C6}}\)
+\(\def\upchi{\unicode{x03C7}}\)
+\(\def\uppsi{\unicode{x03C8}}\)
+\(\def\upomega{\unicode{x03C9}}\)
+\(\def\italpha{\unicode{x1D6FC}}\)
+\(\def\itbeta{\unicode{x1D6FD}}\)
+\(\def\itvarbeta{\unicode{x03D0}}\)
+\(\def\itgamma{\unicode{x1D6FE}}\)
+\(\def\itdigamma{\mathit{\unicode{x03DD}}}\)
+\(\def\itdelta{\unicode{x1D6FF}}\)
+\(\def\itepsilon{\unicode{x1D716}}\)
+\(\def\itvarepsilon{\unicode{x1D700}}\)
+\(\def\itzeta{\unicode{x1D701}}\)
+\(\def\iteta{\unicode{x1D702}}\)
+\(\def\ittheta{\unicode{x1D703}}\)
+\(\def\itvartheta{\unicode{x1D717}}\)
+\(\def\itiota{\unicode{x1D704}}\)
+\(\def\itkappa{\unicode{x1D705}}\)
+\(\def\itvarkappa{\unicode{x1D718}}\)
+\(\def\itlambda{\unicode{x1D706}}\)
+\(\def\itmu{\unicode{x1D707}}\)
+\(\def\itnu{\unicode{x1D708}}\)
+\(\def\itxi{\unicode{x1D709}}\)
+\(\def\itomicron{\unicode{x1D70A}}\)
+\(\def\itpi{\unicode{x1D70B}}\)
+\(\def\itvarpi{\unicode{x1D71B}}\)
+\(\def\itrho{\unicode{x1D70C}}\)
+\(\def\itvarrho{\unicode{x1D71A}}\)
+\(\def\itsigma{\unicode{x1D70E}}\)
+\(\def\itvarsigma{\unicode{x1D70D}}\)
+\(\def\ittau{\unicode{x1D70F}}\)
+\(\def\itupsilon{\unicode{x1D710}}\)
+\(\def\itphi{\unicode{x1D719}}\)
+\(\def\itvarphi{\unicode{x1D711}}\)
+\(\def\itchi{\unicode{x1D712}}\)
+\(\def\itpsi{\unicode{x1D713}}\)
+\(\def\itomega{\unicode{x1D714}}\)
+\(\let \lparen (\)
+\(\let \rparen )\)
+\(\newcommand {\cuberoot }[1]{\,{}^3\!\!\sqrt {#1}}\,\)
+\(\newcommand {\fourthroot }[1]{\,{}^4\!\!\sqrt {#1}}\,\)
+\(\newcommand {\longdivision }[1]{\mathord {\unicode {x027CC}#1}}\)
+\(\newcommand {\mathcomma }{,}\)
+\(\newcommand {\mathcolon }{:}\)
+\(\newcommand {\mathsemicolon }{;}\)
+\(\newcommand {\overbracket }[1]{\mathinner {\overline {\ulcorner {#1}\urcorner }}}\)
+\(\newcommand {\underbracket }[1]{\mathinner {\underline {\llcorner {#1}\lrcorner }}}\)
+\(\newcommand {\overbar }[1]{\mathord {#1\unicode {x00305}}}\)
+\(\newcommand {\ovhook }[1]{\mathord {#1\unicode {x00309}}}\)
+\(\newcommand {\ocirc }[1]{\mathord {#1\unicode {x0030A}}}\)
+\(\newcommand {\candra }[1]{\mathord {#1\unicode {x00310}}}\)
+\(\newcommand {\oturnedcomma }[1]{\mathord {#1\unicode {x00312}}}\)
+\(\newcommand {\ocommatopright }[1]{\mathord {#1\unicode {x00315}}}\)
+\(\newcommand {\droang }[1]{\mathord {#1\unicode {x0031A}}}\)
+\(\newcommand {\leftharpoonaccent }[1]{\mathord {#1\unicode {x020D0}}}\)
+\(\newcommand {\rightharpoonaccent }[1]{\mathord {#1\unicode {x020D1}}}\)
+\(\newcommand {\vertoverlay }[1]{\mathord {#1\unicode {x020D2}}}\)
+\(\newcommand {\leftarrowaccent }[1]{\mathord {#1\unicode {x020D0}}}\)
+\(\newcommand {\annuity }[1]{\mathord {#1\unicode {x020E7}}}\)
+\(\newcommand {\widebridgeabove }[1]{\mathord {#1\unicode {x020E9}}}\)
+\(\newcommand {\asteraccent }[1]{\mathord {#1\unicode {x020F0}}}\)
+\(\newcommand {\threeunderdot }[1]{\mathord {#1\unicode {x020E8}}}\)
+\(\newcommand {\Bbbsum }{\mathop {\unicode {x2140}}\limits }\)
+\(\newcommand {\oiint }{\mathop {\unicode {x222F}}\limits }\)
+\(\newcommand {\oiiint }{\mathop {\unicode {x2230}}\limits }\)
+\(\newcommand {\intclockwise }{\mathop {\unicode {x2231}}\limits }\)
+\(\newcommand {\ointclockwise }{\mathop {\unicode {x2232}}\limits }\)
+\(\newcommand {\ointctrclockwise }{\mathop {\unicode {x2233}}\limits }\)
+\(\newcommand {\varointclockwise }{\mathop {\unicode {x2232}}\limits }\)
+\(\newcommand {\leftouterjoin }{\mathop {\unicode {x27D5}}\limits }\)
+\(\newcommand {\rightouterjoin }{\mathop {\unicode {x27D6}}\limits }\)
+\(\newcommand {\fullouterjoin }{\mathop {\unicode {x27D7}}\limits }\)
+\(\newcommand {\bigbot }{\mathop {\unicode {x27D8}}\limits }\)
+\(\newcommand {\bigtop }{\mathop {\unicode {x27D9}}\limits }\)
+\(\newcommand {\xsol }{\mathop {\unicode {x29F8}}\limits }\)
+\(\newcommand {\xbsol }{\mathop {\unicode {x29F9}}\limits }\)
+\(\newcommand {\bigcupdot }{\mathop {\unicode {x2A03}}\limits }\)
+\(\newcommand {\bigsqcap }{\mathop {\unicode {x2A05}}\limits }\)
+\(\newcommand {\conjquant }{\mathop {\unicode {x2A07}}\limits }\)
+\(\newcommand {\disjquant }{\mathop {\unicode {x2A08}}\limits }\)
+\(\newcommand {\bigtimes }{\mathop {\unicode {x2A09}}\limits }\)
+\(\newcommand {\modtwosum }{\mathop {\unicode {x2A0A}}\limits }\)
+\(\newcommand {\sumint }{\mathop {\unicode {x2A0B}}\limits }\)
+\(\newcommand {\intbar }{\mathop {\unicode {x2A0D}}\limits }\)
+\(\newcommand {\intBar }{\mathop {\unicode {x2A0E}}\limits }\)
+\(\newcommand {\fint }{\mathop {\unicode {x2A0F}}\limits }\)
+\(\newcommand {\cirfnint }{\mathop {\unicode {x2A10}}\limits }\)
+\(\newcommand {\awint }{\mathop {\unicode {x2A11}}\limits }\)
+\(\newcommand {\rppolint }{\mathop {\unicode {x2A12}}\limits }\)
+\(\newcommand {\scpolint }{\mathop {\unicode {x2A13}}\limits }\)
+\(\newcommand {\npolint }{\mathop {\unicode {x2A14}}\limits }\)
+\(\newcommand {\pointint }{\mathop {\unicode {x2A15}}\limits }\)
+\(\newcommand {\sqint }{\mathop {\unicode {x2A16}}\limits }\)
+\(\newcommand {\intlarhk }{\mathop {\unicode {x2A17}}\limits }\)
+\(\newcommand {\intx }{\mathop {\unicode {x2A18}}\limits }\)
+\(\newcommand {\intcap }{\mathop {\unicode {x2A19}}\limits }\)
+\(\newcommand {\intcup }{\mathop {\unicode {x2A1A}}\limits }\)
+\(\newcommand {\upint }{\mathop {\unicode {x2A1B}}\limits }\)
+\(\newcommand {\lowint }{\mathop {\unicode {x2A1C}}\limits }\)
+\(\newcommand {\bigtriangleleft }{\mathop {\unicode {x2A1E}}\limits }\)
+\(\newcommand {\zcmp }{\mathop {\unicode {x2A1F}}\limits }\)
+\(\newcommand {\zpipe }{\mathop {\unicode {x2A20}}\limits }\)
+\(\newcommand {\zproject }{\mathop {\unicode {x2A21}}\limits }\)
+\(\newcommand {\biginterleave }{\mathop {\unicode {x2AFC}}\limits }\)
+\(\newcommand {\bigtalloblong }{\mathop {\unicode {x2AFF}}\limits }\)
+\(\newcommand {\arabicmaj }{\mathop {\unicode {x1EEF0}}\limits }\)
+\(\newcommand {\arabichad }{\mathop {\unicode {x1EEF1}}\limits }\)
+\(\newcommand {\toprule }[1][]{\hline }\)
+\(\let \midrule \toprule \)
+\(\let \bottomrule \toprule \)
+\(\def \LWRbooktabscmidruleparen (#1)#2{}\)
+\(\newcommand {\LWRbooktabscmidrulenoparen }[1]{}\)
+\(\newcommand {\cmidrule }[1][]{\ifnextchar (\LWRbooktabscmidruleparen \LWRbooktabscmidrulenoparen }\)
+\(\newcommand {\morecmidrules }{}\)
+\(\newcommand {\specialrule }[3]{\hline }\)
+\(\newcommand {\addlinespace }[1][]{}\)
+\(\newcommand {\LWRsubmultirow }[2][]{#2}\)
+\(\newcommand {\LWRmultirow }[2][]{\LWRsubmultirow }\)
+\(\newcommand {\multirow }[2][]{\LWRmultirow }\)
+\(\newcommand {\mrowcell }{}\)
+\(\newcommand {\mcolrowcell }{}\)
+\(\newcommand {\STneed }[1]{}\)
+\(\newcommand {\mitalpha }{\alpha }\)
+\(\newcommand {\mitbeta }{\beta }\)
+\(\newcommand {\mitgamma }{\gamma }\)
+\(\newcommand {\mitdelta }{\delta }\)
+\(\newcommand {\mitepsilon }{\epsilon }\)
+\(\newcommand {\mitvarepsilon }{\varepsilon }\)
+\(\newcommand {\mitzeta }{\zeta }\)
+\(\newcommand {\miteta }{\eta }\)
+\(\newcommand {\mittheta }{\theta }\)
+\(\newcommand {\mitvartheta }{\vartheta }\)
+\(\newcommand {\mitiota }{\iota }\)
+\(\newcommand {\mitkappa }{\kappa }\)
+\(\newcommand {\mitlambda }{\lambda }\)
+\(\newcommand {\mitmu }{\mu }\)
+\(\newcommand {\mitnu }{\nu }\)
+\(\newcommand {\mitxi }{\xi }\)
+\(\newcommand {\mitpi }{\pi }\)
+\(\newcommand {\mitrho }{\rho }\)
+\(\newcommand {\mitsigma }{\sigma }\)
+\(\newcommand {\mittau }{\tau }\)
+\(\newcommand {\mitupsilon }{\upsilon }\)
+\(\newcommand {\mitphi }{\phi }\)
+\(\newcommand {\mitvarphi }{\varphi }\)
+\(\newcommand {\mitchi }{\chi }\)
+\(\newcommand {\mitpsi }{\psi }\)
+\(\newcommand {\mitomega }{\omega }\)
+\(\newcommand {\mitGamma }{\mathit {\Gamma }}\)
+\(\newcommand {\mitDelta }{\mathit {\Delta }}\)
+\(\newcommand {\mitTheta }{\mathit {\Theta }}\)
+\(\newcommand {\mitLambda }{\mathit {\Lambda }}\)
+\(\newcommand {\mitXi }{\mathit {\Xi }}\)
+\(\newcommand {\mitPi }{\mathit {\Pi }}\)
+\(\newcommand {\mitSigma }{\mathit {\Sigma }}\)
+\(\newcommand {\mitUpsilon }{\mathit {\Upsilon }}\)
+\(\newcommand {\mitPhi }{\mathit {\Phi }}\)
+\(\newcommand {\mitPsi }{\mathit {\Psi }}\)
+\(\newcommand {\mitOmega }{\mathit {\Omega }}\)
+\(\let \symsf \symsfup \)
+\(\def\Alpha{\unicode{x0391}}\)
+\(\def\Beta{\unicode{x0392}}\)
+\(\def\Gamma{\unicode{x0393}}\)
+\(\def\Digamma{\unicode{x03DC}}\)
+\(\def\Delta{\unicode{x0394}}\)
+\(\def\Epsilon{\unicode{x0395}}\)
+\(\def\Zeta{\unicode{x0396}}\)
+\(\def\Eta{\unicode{x0397}}\)
+\(\def\Theta{\unicode{x0398}}\)
+\(\def\Vartheta{\unicode{x03F4}}\)
+\(\def\Iota{\unicode{x0399}}\)
+\(\def\Kappa{\unicode{x039A}}\)
+\(\def\Lambda{\unicode{x039B}}\)
+\(\def\Mu{\unicode{x039C}}\)
+\(\def\Nu{\unicode{x039D}}\)
+\(\def\Xi{\unicode{x039E}}\)
+\(\def\Omicron{\unicode{x039F}}\)
+\(\def\Pi{\unicode{x03A0}}\)
+\(\def\Varpi{\unicode{x03D6}}\)
+\(\def\Rho{\unicode{x03A1}}\)
+\(\def\Sigma{\unicode{x03A3}}\)
+\(\def\Tau{\unicode{x03A4}}\)
+\(\def\Upsilon{\unicode{x03A5}}\)
+\(\def\Phi{\unicode{x03A6}}\)
+\(\def\Chi{\unicode{x03A7}}\)
+\(\def\Psi{\unicode{x03A8}}\)
+\(\def\Omega{\unicode{x03A9}}\)
+\(\def\alpha{\unicode{x1D6FC}}\)
+\(\def\beta{\unicode{x1D6FD}}\)
+\(\def\varbeta{\unicode{x03D0}}\)
+\(\def\gamma{\unicode{x1D6FE}}\)
+\(\def\digamma{\mathit{\unicode{x03DD}}}\)
+\(\def\delta{\unicode{x1D6FF}}\)
+\(\def\epsilon{\unicode{x1D716}}\)
+\(\def\varepsilon{\unicode{x1D700}}\)
+\(\def\zeta{\unicode{x1D701}}\)
+\(\def\eta{\unicode{x1D702}}\)
+\(\def\theta{\unicode{x1D703}}\)
+\(\def\vartheta{\unicode{x1D717}}\)
+\(\def\iota{\unicode{x1D704}}\)
+\(\def\kappa{\unicode{x1D705}}\)
+\(\def\varkappa{\unicode{x1D718}}\)
+\(\def\lambda{\unicode{x1D706}}\)
+\(\def\mu{\unicode{x1D707}}\)
+\(\def\nu{\unicode{x1D708}}\)
+\(\def\xi{\unicode{x1D709}}\)
+\(\def\omicron{\unicode{x1D70A}}\)
+\(\def\pi{\unicode{x1D70B}}\)
+\(\def\varpi{\unicode{x1D71B}}\)
+\(\def\rho{\unicode{x1D70C}}\)
+\(\def\varrho{\unicode{x1D71A}}\)
+\(\def\sigma{\unicode{x1D70E}}\)
+\(\def\varsigma{\unicode{x1D70D}}\)
+\(\def\tau{\unicode{x1D70F}}\)
+\(\def\upsilon{\unicode{x1D710}}\)
+\(\def\phi{\unicode{x1D719}}\)
+\(\def\varphi{\unicode{x1D711}}\)
+\(\def\chi{\unicode{x1D712}}\)
+\(\def\psi{\unicode{x1D713}}\)
+\(\def\omega{\unicode{x1D714}}\)
+</div>
+<!--
+...... part Спостереження ......
+-->
+<h2 id="autosec-115">Частина&nbsp;<span class="sectionnumber">III&#x2003;</span>Спостереження</h2>
+<a id="main-html-autopage-115"></a>
+<a id="main-html-autofile-7"></a>
+<!--
+...... chapter Розігрів і народження матерії ......
+-->
+<h3 id="autosec-116"><span class="sectionnumber">6</span>Розігрів і народження матерії</h3>
+<a id="main-html-autopage-116"></a>
+<a id="sec:reheating"></a>
+<p>
+Коли інфлатон виходить на крутий схил потенціалу \(V(\phi )\) біля мінімуму, умова інфляції порушується (\(\varepsilon = 1\)) і прискорене розширення припиняється; далі поле осцилює навколо мінімуму. Але Всесвіт у цей момент перебуває у
+парадоксальному стані: він розширився в \(e^{50} - e^{60}\) разів, охолов майже до абсолютного нуля і є практично порожнім&nbsp;— вся енергія зосереджена у вигляді однорідних класичних коливань поля \(\phi \) навколо мінімуму. Жодної
+плазми, жодних часток Стандартної моделі.
+</p>
+<p>
+Перехід від цього «холодного» стану до гарячого ультрарелятивістського Всесвіту, з якого починається стандартна космологія Великого вибуху, описується теорією <em>розігріву</em> [<a href="ch18.html#LWR-ht-cite.0@kofman_1994">34</a>,
+<a href="ch18.html#LWR-ht-cite.0@kofman_1997">35</a>]. Динаміку розігріву поділяють на дві послідовні стадії: спочатку нелінійний вибуховий <b>пре-розігрів</b>, де параметричний резонанс за лічені осциляції перекачує енергію з поля у
+частинки, а потім повільний <b>пертурбативний розпад</b>, де залишки інфлатона розпадаються і система термалізується.
+</p>
+<p>
+<b>Логічна карта розділу</b>
+</p>
+<div class="center">
+<p>
+<span
+id="lateximage-main-html-12"
+class="lateximagesource"
+><!--
+𝜙(𝑡) ≈ Φ0
+sin(𝑚𝑡) Пре-розігрів Розпад Термалізація
+Осциляції
+інфлатона
+Параметричний
+резонанс
+Пертурбативний
+(Γ𝜙)
+Гаряча плазма
+𝜌𝜙
+∝ 𝑎−3 𝑁𝑘
+∝ 𝑒2𝜇𝑘𝑚𝑡 𝐻 ∼ Γ𝜙 𝑇rh
+∼ √𝑀Pl
+Γ𝜙
+--><img
+src="img/image-12.svg"
+alt="(-tikz-&nbsp;diagram)"
+style=""
+class="lateximage"
+></span>
+</p>
+</div>
+<!--
+...... section Прерозігрів та параметричний резонанс ......
+-->
+<h4 id="autosec-120"><span class="sectionnumber">6.1&#x2003;</span>Прерозігрів та параметричний резонанс</h4>
+<a id="main-html-autopage-120"></a>
+<a id="sec:preheating"></a>
+<p>
+Поблизу мінімуму параболічного потенціалу \(V(\phi ) = \frac {1}{2}m^2\phi ^2\), рівняння <span class="textup">(<a href="ch4.html#eq:klein_gordon">3.2</a>)</span> має вигляд:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{6.}{0}\)</span>
+<!--
+̈
+𝜙 + 3𝐻 ̇
+𝜙 + 𝑚2𝜙 = 0.
+-->
+<p>
+\begin{equation*}
+\ddot {\phi } + 3H\dot {\phi } + m^2\phi = 0.
+\end{equation*}
+</p>
+<p>
+Оскільки частота масових осциляцій значно перевищує швидкість розширення Всесвіту (\(m \gg H\)), у WKB-наближенні повільно мінливої амплітуди розв’язок шукається у вигляді
+</p>
+<span class="hidden"> \(\seteqnumber{0}{6.}{0}\)</span>
+<!--
+𝜙(𝑡) ≈ Φ0
+(𝑡) sin(𝑚𝑡),
+-->
+<p>
+\begin{equation*}
+\phi (t) \approx \Phi _0(t)\sin (mt),
+\end{equation*}
+</p>
+<p>
+що після підстановки та нехтування вищими похідними (\(\dot {\Phi }_0 \ll m\Phi _0\)) зводить систему до диференціального рівняння першого порядку \(\dot {\Phi }_0 + \frac {3}{2}H\Phi _0 = 0\). Інтегрування цього виразу дає
+степеневий закон загасання амплітуди \(\Phi _0(t) \propto a(t)^{-3/2}\), внаслідок чого усереднена за період коливань густина енергії поля падає як \(\rho _\phi \approx \frac {1}{2}m^2\Phi _0^2 \propto a^{-3}\), змушуючи
+квантовий конденсат імітувати термодинамічну поведінку звичайної пилоподібної матерії.
+</p>
+<p>
+Якщо інфлатон пов’язаний з іншим квантованим скалярним полем \(\chi \) через лагранжіан взаємодії \(\mathcal {L}_{\mathrm {int}} = -\frac {1}{2}g^2\phi ^2\chi ^2\), то коливання інфлатона створюють періодичний зовнішній фон.
+Ефективна маса поля \(\chi \) починає осцилювати в часі: \(m_{\mathrm {eff}}^2(t) = m_\chi ^2 + g^2\Phi _0^2\sin ^2(mt)\). Рівняння руху для \(k\)-ї Фур’є-моди \(\chi _k\) набуває форми рівняння Матьє у просторі, що розширюється
+[<a href="ch18.html#LWR-ht-cite.0@kofman_1994">34</a>, <a href="ch18.html#LWR-ht-cite.0@kofman_1997">35</a>]:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{6.}{0}\)</span>
+<!--
+̈
+𝜒𝑘
++ 3𝐻 ̇
+𝜒𝑘
++ [𝑘2
+phys
++ 𝑚2
+𝜒
++ 𝑔2Φ2
+0
+sin2(𝑚𝑡)]𝜒𝑘
+= 0. (6.1) --><a id="eq:mathieu"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:mathieu} \ddot {\chi }_k + 3H\dot {\chi }_k + \bigl [k_\mathrm {phys}^2 + m_\chi ^2 + g^2\Phi _0^2\sin ^2(mt)\bigr ]\chi _k = 0.
+\end{equation}
+</p>
+<p>
+Щоб зрозуміти, чому саме рівняння Матьє керує народженням часток, корисно провести аналогію з механікою: рівняння&nbsp;<span class="textup">(<a href="ch7.html#eq:mathieu">6.1</a>)</span> є точним аналогом рівняння маятника зі
+змінною довжиною підвісу. Якщо ритмічно смикати нитку маятника з подвоєною власною частотою, розгойдування наростатиме експоненціально&nbsp;— навіть від нескінченно малого початкового відхилення. У нашому випадку роль «підвісу»
+відіграє ефективна маса поля \(\chi \): коливання інфлатона періодично змінюють \(m_{\rm eff}^2(t)\), а отже й «жорсткість пружини» в рівнянні руху для кожної моди \(\chi _k\). Принципова різниця від механічного маятника&nbsp;—
+квантова: навіть якщо поле \(\chi \) на початку перебуває у вакуумному стані (\(N_k = 0\)), нульові коливання забезпечують ненульову «початкову амплітуду», від якої резонанс починає розгойдуватися. Саме тому параметричному резонансу не
+потрібен «посівний» тепловий фон (хоча сам він ефективний лише для мод, що потрапили в зони нестабільності, і для достатньо великого \(q\), бо розширення зменшує \(q\propto a^{-3}\)).
+</p>
+<p>
+Для аналізу нестабільності зручно зробити заміну поля \(\chi _k = X_k \cdot a^{-3/2}\) та перейти до безрозмірного часу \(z = mt\), що усуває хаббловське тертя і зводить вираз до канонічного вигляду \(\frac {d^2 X_k}{dz^2} + [A_k -
+2q\cos (2z)]X_k = 0\), де параметр резонансу дорівнює \(q = \frac {g^2\Phi _0^2}{4m^2}\). Це диференціальне рівняння з періодичними коефіцієнтами має чітко визначені зони нестабільності на площині параметрів \((A_k, q)\). Коли
+частота фонових коливань інфлатона потрапляє в резонансну смугу, амплітуда моди \(X_k\) починає зростати експоненціально: \(X_k \propto e^{\mu _k mt}\), де \(\mu _k\) — показник нестабільності.
+</p>
+<p>
+На мові квантової теорії поля цей процес описується як <em>параметричний резонанс</em>, що призводить до неадіабатичної еволюції вакуумного стану. Народження часток \(\chi \) визначається через коефіцієнти Боголюбова \(\beta _k\), а
+чисельність заповнення квантових станів росте як \(N_k(t) = |\beta _k|^2 \propto e^{2\mu _k mt}\). Таке народження відбувається не поштучно, а вибухово: бозонні поля мають стимульоване народження у вже заповнені стани (що є
+прямим наслідком квантової статистики Бозе—Ейнштейна), тому заселеність кожної резонансної моди подвоюється за лічені осциляції інфлатона. Цей початковий етап — <b>пре-розігрів</b> (preheating) — є суттєво нелінійним і за надкороткий
+час перекачує значну частку кінетичної енергії однорідного конденсату інфлатона у високоенергетичні кванти поля \(\chi \), закладаючи фундамент для подальшої повної термалізації Всесвіту.
+</p>
+<!--
+...... section Пертурбативний розпад та термалізація ......
+-->
+<h4 id="autosec-121"><span class="sectionnumber">6.2&#x2003;</span>Пертурбативний розпад та термалізація</h4>
+<a id="main-html-autopage-121"></a>
+<a id="sec:perturbative_decay"></a>
+<p>
+Коли амплітуда коливань інфлатона падає нижче критичного порогу \(\Phi _0 \ll \Phi _{\mathrm {crit}}\), нелінійні ефекти неадіабатичного пре-розігріву затухають, і параметричний резонанс повністю вимикається. Подальша дисипація
+залишків енергії конденсату однорідного поля інфлатона відбувається повільно на квантовому рівні через поштучний розпад на легкі ступені вільності Стандартної моделі. Ця стадія описується пертурбативною теорією розпадів, де мікрофізичні
+процеси враховуються через феноменологічну ширину розпаду \(\Gamma _\phi \), обчислену за золотим правилом Фермі для відповідних діаграм Фейнмана.
+</p>
+<p>
+З погляду класичної макроскопічної фізики, цей процес є прямим аналогом дисипації механічної енергії зануреного у рідину маятника за рахунок в’язкого тертя Ньютона, де робота сил опору безповоротно переходить у тепло. Еволюція густин
+енергії системи задається системою зв’язаних диференціальних рівнянь балансу, які узагальнюють класичний закон радіоактивного розпаду Резерфорда—Содді для двох послідовних резервуарів:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{6.}{1}\)</span>
+<!--
+̇
+𝜌𝜙
++ 3𝐻𝜌𝜙
+= −Γ𝜙
+𝜌𝜙
+, (6.2) --><a id="eq:reheat_rho_phi"></a><!--
+̇
+𝜌𝑟
++ 4𝐻𝜌𝑟
+= +Γ𝜙
+𝜌𝜙
+. (6.3) --><a id="eq:reheat_rho_r"></a><!--
+-->
+<p>
+\begin{align}
+\dot {\rho }_\phi + 3H\rho _\phi &amp;= -\Gamma _\phi \,\rho _\phi , \label {eq:reheat_rho_phi} \\ \dot {\rho }_r + 4H\rho _r &amp;= +\Gamma _\phi \,\rho _\phi . \label {eq:reheat_rho_r}
+\end{align}
+Рівняння <span class="textup">(<a href="ch7.html#eq:reheat_rho_phi">6.2</a>)</span> описує експоненціальне зменшення енергії інфлатона через канал розпаду, тоді як рівняння <span class="textup">(<a
+href="ch7.html#eq:reheat_rho_r">6.3</a>)</span> задає динаміку джерела для утворення вторинної ультрарелятивістської радіації (газу частинок, чия кінетична енергія значно перевищує їхню масу спокою, \(E \approx pc \gg m_0 c^2\)).
+</p>
+<p>
+Доданки \(3H\rho _\phi \) та \(4H\rho _r\) у лівих частинах є чисто класичними гідродинамічними наслідками&nbsp;<span class="textup">(<a href="ch2.html#eq:conservation_law">1.3в</a>)</span>. Математична розбіжність у
+коефіцієнтах строго визначається відповідними рівняннями стану. Нагадаємо (§&#x202f;<a href="ch2.html#sec:eos">1.1</a>): осцилюючий інфлатон з \(w \approx 0\) розбавляється як \(\rho _\phi \propto a^{-3}\), а ультрарелятивістські
+продукти розпаду з \(w = 1/3\)&nbsp;— як \(\rho _r \propto a^{-4}\); саме ця різниця визначає динаміку передачі енергії під час розігріву.
+</p>
+<p>
+Поки темп розширення значно перевищує швидкість мікрофізичних процесів (\(H \gg \Gamma _\phi \)), хаббловське розрідження домінує, і густина енергії випромінювання перебуває у динамічній рівновазі між припливом енергії від розпаду та
+її охолодженням розширенням, поводячись як \(\rho _r \propto a^{-3/2}\). Пертурбативний розпад завершується, коли параметри зрівнюються: \(H \approx \Gamma _\phi \). Цей момент&nbsp;— злам на рис.&nbsp;<a
+href="ch7.html#fig:hubble_reheating">6.1</a>&nbsp;— є точкою переходу від інфлатонного до радіаційного домінування. У цей момент залишки конденсату інфлатона розпадаються майже миттєво.
+</p>
+<figure id="autoid-12" class="figure ">
+<div class="center">
+<p>
+<span
+id="lateximage-main-html-13"
+class="lateximagesource"
+><!--
+кінець інфляції 𝐻 ∼ Γ𝜙
+сьогодні
+𝐻 ≈ const
+𝐻 ∝ 𝑡−1
+𝐻 ∝ 𝑡−1/2
+Γ𝜙
+Час 𝑡 (схематично, не в масштабі)
+𝐻(𝑡)
+--><img
+src="img/image-13.svg"
+alt="(-tikz-&nbsp;diagram)"
+style=""
+class="lateximage"
+></span>
+</p>
+<div class="figurecaption">
+Рис.&nbsp;6.1. Еволюція параметра Хаббла \(H(t)\) від інфляції до радіаційної епохи. Під час інфляції \(H \approx \mathrm {const}\). Після закінчення інфляції осцилюючий інфлатон (\(w \approx 0\)) дає \(H \propto t^{-1}\). При \(H \sim
+\Gamma _\phi \) відбувається розігрів&nbsp;— злам кривої&nbsp;— після чого радіаційне домінування (\(w = 1/3\)) дає пологіший спад \(H \propto t^{-1/2}\).
+</div>
+<a id="fig:hubble_reheating"></a>
+</div>
+</figure>
+<p>
+Первинні високоенергетичні продукти розпаду, що перебували у сильно нерівноважному стані, починають інтенсивно взаємодіяти.
+</p>
+<p>
+Під <b>термалізацією</b> в космології розуміють макроскопічний фазовий перехід системи від сильно нерівноважного кінетичного стану до стану локальної термодинамічної рівноваги, що супроводжується максимізацією ентропії. Цей процес
+відбувається через каскад пружних і непружних (із незбереженням кількості частинок) процесів розсіяння. Математично цей етап описується класичним кінетичним рівнянням Больцмана, де інтеграл зіткнень швидко перерозподіляє енергію по
+ступенях вільності. Це призводить до затирання будь-якої пам’яті про початковий спектр продуктів розпаду та встановлює розподіл Планка з єдиною температурою для всіх релятивістських компонентів плазми.
+</p>
+<div class="cb-key">
+<p>
+<b><i>Температура розігріву \(T_\mathrm {rh}\)</i></b>
+</p>
+<p>
+Температура розігріву визначається з умови рівності параметра Хаббла і ширини розпаду \(H \approx \Gamma _\phi \). Підставляючи класичний закон Стефана—Больцмана для густини енергії чорного тіла \(\rho _r = \frac {\pi ^2}{30}g_*
+T^4\) у перше рівняння Фрідмана \(H^2 = \frac {8\pi G}{3}\rho _r = \frac {8\pi }{3 M_{\mathrm {Pl}}^2}\rho _r\), отримуємо фінальне значення температури завершення розігріву:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{6.}{3}\)</span>
+<!--
+𝑇rh
+= (
+90
+8𝜋3𝑔∗
+)
+1/4
+√𝑀Pl
+Γ𝜙
+, (6.4) --><a id="eq:t_reheating"></a><!--
+-->
+<p>
+\begin{equation}
+\label {eq:t_reheating} T_\mathrm {rh} = \left (\frac {90}{8\pi ^3 g_*}\right )^{\!1/4} \sqrt {M_\mathrm {Pl}\,\Gamma _\phi },
+\end{equation}
+</p>
+<p>
+де \(M_{\mathrm {Pl}} = G^{-1/2} \approx 1.22 \times 10^{19}\)&nbsp;GeV — (повна) планківська маса; зверніть увагу, що в розд.&nbsp;<a href="ch4.html#sec:inflaton">3</a> і далі \(M_{\mathrm {Pl}} = (8\pi G)^{-1/2}\approx
+2.4\times 10^{18}\)&nbsp;GeV&nbsp;— редукована; тут формула записана для повної, а \(g_* \sim 100\) — ефективна кількість релятивістських ступенів вільності Стандартної моделі при високих енергіях.
+</p>
+</div>
+<p>
+Величина \(T_\mathrm {rh}\) є фундаментальним космологічним параметром, що задає початкові термодинамічні умови для всієї подальшої гарячої історії Всесвіту: від баріогенезису та електрослабкого фазового переходу до загартування
+первинного нуклеосинтезу (BBN) і термодинамічного відщеплення темної матерії.
+</p>
+<p>
+Для нашої задачі критично важливим є наступний перехід: саме в момент остаточної термалізації утворена гаряча фотон-баріонна плазма дзеркально «успадковує» просторовий рельєф первинних неоднорідностей кривини \(\mathcal {R}_k\), які
+були згенеровані квантовими флуктуаціями та заморожені поза космологічним горизонтом під час інфляції. Із розширенням горизонт Хаббла зростає, і супергоризонтні збурення одне за одним входять під горизонт (малі масштаби&nbsp;— у
+радіаційну епоху, найбільші&nbsp;— пізніше). Після входу вони втрачають свій статичний характер — колосальний градієнт тиску ультрарелятивістського фотонного газу виступає як повертаюча сила, змушуючи речовину коливатися.
+</p>
+<p>
+Цей процес повністю є еквівалентним класичній задачі гідродинаміки про поширення звуку в суцільному середовищі: градієнт тиску грає роль пружної сили, а баріони забезпечують інерційну масу. Саме ці гідродинамічні акустичні коливання,
+зафіксовані в епоху рекомбінації, ми спостерігаємо сьогодні у вигляді анізотропії температури на карті реліктового випромінювання (рис.&nbsp;<a href="ch9.html#fig:planck_map">8.1</a>) та у формі строгої послідовності акустичних піків на
+її кутовому спектрі потужності (рис.&nbsp;<a href="ch9.html#fig:cmb_tt">8.2</a>).
+</p>
+<!--
+...... section Задачі ......
+-->
+<h4 id="autosec-125">Задачі</h4>
+<a id="main-html-autopage-125"></a>
+<div class="cb-problem">
+<p>
+<span class="probnum">№&#x202f;6.1</span> <b><i>Загасання амплітуди інфлатона під час осциляцій</i></b>
+</p>
+<p>
+Поблизу мінімуму параболічного потенціалу \(V(\phi ) = \frac {1}{2}m^2\phi ^2\) інфлатон осцилює за законом \(\phi (t) \approx \Phi _0(t)\sin (mt)\).
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> Підставте цей розв’язок у рівняння Кляйна–Ґордона \(\ddot {\phi } + 3H\dot {\phi } + m^2\phi = 0\) і, нехтуючи \(\ddot {\Phi }_0\) та \(\dot {\Phi }_0^2\), покажіть, що \(\dot {\Phi }_0 +
+\frac {3}{2}H\Phi _0 = 0\).
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> Розв’яжіть це рівняння та знайдіть \(\Phi _0(t)\) як функцію масштабного фактора \(a(t)\).
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">3.</span> Обчисліть усереднену за період густину енергії \(\rho _\phi = \frac {1}{2}m^2\Phi _0^2\) та покажіть, що \(\rho _\phi \propto a^{-3}\). Якій речовині відповідає така залежність?
+</p>
+</li>
+</ul>
+</div>
+<div class="cb-problem">
+<p>
+<span class="probnum">№&#x202f;6.2</span> <b><i>Рівняння Матьє та параметричний резонанс</i></b>
+</p>
+<p>
+Рівняння для моди \(\chi _k\) під час пре-розігріву має вигляд рівняння Матьє з затуханням.
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> Виконайте заміну \(\chi _k = X_k \cdot a^{-3/2}\) та перейдіть до безрозмірного часу \(z = mt\). Покажіть, що рівняння <span class="textup">(<a href="ch7.html#eq:mathieu">6.1</a>)</span>
+зводиться до
+</p>
+<p>
+\[ \frac {d^2 X_k}{dz^2} + \bigl [A_k - 2q\cos (2z)\bigr ] X_k = 0, \]
+</p>
+<p>
+де \(q = \dfrac {g^2\Phi _0^2}{4m^2}\). Чому хаббловське тертя зникає після цієї заміни?
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> Поясніть фізичний зміст параметра \(q\). У якому випадку резонанс є найефективнішим?
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">3.</span> Чому народження частинок \(\chi \) відбувається навіть із початково вакуумного стану (\(N_k = 0\))? Яку роль тут відіграють нульові коливання?
+</p>
+</li>
+</ul>
+</div>
+<div class="cb-problem">
+<p>
+<span class="probnum">№&#x202f;6.3</span> <b><i>Пертурбативний розпад та температура розігріву</i></b>
+</p>
+<p>
+Після закінчення пре-розігріву залишки енергії інфлатона розпадаються пертурбативно з шириною \(\Gamma _\phi \).
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> Використовуючи систему рівнянь <span class="textup">(<a href="ch7.html#eq:reheat_rho_phi">6.2</a>)</span>–<span class="textup">(<a href="ch7.html#eq:reheat_rho_r">6.3</a>)</span>,
+покажіть, що в режимі \(H \gg \Gamma _\phi \) густина радіації \(\rho _r \propto a^{-3/2}\). (Підказка: припустіть, що \(\rho _\phi \) домінує і розпадається повільно.)
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> Умова завершення розігріву: \(H \approx \Gamma _\phi \). Використовуючи \(H^2 = \dfrac {8\pi G}{3}\rho _r\) та \(\rho _r = \dfrac {\pi ^2}{30}g_* T^4\), виведіть формулу для температури
+розігріву \(T_{\mathrm {rh}} = \left (\dfrac {90}{8\pi ^3 g_*}\right )^{1/4} \sqrt {M_{\mathrm {Pl}}\Gamma _\phi }\).
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">3.</span> Для типової ширини розпаду \(\Gamma _\phi \sim 10^5\ \text {GeV}\) оцініть \(T_{\mathrm {rh}}\). Чи достатньо ця температура для електрослабкого фазового переходу (\(T \sim 100\ \text
+{GeV}\))?
+</p>
+</li>
+</ul>
+</div>
+<div class="cb-problem">
+<p>
+<span class="probnum">№&#x202f;6.4</span> <b><i>Чи може пре-розігрів створити надлишок темної матерії?</i></b>
+</p>
+<p>
+Параметричний резонанс може народжувати частинки \(\chi \) дуже ефективно, навіть якщо \(\chi \) не має пертурбативних каналів розпаду. Припустимо, що \(\chi \) є стабільним або довгоживучим кандидатом на темну матерію.
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> Оцініть максимальну густину числа \(n_\chi \), яку можна отримати за час пре-розігріву, якщо показник нестабільності \(\mu _k \sim 0.1\).
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> Сучасне спостережне значення густини темної матерії \(\Omega _{\mathrm {DM}} \approx 0.27\). Яку масу \(m_\chi \) повинна мати частинка, щоб повністю складати темну матерію, народжену під час
+пре-розігріву?
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">3.</span> Чому такий механізм називають <em>непертурбативним</em> народженням темної матерії? Які переваги він має перед термальним сценарієм?
+</p>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<nav class="botnavigation"><a href="index.html" class="linkhome" >
+Головна</a></nav>
+</div><!-- grid -->
+</body>
+</html>

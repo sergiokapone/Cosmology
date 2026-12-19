@@ -420,6 +420,15 @@
       Завантажити PDF
     </a> -->
 
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+    <a class="btn-pdf" data-same href="online/">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+        viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/>
+        <path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>
+    </svg>
+    Читати онлайн
+    </a>
     <a class="btn-pdf"
     href="cosmology.html"
     rel="noopener">
@@ -429,8 +438,9 @@
         <polyline points="15 3 21 3 21 9"/>
     <line x1="10" y1="14" x2="21" y2="3"/>
     </svg>
-    Відкрити
+    PDF
     </a>
+    </div>
 
     <div class="scroll-hint">
       <svg width="16" height="20" viewBox="0 0 16 20" fill="none"
@@ -565,7 +575,7 @@
   <div class="rule"></div>
 
   <!-- ════ VISUALIZATIONS ════ -->
-  <section class="section">
+  <section class="section" id="sims">
     <p class="section-label">Інтерактивні візуалізації</p>
     <h2 class="section-heading">Подивитись на космологію в дії</h2>
     <div class="viz-grid">
@@ -606,6 +616,8 @@
     <p>
       С. М. Пономаренко · КПІ ім. Ігоря Сікорського, кафедра прикладної фізики
       &nbsp;·&nbsp;
+      <a href="online/">Читати онлайн</a>
+      &nbsp;·&nbsp;
       <a href="https://github.com/sergiokapone/Cosmology" target="_blank" rel="noopener">GitHub</a>
       &nbsp;·&nbsp;
       <a href="https://github.com/sergiokapone/Cosmology/raw/main/Cosmology.pdf"
@@ -618,6 +630,7 @@
 <script>
   document.querySelectorAll('.btn-pdf').forEach(link => {
   link.addEventListener('click', function(e) {
+    if (this.hasAttribute('data-same')) return;
     e.preventDefault();
     window.open(this.href, '_blank');
     });

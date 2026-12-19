@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="generator" content="LaTeX Lwarp package" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Від інфлатона до CMB: космологічні нотатки — Невирішені проблеми</title>
+<link rel="stylesheet" type="text/css" href="assets/conspect.css" />
+<script>
+// Lwarp MathJax emulation code
+//
+// Based on code by Davide P. Cervone.
+// Equation numbering: https://github.com/mathjax/MathJax/issues/2427
+// Starred and ifnextchar macros: https://github.com/mathjax/MathJax/issues/2428
+// \left, \right delimiters: https://github.com/mathjax/MathJax/issues/2535
+//
+// Modified by Brian Dunn to adjust equation numbering and add subequations.
+//
+// LaTeX can use \seteqnumber{subequations?}{section}{number} before each equation.
+// subequations? is 0 usually, 1 if inside subequations.
+// section is a string printed as-is, or empty.
+// number is auto-incremented by MathJax between equations.
+//
+MathJax = {
+subequations: "0",
+section: "",
+loader: {
+load: ['[tex]/tagformat', '[tex]/textmacros'],
+},
+startup: {
+ready() {
+// These would be replaced by import commands if you wanted to make
+// a proper extension.
+const Configuration = MathJax._.input.tex.Configuration.Configuration;
+const CommandMap = MathJax._.input.tex.SymbolMap.CommandMap;
+const Macro = MathJax._.input.tex.Symbol.Macro;
+const TexError = MathJax._.input.tex.TexError.default;
+const ParseUtil = MathJax._.input.tex.ParseUtil.default;
+const expandable = MathJax._.util.Options.expandable;
+// Insert the replacement string into the TeX string, and check
+// that there haven't been too many maxro substitutions (prevents
+// infinite loops).
+const useArgument = (parser, text) => {
+parser.string = ParseUtil.addArgs(parser, text, parser.string.slice(parser.i));
+parser.i = 0;
+if (++parser.macroCount > parser.configuration.options.maxMacros) {
+throw new TexError('MaxMacroSub1',
+'MathJax maximum macro substitution count exceeded; ' +
+'is there a recursive macro call?');
+}
+}
+// Create the command map for:
+// \ifstar, \ifnextchar, \ifblank, \ifstrequal, \gsub, \seteqnumber
+new CommandMap('Lwarp-macros', {
+ifstar: 'IfstarFunction',
+ifnextchar: 'IfnextcharFunction',
+ifblank: 'IfblankFunction',
+ifstrequal: 'IfstrequalFunction',
+gsubstitute: 'GsubstituteFunction',
+seteqnumber: 'SeteqnumberFunction'
+}, {
+// This function implements an ifstar macro.
+IfstarFunction(parser, name) {
+const resultstar = parser.GetArgument(name);
+const resultnostar = parser.GetArgument(name);
+const star = parser.GetStar(); // true if there is a *
+useArgument(parser, star ? resultstar : resultnostar);
+},
+// This function implements an ifnextchar macro.
+IfnextcharFunction(parser, name) {
+let whichchar = parser.GetArgument(name);
+if (whichchar.match(/^(?:0x[0-9A-F]+|[0-9]+)$/i)) {
+// $ syntax highlighting
+whichchar = String.fromCodePoint(parseInt(whichchar));
+}
+const resultnextchar = parser.GetArgument(name);
+const resultnotnextchar = parser.GetArgument(name);
+const gotchar = (parser.GetNext() === whichchar);
+useArgument(parser, gotchar ? resultnextchar : resultnotnextchar);
+},
+// This function implements an ifblank macro.
+IfblankFunction(parser, name) {
+const blankarg = parser.GetArgument(name);
+const resultblank = parser.GetArgument(name);
+const resultnotblank = parser.GetArgument(name);
+const isblank = (blankarg.trim() == "");
+useArgument(parser, isblank ? resultblank : resultnotblank);
+},
+// This function implements an ifstrequal macro.
+IfstrequalFunction(parser, name) {
+const strequalfirst = parser.GetArgument(name);
+const strequalsecond = parser.GetArgument(name);
+const resultequal = parser.GetArgument(name);
+const resultnotequal = parser.GetArgument(name);
+const isequal = (strequalfirst == strequalsecond);
+useArgument(parser, isequal ? resultequal : resultnotequal);
+},
+// This function implements a gsub macro.
+GsubstituteFunction(parser, name) {
+const gsubfirst = parser.GetArgument(name);
+const gsubsecond = parser.GetArgument(name);
+const gsubthird = parser.GetArgument(name);
+let gsubresult=gsubfirst.replace(gsubsecond, gsubthird);
+useArgument(parser, gsubresult);
+},
+// This function modifies the equation numbers.
+SeteqnumberFunction(parser, name) {
+// Get the macro parameters
+const star = parser.GetStar(); // true if there is a *
+const optBrackets = parser.GetBrackets(name); // contents of optional brackets
+const newsubequations = parser.GetArgument(name); // the subequations argument
+const neweqsection = parser.GetArgument(name); // the eq section argument
+const neweqnumber = parser.GetArgument(name); // the eq number argument
+MathJax.config.subequations=newsubequations ; // a string with boolean meaning
+MathJax.config.section=neweqsection ; // a string with numeric meaning
+parser.tags.counter = parser.tags.allCounter = neweqnumber ;
+}
+});
+// Create the Lwarp-macros package
+Configuration.create('Lwarp-macros', {
+handler: {macro: ['Lwarp-macros']}
+});
+MathJax.startup.defaultReady();
+// For forward references:
+MathJax.startup.input[0].preFilters.add(({math}) => {
+if (math.inputData.recompile){
+MathJax.config.subequations = math.inputData.recompile.subequations;
+MathJax.config.section = math.inputData.recompile.section;
+}
+});
+MathJax.startup.input[0].postFilters.add(({math}) => {
+if (math.inputData.recompile){
+math.inputData.recompile.subequations = MathJax.config.subequations;
+math.inputData.recompile.section = MathJax.config.section;
+}
+});
+// For \left, \right with unicode-math:
+const {DelimiterMap} = MathJax._.input.tex.SymbolMap;
+const {Symbol} = MathJax._.input.tex.Symbol;
+const {MapHandler} = MathJax._.input.tex.MapHandler;
+const delimiter = MapHandler.getMap('delimiter');
+delimiter.add('\\lBrack', new Symbol('\\lBrack', '\u27E6'));
+delimiter.add('\\rBrack', new Symbol('\\rBrack', '\u27E7'));
+delimiter.add('\\lAngle', new Symbol('\\lAngle', '\u27EA'));
+delimiter.add('\\rAngle', new Symbol('\\rAngle', '\u27EB'));
+delimiter.add('\\lbrbrak', new Symbol('\\lbrbrak', '\u2772'));
+delimiter.add('\\rbrbrak', new Symbol('\\rbrbrak', '\u2773'));
+delimiter.add('\\lbag', new Symbol('\\lbag', '\u27C5'));
+delimiter.add('\\rbag', new Symbol('\\rbag', '\u27C6'));
+delimiter.add('\\llparenthesis', new Symbol('\\llparenthesis', '\u2987'));
+delimiter.add('\\rrparenthesis', new Symbol('\\rrparenthesis', '\u2988'));
+delimiter.add('\\llangle', new Symbol('\\llangle', '\u2989'));
+delimiter.add('\\rrangle', new Symbol('\\rrangle', '\u298A'));
+delimiter.add('\\Lbrbrak', new Symbol('\\Lbrbrak', '\u27EC'));
+delimiter.add('\\Rbrbrak', new Symbol('\\Rbrbrak', '\u27ED'));
+delimiter.add('\\lBrace', new Symbol('\\lBrace', '\u2983'));
+delimiter.add('\\rBrace', new Symbol('\\rBrace', '\u2984'));
+delimiter.add('\\lParen', new Symbol('\\lParen', '\u2985'));
+delimiter.add('\\rParen', new Symbol('\\rParen', '\u2986'));
+delimiter.add('\\lbrackubar', new Symbol('\\lbrackubar', '\u298B'));
+delimiter.add('\\rbrackubar', new Symbol('\\rbrackubar', '\u298C'));
+delimiter.add('\\lbrackultick', new Symbol('\\lbrackultick', '\u298D'));
+delimiter.add('\\rbracklrtick', new Symbol('\\rbracklrtick', '\u298E'));
+delimiter.add('\\lbracklltick', new Symbol('\\lbracklltick', '\u298F'));
+delimiter.add('\\rbrackurtick', new Symbol('\\rbrackurtick', '\u2990'));
+delimiter.add('\\langledot', new Symbol('\\langledot', '\u2991'));
+delimiter.add('\\rangledot', new Symbol('\\rangledot', '\u2992'));
+delimiter.add('\\lparenless', new Symbol('\\lparenless', '\u2993'));
+delimiter.add('\\rparengtr', new Symbol('\\rparengtr', '\u2994'));
+delimiter.add('\\Lparengtr', new Symbol('\\Lparengtr', '\u2995'));
+delimiter.add('\\Rparenless', new Symbol('\\Rparenless', '\u2996'));
+delimiter.add('\\lblkbrbrak', new Symbol('\\lblkbrbrak', '\u2997'));
+delimiter.add('\\rblkbrbrak', new Symbol('\\rblkbrbrak', '\u2998'));
+delimiter.add('\\lvzigzag', new Symbol('\\lvzigzag', '\u29D8'));
+delimiter.add('\\rvzigzag', new Symbol('\\rvzigzag', '\u29D9'));
+delimiter.add('\\Lvzigzag', new Symbol('\\Lvzigzag', '\u29DA'));
+delimiter.add('\\Rvzigzag', new Symbol('\\Rvzigzag', '\u29DB'));
+delimiter.add('\\lcurvyangle', new Symbol('\\lcurvyangle', '\u29FC'));
+delimiter.add('\\rcurvyangle', new Symbol('\\rcurvyangle', '\u29FD'));
+delimiter.add('\\Vvert', new Symbol('\\Vvert', '\u2980'));
+} // ready
+}, // startup
+tex: {
+packages: {'[+]': ['tagformat', 'Lwarp-macros', 'textmacros']},
+tags: "ams",
+tagformat: {
+number: function (n) {
+if(MathJax.config.subequations==0)
+return(MathJax.config.section + n);
+else
+return(MathJax.config.section + String.fromCharCode(96+n));
+},
+},
+}
+}
+</script>
+<script
+id="MathJax-script"
+src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+></script>
+<link rel="stylesheet" type="text/css" href="assets/antique.css" />
+<script defer src="assets/book.js"></script>
+</head>
+<body>
+<a id="main-html-autopage-189"></a>
+<div class="pagegrid">
+<div class="sitebar"><a href="../index.html#sims">Симуляції</a><a href="../Cosmology.pdf">PDF</a></div>
+<nav class="topnavigation"><a href="index.html" class="linkhome" >
+Головна</a></nav>
+<div class="sidetoccontainer">
+<nav class="sidetoc">
+<div class="sidetoctitle">
+<p>
+<span class="sidetocthetitle">Від інфлатона до CMB: космологічні нотатки</span>
+</p>
+<p>
+Зміст
+</p>
+</div>
+<div class="sidetoccontents">
+<p>
+<a href="index.html" class="linkhome" >
+Головна</a>
+</p>
+<p>
+<a href="ch1.html#autosec-6" class="tocchapter" >
+Передмова</a>
+</p>
+<p>
+<a href="ch2.html#autosec-9" class="tocpart" >
+<span class="sectionnumber">I</span>&#x2003;Фон</a>
+</p>
+<p>
+<a href="ch2.html#autosec-10" class="tocchapter" >
+<span class="sectionnumber">1</span>&#x2003;Фонова космологія: від метрики FLRW до ΛCDM</a>
+</p>
+<p>
+<a href="ch2.html#autosec-15" class="tocsection" >
+<span class="sectionnumber">1.1</span>&#x2003;Рівняння стану і закони розширення</a>
+</p>
+<p>
+<a href="ch2.html#autosec-18" class="tocsection" >
+<span class="sectionnumber">1.2</span>&#x2003;Конформний час і причинні горизонти</a>
+</p>
+<p>
+<a href="ch2.html#autosec-20" class="tocsection" >
+<span class="sectionnumber">1.3</span>&#x2003;Космологічний червоний зсув та космологічні відстані</a>
+</p>
+<p>
+<a href="ch2.html#autosec-29" class="tocsection" >
+<span class="sectionnumber">1.4</span>&#x2003;Параметри густини та модель ΛCDM</a>
+</p>
+<p>
+<a href="ch2.html#autosec-36" class="tocsection" >
+<span class="sectionnumber">1.5</span>&#x2003;Парадокс плоскості і проблема горизонту</a>
+</p>
+<p>
+<a href="ch2.html#autosec-39" class="tocsection" >
+Підсумок і відкриті питання</a>
+</p>
+<p>
+<a href="ch2.html#autosec-41" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch3.html#autosec-46" class="tocchapter" >
+<span class="sectionnumber">2</span>&#x2003;Кінематика інфляції</a>
+</p>
+<p>
+<a href="ch3.html#autosec-50" class="tocsection" >
+<span class="sectionnumber">2.1</span>&#x2003;Конформний час під час інфляції і горизонт Хаббла</a>
+</p>
+<p>
+<a href="ch3.html#autosec-54" class="tocsection" >
+<span class="sectionnumber">2.2</span>&#x2003;Проблема горизонту і умова її вирішення</a>
+</p>
+<p>
+<a href="ch3.html#autosec-58" class="tocsection" >
+<span class="sectionnumber">2.3</span>&#x2003;Проблема плоскості і єдність оцінки \(N\)</a>
+</p>
+<p>
+<a href="ch3.html#autosec-59" class="tocsection" >
+<span class="sectionnumber">2.4</span>&#x2003;Проблема первинних збурень</a>
+</p>
+<p>
+<a href="ch3.html#autosec-60" class="tocsection" >
+<span class="sectionnumber">2.5</span>&#x2003;Місток: від кінематики до мікрофізики</a>
+</p>
+<p>
+<a href="ch3.html#autosec-61" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch4.html#autosec-64" class="tocchapter" >
+<span class="sectionnumber">3</span>&#x2003;Інфлатон і його потенціал</a>
+</p>
+<p>
+<a href="ch4.html#autosec-68" class="tocsection" >
+<span class="sectionnumber">3.1</span>&#x2003;Механізм та рівняння динаміки інфлатона</a>
+</p>
+<p>
+<a href="ch4.html#autosec-73" class="tocsection" >
+<span class="sectionnumber">3.2</span>&#x2003;Динаміка повільного кочення (slow-roll) та де-сіттерівський розв’язок</a>
+</p>
+<p>
+<a href="ch4.html#autosec-75" class="tocsection" >
+<span class="sectionnumber">3.3</span>&#x2003;Хаотична інфляція Лінде</a>
+</p>
+<p>
+<a href="ch4.html#autosec-79" class="tocsection" >
+<span class="sectionnumber">3.4</span>&#x2003;Форма потенціалу та обмеження спостережень</a>
+</p>
+<p>
+<a href="ch4.html#autosec-83" class="tocsection" >
+<span class="sectionnumber">3.5</span>&#x2003;Модель Старобінського та \(f(R)\) гравітація</a>
+</p>
+<p>
+<a href="ch4.html#autosec-91" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch5.html#autosec-94" class="tocpart" >
+<span class="sectionnumber">II</span>&#x2003;Збурення</a>
+</p>
+<p>
+<a href="ch5.html#autosec-95" class="tocchapter" >
+<span class="sectionnumber">4</span>&#x2003;Збурення метрики: SVT-розклад<br />
+і калібрування</a>
+</p>
+<p>
+<a href="ch5.html#autosec-96" class="tocsection" >
+<span class="sectionnumber">4.1</span>&#x2003;Конформно-ньютонівське калібрування</a>
+</p>
+<p>
+<a href="ch5.html#autosec-97" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch6.html#autosec-100" class="tocchapter" >
+<span class="sectionnumber">5</span>&#x2003;Квантові флуктуації і збурення</a>
+</p>
+<p>
+<a href="ch6.html#autosec-104" class="tocsection" >
+<span class="sectionnumber">5.1</span>&#x2003;Скалярні флуктуації у просторі де-Сіттера</a>
+</p>
+<p>
+<a href="ch6.html#autosec-106" class="tocsection" >
+<span class="sectionnumber">5.2</span>&#x2003;Збурення кривини і первинний спектр</a>
+</p>
+<p>
+<a href="ch6.html#autosec-111" class="tocsection" >
+<span class="sectionnumber">5.3</span>&#x2003;Динаміка первинних гравітаційних хвиль</a>
+</p>
+<p>
+<a href="ch6.html#autosec-112" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch7.html#autosec-115" class="tocpart" >
+<span class="sectionnumber">III</span>&#x2003;Спостереження</a>
+</p>
+<p>
+<a href="ch7.html#autosec-116" class="tocchapter" >
+<span class="sectionnumber">6</span>&#x2003;Розігрів і народження матерії</a>
+</p>
+<p>
+<a href="ch7.html#autosec-120" class="tocsection" >
+<span class="sectionnumber">6.1</span>&#x2003;Прерозігрів та параметричний резонанс</a>
+</p>
+<p>
+<a href="ch7.html#autosec-121" class="tocsection" >
+<span class="sectionnumber">6.2</span>&#x2003;Пертурбативний розпад та термалізація</a>
+</p>
+<p>
+<a href="ch7.html#autosec-125" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch8.html#autosec-128" class="tocchapter" >
+<span class="sectionnumber">7</span>&#x2003;Гідродинаміка фотон-баріонної плазми та акустичні осциляції</a>
+</p>
+<p>
+<a href="ch8.html#autosec-132" class="tocsection" >
+<span class="sectionnumber">7.1</span>&#x2003;Рівняння руху матерії у збуреній метриці</a>
+</p>
+<p>
+<a href="ch8.html#autosec-146" class="tocsection" >
+<span class="sectionnumber">7.2</span>&#x2003;Рекомбінація, звуковий горизонт і BAO</a>
+</p>
+<p>
+<a href="ch8.html#autosec-150" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch9.html#autosec-153" class="tocchapter" >
+<span class="sectionnumber">8</span>&#x2003;Ефект Закса-Вольфа та формування кутового спектра CMB</a>
+</p>
+<p>
+<a href="ch9.html#autosec-158" class="tocsection" >
+<span class="sectionnumber">8.1</span>&#x2003;Гармонічний аналіз та кутовий спектр потужності</a>
+</p>
+<p>
+<a href="ch9.html#autosec-159" class="tocsection" >
+<span class="sectionnumber">8.2</span>&#x2003;Від акустичних коливань до піків спектра</a>
+</p>
+<p>
+<a href="ch9.html#autosec-160" class="tocsection" >
+<span class="sectionnumber">8.3</span>&#x2003;Ефект баріонного завантаження та порушення симетрії</a>
+</p>
+<p>
+<a href="ch9.html#autosec-167" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch10.html#autosec-170" class="tocchapter" >
+<span class="sectionnumber">9</span>&#x2003;Поляризація CMB</a>
+</p>
+<p>
+<a href="ch10.html#autosec-171" class="tocsection" >
+<span class="sectionnumber">9.1</span>&#x2003;Механізм поляризації: розсіяння Томсона</a>
+</p>
+<p>
+<a href="ch10.html#autosec-172" class="tocsection" >
+<span class="sectionnumber">9.2</span>&#x2003;Параметри Стокса та спін-2 характер поляризації</a>
+</p>
+<p>
+<a href="ch10.html#autosec-173" class="tocsection" >
+<span class="sectionnumber">9.3</span>&#x2003;E- і B-моди</a>
+</p>
+<p>
+<a href="ch10.html#autosec-179" class="tocsection" >
+<span class="sectionnumber">9.4</span>&#x2003;Кутові спектри поляризації</a>
+</p>
+<p>
+<a href="ch10.html#autosec-183" class="tocsection" >
+<span class="sectionnumber">9.5</span>&#x2003;Тензорно-скалярне відношення \(r\)</a>
+</p>
+<p>
+<a href="ch10.html#autosec-184" class="tocsection" >
+<span class="sectionnumber">9.6</span>&#x2003;Практичні виклики: фон, лінзування і delensing</a>
+</p>
+<p>
+<a href="ch10.html#autosec-185" class="tocsection" >
+<span class="sectionnumber">9.7</span>&#x2003;Огляд поточних і майбутніх експериментів</a>
+</p>
+<p>
+<a href="ch10.html#autosec-188" class="tocsection" >
+Задачі</a>
+</p>
+<p>
+<a href="ch11.html#autosec-191" class="tocpart" >
+<span class="sectionnumber">IV</span>&#x2003;Невирішені проблеми</a>
+</p>
+<p>
+<a href="ch11.html#autosec-192" class="tocchapter" >
+<span class="sectionnumber">10</span>&#x2003;Перспективи та можливі напрями подальших досліджень</a>
+</p>
+<p>
+<a href="ch11.html#autosec-193" class="tocsection" >
+<span class="sectionnumber">10.1</span>&#x2003;Відкриті напруги в моделі ΛCDM</a>
+</p>
+<p>
+<a href="ch11.html#autosec-197" class="tocsection" >
+<span class="sectionnumber">10.2</span>&#x2003;Аномалія високих червоних зсувів за даними JWST</a>
+</p>
+<p>
+<a href="ch11.html#autosec-198" class="tocsection" >
+<span class="sectionnumber">10.3</span>&#x2003;Майбутні спостережні тести та обмеження</a>
+</p>
+<p>
+<a href="ch11.html#autosec-201" class="tocsection" >
+<span class="sectionnumber">10.4</span>&#x2003;Первинні чорні діри як наслідок зламу спектра</a>
+</p>
+<p>
+<a href="ch11.html#autosec-202" class="tocsection" >
+<span class="sectionnumber">10.5</span>&#x2003;Гравітаційно-хвильовий фон як спостережний тест</a>
+</p>
+<p>
+<a href="ch12.html#autosec-206" class="tocpart" >
+<span class="sectionnumber">V</span>&#x2003;Чисельні методи</a>
+</p>
+<p>
+<a href="ch12.html#autosec-207" class="tocchapter" >
+<span class="sectionnumber">11</span>&#x2003;Програмні пакети Python для космологічних досліджень</a>
+</p>
+<p>
+<a href="ch12.html#autosec-208" class="tocsection" >
+<span class="sectionnumber">11.1</span>&#x2003;Спостережні дані космічних місій на GitHub</a>
+</p>
+<p>
+<a href="ch13.html#autosec-217" class="tocchapter" >
+<span class="sectionnumber">12</span>&#x2003;Практичний посібник: від даних CMB до параметрів моделі</a>
+</p>
+<p>
+<a href="ch13.html#autosec-218" class="tocsection" >
+<span class="sectionnumber">12.1</span>&#x2003;Крок 1. Теоретичний спектр через CAMB</a>
+</p>
+<p>
+<a href="ch13.html#autosec-221" class="tocsection" >
+<span class="sectionnumber">12.2</span>&#x2003;Крок 2. Дані Planck і простий \(\mitchi ^2\)-фіт</a>
+</p>
+<p>
+<a href="ch13.html#autosec-226" class="tocsection" >
+<span class="sectionnumber">12.3</span>&#x2003;Крок 3. MCMC через Cobaya</a>
+</p>
+<p>
+<a href="ch13.html#autosec-232" class="tocsection" >
+<span class="sectionnumber">12.4</span>&#x2003;Крок 4. Читання результату</a>
+</p>
+<p>
+<a href="ch13.html#autosec-243" class="tocsection" >
+<span class="sectionnumber">12.5</span>&#x2003;Типові помилки початківця</a>
+</p>
+<p>
+<a href="ch13.html#autosec-244" class="tocsection" >
+<span class="sectionnumber">12.6</span>&#x2003;Що читати далі</a>
+</p>
+<p>
+<a href="ch14.html#autosec-247" class="tocchapter" >
+<span class="sectionnumber">А</span>&#x2003;Сучасні космологічні дані та параметри раннього Всесвіту</a>
+</p>
+<p>
+<a href="ch14.html#autosec-248" class="tocsection" >
+<span class="sectionnumber">А.1</span>&#x2003;Ключові параметри стандартної космологічної<br />
+моделі (ΛCDM)</a>
+</p>
+<p>
+<a href="ch14.html#autosec-251" class="tocsection" >
+<span class="sectionnumber">А.2</span>&#x2003;Параметри та обмеження на стадію інфляції</a>
+</p>
+<p>
+<a href="ch14.html#autosec-252" class="tocsection" >
+<span class="sectionnumber">А.3</span>&#x2003;Енергетичні та температурні характеристики стадії розігріву (Preheating / Reheating)</a>
+</p>
+<p>
+<a href="ch14.html#autosec-253" class="tocsection" >
+<span class="sectionnumber">А.4</span>&#x2003;Реліктовий фон та інші компоненти на сьогодні</a>
+</p>
+<p>
+<a href="ch15.html#autosec-256" class="tocchapter" >
+<span class="sectionnumber">Б</span>&#x2003;Математичний вивід тривалості інфляції та вікна спостережень СМВ</a>
+</p>
+<p>
+<a href="ch15.html#autosec-257" class="tocsection" >
+<span class="sectionnumber">Б.1</span>&#x2003;Вивід загальної тривалості інфляції (\(N_{\mathrm {total}}\))</a>
+</p>
+<p>
+<a href="ch15.html#autosec-258" class="tocsection" >
+<span class="sectionnumber">Б.2</span>&#x2003;Вивід меж вікна спостережень СМВ (\(N_{\mathrm {CMB}}\))</a>
+</p>
+<p>
+<a href="ch16.html#autosec-261" class="tocchapter" >
+<span class="sectionnumber">В</span>&#x2003;Ньютонівська космологія і закон збереження енергії</a>
+</p>
+<p>
+<a href="ch16.html#autosec-262" class="tocsection" >
+<span class="sectionnumber">В.1</span>&#x2003;Рівняння Фрідмана з ньютонівської механіки</a>
+</p>
+<p>
+<a href="ch16.html#autosec-267" class="tocsection" >
+<span class="sectionnumber">В.2</span>&#x2003;Закон збереження енергії в космології</a>
+</p>
+<p>
+<a href="ch17.html#autosec-275" class="tocchapter" >
+Словник термінів</a>
+</p>
+<p>
+<a href="ch18.html#autosec-279" class="tocchapter" >
+Література</a>
+</p>
+</div>
+</nav>
+</div>
+<main class="bodycontainer" data-pagefind-body data-pagefind-meta="title[data-title]" data-title="Невирішені проблеми">
+<section class="textbody">
+<h1 data-pagefind-ignore>Від інфлатона до CMB: космологічні нотатки</h1>
+<!--MathJax customizations:-->
+<div data-nosnippet
+style="display:none"
+>
+\(\newcommand{\footnotename}{footnote}\)
+\(\def \LWRfootnote {1}\)
+\(\newcommand {\footnote }[2][\LWRfootnote ]{{}^{\mathrm {#1}}}\)
+\(\newcommand {\footnotemark }[1][\LWRfootnote ]{{}^{\mathrm {#1}}}\)
+\(\let \LWRorighspace \hspace \)
+\(\renewcommand {\hspace }{\ifstar \LWRorighspace \LWRorighspace }\)
+\(\newcommand {\TextOrMath }[2]{#2}\)
+\(\newcommand {\mathnormal }[1]{{#1}}\)
+\(\newcommand \ensuremath [1]{#1}\)
+\(\newcommand {\LWRframebox }[2][]{\fbox {#2}} \newcommand {\framebox }[1][]{\LWRframebox } \)
+\(\newcommand {\setlength }[2]{}\)
+\(\newcommand {\addtolength }[2]{}\)
+\(\newcommand {\setcounter }[2]{}\)
+\(\newcommand {\addtocounter }[2]{}\)
+\(\newcommand {\arabic }[1]{}\)
+\(\newcommand {\number }[1]{}\)
+\(\newcommand {\noalign }[1]{\text {#1}\notag \\}\)
+\(\newcommand {\cline }[1]{}\)
+\(\newcommand {\directlua }[1]{\text {(directlua)}}\)
+\(\newcommand {\luatexdirectlua }[1]{\text {(directlua)}}\)
+\(\newcommand {\protect }{}\)
+\(\def \LWRabsorbnumber #1 {}\)
+\(\def \LWRabsorbquotenumber &quot;#1 {}\)
+\(\newcommand {\LWRabsorboption }[1][]{}\)
+\(\newcommand {\LWRabsorbtwooptions }[1][]{\LWRabsorboption }\)
+\(\def \mathchar {\ifnextchar &quot;\LWRabsorbquotenumber \LWRabsorbnumber }\)
+\(\def \mathcode #1={\mathchar }\)
+\(\let \delcode \mathcode \)
+\(\let \delimiter \mathchar \)
+\(\def \oe {\unicode {x0153}}\)
+\(\def \OE {\unicode {x0152}}\)
+\(\def \ae {\unicode {x00E6}}\)
+\(\def \AE {\unicode {x00C6}}\)
+\(\def \aa {\unicode {x00E5}}\)
+\(\def \AA {\unicode {x00C5}}\)
+\(\def \o {\unicode {x00F8}}\)
+\(\def \O {\unicode {x00D8}}\)
+\(\def \l {\unicode {x0142}}\)
+\(\def \L {\unicode {x0141}}\)
+\(\def \ss {\unicode {x00DF}}\)
+\(\def \SS {\unicode {x1E9E}}\)
+\(\def \dag {\unicode {x2020}}\)
+\(\def \ddag {\unicode {x2021}}\)
+\(\def \P {\unicode {x00B6}}\)
+\(\def \copyright {\unicode {x00A9}}\)
+\(\def \pounds {\unicode {x00A3}}\)
+\(\let \LWRref \ref \)
+\(\renewcommand {\ref }{\ifstar \LWRref \LWRref }\)
+\( \newcommand {\multicolumn }[3]{#3}\)
+\(\require {textcomp}\)
+\(\require {colortbl}\)
+\(\let \LWRorigcolumncolor \columncolor \)
+\(\renewcommand {\columncolor }[2][named]{\LWRorigcolumncolor [#1]{#2}\LWRabsorbtwooptions }\)
+\(\let \LWRorigrowcolor \rowcolor \)
+\(\renewcommand {\rowcolor }[2][named]{\LWRorigrowcolor [#1]{#2}\LWRabsorbtwooptions }\)
+\(\let \LWRorigcellcolor \cellcolor \)
+\(\renewcommand {\cellcolor }[2][named]{\LWRorigcellcolor [#1]{#2}\LWRabsorbtwooptions }\)
+\(\newcommand {\intertext }[1]{\text {#1}\notag \\}\)
+\(\let \Hat \hat \)
+\(\let \Check \check \)
+\(\let \Tilde \tilde \)
+\(\let \Acute \acute \)
+\(\let \Grave \grave \)
+\(\let \Dot \dot \)
+\(\let \Ddot \ddot \)
+\(\let \Breve \breve \)
+\(\let \Bar \bar \)
+\(\let \Vec \vec \)
+\(\let \symnormal \mathit \)
+\(\let \symliteral \mathrm \)
+\(\let \symbb \mathbb \)
+\(\let \symbbit \mathbb \)
+\(\let \symcal \mathcal \)
+\(\let \symscr \mathscr \)
+\(\let \symfrak \mathfrak \)
+\(\let \symsfup \mathsf \)
+\(\let \symsfit \mathit \)
+\(\let \symbfsf \mathbf \)
+\(\let \symbfup \mathbf \)
+\(\newcommand {\symbfit }[1]{\boldsymbol {#1}}\)
+\(\let \symbfcal \mathcal \)
+\(\let \symbfscr \mathscr \)
+\(\let \symbffrak \mathfrak \)
+\(\let \symbfsfup \mathbf \)
+\(\newcommand {\symbfsfit }[1]{\boldsymbol {#1}}\)
+\(\let \symup \mathrm \)
+\(\let \symbf \mathbf \)
+\(\let \symit \mathit \)
+\(\let \symtt \mathtt \)
+\(\let \symbffrac \mathbffrac \)
+\(\newcommand {\mathfence }[1]{\mathord {#1}}\)
+\(\newcommand {\mathover }[1]{#1}\)
+\(\newcommand {\mathunder }[1]{#1}\)
+\(\newcommand {\mathaccent }[1]{#1}\)
+\(\newcommand {\mathbotaccent }[1]{#1}\)
+\(\newcommand {\mathalpha }[1]{\mathord {#1}}\)
+\(\def\upAlpha{\unicode{x0391}}\)
+\(\def\upBeta{\unicode{x0392}}\)
+\(\def\upGamma{\unicode{x0393}}\)
+\(\def\upDigamma{\unicode{x03DC}}\)
+\(\def\upDelta{\unicode{x0394}}\)
+\(\def\upEpsilon{\unicode{x0395}}\)
+\(\def\upZeta{\unicode{x0396}}\)
+\(\def\upEta{\unicode{x0397}}\)
+\(\def\upTheta{\unicode{x0398}}\)
+\(\def\upVartheta{\unicode{x03F4}}\)
+\(\def\upIota{\unicode{x0399}}\)
+\(\def\upKappa{\unicode{x039A}}\)
+\(\def\upLambda{\unicode{x039B}}\)
+\(\def\upMu{\unicode{x039C}}\)
+\(\def\upNu{\unicode{x039D}}\)
+\(\def\upXi{\unicode{x039E}}\)
+\(\def\upOmicron{\unicode{x039F}}\)
+\(\def\upPi{\unicode{x03A0}}\)
+\(\def\upVarpi{\unicode{x03D6}}\)
+\(\def\upRho{\unicode{x03A1}}\)
+\(\def\upSigma{\unicode{x03A3}}\)
+\(\def\upTau{\unicode{x03A4}}\)
+\(\def\upUpsilon{\unicode{x03A5}}\)
+\(\def\upPhi{\unicode{x03A6}}\)
+\(\def\upChi{\unicode{x03A7}}\)
+\(\def\upPsi{\unicode{x03A8}}\)
+\(\def\upOmega{\unicode{x03A9}}\)
+\(\def\itAlpha{\unicode{x1D6E2}}\)
+\(\def\itBeta{\unicode{x1D6E3}}\)
+\(\def\itGamma{\unicode{x1D6E4}}\)
+\(\def\itDigamma{\mathit{\unicode{x03DC}}}\)
+\(\def\itDelta{\unicode{x1D6E5}}\)
+\(\def\itEpsilon{\unicode{x1D6E6}}\)
+\(\def\itZeta{\unicode{x1D6E7}}\)
+\(\def\itEta{\unicode{x1D6E8}}\)
+\(\def\itTheta{\unicode{x1D6E9}}\)
+\(\def\itVartheta{\unicode{x1D6F3}}\)
+\(\def\itIota{\unicode{x1D6EA}}\)
+\(\def\itKappa{\unicode{x1D6EB}}\)
+\(\def\itLambda{\unicode{x1D6EC}}\)
+\(\def\itMu{\unicode{x1D6ED}}\)
+\(\def\itNu{\unicode{x1D6EE}}\)
+\(\def\itXi{\unicode{x1D6EF}}\)
+\(\def\itOmicron{\unicode{x1D6F0}}\)
+\(\def\itPi{\unicode{x1D6F1}}\)
+\(\def\itRho{\unicode{x1D6F2}}\)
+\(\def\itSigma{\unicode{x1D6F4}}\)
+\(\def\itTau{\unicode{x1D6F5}}\)
+\(\def\itUpsilon{\unicode{x1D6F6}}\)
+\(\def\itPhi{\unicode{x1D6F7}}\)
+\(\def\itChi{\unicode{x1D6F8}}\)
+\(\def\itPsi{\unicode{x1D6F9}}\)
+\(\def\itOmega{\unicode{x1D6FA}}\)
+\(\def\upalpha{\unicode{x03B1}}\)
+\(\def\upbeta{\unicode{x03B2}}\)
+\(\def\upvarbeta{\unicode{x03D0}}\)
+\(\def\upgamma{\unicode{x03B3}}\)
+\(\def\updigamma{\unicode{x03DD}}\)
+\(\def\updelta{\unicode{x03B4}}\)
+\(\def\upepsilon{\unicode{x03F5}}\)
+\(\def\upvarepsilon{\unicode{x03B5}}\)
+\(\def\upzeta{\unicode{x03B6}}\)
+\(\def\upeta{\unicode{x03B7}}\)
+\(\def\uptheta{\unicode{x03B8}}\)
+\(\def\upvartheta{\unicode{x03D1}}\)
+\(\def\upiota{\unicode{x03B9}}\)
+\(\def\upkappa{\unicode{x03BA}}\)
+\(\def\upvarkappa{\unicode{x03F0}}\)
+\(\def\uplambda{\unicode{x03BB}}\)
+\(\def\upmu{\unicode{x03BC}}\)
+\(\def\upnu{\unicode{x03BD}}\)
+\(\def\upxi{\unicode{x03BE}}\)
+\(\def\upomicron{\unicode{x03BF}}\)
+\(\def\uppi{\unicode{x03C0}}\)
+\(\def\upvarpi{\unicode{x03D6}}\)
+\(\def\uprho{\unicode{x03C1}}\)
+\(\def\upvarrho{\unicode{x03F1}}\)
+\(\def\upsigma{\unicode{x03C3}}\)
+\(\def\upvarsigma{\unicode{x03C2}}\)
+\(\def\uptau{\unicode{x03C4}}\)
+\(\def\upupsilon{\unicode{x03C5}}\)
+\(\def\upphi{\unicode{x03D5}}\)
+\(\def\upvarphi{\unicode{x03C6}}\)
+\(\def\upchi{\unicode{x03C7}}\)
+\(\def\uppsi{\unicode{x03C8}}\)
+\(\def\upomega{\unicode{x03C9}}\)
+\(\def\italpha{\unicode{x1D6FC}}\)
+\(\def\itbeta{\unicode{x1D6FD}}\)
+\(\def\itvarbeta{\unicode{x03D0}}\)
+\(\def\itgamma{\unicode{x1D6FE}}\)
+\(\def\itdigamma{\mathit{\unicode{x03DD}}}\)
+\(\def\itdelta{\unicode{x1D6FF}}\)
+\(\def\itepsilon{\unicode{x1D716}}\)
+\(\def\itvarepsilon{\unicode{x1D700}}\)
+\(\def\itzeta{\unicode{x1D701}}\)
+\(\def\iteta{\unicode{x1D702}}\)
+\(\def\ittheta{\unicode{x1D703}}\)
+\(\def\itvartheta{\unicode{x1D717}}\)
+\(\def\itiota{\unicode{x1D704}}\)
+\(\def\itkappa{\unicode{x1D705}}\)
+\(\def\itvarkappa{\unicode{x1D718}}\)
+\(\def\itlambda{\unicode{x1D706}}\)
+\(\def\itmu{\unicode{x1D707}}\)
+\(\def\itnu{\unicode{x1D708}}\)
+\(\def\itxi{\unicode{x1D709}}\)
+\(\def\itomicron{\unicode{x1D70A}}\)
+\(\def\itpi{\unicode{x1D70B}}\)
+\(\def\itvarpi{\unicode{x1D71B}}\)
+\(\def\itrho{\unicode{x1D70C}}\)
+\(\def\itvarrho{\unicode{x1D71A}}\)
+\(\def\itsigma{\unicode{x1D70E}}\)
+\(\def\itvarsigma{\unicode{x1D70D}}\)
+\(\def\ittau{\unicode{x1D70F}}\)
+\(\def\itupsilon{\unicode{x1D710}}\)
+\(\def\itphi{\unicode{x1D719}}\)
+\(\def\itvarphi{\unicode{x1D711}}\)
+\(\def\itchi{\unicode{x1D712}}\)
+\(\def\itpsi{\unicode{x1D713}}\)
+\(\def\itomega{\unicode{x1D714}}\)
+\(\let \lparen (\)
+\(\let \rparen )\)
+\(\newcommand {\cuberoot }[1]{\,{}^3\!\!\sqrt {#1}}\,\)
+\(\newcommand {\fourthroot }[1]{\,{}^4\!\!\sqrt {#1}}\,\)
+\(\newcommand {\longdivision }[1]{\mathord {\unicode {x027CC}#1}}\)
+\(\newcommand {\mathcomma }{,}\)
+\(\newcommand {\mathcolon }{:}\)
+\(\newcommand {\mathsemicolon }{;}\)
+\(\newcommand {\overbracket }[1]{\mathinner {\overline {\ulcorner {#1}\urcorner }}}\)
+\(\newcommand {\underbracket }[1]{\mathinner {\underline {\llcorner {#1}\lrcorner }}}\)
+\(\newcommand {\overbar }[1]{\mathord {#1\unicode {x00305}}}\)
+\(\newcommand {\ovhook }[1]{\mathord {#1\unicode {x00309}}}\)
+\(\newcommand {\ocirc }[1]{\mathord {#1\unicode {x0030A}}}\)
+\(\newcommand {\candra }[1]{\mathord {#1\unicode {x00310}}}\)
+\(\newcommand {\oturnedcomma }[1]{\mathord {#1\unicode {x00312}}}\)
+\(\newcommand {\ocommatopright }[1]{\mathord {#1\unicode {x00315}}}\)
+\(\newcommand {\droang }[1]{\mathord {#1\unicode {x0031A}}}\)
+\(\newcommand {\leftharpoonaccent }[1]{\mathord {#1\unicode {x020D0}}}\)
+\(\newcommand {\rightharpoonaccent }[1]{\mathord {#1\unicode {x020D1}}}\)
+\(\newcommand {\vertoverlay }[1]{\mathord {#1\unicode {x020D2}}}\)
+\(\newcommand {\leftarrowaccent }[1]{\mathord {#1\unicode {x020D0}}}\)
+\(\newcommand {\annuity }[1]{\mathord {#1\unicode {x020E7}}}\)
+\(\newcommand {\widebridgeabove }[1]{\mathord {#1\unicode {x020E9}}}\)
+\(\newcommand {\asteraccent }[1]{\mathord {#1\unicode {x020F0}}}\)
+\(\newcommand {\threeunderdot }[1]{\mathord {#1\unicode {x020E8}}}\)
+\(\newcommand {\Bbbsum }{\mathop {\unicode {x2140}}\limits }\)
+\(\newcommand {\oiint }{\mathop {\unicode {x222F}}\limits }\)
+\(\newcommand {\oiiint }{\mathop {\unicode {x2230}}\limits }\)
+\(\newcommand {\intclockwise }{\mathop {\unicode {x2231}}\limits }\)
+\(\newcommand {\ointclockwise }{\mathop {\unicode {x2232}}\limits }\)
+\(\newcommand {\ointctrclockwise }{\mathop {\unicode {x2233}}\limits }\)
+\(\newcommand {\varointclockwise }{\mathop {\unicode {x2232}}\limits }\)
+\(\newcommand {\leftouterjoin }{\mathop {\unicode {x27D5}}\limits }\)
+\(\newcommand {\rightouterjoin }{\mathop {\unicode {x27D6}}\limits }\)
+\(\newcommand {\fullouterjoin }{\mathop {\unicode {x27D7}}\limits }\)
+\(\newcommand {\bigbot }{\mathop {\unicode {x27D8}}\limits }\)
+\(\newcommand {\bigtop }{\mathop {\unicode {x27D9}}\limits }\)
+\(\newcommand {\xsol }{\mathop {\unicode {x29F8}}\limits }\)
+\(\newcommand {\xbsol }{\mathop {\unicode {x29F9}}\limits }\)
+\(\newcommand {\bigcupdot }{\mathop {\unicode {x2A03}}\limits }\)
+\(\newcommand {\bigsqcap }{\mathop {\unicode {x2A05}}\limits }\)
+\(\newcommand {\conjquant }{\mathop {\unicode {x2A07}}\limits }\)
+\(\newcommand {\disjquant }{\mathop {\unicode {x2A08}}\limits }\)
+\(\newcommand {\bigtimes }{\mathop {\unicode {x2A09}}\limits }\)
+\(\newcommand {\modtwosum }{\mathop {\unicode {x2A0A}}\limits }\)
+\(\newcommand {\sumint }{\mathop {\unicode {x2A0B}}\limits }\)
+\(\newcommand {\intbar }{\mathop {\unicode {x2A0D}}\limits }\)
+\(\newcommand {\intBar }{\mathop {\unicode {x2A0E}}\limits }\)
+\(\newcommand {\fint }{\mathop {\unicode {x2A0F}}\limits }\)
+\(\newcommand {\cirfnint }{\mathop {\unicode {x2A10}}\limits }\)
+\(\newcommand {\awint }{\mathop {\unicode {x2A11}}\limits }\)
+\(\newcommand {\rppolint }{\mathop {\unicode {x2A12}}\limits }\)
+\(\newcommand {\scpolint }{\mathop {\unicode {x2A13}}\limits }\)
+\(\newcommand {\npolint }{\mathop {\unicode {x2A14}}\limits }\)
+\(\newcommand {\pointint }{\mathop {\unicode {x2A15}}\limits }\)
+\(\newcommand {\sqint }{\mathop {\unicode {x2A16}}\limits }\)
+\(\newcommand {\intlarhk }{\mathop {\unicode {x2A17}}\limits }\)
+\(\newcommand {\intx }{\mathop {\unicode {x2A18}}\limits }\)
+\(\newcommand {\intcap }{\mathop {\unicode {x2A19}}\limits }\)
+\(\newcommand {\intcup }{\mathop {\unicode {x2A1A}}\limits }\)
+\(\newcommand {\upint }{\mathop {\unicode {x2A1B}}\limits }\)
+\(\newcommand {\lowint }{\mathop {\unicode {x2A1C}}\limits }\)
+\(\newcommand {\bigtriangleleft }{\mathop {\unicode {x2A1E}}\limits }\)
+\(\newcommand {\zcmp }{\mathop {\unicode {x2A1F}}\limits }\)
+\(\newcommand {\zpipe }{\mathop {\unicode {x2A20}}\limits }\)
+\(\newcommand {\zproject }{\mathop {\unicode {x2A21}}\limits }\)
+\(\newcommand {\biginterleave }{\mathop {\unicode {x2AFC}}\limits }\)
+\(\newcommand {\bigtalloblong }{\mathop {\unicode {x2AFF}}\limits }\)
+\(\newcommand {\arabicmaj }{\mathop {\unicode {x1EEF0}}\limits }\)
+\(\newcommand {\arabichad }{\mathop {\unicode {x1EEF1}}\limits }\)
+\(\newcommand {\toprule }[1][]{\hline }\)
+\(\let \midrule \toprule \)
+\(\let \bottomrule \toprule \)
+\(\def \LWRbooktabscmidruleparen (#1)#2{}\)
+\(\newcommand {\LWRbooktabscmidrulenoparen }[1]{}\)
+\(\newcommand {\cmidrule }[1][]{\ifnextchar (\LWRbooktabscmidruleparen \LWRbooktabscmidrulenoparen }\)
+\(\newcommand {\morecmidrules }{}\)
+\(\newcommand {\specialrule }[3]{\hline }\)
+\(\newcommand {\addlinespace }[1][]{}\)
+\(\newcommand {\LWRsubmultirow }[2][]{#2}\)
+\(\newcommand {\LWRmultirow }[2][]{\LWRsubmultirow }\)
+\(\newcommand {\multirow }[2][]{\LWRmultirow }\)
+\(\newcommand {\mrowcell }{}\)
+\(\newcommand {\mcolrowcell }{}\)
+\(\newcommand {\STneed }[1]{}\)
+\(\newcommand {\mitalpha }{\alpha }\)
+\(\newcommand {\mitbeta }{\beta }\)
+\(\newcommand {\mitgamma }{\gamma }\)
+\(\newcommand {\mitdelta }{\delta }\)
+\(\newcommand {\mitepsilon }{\epsilon }\)
+\(\newcommand {\mitvarepsilon }{\varepsilon }\)
+\(\newcommand {\mitzeta }{\zeta }\)
+\(\newcommand {\miteta }{\eta }\)
+\(\newcommand {\mittheta }{\theta }\)
+\(\newcommand {\mitvartheta }{\vartheta }\)
+\(\newcommand {\mitiota }{\iota }\)
+\(\newcommand {\mitkappa }{\kappa }\)
+\(\newcommand {\mitlambda }{\lambda }\)
+\(\newcommand {\mitmu }{\mu }\)
+\(\newcommand {\mitnu }{\nu }\)
+\(\newcommand {\mitxi }{\xi }\)
+\(\newcommand {\mitpi }{\pi }\)
+\(\newcommand {\mitrho }{\rho }\)
+\(\newcommand {\mitsigma }{\sigma }\)
+\(\newcommand {\mittau }{\tau }\)
+\(\newcommand {\mitupsilon }{\upsilon }\)
+\(\newcommand {\mitphi }{\phi }\)
+\(\newcommand {\mitvarphi }{\varphi }\)
+\(\newcommand {\mitchi }{\chi }\)
+\(\newcommand {\mitpsi }{\psi }\)
+\(\newcommand {\mitomega }{\omega }\)
+\(\newcommand {\mitGamma }{\mathit {\Gamma }}\)
+\(\newcommand {\mitDelta }{\mathit {\Delta }}\)
+\(\newcommand {\mitTheta }{\mathit {\Theta }}\)
+\(\newcommand {\mitLambda }{\mathit {\Lambda }}\)
+\(\newcommand {\mitXi }{\mathit {\Xi }}\)
+\(\newcommand {\mitPi }{\mathit {\Pi }}\)
+\(\newcommand {\mitSigma }{\mathit {\Sigma }}\)
+\(\newcommand {\mitUpsilon }{\mathit {\Upsilon }}\)
+\(\newcommand {\mitPhi }{\mathit {\Phi }}\)
+\(\newcommand {\mitPsi }{\mathit {\Psi }}\)
+\(\newcommand {\mitOmega }{\mathit {\Omega }}\)
+\(\let \symsf \symsfup \)
+\(\def\Alpha{\unicode{x0391}}\)
+\(\def\Beta{\unicode{x0392}}\)
+\(\def\Gamma{\unicode{x0393}}\)
+\(\def\Digamma{\unicode{x03DC}}\)
+\(\def\Delta{\unicode{x0394}}\)
+\(\def\Epsilon{\unicode{x0395}}\)
+\(\def\Zeta{\unicode{x0396}}\)
+\(\def\Eta{\unicode{x0397}}\)
+\(\def\Theta{\unicode{x0398}}\)
+\(\def\Vartheta{\unicode{x03F4}}\)
+\(\def\Iota{\unicode{x0399}}\)
+\(\def\Kappa{\unicode{x039A}}\)
+\(\def\Lambda{\unicode{x039B}}\)
+\(\def\Mu{\unicode{x039C}}\)
+\(\def\Nu{\unicode{x039D}}\)
+\(\def\Xi{\unicode{x039E}}\)
+\(\def\Omicron{\unicode{x039F}}\)
+\(\def\Pi{\unicode{x03A0}}\)
+\(\def\Varpi{\unicode{x03D6}}\)
+\(\def\Rho{\unicode{x03A1}}\)
+\(\def\Sigma{\unicode{x03A3}}\)
+\(\def\Tau{\unicode{x03A4}}\)
+\(\def\Upsilon{\unicode{x03A5}}\)
+\(\def\Phi{\unicode{x03A6}}\)
+\(\def\Chi{\unicode{x03A7}}\)
+\(\def\Psi{\unicode{x03A8}}\)
+\(\def\Omega{\unicode{x03A9}}\)
+\(\def\alpha{\unicode{x1D6FC}}\)
+\(\def\beta{\unicode{x1D6FD}}\)
+\(\def\varbeta{\unicode{x03D0}}\)
+\(\def\gamma{\unicode{x1D6FE}}\)
+\(\def\digamma{\mathit{\unicode{x03DD}}}\)
+\(\def\delta{\unicode{x1D6FF}}\)
+\(\def\epsilon{\unicode{x1D716}}\)
+\(\def\varepsilon{\unicode{x1D700}}\)
+\(\def\zeta{\unicode{x1D701}}\)
+\(\def\eta{\unicode{x1D702}}\)
+\(\def\theta{\unicode{x1D703}}\)
+\(\def\vartheta{\unicode{x1D717}}\)
+\(\def\iota{\unicode{x1D704}}\)
+\(\def\kappa{\unicode{x1D705}}\)
+\(\def\varkappa{\unicode{x1D718}}\)
+\(\def\lambda{\unicode{x1D706}}\)
+\(\def\mu{\unicode{x1D707}}\)
+\(\def\nu{\unicode{x1D708}}\)
+\(\def\xi{\unicode{x1D709}}\)
+\(\def\omicron{\unicode{x1D70A}}\)
+\(\def\pi{\unicode{x1D70B}}\)
+\(\def\varpi{\unicode{x1D71B}}\)
+\(\def\rho{\unicode{x1D70C}}\)
+\(\def\varrho{\unicode{x1D71A}}\)
+\(\def\sigma{\unicode{x1D70E}}\)
+\(\def\varsigma{\unicode{x1D70D}}\)
+\(\def\tau{\unicode{x1D70F}}\)
+\(\def\upsilon{\unicode{x1D710}}\)
+\(\def\phi{\unicode{x1D719}}\)
+\(\def\varphi{\unicode{x1D711}}\)
+\(\def\chi{\unicode{x1D712}}\)
+\(\def\psi{\unicode{x1D713}}\)
+\(\def\omega{\unicode{x1D714}}\)
+</div>
+<!--
+...... part Невирішені проблеми ......
+-->
+<h2 id="autosec-191">Частина&nbsp;<span class="sectionnumber">IV&#x2003;</span>Невирішені проблеми</h2>
+<a id="main-html-autopage-191"></a>
+<a id="main-html-autofile-11"></a>
+<!--
+...... chapter Перспективи та можливі напрями подальших досліджень ......
+-->
+<h3 id="autosec-192"><span class="sectionnumber">10</span>Перспективи та можливі напрями подальших досліджень</h3>
+<a id="main-html-autopage-192"></a>
+<a id="sec:future_research"></a>
+<p>
+Моделі з локальним зламом первинного спектра потужності цікаві тим, що в принципі можуть змінювати передбачення на малих масштабах (де CMB слабо обмежує спектр), не псуючи \(\Lambda \)CDM на великих. Чи розв’язують вони справжні
+космологічні напруги, а не лише додають вільні параметри&nbsp;— питання, яке мають перевірити кількісні аналізи та майбутні експерименти.
+</p>
+<!--
+...... section Відкриті напруги в моделі ΛCDM ......
+-->
+<h4 id="autosec-193"><span class="sectionnumber">10.1&#x2003;</span>Відкриті напруги в моделі ΛCDM</h4>
+<a id="main-html-autopage-193"></a>
+<a id="sec:tensions"></a>
+<p>
+Попри видатний емпіричний успіх, модель \(\Lambda \)CDM зазнає тиску з боку двох стійких спостережних розбіжностей&nbsp;— так званих <em>tensions</em>&nbsp;— між незалежними методами вимірювання її параметрів. На відміну від
+проблем плоскості, горизонту та початкових збурень (які вирішує інфляція), ці напруги залишаються відкритими і є активним полем сучасних досліджень.
+</p>
+<p>
+<b>Hubble tension.</b> Пряме локальне вимірювання \(H_0\) за допомогою об’єктів «нашої околиці» Всесвіту (калібрування наднових Ia через цефеїди та TRGB) дає значення \(H_0 \approx 73.0 \pm 1.0\,\text {км/с/Мпк}\). Проте модельна
+екстраполяція фізики раннього Всесвіту (\(z \sim 1100\)) за даними кутового масштабу акустичних піків CMB обсерваторії <em>Planck</em> у рамках стандартної \(\Lambda \)CDM дає \(H_0 = 67.4 \pm 0.5\,\text {км/с/Мпк}\). Статистична
+значущість розбіжності перевищує \(5\sigma \).
+</p>
+<p>
+Локальні вимірювання не одностайні: калібрування через TRGB/JWST (CCHP) дає значення ближчі до \(70\,\text {км/с/Мпк}\). Важливо, що \(H_0\) з CMB фіксується головним чином кутовим масштабом \(\theta _*=r_s/D_M\), де \(r_s\)
+визначається фізикою до рекомбінації (\(\Omega _bh^2\), \(\Omega _mh^2\)), а не первинним спектром на малих масштабах; інверсна драбина BAO+BBN теж дає \(H_0\approx 68\). Тому модифікація первинного спектра на малих масштабах
+сама по собі навряд чи зсуне \(H_0\) до \(73\); це питання для кількісної перевірки (MCMC), а не встановлений механізм. Реалістичніші кандидати&nbsp;— зміна \(r_s\) (рання темна енергія тощо).
+</p>
+<p>
+Додаткову складність вносять результати огляду <em>DESI</em>&nbsp;[<a href="ch18.html#LWR-ht-cite.0@DESI2024">44</a>]. Вимірювання BAO у семи діапазонах червоних зсувів (\(z \sim 0.1\)–\(2.1\), рис.&nbsp;<a
+href="ch11.html#fig:bao_all">10.1</a>, DR1) у поєднанні з даними CMB та наднових демонструють (\(2.5\sigma \)–\(3.9\sigma \), залежно від набору даних наднових; за даними DR2, 2025, значущість зросла до \(\sim 2.8\)–\(4.2\sigma
+\)) відхилення рівняння стану темної енергії від \(w=-1\). Зокрема, у моделі \(w_0 w_a\)CDM найкращий фіт дає \(w_0 &gt; -1\), \(w_a &lt; 0\)&nbsp;— тобто темна енергія у минулому була слабшою, ніж зараз. Якщо це підтвердиться
+майбутніми даними, стандартна космологічна стала \(\Lambda \) виявиться лише наближенням. Це суттєво для нашого підходу: динамічна темна енергія змінює фонову еволюцію \(H(z)\) і відстані \(D_M(z)\) при \(z\lesssim 2\), а отже і
+виведені \(H_0\), \(\Omega _m\) (сам звуковий горизонт \(r_s\) вона змінює лише якщо суттєва в ранньому Всесвіті). Повноцінний аналіз має враховувати обидва джерела свободи одночасно.
+</p>
+<figure id="autoid-21" class="figure ">
+<div class="center">
+<p>
+<span
+id="lateximage-main-html-23"
+class="lateximagesource"
+><!--
+0 0 5 1 1 5 2 2 5
+0
+11
+22
+33
+44
+LRG1
+LRG2
+LRG+ELG
+ELG
+QSO
+Ly𝛼
+6dFGS
+SDSS MGS
+DESI BGS
+Червоний зсув 𝑧
+𝐷𝑀
+/𝑟𝑑
+або 𝐷𝑉
+/𝑟𝑑
+Planck: 𝐻0
+=67.4, Ω𝑚
+=0.315
+SH0ES: 𝐻0
+=73.0, Ω𝑚
+=0.315
+𝐷𝑀
+/𝑟𝑑
+(DESI LRG, ELG, QSO, Ly𝛼)
+𝐷𝑉
+/𝑟𝑑
+(6dFGS, SDSS MGS, DESI BGS)
+--><img
+src="img/image-23.svg"
+alt="(-tikz-&nbsp;diagram)"
+style=""
+class="lateximage"
+></span>
+</p>
+<div class="figurecaption">
+Рис.&nbsp;10.1. BAO відстані \(D_\text {M}/r_d\) (кружки) та \(D_\text {V}/r_d\) (квадрати) як функції червоного зсуву. Суцільна крива&nbsp;— Planck \(\Lambda \)CDM (\(H_0 = 67.4\,\text {км/с/Мпк}\)), пунктирна&nbsp;— SH0ES (\(H_0
+= 73.0\,\text {км/с/Мпк}\)), \(\Omega _m = 0.315\), \(r_d = 147.09\,\text {Мпк}\). Дані DESI&nbsp;DR1&nbsp;<a id="main-html-autopage-196"></a>[<a href="ch18.html#LWR-ht-cite.0@DESI2024">44</a>], 6dFGS та SDSS&nbsp;MGS.
+Обидві величини нормовані на \(r_d\) і безрозмірні, тому їх зручно показати на одній осі; проте \(D_\text {V}\neq D_\text {M}\) (при малих \(z\) \(D_\text {V}/r_d\) містить множник \(z^{1/3}\) від \(D_\text {H}\)), тож криві різні.
+</div>
+<a id="fig:bao_all"></a>
+</div>
+</figure>
+<p>
+<b>The \(S_8\) tension.</b> Другою важливою розбіжністю є параметр скупченості \(S_8 \equiv \sigma _8 \sqrt {\Omega _m / 0.3}\), де \(\Omega _m\)&nbsp;— повна відносна густина матерії у Всесвіті, а \(\sigma _8\)&nbsp;— ключовий
+космологічний параметр, що визначає середньоквадратичну амплітуду лінійних флуктуацій густини речовини всередині сфери радіусом \(8\,h^{-1}\,\text {Мпк}\).
+</p>
+<p>
+Масштаб \(8\,h^{-1}\,\text {Мпк} \approx 11\,\text {Мпк}\) обрано не довільно: саме на цьому масштабі нелінійне згортання речовини щойно починається сьогодні (\(\delta \rho /\rho \sim 1\)), тобто він є природним порогом між
+лінійним і нелінійним режимами структуроутворення. Значення \(\sigma _8 \approx 0.8\) означає, що типова флуктуація густини у сфері радіусом \(\sim 11\,\text {Мпк}\) сягає \(\sim 80\%\) від середньої густини&nbsp;— Всесвіт на цьому
+масштабі вже помітно «грудкуватий».
+</p>
+<p>
+Параметр \(\sigma _8\) вперше набув значення як нормувальна константа при підгонці кутового спектра CMB: Planck точно вимірює добуток \(A_s e^{-2\tau }\), де \(A_s\)&nbsp;— амплітуда первинного спектра, \(\tau \)&nbsp;— оптична
+товщина реіонізації. Після фіксації \(\tau \) з поляризації великого масштабу отримуємо \(A_s\), а через передавальну функцію&nbsp;— \(\sigma _8\). Саме тому \(\sigma _8\) є <em>розрахованим</em> параметром моделі \(\Lambda \)CDM, а
+не безпосередньо виміряним.
+</p>
+<p>
+Натомість спостереження великомасштабної структури на пізніх етапах (\(z \lesssim 1\)) методами слабкого гравітаційного лінзування (огляди KiDS, DES, HSC) <em>безпосередньо</em> вимірюють скупченість матерії через деформацію форм
+галактик. Ранні вимірювання фіксували меншу скупченість (\(S_8 \approx 0.77\)), ніж передбачає еволюція від епохи рекомбінації за моделлю \(\Lambda \)CDM (\(S_8 \approx 0.83\)). Розбіжність становила \(\sim 2\)–\(3\sigma \);
+найновіший аналіз KiDS-Legacy (2025) дає значення, сумісне з Planck, тож статус цієї напруги наразі неоднозначний.
+</p>
+<p>
+Фізичний сенс tension такий: Всесвіт, який ми спостерігаємо сьогодні, є <em>менш</em> скупченим, ніж той, що передбачає пряма еволюція від добре виміряного стану при \(z=1100\). Можливі пояснення поділяються на три класи:
+(i)&nbsp;систематичні похибки в калібруванні фотометричних червоних зсувів або моделюванні внутрішньої форми галактик (intrinsic alignment); (ii)&nbsp;нова фізика у темному секторі&nbsp;— взаємодіюча темна матерія або масивні нейтрино,
+що пригнічують ріст структур; (iii)&nbsp;модифікація первинного спектра збурень.
+</p>
+<p>
+Третій шлях: введення зламу або експоненціального пригнічення у первинному спектрі збурень кривини на масштабах скупчень галактик (\(k \sim 0.1\)–\(1\,\text {Мпк}^{-1}\)) знижує початкову амплітуду флуктуацій у цій зоні, зменшуючи
+інтегральне значення \(\sigma _8\). Це природним чином уповільнює швидкість гравітаційного згортання речовини на пізніх етапах і може суттєво послабити напруженість \(S_8\), хоча кількісна оцінка цього ефекту залежить від конкретної
+параметризації зламу і потребує повноцінного MCMC-аналізу з актуальними даними лінзування. Зауважимо, що придушення на цих масштабах протилежне за напрямом до підсилення, потрібного для JWST (наступний розділ), а також обмежене
+даними Planck при \(k\lesssim 0.2\,\text {Мпк}^{-1}\) і Lyα-лісом при \(k\sim 1\)–\(10\,\text {Мпк}^{-1}\).
+</p>
+<!--
+...... section Аномалія високих червоних зсувів за даними JWST ......
+-->
+<h4 id="autosec-197"><span class="sectionnumber">10.2&#x2003;</span>Аномалія високих червоних зсувів за даними JWST</h4>
+<a id="main-html-autopage-197"></a>
+<a id="sec:jwst"></a>
+<p>
+Додатковим потужним поштовхом для розвитку моделей із нетривіальною геометрією первинного спектра став запуск космічного телескопа імені Джеймса Вебба (<em>JWST</em>). Спостереження глибоких полів на високих червоних зсувах (\(z
+\sim 7\text {–}15\)) виявили неочікувано велику кількість яскравих галактик у дуже ранньому Всесвіті&nbsp;[<a href="ch18.html#LWR-ht-cite.0@Labbe2023">45</a>, <a href="ch18.html#LWR-ht-cite.0@Finkelstein2023">46</a>];
+частину масивних кандидатів пізніше переоцінено (внесок активних ядер, менші маси).
+</p>
+<p>
+З погляду стандартного формалізму Пресса&nbsp;— Шехтера для майже масштабно-інваріантного первинного спектра (\(n_s \approx 0.965\)), ймовірність утворення найбільш масивних структур у перші \(300\text {–}500\) мільйонів років
+після Великого вибуху є малою. Щоб узгодити найекстремальніші дані зі стандартною моделлю, потрібна дуже висока ефективність зореутворення (\(\epsilon _\mathrm {SF} \sim 1\)), тоді як типові гідродинамічні симуляції дають \(\sim
+10\)–\(20\%\). Втім, спалахове зореутворення, мала запиленість чи змінена функція мас зір можуть зняти напругу без нової космології, тож «аномалія» поки що не є встановленою.
+</p>
+<p>
+Моделі інфляції з ділянками ультра-повільного кочення (USR) або локальними сходинками потенціалу, які розглядалися у §&#x202f;<a href="ch4.html#sec:inflaton">3</a>, пропонують природне пояснення цього парадоксу. Локальний сплеск
+амплітуди первинного спектра \(\mathcal {P}_{\mathcal {R}}(k)\) на масштабах \(k \sim 10\text {–}100\,\text {Мпк}^{-1}\) локально збільшує дисперсію флуктуацій густини речовини. Це прискорює гравітаційний колапс у ранні епохи,
+зсуваючи експоненціальний хвіст функції мас гало у бік більших зсувів \(z\)&nbsp;— що може пояснити підвищену кількість масивних ранніх структур за даними JWST без залучення екзотичної астрофізики зореутворення. Втім, це пояснення
+поки що залишається якісним: кількісне узгодження з функцією світності JWST при \(z &gt; 10\) є предметом активних досліджень&nbsp;[<a href="ch18.html#LWR-ht-cite.0@boylan_kolchin_2023">14</a>].
+</p>
+<!--
+...... section Майбутні спостережні тести та обмеження ......
+-->
+<h4 id="autosec-198"><span class="sectionnumber">10.3&#x2003;</span>Майбутні спостережні тести та обмеження</h4>
+<a id="main-html-autopage-198"></a>
+<a id="sec:observations"></a>
+<p>
+Теоретичні передбачення моделей із модифікованим спектром збурень можуть бути безпосередньо перевірені та обмежені наступним поколінням великих астрофізичних інструментів у найближчі роки. Основні очікувані експериментальні дані та
+об’єкти тестування зведено у таблиці&nbsp;<a href="ch11.html#tab:future_experiments">10.1</a>.
+</p>
+<figure id="autoid-22" class="table ">
+<div class="center">
+<div class="figurecaption">
+Таблиця&nbsp;10.1. Очікувані експериментальні дані майбутніх космологічних місій
+</div>
+<a id="tab:future_experiments"></a>
+<table>
+<tr style="display:none"><th>.</th></tr>
+<tr class="hline">
+<td class="tdp tdleft">
+<p>
+<b>Інструмент</b>
+</p>
+</td>
+<td class="tdp tdleft">
+<p>
+<b>Епоха даних</b>
+</p>
+</td>
+<td class="tdp tdleft">
+<p>
+<b>Об’єкт перевірки теоретичної моделі</b>
+</p>
+</td>
+</tr>
+<tr class="hline">
+<td class="tdp tdleft">
+<p>
+<em>Euclid</em> <a id="main-html-autopage-200"></a>[<a href="ch18.html#LWR-ht-cite.0@euclid_2024">47</a>]
+</p>
+</td>
+<td class="tdp tdleft">
+<p>
+Поточна / 2026+
+</p>
+</td>
+<td class="tdp tdleft">
+<p>
+Тривимірний спектр потужності \(P(k)\) галактик на масштабах \(k \sim 0.1\)–\(5\,h/\text {Мпк}\), що є критичним для точної фіксації положення зламу \(k_\mathrm {break}\).
+</p>
+</td>
+</tr>
+<tr>
+<td class="tdp tdleft">
+<p>
+<em>Nancy Grace Roman</em> [<a href="ch18.html#LWR-ht-cite.0@Roman2019">48</a>]
+</p>
+</td>
+<td class="tdp tdleft">
+<p>
+\(\sim 2027+\)
+</p>
+</td>
+<td class="tdp tdleft">
+<p>
+Огляди слабкого гравітаційного лінзування (weak lensing) та підрахунок галактик (galaxy counts) при \(z \sim 2\)–\(4\), що накладе жорсткі обмеження на амплітуду нахилу \(\Delta n\).
+</p>
+</td>
+</tr>
+<tr>
+<td class="tdp tdleft">
+<p>
+<em>Simons Observatory</em> [<a href="ch18.html#LWR-ht-cite.0@SimonsObs2019">49</a>]
+</p>
+</td>
+<td class="tdp tdleft">
+<p>
+Поточна / 2025+
+</p>
+</td>
+<td class="tdp tdleft">
+<p>
+Поляризація CMB (спектри \(EE\), \(BB\)) на мультиполях \(\ell \sim 30\)–\(3000\). Підвищена чутливість до \(r\) та первинних особливостей спектра на великих кутових масштабах.
+</p>
+</td>
+</tr>
+<tr>
+<td class="tdp tdleft">
+<p>
+<em>DESI</em> [<a href="ch18.html#LWR-ht-cite.0@DESI2024">44</a>]
+</p>
+</td>
+<td class="tdp tdleft">
+<p>
+Поточна
+</p>
+</td>
+<td class="tdp tdleft">
+<p>
+Барионні акустичні осциляції (BAO) та повний спектр \(P(k)\) у діапазоні \(z \sim 0.1\)–\(3.5\). Перші результати 2024 року вже накладають нові обмеження на \(w(z)\) та \(\Omega _m\).
+</p>
+</td>
+</tr>
+<tr>
+<td class="tdp tdleft">
+<p>
+<em>CMB-S4</em> [<a href="ch18.html#LWR-ht-cite.0@CMBS4_2022">50</a>]
+</p>
+</td>
+<td class="tdp tdleft">
+<p>
+Проєкт CMB-S4 у 2025&nbsp;р. втратив підтримку DOE/NSF; його цілі переходять до SO/SPT-3G та наступних ініціатив
+</p>
+</td>
+<td class="tdp tdleft">
+<p>
+Надвисокі кутові мультиполі CMB (\(\ell \sim 3000\)–\(5000\)). Дослідження цієї області дозволить виявити тонкі затухаючі коливання (primordial features) у спектрах ТТ та ЕЕ поляризації, які генеруються моделями з швидким порушенням
+режиму slow-roll.
+</p>
+</td>
+</tr>
+<tr class="hline" aria-hidden="true">
+<td class="tdp tdleft">
+</td>
+<td class="tdp tdleft">
+</td>
+<td class="tdp tdleft">
+</td>
+</tr>
+</table>
+</div>
+</figure>
+<!--
+...... section Первинні чорні діри як наслідок зламу спектра ......
+-->
+<h4 id="autosec-201"><span class="sectionnumber">10.4&#x2003;</span>Первинні чорні діри як наслідок зламу спектра</h4>
+<a id="main-html-autopage-201"></a>
+<a id="sec:pbh"></a>
+<p>
+Одним із найбільш інтригуючих наслідків моделей із підсиленим первинним спектром збурень є можливість утворення <em>первинних чорних дір</em> (primordial black holes, PBH). Якщо амплітуда скалярних збурень \(\mathcal {P}_{\mathcal
+{R}}(k)\) на малих масштабах досягає порогового значення \(\mathcal {P}_{\mathcal {R}} \sim 10^{-2}\)&nbsp;— на сім порядків вище за значення на CMB-масштабах&nbsp;— то в епоху радіаційного домінування окремі надщільні ділянки
+можуть колапсувати безпосередньо у чорні діри&nbsp;[<a href="ch18.html#LWR-ht-cite.0@Carr1974">51</a>].
+</p>
+<p>
+Маса PBH, що формується при червоному зсуві \(z_\mathrm {form}\), визначається масою горизонту в момент входу відповідної моди під горизонт:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{10.}{0}\)</span>
+<!--
+𝑀PBH
+∼ 𝑀⊙
+(
+𝑘
+106 Мпк−1
+)
+−2
+. (10.1)
+-->
+<p>
+\begin{equation}
+M_\mathrm {PBH} \sim M_\odot \left (\frac {k}{10^6\,\text {Мпк}^{-1}}\right )^{-2}.
+\end{equation}
+</p>
+<p>
+Таким чином, залежно від положення зламу \(k_\mathrm {break}\), моделі передбачають PBH у широкому діапазоні мас&nbsp;— від надзвичайно малих (\(M \lesssim 10^{15}\)&nbsp;г \(\approx 5\times 10^{-19}\,M_\odot \), які вже
+випарувалися або випаровуються сьогодні, даючи гамма-фон від випромінювання Гокінга) через вікно мас астероїдного класу (\(M \sim 10^{-17}\)–\(10^{-12}\,M_\odot \), де PBH ще можуть складати всю темну матерію) до зоряних мас (\(M
+\sim 10\)–\(100\,M_\odot \), що відповідають злиттям, виявленим <em>LIGO/Virgo</em>).
+</p>
+<p>
+Сучасні спостережні обмеження на частку темної матерії у вигляді PBH \(f_\mathrm {PBH} \equiv \Omega _\mathrm {PBH}/\Omega _\mathrm {DM}\) є жорсткими майже у всьому діапазоні мас&nbsp;[<a
+href="ch18.html#LWR-ht-cite.0@Carr2021">52</a>]: гравітаційне мікролінзування (EROS, HSC/Subaru), гамма-фон від випромінювання Гокінга, динаміка широких двійних зір та обмеження з акреції на PBH (CMB) разом залишають лише
+вузькі «вікна» де \(f_\mathrm {PBH} \sim 1\) залишається допустимим. Тим не менш, навіть субдомінантна популяція PBH (\(f_\mathrm {PBH} \ll 1\)) може мати важливі спостережні прояви&nbsp;— зокрема як затравки для надмасивних
+чорних дір у ранніх галактиках, що спостерігаються <em>JWST</em>.
+</p>
+<!--
+...... section Гравітаційно-хвильовий фон як спостережний тест ......
+-->
+<h4 id="autosec-202"><span class="sectionnumber">10.5&#x2003;</span>Гравітаційно-хвильовий фон як спостережний тест</h4>
+<a id="main-html-autopage-202"></a>
+<a id="sec:sgwb"></a>
+<p>
+Підсилення первинного скалярного спектра неминуче супроводжується генерацією <em>стохастичного гравітаційно-хвильового фону</em> (stochastic gravitational-wave background, SGWB) другого порядку&nbsp;[<a
+href="ch18.html#LWR-ht-cite.0@Kohri2018">53</a>]. Це класичний ефект другого порядку теорії збурень: скалярні збурення при вході під горизонт нелінійно взаємодіють попарно і джерелять тензорні моди&nbsp;— гравітаційні хвилі&nbsp;—
+навіть за відсутності первинного тензорного спектра.
+</p>
+<p>
+Пікова частота цього фону визначається масштабом підсилення:
+</p>
+<span class="hidden"> \(\seteqnumber{0}{10.}{1}\)</span>
+<!--
+𝑓peak
+∼ 10−9 Гц (
+𝑘break
+106 Мпк−1
+) , (10.2)
+-->
+<p>
+\begin{equation}
+f_\mathrm {peak} \sim 10^{-9}\,\text {Гц} \left (\frac {k_\mathrm {break}}{10^6\,\text {Мпк}^{-1}}\right ),
+\end{equation}
+</p>
+<p>
+що при \(k_\mathrm {break}\sim 10^6\)–\(10^7\,\text {Мпк}^{-1}\) потрапляє у смугу чутливості масивів пульсарної синхронізації (<em>PTA</em>: NANOGrav, EPTA, PPTA) на наногерцових частотах (відповідні PBH мають масу \(\sim
+1\)–\(10^{-2}\,M_\odot \)), а при \(k_\mathrm {break}\sim 10^{11}\)–\(10^{12}\,\text {Мпк}^{-1}\)&nbsp;— у мілігерцовий діапазон космічного інтерферометра <em>LISA</em> (PBH астероїдних мас).
+</p>
+<p>
+Надзвичайно важливим є те, що у 2023 році колаборації NANOGrav&nbsp;[<a href="ch18.html#LWR-ht-cite.0@NANOGrav2023">54</a>] та EPTA повідомили про виявлення стохастичного гравітаційно-хвильового сигналу на рівні \(\sim 4\sigma
+\). Спектральний індекс та амплітуда сигналу сумісні як зі злиттями надмасивних чорних дір, так і з SGWB від індукованих гравітаційних хвиль при \(k_\mathrm {break} \sim 10^6\)–\(10^7\,\text {Мпк}^{-1}\). Це відкриває унікальну
+можливість: майбутні дані <em>LISA</em> (запуск \(\sim 2035\)) і вдосконалені PTA-масиви дозволять або підтвердити, або спростувати космологічне походження сигналу&nbsp;— і тим самим накласти прямі обмеження на форму первинного
+спектра збурень: PTA&nbsp;— у діапазоні мас \(M_\mathrm {PBH} \sim 10^{-2}\)–\(1\,M_\odot \), LISA&nbsp;— у діапазоні \(10^{-14}\)–\(10^{-10}\,M_\odot \).
+</p>
+<!--
+...... section Відкриті питання ......
+-->
+<h4 id="autosec-203">Відкриті питання</h4>
+<a id="main-html-autopage-203"></a>
+<a id="sec:open_questions"></a>
+<p>
+Підсумовуючи, виділимо ключові відкриті питання, кожне з яких може стати темою самостійного дослідження:
+</p>
+<ul class="enumerate" style="list-style-type:none">
+<li>
+<p>
+<span class="listmarker">1.</span> <b>Унікальність моделі.</b> Чи є злам первинного спектра єдиним інфляційним механізмом, здатним одночасно послабити Hubble tension, \(S_8\) tension і пояснити аномалії JWST&nbsp;— чи існують
+конкуруючі пояснення (рання темна енергія, масивні нейтрино, модифікована гравітація), що дають неповторний спостережний підпис?
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">2.</span> <b>Природа темної енергії.</b> Результати DESI 2024 вказують на можливу динаміку \(w(z) \neq -1\). Чи сумісна ця динаміка з інфляційними моделями, що породжують злам спектра, і як спільний
+аналіз змінює висновки щодо \(H_0\)?
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">3.</span> <b>Первинні чорні діри і темна матерія.</b> Якщо підсилення спектра достатнє для утворення PBH, яка їхня частка у темній матерії&nbsp;— і чи є сигнал NANOGrav свідченням саме цього механізму?
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">4.</span> <b>Нелінійні ефекти.</b> Стандартний формалізм передавальних функцій є лінійним. Наскільки нелінійна еволюція збурень змінює передбачення для функції мас гало при \(z &gt; 10\), де дані JWST
+виявляють найбільші відхилення?
+</p>
+</li>
+<li>
+<p>
+<span class="listmarker">5.</span> <b>Спостережна фальсифікованість.</b> Яка комбінація даних Euclid \(+\) CMB-S4 \(+\) LISA мінімально необхідна для однозначного визначення або спростування моделі зі зламом спектра?
+</p>
+</li>
+</ul>
+<p>
+Відповіді на ці питання формують дослідницький порядок денний сучасної прецизійної космології на найближче десятиліття.
+</p>
+</section>
+</main>
+<nav class="botnavigation"><a href="index.html" class="linkhome" >
+Головна</a></nav>
+</div><!-- grid -->
+</body>
+</html>
