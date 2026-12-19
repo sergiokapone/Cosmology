@@ -2,7 +2,7 @@
 """Move the lwarp result of one language from <work> into the site folder.
 Usage: publish_html.py <work dir> <out dir> <lang>
  - main-html.html -> index.html; chN.html stay; main-html-images/ -> img/ (backslashes in paths fixed)
- - cosmology.css, book.js, antique.css, fonts -> <out>/assets/ ; lwarp*.css -> <out>/
+ - cosmology.css, book.js, antique.css, fonts -> <out>/assets/ ; lwarp's own CSS is not published (the links are written here)
  - pictures used by the pages (pictures/*.png) are copied
  - language switch (uk <-> en) and a link to the PDF are injected into every page
  - for uk the folder en/ inside <out> is never touched
@@ -27,8 +27,6 @@ if imgdir.exists():
         if f.suffix == '.svg':
             if f.stat().st_size == 0: print('WARNING: empty image', f.name)
             else: shutil.copy(f, out / 'img' / f.name)
-for css in work.glob('lwarp*.css'):
-    shutil.copy(css, out)
 shutil.copytree(HTML / 'assets', out / 'assets')
 SW = {'uk': ('EN', '../' if False else 'en/', 'Cosmology_en.pdf'), 'en': ('UK', '../', 'Cosmology.pdf')}
 other_label = 'English' if lang == 'uk' else 'Українська'
@@ -49,8 +47,10 @@ for p in pages:
                lambda m: m.group(2) + m.group(1) + ' ' + m.group(3), t, flags=re.S)
     t = t.replace('main-html.html', 'index.html')
     t = re.sub(r'(src|href)="([^"]*)\\([^"]*)"', lambda m: '%s="%s/%s"' % (m.group(1), m.group(2), m.group(3)), t)
-    t = t.replace('href="cosmology.css"', 'href="assets/cosmology.css"').replace('</head>',
-        '<link rel="stylesheet" type="text/css" href="assets/bar.css" />\n<link rel="stylesheet" type="text/css" id="antique-css" href="assets/antique.css" />\n<script>try{if(localStorage.getItem("cosmology-style")==="modern")document.getElementById("antique-css").disabled=true}catch(e){}</script>\n<script defer src="assets/book.js"></script>\n</head>', 1)
+    # lwarp writes its own stylesheet link (whatever it is called): drop it, our styles are linked here
+    t = re.sub(r'<link[^>]*rel="stylesheet"[^>]*/?>\s*', '', t)
+    t = t.replace('</head>',
+        '<link rel="stylesheet" type="text/css" href="assets/cosmology.css" />\n<link rel="stylesheet" type="text/css" href="assets/bar.css" />\n<link rel="stylesheet" type="text/css" id="antique-css" href="assets/antique.css" />\n<script>try{if(localStorage.getItem("cosmology-style")==="modern")document.getElementById("antique-css").disabled=true}catch(e){}</script>\n<script defer src="assets/book.js"></script>\n</head>', 1)
     # the language switch of the Ukrainian site appears only when the English edition is enabled (marker file html/en_enabled)
     show_switch = lang == 'en' or (HTML / 'en_enabled').exists()
     sims_href = ('../index.html#sims' if lang == 'uk' else '../../index.html#sims')
