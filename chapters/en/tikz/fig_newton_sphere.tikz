@@ -1,0 +1,89 @@
+% !TeX root = ../Cosmology.tex
+
+%% --------------------------------------------------------
+%% Figure: Newtonian cosmology --- the excised sphere
+%% Required packages: tikz, xcolor (already loaded in Cosmology.tex)
+%% Placement: between the paragraphs "We excise a sphere" and "Energy conservation law"
+%% --------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1,
+    force/.style={->, >=stealth, line width=1.4pt},
+    dimline/.style={<->, >=stealth, gray!70, thin},
+    label/.style={font=\small},
+    slabel/.style={font=\scriptsize, gray!80},
+]
+
+%% --- background dots (the outer Universe) ---
+\foreach \x/\y in {
+    -3.2/2.1, -2.8/1.4, -2.5/2.6, -2.1/1.0, -1.8/2.8,
+     3.2/2.1,  2.8/1.4,  2.5/2.6,  2.1/1.0,  1.8/2.8,
+    -3.0/-1.5, -2.4/-2.2, -1.9/-1.0, -2.7/-0.7,
+     3.0/-1.5,  2.4/-2.2,  1.9/-1.0,  2.7/-0.7,
+    -3.5/0.3,  3.5/0.3,  -3.3/-0.4,  3.3/-0.4
+}{
+    \fill[gray!35] (\x,\y) circle (1.2pt);
+}
+
+%% --- outer shell (dashed) ---
+\draw[gray!50, dashed, line width=0.6pt] (0,0) circle (3.0);
+
+%% --- fill of the inner sphere ---
+\fill[accent!8] (0,0) circle (1.9);
+
+%% --- inner sphere ---
+\draw[accent, line width=1.2pt] (0,0) circle (1.9);
+
+%% --- centre of mass / origin ---
+\node[circle, fill=black, minimum size=2pt, inner sep=0] (O) at (0,0) {};
+\node[label, left] at (O) {$O$};
+
+%% --- test particle on the surface ---
+\node[theoryred, circle, fill=theoryred, minimum size=3pt] (P) at (50:1.9) {};
+\node[label, theoryred, above=5pt] at (P) {$m$};
+
+%% --- radius vector r ---
+\draw[dimline] (O) -- node[slabel, above left, pos=0.55]
+    {$r = a(t)\,r_0$} (P);
+
+%% --- gravitational force (towards the centre) ---
+\draw[force, accent] (P) -- +(230:1.1)
+    node[label, anchor=north west, accent] {$F_g = -\dfrac{GmM}{r^2}$};
+
+%% --- velocity vector (away from the centre, radial) ---
+\draw[force, theoryred] (P) -- +(50:0.9)
+    node[label, anchor=south west, theoryred] {$\dot{r} = H r$};
+
+%% --- mass inside ---
+\node[label, accent!80, align=center] at (-0.3, -1)
+    {$M = \dfrac{4}{3}\pi r^3\rho$};
+
+%% --- label of the outer shell ---
+\draw[dimline] (O) -- node[slabel, below right, pos=0.7]
+    {$R_\text{ext}$} (310:3.0);
+
+%% --- label "the outer shell does not act" ---
+\node[slabel, align=center, text width=2.8cm] at (3, 3)
+    {the outer shell \\ does not act (Gauss's theorem)};
+\draw[->, gray!50, thin] (2.1, 2.15) -- (2.55, 1.5);
+
+%% --- label of the sphere radius ---
+\draw[dimline] (O) -- node[slabel, below, pos=0.6]
+    {$r$} (230:1.9);
+
+%% --- label of the homogeneous matter ---
+\node[slabel, accent!60] at (-1.1, 1.1) {$\rho(t)$};
+
+\end{tikzpicture}
+\caption{The Newtonian model of a homogeneous Universe.
+We excise an imaginary sphere of radius $r = a(t)r_0$
+from a homogeneous medium of density $\rho(t)$.
+The test particle $m$ on the surface feels only the
+gravity of the inner mass $M$ (Gauss's theorem):
+the outer shell makes no contribution.
+The energy conservation law $T + U = E$ for this
+particle directly reproduces the first Friedmann
+equation~\eqref{eq:newton_friedmann}.}
+\label{fig:newton_sphere}
+\end{figure}

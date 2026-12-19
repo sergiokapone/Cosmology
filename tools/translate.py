@@ -112,10 +112,16 @@ def plan(name):
                      exists=(DST / f'{name}.tex').exists())
 
 
+def en_tikz(body):
+    """\\input{chapters/tikz/X} -> chapters/en/tikz/X, if an English copy of the figure exists (labels/captions inside .tikz)."""
+    return re.sub(r'chapters/tikz/([\w.\-]+)',
+                  lambda m: ('chapters/en/tikz/' + m.group(1)) if (DST / 'tikz' / m.group(1)).exists() else m.group(0), body)
+
+
 def render(res):
     out = []
     for hh, todo, body in res:
-        out.append(f'%%uk:{hh}{" TODO" if todo else ""}\n{body}')
+        out.append(f'%%uk:{hh}{" TODO" if todo else ""}\n{en_tikz(body)}')
     return '\n\n'.join(out) + '\n'
 
 
