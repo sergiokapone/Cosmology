@@ -777,3 +777,8 @@ html.modern .probnum{display:inline-block;margin-right:.5rem;padding:.05rem .55r
 #search{margin-bottom:.7rem}
 .sidetoccontents{margin-top:.2rem;border-top:1px solid rgba(255,255,255,.1);padding-top:1rem;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 1.1rem);mask-image:linear-gradient(to bottom,transparent 0,#000 1.1rem)}
+
+/* side contents: the number and the title are two adjacent spans (no space between them in the HTML) */
+.sidetoccontents .tocsection .sectionnumber{display:inline-block;width:2.7rem;text-indent:0;white-space:nowrap}
+.sidetoccontents .tocpart .sectionnumber{display:inline-block;min-width:2rem;margin-right:.55rem}
+.sidetoccontents .tocchapter .toctitle{padding-left:.1rem}
