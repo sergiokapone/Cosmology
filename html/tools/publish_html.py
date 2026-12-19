@@ -36,6 +36,10 @@ other_href = 'en/' if lang == 'uk' else '../'
 pdf_href = '../Cosmology.pdf' if lang == 'uk' else '../../Cosmology_en.pdf'
 pdf_label = 'PDF'
 used = set()
+# Contents entries are a flex row (number | title): a formula in the title became a row item of its own and fell under
+# the number. The whole title goes into one span.
+TOC_ENTRY = re.compile(r'(<a\b[^>]*\bclass="toc\w+"[^>]*>\s*<span class="sectionnumber">[^<]*</span>)'
+                       r'(?!<span class="toctitle">)((?:(?!</a>).)+?)(</a>)', re.S)
 pages = sorted(work.glob('ch*.html')) + [work / 'main-html.html']
 for p in pages:
     t = p.read_text(encoding='utf-8')
@@ -58,6 +62,7 @@ for p in pages:
     t = t.replace('<nav class="topnavigation">', bar + '\n<nav class="topnavigation">', 1)
     for m in re.finditer(r'src="(pictures/[^"]+)"', t):
         used.add(m.group(1))
+    t = TOC_ENTRY.sub(r'\1<span class="toctitle">\2</span>\3', t).replace('toctitle">&#x2003;', 'toctitle">')
     # the em space after the number of a part/chapter heading shows as a stray gap in the centred heading
     t = re.sub(r'(<h[23] [^>]*><span class="sectionnumber">[^<]*?)&#x2003;(</span>)', r'\1\2', t)
     # search (Pagefind, run by build-html.ps1): only the text of the chapter pages is indexed
