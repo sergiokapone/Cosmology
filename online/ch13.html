@@ -1773,6 +1773,12 @@ style="color:#008000"
 <i>Застереження.</i> Цей \(\chi ^2\) є наближенням: справжня likelihood Planck враховує негаусовість похибок на малих \(\ell \) і міжмультипольні кореляції. Для публікаційних результатів використовують офіційний пакет <kbd>clik</kbd>
 або <kbd>candl</kbd>. Але для розуміння принципу цього достатньо.
 </p>
+<p>
+<i>Що має вийти.</i> У файлі 83 біни (\(\ell \) від 48 до 2499), мінімізація триває близько хвилини. Результат: \(\chi ^2_{\min }/N_{\rm dof}\approx 60/77\approx 0.8\), \(H_0\approx 67.6\), \(\Omega _b h^2\approx 0.0224\), \(\Omega
+_c h^2\approx 0.119\), \(n_s\approx 0.966\)&nbsp;— поруч зі значеннями Planck. А от \(\tau \approx 0.16\) замість \(0.054\), і \(A_s\) теж завищене. Це не помилка коду: спектр \(TT\) при \(\ell \gtrsim 50\) фіксує лише добуток \(A_s
+e^{-2\tau }\approx 1.88\times 10^{-9}\), однаковий в обох випадках. Щоб розділити \(A_s\) і \(\tau \), потрібна поляризація на великих кутових масштабах (розд.&nbsp;<a href="ch10.html#sec:pol">9</a>), тому на кроці&nbsp;3 ми
+візьмемо для \(\tau \) готове обмеження Planck як prior.
+</p>
 <!--
 ...... section Крок 3. MCMC через Cobaya ......
 -->
@@ -1807,7 +1813,7 @@ style="color:#BABABA"
 cobaya-install<span
 class="textcolor"
 style="color:#BABABA"
-></span> camb<span
+></span> planck_2018_highl_plik.TT<span
 class="textcolor"
 style="color:#BABABA"
 ></span> --packages-path<span
@@ -1817,6 +1823,10 @@ style="color:#BABABA"
 </pre>
 </div>
 <p>
+CAMB уже є з кроку&nbsp;1, тому тут завантажуємо лише likelihood: дані Planck (близько 100&nbsp;МБ) і пакет <kbd>clipy</kbd>, який їх читає. На Windows тримайте теку <kbd>packages</kbd> ближче до кореня диска: якщо повний шлях до
+файла довший за 260 символів, розпакування завершиться помилкою.
+</p>
+<p>
 Конфігурація у форматі YAML (<kbd>lcdm_fit.yaml</kbd>):
 </p>
 <div class="fancyvrb">
@@ -1824,7 +1834,15 @@ style="color:#BABABA"
 <span
 class="textcolor"
 style="color:#008000"
-><b>likelihood</b></span>:<span
+><b>packages_path</b></span>:<span
+class="textcolor"
+style="color:#BABABA"
+></span> ./packages<span
+class="textcolor"
+style="color:#008000"
+><b>
+
+likelihood</b></span>:<span
 class="textcolor"
 style="color:#BABABA"
 ></span><span
@@ -1832,16 +1850,6 @@ class="textcolor"
 style="color:#008000"
 ><b>
   planck_2018_highl_plik.TT</b></span>:<span
-class="textcolor"
-style="color:#BABABA"
-></span><span
-class="textcolor"
-style="color:#008000"
-><b>
-    path</b></span>:<span
-class="textcolor"
-style="color:#BABABA"
-></span> ./packages/data/planck_2018<span
 class="textcolor"
 style="color:#008000"
 ><b>
@@ -1854,16 +1862,6 @@ class="textcolor"
 style="color:#008000"
 ><b>
   camb</b></span>:<span
-class="textcolor"
-style="color:#BABABA"
-></span><span
-class="textcolor"
-style="color:#008000"
-><b>
-    path</b></span>:<span
-class="textcolor"
-style="color:#BABABA"
-></span> ./packages/code/CAMB<span
 class="textcolor"
 style="color:#008000"
 ><b>
@@ -2495,7 +2493,8 @@ style="color:#BABABA"
 </div>
 <p>
 <i>Критерій збіжності.</i> Параметр <kbd>Rminus1_stop: 0.01</kbd> означає критерій Гелмана–Рубіна \(\hat {R} - 1 &lt; 0.01\): якщо кілька паралельних ланцюжків дають однаковий розподіл, семплювання вважається збіжним.
-Типовий час на ноутбуці&nbsp;— кілька годин для TT-likelihood.
+Типовий час на ноутбуці&nbsp;— кілька годин для TT-likelihood; попередній результат (\(\hat {R}-1\approx 0.1\)) видно вже за пів години. Крім шести космологічних параметрів, Cobaya сама додає 15 параметрів завад (пил, точкові джерела,
+калібрування), тому список у chain довший.
 </p>
 <!--
 ...... section Крок 4. Читання результату ......
@@ -2666,13 +2665,14 @@ style="color:#BA2121"
 </li>
 <li>
 <p>
-<span class="listmarker">•</span> <b>Нахил 2D контура</b>&nbsp;— кореляція між параметрами. Класичний приклад: \(H_0\) і \(\Omega _m\) антикорельовані через CMB&nbsp;— комбінація \(\Omega _m h^3\) визначена з точністю \(\sim
-0.3\%\), тобто значно краще, ніж \(H_0\) (\(0.8\%\)) чи \(\Omega _m\) (\(2\%\)) окремо.
+<span class="listmarker">•</span> <b>Нахил 2D контура</b>&nbsp;— кореляція між параметрами. Класичний приклад: \(H_0\) і \(\Omega _m\) антикорельовані через CMB&nbsp;— комбінація \(\Omega _m h^3\) у цьому фіті визначена з
+точністю \(\sim 0.5\%\), тобто значно краще, ніж \(H_0\) (\(1.3\%\)) чи \(\Omega _m\) (\(4\%\)) окремо.
 </p>
 </li>
 <li>
 <p>
-<span class="listmarker">•</span> <b>Зміщення центра</b>&nbsp;— якщо ваш best-fit далеко від таблиці Planck&nbsp;2018, перевірте likelihood і prior.
+<span class="listmarker">•</span> <b>Зміщення центра</b>&nbsp;— для цієї конфігурації має вийти \(H_0\approx 66.5\pm 0.9\), \(n_s\approx 0.960\pm 0.006\), \(\Omega _m\approx 0.326\pm 0.013\). Похибки більші, ніж у
+таблиці&nbsp;<a href="ch14.html#tab:cosmo_parameters">А.1</a>, бо тут лише \(TT\), без поляризації та лінзування. Якщо ви далеко від цих значень, перевірте likelihood і prior.
 </p>
 </li>
 </ul>
@@ -2686,7 +2686,7 @@ MCMC семплює базові шість параметрів \(\{H_0, \Omega
 chain.
 </p>
 <p>
-<b>Параметри матерії.</b> Повна густину матерії \(\Omega _m = \Omega _b + \Omega _c\) виводиться з базових через:
+<b>Параметри матерії.</b> Повна густина матерії \(\Omega _m = \Omega _b + \Omega _c\) виводиться з базових через:
 </p>
 <span class="hidden"> \(\seteqnumber{0}{12.}{1}\)</span>
 <!--
@@ -3545,17 +3545,17 @@ model} - \chi ^2_{\Lambda CDM}\) і критерій AIC/BIC для штрафу
 </li>
 <li>
 <p>
-<span class="listmarker">•</span> <b>Lesgourgues&nbsp;(2011)</b> [<a href="ch18.html#LWR-ht-cite.0@lesgourgues_2011">61</a>]&nbsp;— детальний опис фізики за кодом CLASS.
+<span class="listmarker">•</span> <b>Lesgourgues&nbsp;(2011)</b> [<a href="ch18.html#LWR-ht-cite.0@lesgourgues_2011">64</a>]&nbsp;— детальний опис фізики за кодом CLASS.
 </p>
 </li>
 <li>
 <p>
-<span class="listmarker">•</span> <b>Lewis &amp; Bridle&nbsp;(2002)</b> [<a href="ch18.html#LWR-ht-cite.0@lewis_2002">62</a>]&nbsp;— оригінальна стаття про CosmoMC, де пояснена ідея MCMC для космологічних параметрів.
+<span class="listmarker">•</span> <b>Lewis &amp; Bridle&nbsp;(2002)</b> [<a href="ch18.html#LWR-ht-cite.0@lewis_2002">65</a>]&nbsp;— оригінальна стаття про CosmoMC, де пояснена ідея MCMC для космологічних параметрів.
 </p>
 </li>
 <li>
 <p>
-<span class="listmarker">•</span> <b>Planck&nbsp;2018 likelihood paper</b> [<a href="ch18.html#LWR-ht-cite.0@planck_2018_like">63</a>]&nbsp;— як влаштована офіційна likelihood і що таке <kbd>Plik</kbd>.
+<span class="listmarker">•</span> <b>Planck&nbsp;2018 likelihood paper</b> [<a href="ch18.html#LWR-ht-cite.0@planck_2018_like">66</a>]&nbsp;— як влаштована офіційна likelihood і що таке <kbd>Plik</kbd>.
 </p>
 </li>
 </ul>
