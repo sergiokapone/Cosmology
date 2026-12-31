@@ -97,7 +97,7 @@ MCMC analysis.
 For future and operating experiments there exist \emph{mock} data, which are
 used to forecast the precision of future measurements.
 
-%%uk:fbf2d702
+%%uk:175778d0
 \begin{itemize}
     \item \href{https://github.com/sriniraghunathan/CMB_BAO_SNe_likelihoods}{\texttt{CMB\_BAO\_SNe\_likelihoods}} ---
           \texttt{Cobaya}-compatible \emph{mock} likelihoods for a joint
@@ -106,7 +106,7 @@ used to forecast the precision of future measurements.
               \item Mock CMB data for \textbf{SPT-3G}, \textbf{Advanced SO-Baseline},
                     \textbf{ASO-Goal} and \textbf{CMB-S4}.
               \item Mock SNe data for \textbf{DES} and \textbf{LSST}.
-              \item Mock BAO data for \textbf{DESI-DR2} and forecast data for the final DESI sample.
+              \item Mock BAO data for \textbf{DESI-DR2} and \textbf{DESI-DR3}.
           \end{itemize}
           This repository is an excellent tool for \emph{forecasting}---
           estimating how accurately future missions will be able to measure
@@ -130,14 +130,14 @@ used to forecast the precision of future measurements.
 %%uk:255accab
 \subsection*{Measurements of $H_0$ (the Hubble tension)}
 
-%%uk:42f09f0c
+%%uk:af8cd2a0
 For the analysis of the Hubble tension \texttt{Cobaya} provides built-in
 Gaussian \texttt{likelihood}s for local measurements of $H_0$:
 \begin{itemize}
-    \item \texttt{H0.riess2018a}, \texttt{H0.riess2018b} --- Riess et al. 2018.
+    \item \texttt{H0.riess2018a}, \texttt{H0.riess2018b} --- Riess et al. 2018~\cite{riess_2018}.
     \item \texttt{H0.riess201903} --- Riess et al. 2019.
-    \item \texttt{H0.riess2020} --- Riess et al. 2020.
-    \item \texttt{H0.freedman2020} --- Freedman et al. 2020.
+    \item \texttt{H0.riess2020} --- Riess et al. 2020~\cite{riess_2020}.
+    \item \texttt{H0.freedman2020} --- Freedman et al. 2020~\cite{freedman_2020}.
     \item \texttt{H0.riess2020Mb} --- a constraint on the absolute stellar
           magnitude $M_b$ (for a joint analysis with SNe).
 \end{itemize}
@@ -153,8 +153,8 @@ git clone https://github.com/heatherprince/planck-lite-py.git
 git clone https://github.com/sriniraghunathan/CMB_BAO_SNe_likelihoods.git
 \end{verbatim}
 
-%%uk:2b399834
+%%uk:2d02d0de
 For the official Planck data (spectra, maps) use the
 \href{https://pla.esac.esa.int/pla}{Planck Legacy Archive (PLA)}.
 The PR4 (NPIPE) data are also available through the
-\href{https://data.cmb-s4.org/planck_pr4.html}{CMB-S4 Data Portal}.
+\href{https://cmbdata.org/planck_pr4.html}{CMBdata Portal}.

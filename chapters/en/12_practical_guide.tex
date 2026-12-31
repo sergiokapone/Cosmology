@@ -170,6 +170,16 @@ inter-multipole correlations. For publication-grade results
 one uses the official package \texttt{clik} or
 \texttt{candl}. But for understanding the principle this is enough.
 
+%%uk:35b8f6c1
+\textit{What to expect.} The file contains 83 bins ($\ell$ from 48 to 2499), and the minimisation
+takes about a minute. The result is $\chi^2_{\min}/N_{\rm dof}\approx 60/77\approx0.8$,
+$H_0\approx67.6$, $\Omega_b h^2\approx0.0224$, $\Omega_c h^2\approx0.119$, $n_s\approx0.966$~---
+close to the Planck values. But $\tau\approx0.16$ instead of $0.054$, and $A_s$ is too high as well.
+This is not a bug: at $\ell\gtrsim50$ the $TT$ spectrum fixes only the product
+$A_s e^{-2\tau}\approx1.88\times10^{-9}$, which is the same in both cases. Separating
+$A_s$ from $\tau$ requires polarisation on large angular scales (Chapter~\ref{sec:pol}),
+so in Step~3 we use the ready-made Planck constraint on $\tau$ as a prior.
+
 %%uk:cefb70ad
 %% --------------------------------------------------------
 \section{Step 3. MCMC with Cobaya}
@@ -195,24 +205,28 @@ $\theta_i$ is the posterior.
 %%uk:f3bbd05d
 \subsection{Installation and configuration}
 
-%%uk:077cd985
+%%uk:0d7b8630
 \begin{minted}{bash}
 pip install cobaya
-cobaya-install camb --packages-path ./packages
+cobaya-install planck_2018_highl_plik.TT --packages-path ./packages
 \end{minted}
+CAMB is already there from Step~1, so here we download only the likelihood: the Planck data
+(about 100~MB) and the \texttt{clipy} package that reads them. On Windows keep the
+\texttt{packages} folder close to the root of the drive: if the full path of a file is longer than
+260 characters, unpacking fails.
 
 %%uk:973464d4
 The configuration in YAML format (\texttt{lcdm\_fit.yaml}):
 
-%%uk:26153fbd
+%%uk:9eb80426
 \begin{minted}{yaml}
+packages_path: ./packages
+
 likelihood:
   planck_2018_highl_plik.TT:
-    path: ./packages/data/planck_2018
 
 theory:
   camb:
-    path: ./packages/code/CAMB
 
 params:
   H0:
@@ -258,13 +272,16 @@ Run:
 cobaya-run lcdm_fit.yaml
 \end{minted}
 
-%%uk:2275ecc6
+%%uk:7956fd15
 \noindent
 \textit{The convergence criterion.} The parameter \texttt{Rminus1\_stop: 0.01}
 means the Gelman--Rubin criterion $\hat{R} - 1 < 0.01$: if
 several parallel chains give the same distribution,
 the sampling is considered converged. Typical time on a laptop is
-a few hours for the TT likelihood.
+a few hours for the TT likelihood; a preliminary result
+($\hat{R}-1\approx0.1$) appears within half an hour. Besides the six
+cosmological parameters, Cobaya itself adds 15 nuisance parameters
+(dust, point sources, calibration), so the list in the chain is longer.
 
 %%uk:ec92341e
 %% --------------------------------------------------------
@@ -308,17 +325,20 @@ The result is a matrix of plots: on the diagonal the marginalised
 %%uk:5ca77ce3
 \subsection{How to read a posterior}
 
-%%uk:847e8bb4
+%%uk:779cc89f
 \begin{itemize}
   \item \textbf{The width of the 1D posterior} is the uncertainty
         of the parameter: the narrower, the better the data constrain it.
   \item \textbf{The tilt of a 2D contour} is the correlation between parameters.
         A classic example: $H_0$ and $\Omega_m$ are anticorrelated
-        through the CMB---the combination $\Omega_m h^3$ is determined
-        to $\sim0.3\%$, much better than $H_0$ ($0.8\%$)
-        or $\Omega_m$ ($2\%$) separately.
-  \item \textbf{A shift of the centre}---if your best fit is far
-        from the Planck~2018 table, check the likelihood and the prior.
+        through the CMB---in this fit the combination $\Omega_m h^3$ is determined
+        to $\sim0.5\%$, much better than $H_0$ ($1.3\%$)
+        or $\Omega_m$ ($4\%$) separately.
+  \item \textbf{A shift of the centre}---this configuration should give
+        $H_0\approx66.5\pm0.9$, $n_s\approx0.960\pm0.006$,
+        $\Omega_m\approx0.326\pm0.013$. The errors are larger than in
+        Table~\ref{tab:cosmo_parameters}, because only $TT$ is used here, without polarisation
+        and lensing. If you are far from these values, check the likelihood and the prior.
 \end{itemize}
 
 %%uk:fe19c828
@@ -331,7 +351,7 @@ But physically more interesting are often the \emph{derived} parameters---%
 functions of the basic ones. Cobaya can compute them automatically and
 include them in the chain.
 
-%%uk:0cdc5de4
+%%uk:d7dfef4c
 \textbf{Matter parameters.} The total matter density
 $\Omega_m = \Omega_b + \Omega_c$ is derived from the basic ones through
 \begin{equation}
