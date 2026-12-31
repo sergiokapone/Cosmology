@@ -77,7 +77,7 @@ Their temperature is modulated by two effects: the intrinsic
 temperature fluctuation $\Theta_0$ (acoustic oscillations) and the
 gravitational redshift $\Phi$ on climbing out of potential wells.
 
-%%uk:7d16fedd
+%%uk:b835a409
 \medskip
 \noindent\textbf{Step 2: the Sachs--Wolfe effect.}
 The combination $(\Theta_0 + \Phi)_{\text{rec}}$ is gauge-invariant
@@ -181,12 +181,12 @@ The key property of the function $j_\ell(x)$ is that it is practically zero for 
 \label{subsec:acoustic_oscillations}
 %% --------------------------------------------------------
 
-%%uk:0a56ece0
+%%uk:bc4cf717
 In Chapter~\ref{sec:bao} we showed that the photon--baryon
 plasma at sub-horizon scales oscillates as a
 harmonic oscillator~\eqref{eq:Theta0_osc}, and that the
 solution for adiabatic initial conditions has the form
-$\Theta_0(k,\eta) \approx \Theta_0(0)\cos(kc_s\eta)$
+$(\Theta_0+\Phi)(k,\eta) \approx \frac{\Phi}{2}\cos(kc_s\eta)$
 (formula~\eqref{eq:Theta0_solution}).
 
 %%uk:c32a6d85
@@ -203,7 +203,7 @@ The extrema at $kc_s\eta_{\rm rec} = \pi, 2\pi, 3\pi,\ldots$
 give a series of \emph{acoustic peaks} in the spectrum
 $\mathcal{D}_\ell^{TT}$.
 
-%%uk:93fdddb9
+%%uk:685f77e5
 At super-horizon scales ($k \ll aH$, that is,
 $\ell \lesssim 30$) there are no oscillations---the purely
 geometric Sachs--Wolfe effect dominates.
@@ -232,21 +232,21 @@ Therefore $\Theta_0(0)$ carries the primordial quantum
 \label{subsec:baryon_loading_effects}
 %% --------------------------------------------------------
 
-%%uk:449afbed
-The presence of a heavy baryon component, described by the parameter $R$, is reflected in the symmetry of the photon oscillations. If we return to the exact solution of the inhomogeneous equation \eqref{eq:Theta0_osc}, keeping the gravitational term on the right-hand side, it turns out that the presence of baryons shifts the equilibrium position (the zero) of the oscillator. Mathematically, the general solution for the temperature monopole takes the form
+%%uk:6e01affe
+The presence of a heavy baryon component, described by the parameter $R$, breaks the symmetry of the photon oscillations: the gravitational term on the right-hand side of equation \eqref{eq:Theta0_osc} shifts the equilibrium position of the oscillator to $-(1+R)\Phi$. In the early plasma there are few baryons ($R\to0$), and later $R\propto a$ grows slowly compared with the oscillation period. The plasma therefore oscillates about the instantaneous equilibrium, while the amplitude is set by the initial displacement $\Theta_0(0)+\Phi$:
 \begin{equation}\label{eq:shifted_oscillator_final_fixed}
-    \Theta_0(\eta_\text{rec}) = \bigl[\Theta_0(0) + (1+R)\Phi\bigr]\cos\!\left(kc_s\eta_\text{rec}\right) - (1+R)\Phi,
+    \Theta_0(\eta_\text{rec}) \approx \bigl[\Theta_0(0) + \Phi\bigr]\cos\!\left(kr_s\right) - (1+R)\Phi,
 \end{equation}
-where $\Theta_0(0)$ is the initial value at $\eta=0$ (for adiabatic conditions in the radiation epoch $\Theta_0(0)=-\Phi/2$), and $(1+R)\Phi$ is the shift of the equilibrium caused by the gravitational potential.
+where $\Theta_0(0)$ is the initial value at $\eta=0$ (for adiabatic conditions in the radiation epoch $\Theta_0(0)=-\Phi/2$), $r_s=\int_0^{\eta_\text{rec}}c_s\,d\eta$ is the sound horizon, and $R$ is taken at recombination. (More precisely, the amplitude of the cosine is also reduced by a factor of $(1+R)^{1/4}\approx1.1$; this factor is the same for all peaks and we omit it. For constant $R$ the bracket would contain $\Theta_0(0)+(1+R)\Phi$, but for the real plasma, where $R(0)\approx0$, that formula does not apply.)
 
-%%uk:c6f29d38
+%%uk:d2e40bc1
 Taking the Sachs--Wolfe effect into account, the total effective perturbation that escapes from the potential well is determined by the combination $\Theta_0 + \Phi$. Substituting the solution \eqref{eq:shifted_oscillator_final_fixed} here, we find
 \begin{equation}\label{eq:baryon_loading_shift_result}
-    \left( \Theta_0 + \Phi \right)_{\mathrm{rec}} = \bigl[\Theta_0(0) + \Phi\bigr]\cos\!\left(kc_s\eta_\text{rec}\right) - R\Phi,
+    \left( \Theta_0 + \Phi \right)_{\mathrm{rec}} = \bigl[\Theta_0(0) + \Phi\bigr]\cos\!\left(kr_s\right) - R\Phi,
 \end{equation}
 where $\Theta_0(0)+\Phi = \Phi/2$ (radiation adiabatic conditions). Hence
 \begin{equation*}
-    \left( \Theta_0 + \Phi \right)_{\mathrm{rec}} = \frac{\Phi}{2}\Bigl[\cos(kc_s\eta_\text{rec}) - 2R\Bigr].
+    \left( \Theta_0 + \Phi \right)_{\mathrm{rec}} = \frac{\Phi}{2}\Bigl[\cos(kr_s) - 2R\Bigr].
 \end{equation*}
 
 %%uk:bf0b9c48
@@ -261,13 +261,13 @@ Since $\Phi < 0$ in a potential well, the amplitude $\Phi/2$ is negative
         \text{Power of odd peaks} \propto (1+\Delta)^2.
     \end{equation}
 
-%%uk:e0ffe780
+%%uk:ce789073
     \item \textbf{Even peaks (the second, fourth, etc.)}, $\cos = +1$, fix the rarefaction phase. The shift partially compensates the amplitude: $|\Theta_0+\Phi| = \tfrac{|\Phi|}{2}|1-\Delta|$. For the power:
     \begin{equation}
         \text{Power of even peaks} \propto (1-\Delta)^2.
     \end{equation}
 \end{itemize}
-(This is a model with constant $R$ and $\Phi$ and only illustrates the sign of the effect; at $R\sim0.6$ the linear approximation in $R$ is not applicable, and the real ratio of the heights of the first peaks $\sim 2$ is formed taking into account radiation driving, Silk damping and the evolution of $R(\eta)$.)
+(This is a model with constant $\Phi$, and it only illustrates the sign of the effect: at $R\sim0.6$ we have $\Delta>1$ and the simple estimate is not applicable, while the real ratio of the heights of the first peaks, $\sim 2$, is formed with radiation driving and Silk damping taken into account.)
 
 %%uk:ec71200e
 Since both the metric potential $\Phi$ and the initial perturbation of the plasma $\Theta_0(0)$ were born from a single primordial scalar field, their ratio is a dimensionless constant of order unity. If there were no baryons in the Universe ($R=0 \implies \Delta = 0$), the oscillator would oscillate symmetrically about zero, and the first and second peaks would have exactly the same height. Hence a precision measurement of the relative height of the first two peaks of the spectrum $\mathcal{D}_\ell^{TT}$ allows cosmologists to \enquote{weigh} the baryon content of the Universe with high accuracy, separating it from the contribution of cold dark matter (see Fig.~\ref{fig:cmb_tt}).
@@ -450,7 +450,7 @@ Since both the metric potential $\Phi$ and the initial perturbation of the plasm
         at (axis cs:10, 1110)
         {Sachs--Wolfe\\plateau};
 
-%%uk:595202a4
+%%uk:0c3a24af
 \end{axis}
 \end{tikzpicture}
 \caption{%
@@ -463,9 +463,11 @@ Since both the metric potential $\Phi$ and the initial perturbation of the plasm
     The horizontal line corresponds to the scale-invariant
     Harrison--Zeldovich spectrum ($n_s = 1$);
     the deviation from it for the Planck value
-    $n_s = 0.965 \pm 0.004$ confirms the \emph{red tilt}
+    $n_s = 0.965 \pm 0.004$ shows the \emph{red tilt}
     of the primordial scalar perturbations---a basic prediction
     of slow-roll inflationary models.
+    The value of $n_s$ itself is obtained from the whole range of $\ell$:
+    on the plateau the tilt is hidden by cosmic variance and the ISW effect.
     All curves are normalised at the point $\ell = 10$,
     where $\mathcal{D}_{10}^{\Lambda\mathrm{CDM}} \approx 819\,\mu\mathrm{K}^2$.%
 }
@@ -478,7 +480,7 @@ Since both the metric potential $\Phi$ and the initial perturbation of the plasm
 \addcontentsline{toc}{section}{Problems}
 %% --------------------------------------------------------
 
-%%uk:7df804ec
+%%uk:d8059b40
 \begin{problem}{The Sachs--Wolfe effect and super-horizon scales}
 For adiabatic perturbations at super-horizon scales
 ($k \ll aH$) the relation $\Theta_0 = -\frac{2}{3}\Phi$ holds.
@@ -525,10 +527,10 @@ $d_M$ is the comoving transverse distance to the surface of last scattering.
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:bca3d5c2
+%%uk:1de0f4c0
 \begin{problem}{Baryon loading and the asymmetry of the peaks}
-The exact solution of the equation for $\Theta_0$ taking the gravitational
-potential into account gives
+If $R_b$ grows slowly from zero (and the factor $(1+R_b)^{-1/4}$ in the amplitude is omitted), the solution
+of the equation for $\Theta_0$ with the gravitational potential taken into account gives
 \[
 (\Theta_0 + \Phi)_{\text{rec}} = [\Theta_0(0)+\Phi]\cos(k r_s) - R_b\Phi,
 \]

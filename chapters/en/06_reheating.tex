@@ -7,7 +7,7 @@
 \label{sec:reheating}
 %% --------------------------------------------------------
 
-%%uk:61267f9e
+%%uk:43835812
 When the inflaton reaches a steep part of the potential $V(\phi)$ near the minimum, the condition for
 inflation is violated ($\varepsilon = 1$) and the accelerated
 expansion stops; then the field oscillates around the minimum. But at this moment the Universe
@@ -56,18 +56,18 @@ in which the remnants of the inflaton decay and the system thermalises.
 \node[font=\tiny\bfseries, text=blue!70!black, above=0.1cm of pert, align=center] {Perturbative\\ ($\Gamma_\phi$)};
 \node[font=\tiny\bfseries, text=red!70!black, above=0.1cm of therm, align=center] {Hot plasma};
 
-%%uk:c23c9688
+%%uk:3b7245d2
 % Пояснення знизу
 \node[font=\scriptsize, gray, below=0.1cm of osc] {$\rho_\phi \propto a^{-3}$};
 \node[font=\scriptsize, gray, below=0.1cm of pre] {$N_k \propto e^{2\mu_k mt}$};
 \node[font=\scriptsize, gray, below=0.1cm of pert] {$H \sim \Gamma_\phi$};
-\node[font=\scriptsize, gray, below=0.1cm of therm] {$T_{\mathrm{rh}} \sim \sqrt{M_{\mathrm{Pl}}\Gamma_\phi}$};
+\node[font=\scriptsize, gray, below=0.1cm of therm] {$T_{\mathrm{reh}} \sim \sqrt{M_{\mathrm{Pl}}\Gamma_\phi}$};
 
 %%uk:c9074094
 \end{tikzpicture}
 \end{center}
 
-%%uk:595f0854
+%%uk:6128b2b2
 %%% --------------------------------------------------------
 %\section{Preheating and parametric resonance}
 %%% --------------------------------------------------------
@@ -130,13 +130,13 @@ If the inflaton is coupled to another quantised scalar field $\chi$ through the 
   \ddot{\chi}_k + 3H\dot{\chi}_k + \bigl[k_\mathrm{phys}^2 + m_\chi^2 + g^2\Phi_0^2\sin^2(mt)\bigr]\chi_k = 0.
 \end{equation}
 
-%%uk:0c174df3
+%%uk:4250ff4a
 To understand why it is the Mathieu equation that governs particle production, it is useful to draw an analogy with mechanics: equation~\eqref{eq:mathieu} is an exact analogue of the equation of a pendulum with a variable suspension length. If one rhythmically tugs the string of a pendulum at twice its natural frequency, the swinging will grow exponentially---even from an infinitesimal initial deviation. In our case the role of the ``suspension'' is played by the effective mass of the field $\chi$: oscillations of the inflaton periodically change $m_{\rm eff}^2(t)$, and hence the ``stiffness of the spring'' in the equation of motion for each mode $\chi_k$. The fundamental difference from a mechanical pendulum is quantum: even if the field $\chi$ is initially in the vacuum state ($N_k = 0$), zero-point oscillations provide a nonzero ``initial amplitude'' from which the resonance starts to swing. That is why parametric resonance needs no ``seed'' thermal background (although it is itself effective only for modes that fall into instability bands and for a sufficiently large $q$, because the expansion reduces $q\propto a^{-3}$).
 
 %%uk:898222a4
 To analyse the instability it is convenient to make the substitution $\chi_k = X_k \cdot a^{-3/2}$ and pass to the dimensionless time $z = mt$, which eliminates the Hubble friction and brings the expression to the canonical form $\frac{d^2 X_k}{dz^2} + [A_k - 2q\cos(2z)]X_k = 0$, where the resonance parameter is $q = \frac{g^2\Phi_0^2}{4m^2}$. This differential equation with periodic coefficients has well-defined instability bands in the parameter plane $(A_k, q)$. When the frequency of the background oscillations of the inflaton falls into a resonance band, the amplitude of the mode $X_k$ begins to grow exponentially: $X_k \propto e^{\mu_k mt}$, where $\mu_k$ is the instability exponent.
 
-%%uk:2e5ee79f
+%%uk:fad989b1
 In the language of quantum field theory this process is described as \emph{parametric resonance}, which leads to a nonadiabatic evolution of the vacuum state. The production of $\chi$ particles is determined through the Bogoliubov coefficients $\beta_k$, and the occupation number of quantum states grows as $N_k(t) = |\beta_k|^2 \propto e^{2\mu_k mt}$. This production occurs not one particle at a time but explosively: bosonic fields exhibit stimulated production into already occupied states (a direct consequence of Bose--Einstein quantum statistics), so the occupation of each resonant mode grows exponentially---by an order of magnitude or more within a few oscillations of the inflaton. This initial stage---\textbf{preheating}---is essentially nonlinear and in an extremely short time pumps a significant fraction of the kinetic energy of the homogeneous inflaton condensate into high-energy quanta of the field $\chi$, laying the foundation for the subsequent complete thermalisation of the Universe.
 
 %%uk:85ab4976
@@ -147,7 +147,7 @@ In the language of quantum field theory this process is described as \emph{param
 %%uk:5cbf9fbf
 When the amplitude of the inflaton oscillations falls below a critical threshold $\Phi_0 \ll \Phi_{\mathrm{crit}}$, the nonlinear effects of nonadiabatic preheating die out and the parametric resonance switches off completely. The further dissipation of the remaining energy of the homogeneous inflaton condensate proceeds slowly at the quantum level through particle-by-particle decay into light degrees of freedom of the Standard Model. This stage is described by the perturbative theory of decays, where microphysical processes are accounted for through a phenomenological decay width $\Gamma_\phi$, calculated by Fermi's golden rule for the corresponding Feynman diagrams.
 
-%%uk:875fa7ef
+%%uk:287918c5
 From the viewpoint of classical macroscopic physics, this process is a direct analogue of the dissipation of mechanical energy of a pendulum immersed in a liquid through Newtonian viscous friction, where the work of the resistance forces irreversibly turns into heat. The evolution of the energy densities of the system is given by a system of coupled differential balance equations, which generalise the classical Rutherford--Soddy law of radioactive decay for two successive reservoirs:
 \begin{align}
   \dot{\rho}_\phi + 3H\rho_\phi
@@ -167,19 +167,19 @@ it is this difference that determines the dynamics of energy transfer during reh
 %%uk:dbcb7c39
 As long as the expansion rate greatly exceeds the rate of microphysical processes ($H \gg \Gamma_\phi$), Hubble dilution dominates, and the radiation energy density is in dynamical equilibrium between the inflow of energy from decay and its cooling by expansion, behaving as $\rho_r \propto a^{-3/2}$. Perturbative decay ends when the parameters become equal: $H \approx \Gamma_\phi$. This moment---the kink in Fig.~\ref{fig:hubble_reheating}---is the point of transition from inflaton to radiation domination. At this moment the remnants of the inflaton condensate decay almost instantly.
 
-%%uk:7976f1fe
+%%uk:3a93a197
 \begin{figure}[h!]
 \centering
 \begin{tikzpicture}
-\begin{semilogyaxis}[
+\begin{axis}[
     width  = 13cm,
     height = 7cm,
-    xlabel = {Time $t$ (schematic, not to scale)},
-    ylabel = {$H(t)$},
+    xlabel = {$\ln a$ (schematic, not to scale)},
+    ylabel = {$\ln H$},
     xmin   = 0, xmax = 10,
-    ymin   = 10, ymax = 300,
-    xtick  = {1.5, 5, 8.5},
-    xticklabels = {end of inflation, $H \sim \Gamma_\phi$, today},
+    ymin   = 0, ymax = 13.5,
+    xtick  = {2.5, 6},
+    xticklabels = {end of inflation, $H \sim \Gamma_\phi$},
     ytick  = {},
     yticklabels = {},
     axis lines = left,
@@ -190,76 +190,78 @@ As long as the expansion rate greatly exceeds the rate of microphysical processe
     clip = true,
 ]
 %--- Inflation: H ≈ const ---
-\addplot[planckblue, line width=2pt, domain=0:1.5, samples=2]
-    {100};
-\node[font=\scriptsize, planckblue, above] at (axis cs:0.75, 100)
+\addplot[planckblue, line width=2pt, domain=0:2.5, samples=2]
+    {12};
+\node[font=\scriptsize, planckblue, above] at (axis cs:1.25, 12)
     {$H \approx \mathrm{const}$};
 
-%%uk:9709b45a
+%%uk:810a6c57
 %--- Осциляції інфлатона ---
-\addplot[planckblue, line width=2pt, domain=1.5:5, samples=100]
-    {100 * 1.5 / x}
+\addplot[planckblue, line width=2pt, domain=2.5:6, samples=2]
+    {12 - 1.5*(x - 2.5)}
     node[pos=0.5, above right, font=\scriptsize, planckblue]
-    {$H \propto t^{-1}$};
+    {$H \propto a^{-3/2}$, \ $H = 2/(3t)$};
 
-%%uk:1049aad2
+%%uk:868335b6
 %--- Радіаційна епоха ---
-\addplot[theoryred, line width=2pt, domain=5:10, samples=100]
-    {30 * sqrt(5) / sqrt(x)}
-    node[pos=0.5, above right, font=\scriptsize, theoryred]
-    {$H \propto t^{-1/2}$};
+\addplot[theoryred, line width=2pt, domain=6:9.2, samples=2]
+    {6.75 - 2*(x - 6)}
+    node[pos=0.15, above right, font=\scriptsize, theoryred]
+    {$H \propto a^{-2}$, \ $H = 1/(2t)$};
 
-%%uk:96af2aec
+%%uk:6d36cded
 %--- Горизонтальна лінія рівня Γ_φ ---
-\addplot[gray!60, dashed, line width=0.8pt, domain=0:5, samples=2]
-    {100 * 1.5 / 5};
-\node[font=\scriptsize, gray] at (axis cs:1.0, 35)
+\addplot[gray!60, dashed, line width=0.8pt, domain=0:6, samples=2]
+    {6.75};
+\node[font=\scriptsize, gray, above] at (axis cs:0.6, 6.75)
     {$\Gamma_\phi$};
 
-%%uk:33748031
+%%uk:f670f3ae
 %--- Вертикалі меж епох ---
-\draw[gray!50, dashed, thin] (axis cs:1.5, 0.08) -- (axis cs:1.5, 120);
-\draw[gray!50, dashed, thin] (axis cs:5,   0.08) -- (axis cs:5,   120);
+\draw[gray!50, dashed, thin] (axis cs:2.5, 0) -- (axis cs:2.5, 12);
+\draw[gray!50, dashed, thin] (axis cs:6,   0) -- (axis cs:6,   6.75);
 
-%%uk:5fcfb998
+%%uk:b4160ad5
 %--- Точка зламу ---
 \addplot[only marks, mark=*, mark size=2.5pt, planckblue]
-    coordinates {(5, {100 * 1.5 / 5})};
+    coordinates {(6, 6.75)};
 
-%%uk:ec8692a0
-\end{semilogyaxis}
+%%uk:74c02b1c
+\end{axis}
 \end{tikzpicture}
-\caption{Evolution of the Hubble parameter $H(t)$ from inflation to the radiation epoch.
+\caption{Evolution of the Hubble parameter from inflation to the radiation epoch
+  as a function of the scale factor (logarithmic axes).
   During inflation $H \approx \mathrm{const}$.
   After the end of inflation the oscillating inflaton ($w \approx 0$) gives
-  $H \propto t^{-1}$.
+  $H \propto a^{-3/2}$.
   At $H \sim \Gamma_\phi$ reheating occurs---a kink of the curve---%
-  after which radiation domination ($w = 1/3$) gives a gentler decline
-  $H \propto t^{-1/2}$.}
+  after which radiation domination ($w = 1/3$) gives a steeper decline
+  $H \propto a^{-2}$. As a function of time $H \propto t^{-1}$ in both epochs;
+  only the coefficient changes, from $2/3$ to $1/2$.}
 \label{fig:hubble_reheating}
 \end{figure}
 
 %%uk:d078df6f
 The primary high-energy decay products, which were in a strongly nonequilibrium state, begin to interact intensively.
 
-%%uk:a46bc8d0
+%%uk:26fa1a3c
 By \textbf{thermalisation} in cosmology is meant the relaxation of a system from a strongly nonequilibrium kinetic state to a state of local thermodynamic equilibrium, accompanied by an increase of entropy. This process proceeds through a cascade of elastic and inelastic (particle-number-changing) scattering processes. Mathematically this stage is described by the classical Boltzmann kinetic equation, in which the collision integral rapidly redistributes energy among the degrees of freedom. This leads to the erasure of any memory of the initial spectrum of the decay products and establishes thermal (Bose--Einstein or Fermi--Dirac) distributions with a single temperature for all relativistic components of the plasma.
 
-%%uk:f94b247b
-\begin{keybox}{The reheating temperature $T_\mathrm{rh}$}
+%%uk:ff2bfd1a
+\begin{keybox}{The reheating temperature $T_\mathrm{reh}$}
 The reheating temperature is determined from the condition of equality of the Hubble parameter and the decay width $H \approx \Gamma_\phi$. Substituting the classical Stefan--Boltzmann law for the energy density of a black body $\rho_r = \frac{\pi^2}{30}g_* T^4$ into the first Friedmann equation $H^2 = \frac{8\pi G}{3}\rho_r = \frac{8\pi}{3 M_{\mathrm{Pl}}^2}\rho_r$, we obtain the final value of the temperature at the end of reheating:
 \begin{equation}\label{eq:t_reheating}
-  T_\mathrm{rh}
+  T_\mathrm{reh}
     = \left(\frac{90}{8\pi^3 g_*}\right)^{\!1/4}
       \sqrt{M_\mathrm{Pl}\,\Gamma_\phi},
 \end{equation}
 where $M_{\mathrm{Pl}} = G^{-1/2} \approx 1.22 \times 10^{19}$~GeV is the (full) Planck mass (note that elsewhere in these notes, from Chapter~\ref{sec:inflaton} on, $M_{\mathrm{Pl}} = (8\pi G)^{-1/2}\approx 2.4\times10^{18}$~GeV denotes the reduced Planck mass, whereas this formula is written for the full one), and $g_* \sim 100$ is the effective number of relativistic degrees of freedom of the Standard Model at high energies.
 \end{keybox}
 
-%%uk:18c4b503
-The quantity $T_\mathrm{rh}$ is a fundamental cosmological parameter that sets the initial thermodynamic conditions for the entire subsequent hot history of the Universe: from baryogenesis and the electroweak phase transition to primordial nucleosynthesis (BBN) and the thermal freeze-out of dark matter.
+%%uk:8e0c333e
+The quantity $T_\mathrm{reh}$ is a fundamental cosmological parameter that sets the initial thermodynamic conditions for the entire subsequent hot history of the Universe: from baryogenesis and the electroweak phase transition to primordial nucleosynthesis (BBN) and the thermal freeze-out of dark matter.
 
-%%uk:f364bd50
+%%uk:8e2b3d9e
 For our purposes the following transition is critically important: at the very moment of final thermalisation the hot photon--baryon plasma thus created \enquote{inherits} the spatial pattern of the primordial curvature inhomogeneities $\mathcal{R}_k$, which were generated by quantum fluctuations and frozen outside the Hubble horizon during inflation. As the Hubble radius grows, super-horizon perturbations enter the horizon one after another (small scales first, the largest ones later). After entering they cease to be static: the pressure gradient of the ultrarelativistic photon gas acts as a restoring force, making the plasma oscillate.
 
 %%uk:91ff8b74
@@ -318,7 +320,7 @@ a damped Mathieu equation.
 After the end of preheating the remnants of the inflaton energy decay
 perturbatively with width $\Gamma_\phi$.
 
-%%uk:0f733206
+%%uk:fb2b055f
 \begin{enumerate}
     \item Using the system of equations \eqref{eq:reheat_rho_phi}--\eqref{eq:reheat_rho_r},
           show that in the regime $H \gg \Gamma_\phi$ the radiation density is
@@ -326,9 +328,9 @@ perturbatively with width $\Gamma_\phi$.
           and decays slowly.)
     \item The condition for the end of reheating: $H \approx \Gamma_\phi$. Using
           $H^2 = \dfrac{8\pi G}{3}\rho_r$ and $\rho_r = \dfrac{\pi^2}{30}g_* T^4$,
-          derive the formula for the reheating temperature $T_{\mathrm{rh}} =
+          derive the formula for the reheating temperature $T_{\mathrm{reh}} =
           \left(\dfrac{90}{8\pi^3 g_*}\right)^{1/4} \sqrt{M_{\mathrm{Pl}}\Gamma_\phi}$.
-    \item For a typical decay width $\Gamma_\phi \sim 10^5\ \text{GeV}$ estimate $T_{\mathrm{rh}}$.
+    \item For a typical decay width $\Gamma_\phi \sim 10^5\ \text{GeV}$ estimate $T_{\mathrm{reh}}$.
           Is this temperature sufficient for the electroweak phase transition ($T \sim 100\ \text{GeV}$)?
 \end{enumerate}
 \end{problem}

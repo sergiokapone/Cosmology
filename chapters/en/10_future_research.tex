@@ -19,28 +19,28 @@ Models with a local break in the primordial power spectrum are interesting becau
 \label{sec:tensions}
 %% --------------------------------------------------------
 
-%%uk:df5e2c35
+%%uk:04ee62ba
 Despite its outstanding empirical success, the $\Lambda$CDM model is under pressure from two
 persistent observational discrepancies---so-called \emph{tensions}---%
 between independent methods of measuring its parameters. Unlike the problems of
 flatness, the horizon and the initial perturbations (which inflation solves),
 these tensions remain open and are an active field of current research.
 
-%%uk:86fdc86e
+%%uk:dffe65c6
 \textbf{The Hubble tension.}
 A direct local measurement of $H_0$ using nearby objects (calibration of type Ia supernovae through Cepheids and the TRGB) gives $H_0 \approx 73.0 \pm 1.0\,\text{km/s/Mpc}$. However, the value inferred within standard $\Lambda$CDM from the angular scale of the CMB acoustic peaks measured by \emph{Planck} (that is, from the physics of the early Universe at $z \sim 1100$) is $H_0 = 67.4 \pm 0.5\,\text{km/s/Mpc}$. The statistical significance of the discrepancy exceeds $5\sigma$.
 
 %%uk:08fb4f60
 Local measurements are not unanimous: calibration through TRGB/JWST (CCHP) gives values closer to $70\,\text{km/s/Mpc}$. Note that $H_0$ from the CMB is fixed mainly by the angular scale $\theta_*=r_s/D_M$, where $r_s$ is determined by the physics before recombination ($\Omega_bh^2$, $\Omega_mh^2$), and not by the primordial spectrum at small scales; the inverse BAO+BBN distance ladder also gives $H_0\approx 68$. Therefore a modification of the primordial spectrum at small scales by itself is unlikely to shift $H_0$ to $73$; this is a question for quantitative testing (MCMC), not an established mechanism. More realistic candidates are a change in $r_s$ (early dark energy, etc.).
 
-%%uk:442d5620
-A further complication comes from the results of the \emph{DESI} survey~\cite{DESI2024}. BAO measurements in seven redshift bins ($z \sim 0.1$--$2.1$, Fig.~\ref{fig:bao_all}, DR1) in combination with CMB and supernova data show ($2.5\sigma$--$3.9\sigma$, depending on the supernova dataset; with DR2 data, 2025, the significance rose to $\sim 2.8$--$4.2\sigma$) a deviation of the dark energy equation of state from $w=-1$. In particular, in the $w_0 w_a$CDM model the best fit gives $w_0 > -1$, $w_a < 0$---that is, $w(z)$ crosses the value $-1$, and the density of dark energy in the present epoch decreases with time (dark energy weakens). If this is confirmed by future data, the standard cosmological constant $\Lambda$ will turn out to be only an approximation. This is essential for our approach: dynamical dark energy changes the background evolution $H(z)$ and the distances $D_M(z)$ at $z\lesssim2$, and hence the derived $H_0$, $\Omega_m$ (it changes the sound horizon $r_s$ itself only if it is significant in the early Universe). A complete analysis must take both sources of freedom into account simultaneously.
+%%uk:d7dfa8de
+A further complication comes from the results of the \emph{DESI} survey~\cite{DESI2024}. BAO measurements in seven redshift bins (effective $z \approx 0.3$--$2.33$, Fig.~\ref{fig:bao_all}, DR1) in combination with CMB and supernova data show ($2.5\sigma$--$3.9\sigma$, depending on the supernova dataset; with DR2 data, 2025, the significance rose to $\sim 2.8$--$4.2\sigma$) a deviation of the dark energy equation of state from $w=-1$. In particular, in the $w_0 w_a$CDM model the best fit gives $w_0 > -1$, $w_a < 0$---that is, $w(z)$ crosses the value $-1$, and the density of dark energy in the present epoch decreases with time (dark energy weakens). If this is confirmed by future data, the standard cosmological constant $\Lambda$ will turn out to be only an approximation. This is essential for our approach: dynamical dark energy changes the background evolution $H(z)$ and the distances $D_M(z)$ at $z\lesssim2$, and hence the derived $H_0$, $\Omega_m$ (it changes the sound horizon $r_s$ itself only if it is significant in the early Universe). A complete analysis must take both sources of freedom into account simultaneously.
 
 %%uk:1c45e469
 \pgfplotstableread[col sep=space]{data/DV_data.dat}{\dvobs}
 \pgfplotstableread[col sep=space]{data/DM_data.dat}{\dmobs}
 
-%%uk:74e490ac
+%%uk:69ccc4a2
 % -------------------------------------------------------
 % Plot: D_M/r_d and D_V/r_d — all points together
 % -------------------------------------------------------
@@ -80,9 +80,9 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
     set samples 300;
     plot [x=0.01:2.6] DMfun(x)/147.09
 };
-\addlegendentry{Planck: $H_0{=}67.4$, $\Omega_m{=}0.315$}
+\addlegendentry{Planck: $D_M/r_d$, $H_0{=}67.4$, $\Omega_m{=}0.315$}
 
-%%uk:4cd62a02
+%%uk:41bb4212
 % Крива SH0ES H0=73.0
 \addplot[
     dashed, color=red!80!black, line width=1.5pt,
@@ -93,10 +93,24 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
     set samples 300;
     plot [x=0.01:2.6] DMfun(x)/147.09
 };
-\addlegendentry{SH0ES: $H_0{=}73.0$, $\Omega_m{=}0.315$}
+\addlegendentry{SH0ES: $D_M/r_d$, $H_0{=}73.0$, $\Omega_m{=}0.315$}
 
-%%uk:08f299d6
-% D_M точки (DESI LRG, ELG, QSO, Lya) — зелені кружки
+%%uk:3f238bf8
+% D_V для Planck
+\addplot[
+    dotted, color=blue!70!black, line width=1.2pt,
+] gnuplot[raw gnuplot, id=BAO_planck_dv]{
+    Efun(zz) = sqrt(0.315*(1+zz)**3 + 0.685);
+    DMfun(x) = (299792.458/67.4) * sum [i=1:N] (1.0/Efun((i-0.5)*x/N)) * (x/N);
+    DVfun(x) = (x * DMfun(x)**2 * (299792.458/67.4) / Efun(x))**(1.0/3.0);
+    N = 1000;
+    set samples 300;
+    plot [x=0.01:2.6] DVfun(x)/147.09
+};
+\addlegendentry{Planck: $D_V/r_d$}
+
+%%uk:fbe67426
+% D_M точки (DESI LRG, ELG, Lya) — зелені кружки
 \addplot[
     only marks, mark=*, mark size=2.2pt,
     color=green!60!black,
@@ -105,10 +119,10 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
         error bar style={line width=0.8pt, color=green!60!black},
         error mark options={rotate=90, mark size=3pt, line width=0.8pt},
 ] table[x=z, y=DM_rd, y error=eDM] {\dmobs};
-\addlegendentry{$D_M/r_d$ (DESI LRG, ELG, QSO, Ly$\alpha$)}
+\addlegendentry{$D_M/r_d$ (DESI LRG, ELG, Ly$\alpha$)}
 
-%%uk:c724b9a9
-% D_V точки (6dFGS, SDSS MGS, DESI BGS) — сині квадрати
+%%uk:4100dfcd
+% D_V точки (6dFGS, SDSS MGS, DESI BGS, DESI QSO) — сині квадрати
 \addplot[
     only marks, mark=square*, mark size=2.0pt,
     color=blue!60!black,
@@ -117,37 +131,37 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
         error bar style={line width=0.8pt, color=blue!60!black},
         error mark options={rotate=90, mark size=3pt, line width=0.8pt},
 ] table[x=z, y=DV_rd, y error=eDV] {\dvobs};
-\addlegendentry{$D_V/r_d$ (6dFGS, SDSS MGS, DESI BGS)}
+\addlegendentry{$D_V/r_d$ (6dFGS, SDSS MGS, DESI BGS, QSO)}
 
-%%uk:e2571e2d
+%%uk:50cf043c
 % Підписи точок D_M
 \node[font=\scriptsize, anchor=west] at (axis cs:0.52,  13.62) {LRG1};
 \node[font=\scriptsize, anchor=west] at (axis cs:0.72,  16.85) {LRG2};
 \node[font=\scriptsize, anchor=west] at (axis cs:0.94,  21.71) {LRG+ELG};
 \node[font=\scriptsize, anchor=west] at (axis cs:1.33,  27.79) {ELG};
-\node[font=\scriptsize, anchor=west] at (axis cs:1.50,  30.21) {QSO};
-\node[font=\scriptsize, anchor=west] at (axis cs:2.34,  37.60) {Ly$\alpha$};
+\node[font=\scriptsize, anchor=south] at (axis cs:2.33,  40.70) {Ly$\alpha$};
 
-%%uk:c4adaa9d
+%%uk:9f4e89f4
 % Підписи точок D_V
 \node[font=\scriptsize, anchor=west] at (axis cs:0.115, 2.98)  {6dFGS};
 \node[font=\scriptsize, anchor=west] at (axis cs:0.155, 4.47)  {SDSS MGS};
 \node[font=\scriptsize, anchor=west] at (axis cs:0.305, 7.93)  {DESI BGS};
+\node[font=\scriptsize, anchor=north west] at (axis cs:1.50, 25.9) {DESI QSO};
 
-%%uk:2c0fbf31
+%%uk:5911f294
 \end{axis}
 \end{tikzpicture}
 \caption{BAO distances $D_\text{M}/r_d$ (circles) and $D_\text{V}/r_d$ (squares) as functions of
-redshift. The solid curve is Planck $\Lambda$CDM ($H_0 = 67.4\,\text{km/s/Mpc}$),
-the dashed one is SH0ES ($H_0 = 73.0\,\text{km/s/Mpc}$), $\Omega_m = 0.315$,
-$r_d = 147.09\,\text{Mpc}$. Data from DESI~DR1~\cite{DESI2024}, 6dFGS and SDSS~MGS.
-Both quantities are normalised to $r_d$ and dimensionless, so they are conveniently shown on a single axis;
-however $D_\text{V}\neq D_\text{M}$ (at small $z$, $D_\text{V}/r_d$ contains a factor $z^{1/3}$ from $D_\text{H}$), so the curves differ.}
+redshift. The solid curve is $D_\text{M}/r_d$ for Planck $\Lambda$CDM ($H_0 = 67.4\,\text{km/s/Mpc}$),
+the dashed one is the same for SH0ES ($H_0 = 73.0\,\text{km/s/Mpc}$), the dotted one is $D_\text{V}/r_d$ for Planck;
+$\Omega_m = 0.315$, $r_d = 147.09\,\text{Mpc}$. Data from DESI~DR1~\cite{DESI2024}, 6dFGS and SDSS~MGS.
+At small $z$ both quantities tend to $cz/(H_0 r_d)$ and almost coincide (at $z=0.3$ the difference is $\sim3\%$),
+while at larger $z$ they diverge, so the squares should be compared with the dotted curve.}
 \label{fig:bao_all}
 \end{figure}
 
-%%uk:fe10026a
-\textbf{The $S_8$ tension.}
+%%uk:9fe6898a
+\textbf{$S_8$ tension.}
 The second important discrepancy concerns the clustering parameter $S_8 \equiv \sigma_8 \sqrt{\Omega_m / 0.3}$,
 where $\Omega_m$ is the total relative matter density in the Universe, and $\sigma_8$ is a
 key cosmological parameter that determines the root-mean-square amplitude
@@ -179,7 +193,7 @@ than is predicted by evolution from the epoch of recombination in $\Lambda$CDM
 ($S_8 \approx 0.83$). The discrepancy was $\sim 2$--$3\sigma$; the most recent KiDS-Legacy analysis (2025)
 gives a value compatible with Planck, so the status of this tension is currently ambiguous.
 
-%%uk:9b302e8c
+%%uk:a036511f
 The physical meaning of the tension is this: the Universe we observe today is
 \emph{less} clustered than the one predicted by direct evolution from the well-measured
 state at $z=1100$. Possible explanations fall into three classes:
@@ -213,8 +227,8 @@ An additional powerful impetus for the development of models with a nontrivial s
 %%uk:ff65a075
 From the viewpoint of the standard Press--Schechter formalism for an almost scale-invariant primordial spectrum ($n_s \approx 0.965$), the probability of forming the most massive structures in the first $300\text{--}500$ million years after the Big Bang is small. To reconcile the most extreme data with the standard model, a very high star-formation efficiency is required ($\epsilon_\mathrm{SF} \sim 1$), whereas typical hydrodynamical simulations give $\sim10$--$20\%$. However, bursty star formation, low dust content or a modified stellar initial mass function can relieve the tension without new cosmology, so the ``anomaly'' is not yet established.
 
-%%uk:df92818f
-Models of inflation with regions of ultra-slow roll (USR) or local steps of the potential, considered in Chapter~\ref{sec:inflaton}, offer a natural explanation of this paradox. A local burst of the amplitude of the primordial spectrum $\mathcal{P}_{\mathcal{R}}(k)$ at scales $k \sim 10\text{--}100\,\text{Mpc}^{-1}$ locally increases the variance of matter density fluctuations. This accelerates gravitational collapse in early epochs, shifting the exponential tail of the halo mass function toward larger redshifts $z$---which may explain the increased number of massive early structures in JWST data without invoking exotic astrophysics of star formation. However, this explanation remains qualitative for now: a quantitative agreement with the JWST luminosity function at $z > 10$ is the subject of active research~\cite{boylan_kolchin_2023}.
+%%uk:dc609cc1
+Models of inflation with regions of ultra-slow roll (USR) or local steps of the potential, considered in Chapter~\ref{sec:inflaton}, offer a natural explanation of this paradox. A local burst of the amplitude of the primordial spectrum $\mathcal{P}_{\mathcal{R}}(k)$ at scales $k \sim 2\text{--}10\,\text{Mpc}^{-1}$ (halo masses $\sim10^{10}$--$10^{12}\,M_\odot$; this range is already constrained by the Ly$\alpha$ forest) locally increases the variance of matter density fluctuations. This accelerates gravitational collapse in early epochs, shifting the exponential tail of the halo mass function toward larger redshifts $z$---which may explain the increased number of massive early structures in JWST data without invoking exotic astrophysics of star formation. However, this explanation remains qualitative for now: a quantitative agreement with the JWST luminosity function at $z > 10$ is the subject of active research~\cite{boylan_kolchin_2023}.
 
 %%uk:d6f42835
 %% --------------------------------------------------------
@@ -225,7 +239,7 @@ Models of inflation with regions of ultra-slow roll (USR) or local steps of the 
 %%uk:5e38cdea
 The theoretical predictions of models with a modified spectrum of perturbations can be directly tested and constrained by the next generation of large astrophysical instruments in the coming years. The main expected data and objects of testing are summarised in Table~\ref{tab:future_experiments}.
 
-%%uk:430ca925
+%%uk:e7c05326
 \begin{table}[t!]
 \centering
 \caption{Expected experimental data from future cosmological missions}
@@ -241,7 +255,7 @@ Instrument & {Data\\ epoch} & Object of testing of the theoretical model \\
   & Current / 2026+
   &  The three-dimensional galaxy power spectrum $P(k)$ at scales $k \sim 0.1$--$5\,h/\text{Mpc}$, which is critical for accurately fixing the position of the break $k_\mathrm{break}$. \\
 \emph{Nancy Grace Roman} \cite{Roman2019}
-  & $\sim 2027+$
+  & Launched in 2026; data 2027+
   & Weak gravitational lensing surveys and galaxy counts at $z \sim 2$--$4$, which will impose tight constraints on the amplitude of the tilt $\Delta n$. \\
 \emph{Simons Observatory} \cite{SimonsObs2019}
   & Current / 2025+
@@ -284,13 +298,13 @@ Current observational constraints on the fraction of dark matter in the form of 
 %%uk:2b9e181d
 The enhancement of the primordial scalar spectrum is inevitably accompanied by the generation of a second-order \emph{stochastic gravitational-wave background} (SGWB)~\cite{Kohri2018}. This is a classic second-order effect of perturbation theory: scalar perturbations on entering the horizon interact nonlinearly in pairs and source tensor modes---gravitational waves---even in the absence of a primordial tensor spectrum.
 
-%%uk:4a4ff7d0
+%%uk:e8ee9594
 The peak frequency of this background is determined by the scale of the enhancement:
 \begin{equation}
   f_\mathrm{peak} \sim 10^{-9}\,\text{Hz}
   \left(\frac{k_\mathrm{break}}{10^6\,\text{Mpc}^{-1}}\right),
 \end{equation}
-which for $k_\mathrm{break}\sim10^6$--$10^7\,\text{Mpc}^{-1}$ falls into the sensitivity band of pulsar timing arrays (\emph{PTA}: NANOGrav, EPTA, PPTA) at nanohertz frequencies (the corresponding PBHs have a mass of $\sim 1$--$10^{-2}\,M_\odot$), and for $k_\mathrm{break}\sim10^{11}$--$10^{12}\,\text{Mpc}^{-1}$---into the millihertz range of the space interferometer \emph{LISA} (asteroid-mass PBHs).
+which for $k_\mathrm{break}\sim10^6$--$10^7\,\text{Mpc}^{-1}$ falls into the sensitivity band of pulsar timing arrays (\emph{PTA}: NANOGrav, EPTA, PPTA) at nanohertz frequencies (the corresponding PBHs have a mass of $\sim 1$--$10^{-2}\,M_\odot$), and for $k_\mathrm{break}\sim10^{11}$--$10^{13}\,\text{Mpc}^{-1}$---into the millihertz range of the space interferometer \emph{LISA} (asteroid-mass PBHs).
 
 %%uk:11d1cdc2
 Of particular importance is the fact that in 2023 the NANOGrav~\cite{NANOGrav2023} and EPTA collaborations reported evidence for a stochastic gravitational-wave signal at the level of $\sim 4\sigma$. The spectral index and amplitude of the signal are compatible both with mergers of supermassive black holes and with an SGWB from induced gravitational waves at $k_\mathrm{break} \sim 10^6$--$10^7\,\text{Mpc}^{-1}$. This opens a unique opportunity: future \emph{LISA} data (launch $\sim 2035$) and improved PTA arrays will make it possible either to confirm or to refute the cosmological origin of the signal---and thereby to impose direct constraints on the shape of the primordial spectrum of perturbations: PTAs in the mass range $M_\mathrm{PBH} \sim 10^{-2}$--$1\,M_\odot$, LISA in the range $10^{-14}$--$10^{-10}\,M_\odot$.
@@ -304,9 +318,9 @@ Of particular importance is the fact that in 2023 the NANOGrav~\cite{NANOGrav202
 %%uk:0677556d
 In summary, let us single out the key open questions, each of which may become the subject of an independent study:
 
-%%uk:70fecb2e
+%%uk:4a2da74c
 \begin{enumerate}
-  \item \textbf{Uniqueness of the model.} Is a break in the primordial spectrum the only inflationary mechanism capable of simultaneously relieving the Hubble tension, the $S_8$ tension and explaining the JWST anomalies---or are there competing explanations (early dark energy, massive neutrinos, modified gravity) that give a unique observational signature?
+  \item \textbf{Uniqueness of the model.} Can a break in the primordial spectrum simultaneously relieve the $S_8$ tension and explain the excess of early JWST galaxies, if this requires changes of opposite sign at neighbouring scales? How does its observational signature differ from the competing explanations (early dark energy, massive neutrinos, modified gravity)?
 
 %%uk:00de281d
   \item \textbf{The nature of dark energy.} The DESI 2024 results point to a possible dynamics $w(z) \neq -1$. Is this dynamics compatible with inflationary models that produce a break in the spectrum, and how does a joint analysis change the conclusions about $H_0$?
@@ -317,8 +331,8 @@ In summary, let us single out the key open questions, each of which may become t
 %%uk:24932227
   \item \textbf{Nonlinear effects.} The standard formalism of transfer functions is linear. How much does the nonlinear evolution of perturbations change the predictions for the halo mass function at $z > 10$, where the JWST data show the largest deviations?
 
-%%uk:3dc39546
-  \item \textbf{Observational falsifiability.} What combination of Euclid $+$ CMB-S4 $+$ LISA data is minimally necessary for an unambiguous determination or refutation of a model with a break in the spectrum?
+%%uk:5a79d176
+  \item \textbf{Observational falsifiability.} What combination of Euclid $+$ Simons Observatory $+$ LISA data is minimally necessary for an unambiguous determination or refutation of a model with a break in the spectrum?
 \end{enumerate}
 
 %%uk:8fc64cfd

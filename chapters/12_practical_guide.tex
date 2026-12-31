@@ -5,7 +5,7 @@
 \label{sec:practical}
 %% --------------------------------------------------------
 
-Цей додаток відповідає на одне питання: як людина, що прочитала
+Цей розділ відповідає на одне питання: як людина, що прочитала
 цей конспект, може взяти реальні дані Planck і власноруч
 витягти з них космологічні параметри? Нижче~--- покроковий
 маршрут від встановлення пакетів до трикутного графіка
@@ -142,12 +142,12 @@ x0 = [67.36, 0.02237, 0.1200, 0.0544, np.log(21.0), 0.9649]
 result = minimize(chi2, x0, method='Nelder-Mead',
                   options={'maxiter': 500, 'xatol': 1e-5, 'fatol': 1e-2})
 print("Best-fit params:", result.x)
-print("chi2_min / N_dof:", result.fun / len(ell_data))
+print("chi2_min / N_dof:", result.fun / (len(ell_data) - len(x0)))
 \end{minted}
 
 \noindent
 \textit{Застереження.} Цей $\chi^2$ є наближенням: справжня
-likelihood Planck враховує некомутативність похибок і
+likelihood Planck враховує негаусовість похибок на малих $\ell$ і
 міжмультипольні кореляції. Для публікаційних результатів
 використовують офіційний пакет \texttt{clik} або
 \texttt{candl}. Але для розуміння принципу цього достатньо.
@@ -172,14 +172,14 @@ $\theta_i$ і є posterior.
 
 \subsection{Встановлення і конфігурація}
 
-\begin{minted}{python}
+\begin{minted}{bash}
 pip install cobaya
 cobaya-install camb --packages-path ./packages
 \end{minted}
 
 Конфігурація у форматі YAML (\texttt{lcdm\_fit.yaml}):
 
-\begin{minted}{python}
+\begin{minted}{yaml}
 likelihood:
   planck_2018_highl_plik.TT:
     path: ./packages/data/planck_2018
@@ -191,28 +191,28 @@ theory:
 params:
   H0:
     prior: {min: 60, max: 80}
-    ref:   {mean: 67.36, std: 0.5}
+    ref:   {dist: norm, loc: 67.36, scale: 0.5}
     latex: H_0
   ombh2:
     prior: {min: 0.018, max: 0.026}
-    ref:   {mean: 0.02237, std: 0.0002}
+    ref:   {dist: norm, loc: 0.02237, scale: 0.0002}
     latex: \Omega_b h^2
   omch2:
     prior: {min: 0.10, max: 0.14}
-    ref:   {mean: 0.1200, std: 0.001}
+    ref:   {dist: norm, loc: 0.1200, scale: 0.001}
     latex: \Omega_c h^2
   tau:
     prior: {dist: norm, loc: 0.0544, scale: 0.0073}   # без low-ell EE tau не обмежене
-    ref:   {mean: 0.0544, std: 0.007}
+    ref:   {dist: norm, loc: 0.0544, scale: 0.007}
     latex: \tau
   logA:
     prior: {min: 2.5, max: 3.5}
-    ref:   {mean: 3.044, std: 0.014}
+    ref:   {dist: norm, loc: 3.044, scale: 0.014}
     drop:  true
     latex: \ln(10^{10}A_s)
   ns:
     prior: {min: 0.9, max: 1.05}
-    ref:   {mean: 0.9649, std: 0.004}
+    ref:   {dist: norm, loc: 0.9649, scale: 0.004}
     latex: n_s
   As:
     value: "lambda logA: 1e-10*np.exp(logA)"
@@ -221,13 +221,13 @@ params:
 sampler:
   mcmc:
     Rminus1_stop: 0.01    # критерій збіжності Gelman-Rubin
-    max_samples:  10000
+    max_samples:  100000  # запобіжник; зупиняти має Rminus1_stop
 
 output: chains/lcdm
 \end{minted}
 
 Запуск:
-\begin{minted}{python}
+\begin{minted}{bash}
 cobaya-run lcdm_fit.yaml
 \end{minted}
 
@@ -244,9 +244,11 @@ cobaya-run lcdm_fit.yaml
 
 \subsection{Трикутний графік (corner plot)}
 
-\begin{minted}{python}
+\begin{minted}{bash}
 pip install getdist
+\end{minted}
 
+\begin{minted}{python}
 from getdist import plots, MCSamples
 import getdist.plots as gdplt
 
@@ -277,8 +279,9 @@ g.export('posterior_triangle.pdf')
         параметра: чим вужча, тим краще дані його обмежують.
   \item \textbf{Нахил 2D контура}~--- кореляція між параметрами.
         Класичний приклад: $H_0$ і $\Omega_m$ антикорельовані
-        через CMB~--- їхній добуток $\Omega_m h^2$ визначений
-        краще ніж кожен окремо.
+        через CMB~--- комбінація $\Omega_m h^3$ визначена
+        з точністю $\sim0.3\%$, тобто значно краще, ніж $H_0$ ($0.8\%$)
+        чи $\Omega_m$ ($2\%$) окремо.
   \item \textbf{Зміщення центра}~--- якщо ваш best-fit далеко
         від таблиці Planck~2018, перевірте likelihood і prior.
 \end{itemize}
@@ -300,9 +303,7 @@ $\Omega_m = \Omega_b + \Omega_c$ виводиться з базових чере
 \begin{minted}{yaml}
 params:
   omegam:
-    derived: >
-      lambda ombh2, omch2, H0:
-        (ombh2 + omch2) / (H0/100)**2
+    derived: "lambda ombh2, omch2, H0: (ombh2 + omch2) / (H0/100)**2"
     latex: \Omega_m
   omegab:
     derived: "lambda ombh2, H0: ombh2 / (H0/100)**2"
@@ -320,9 +321,10 @@ params:
     latex: \sigma_8
 \end{minted}
 
-\textbf{Параметр $S_8$.} Комбінація, яка найкраще
-вимірюється слабким лінзуванням~--- вона «ортогональна»
-до $H_0$ і тому є незалежним тестом моделі:
+\textbf{Параметр $S_8$.} Слабке лінзування погано розрізняє
+$\sigma_8$ і $\Omega_m$ окремо: на площині $(\Omega_m,\sigma_8)$ його контури
+витягнуті. Найточніше воно вимірює комбінацію, що змінюється впоперек
+цієї смуги:
 \begin{equation}
   S_8 \equiv \sigma_8\sqrt{\frac{\Omega_m}{0.3}}.
 \end{equation}
@@ -336,40 +338,73 @@ params:
 Після запуску MCMC всі ці параметри з'являться в chain
 і getdist покаже їхні posterior-розподіли поряд з базовими.
 Класичне питання: чи узгоджується $S_8$ з Planck і з даними
-слабкого лінзування DES/KiDS? Саме ця \emph{$S_8$-tension}
-($\sim 2$--$3\sigma$) є другою відкритою суперечністю
-$\Lambda$CDM після Hubble tension.
+слабкого лінзування DES/KiDS? Саме ця \emph{напруга $S_8$}
+($\sim 2$--$3\sigma$ у ранніх оглядах; дані KiDS-Legacy, 2025, з Planck уже узгоджуються)
+є другою обговорюваною суперечністю $\Lambda$CDM після напруги Хаббла.
 
 \subsection{Модифікований спектр: зламаний первинний спектр}
 
-Щоб перевірити модель зі зламом, достатньо замінити стандартний
-первинний спектр у CAMB. Додаємо два нових параметри:
+Щоб перевірити модель зі зламом, треба замінити стандартний
+первинний спектр у CAMB власним. Додаємо два нових параметри:
 $k_{\rm break}$~--- положення зламу, $\Delta n$~--- стрибок
-спектрального індексу:
+спектрального індексу. Функцію спектра загортаємо в клас
+\texttt{Theory}, який передає його з Cobaya до CAMB
+(файл \texttt{broken\_pk.py} поруч із конфігурацією):
 
 \begin{minted}{python}
+import numpy as np
+from cobaya.theory import Theory
+
 def broken_pk(k, As, ns, k_break, delta_n):
     """Первинний спектр зі зламом."""
     pk = As * (k / 0.05) ** (ns - 1)
     pk[k > k_break] *= (k[k > k_break] / k_break) ** delta_n
     return pk
+
+class BrokenPk(Theory):
+    params = {'As': None, 'ns': None,
+              'k_break': None, 'delta_n': None}
+
+    def get_can_provide(self):
+        return ['primordial_scalar_pk']
+
+    def calculate(self, state, want_derived=True, **p):
+        k = np.logspace(-6, 2, 2000)          # [1/Мпк]
+        pk = broken_pk(k, p['As'], p['ns'],
+                       p['k_break'], p['delta_n'])
+        state['primordial_scalar_pk'] = {
+            'kmin': k[0], 'kmax': k[-1],
+            'log_regular': True, 'Pk': pk}
+
+    def get_primordial_scalar_pk(self):
+        return self.current_state['primordial_scalar_pk']
 \end{minted}
 
-У конфігурації Cobaya додаємо нові параметри:
+У конфігурації Cobaya вмикаємо зовнішній спектр і додаємо нові параметри
+(без блоку \texttt{theory} Cobaya зупиниться з повідомленням, що
+\texttt{k\_break} і \texttt{delta\_n} ніхто не використовує):
 \begin{minted}{yaml}
+theory:
+  camb:
+    external_primordial_pk: true
+  broken_pk.BrokenPk:
+    python_path: .
+
 params:
   k_break:
-    prior: {min: 0.01, max: 1.0}   # [1/Мпк]
-    ref:   {mean: 0.1, std: 0.02}
+    prior: {min: 0.01, max: 0.2}   # [1/Мпк]; далі CMB не чутливий
+    ref:   {dist: norm, loc: 0.1, scale: 0.02}
     latex: k_{\rm break}
   delta_n:
     prior: {min: -1.0, max: 1.0}
-    ref:   {mean: 0.0, std: 0.1}
+    ref:   {dist: norm, loc: 0.0, scale: 0.1}
     latex: \Delta n
 \end{minted}
 
 Якщо posterior для $\Delta n$ зміститься від нуля більш ніж
-на $2\sigma$~--- це свідчення на користь нестандартного спектра.
+на $2\sigma$, це лише натяк на нестандартний спектр: при $\Delta n=0$
+положення зламу не визначене, тому моделі слід порівняти ще й
+за $\Delta\chi^2$ з урахуванням двох зайвих параметрів.
 
 %% --------------------------------------------------------
 \section{Типові помилки початківця}

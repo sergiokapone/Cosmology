@@ -27,7 +27,7 @@ of this wave lose causal contact: they no longer ``interact'' with
 each other, and the temporal oscillations stop. The amplitude of the waves is classically
 frozen at the value the mode had at the moment of leaving the horizon.
 
-%%uk:7065202d
+%%uk:87a725d1
 However, the Hubble horizon does not remain fixed forever. After the end of
 inflation and the transition to the radiation-dominated epoch the law of expansion of the Universe
 changes radically. If during inflation the scale factor grew
@@ -59,10 +59,10 @@ is only about one hundred-thousandth of the mean density,
 $\delta\rho/\rho \sim 10^{-5}$), their development can be treated in isolation
 within first-order perturbation theory.
 
-%%uk:131755ff
+%%uk:41572d0d
 In the linear approximation quantum perturbations split into two independent classes:
 \begin{enumerate}
-  \item \textbf{Inflaton fluctuations} $\delta\phi(\eta, \mathbf{x}) = \phi(\eta, \mathbf{x}) - \bar{\phi}(\eta, \mathbf{x})$---
+  \item \textbf{Inflaton fluctuations} $\delta\phi(\eta, \mathbf{x}) = \phi(\eta, \mathbf{x}) - \bar{\phi}(\eta)$---
         generate the primordial scalar curvature perturbations, which become the
         ``seeds'' for the formation of galaxies and their clusters.
   \item \textbf{Metric fluctuations} $h_{ij}(\eta, \mathbf{x})$---
@@ -132,7 +132,7 @@ de~Sitter space: inside the horizon it oscillates, outside the
 horizon it freezes with amplitude $H/\sqrt{2k^3}$.
 This is where the primordial noise is born.
 
-%%uk:e54ca303
+%%uk:52b380a8
 \medskip
 \noindent\textbf{Step 2: why $\mathcal{R}_k$ and not $\delta\rho_k$---and why this is convenient.}
 It would seem that the natural measure of inhomogeneity is the density
@@ -141,7 +141,7 @@ coordinate system (gauge): merely by passing to another
 frame of reference one can artificially ``destroy'' or ``create'' a perturbation.
 In contrast, the \emph{comoving curvature perturbation}
 \begin{equation*}
-  \mathcal{R}_k \equiv -\Psi_k + \frac{H}{\dot{\bar\phi}}\,\delta\phi_k
+  \mathcal{R}_k \equiv -\Psi_k - \frac{H}{\dot{\bar\phi}}\,\delta\phi_k
 \end{equation*}
 is gauge-invariant: it is the same in any coordinate
 system and describes a real geometric distortion of space.
@@ -175,7 +175,7 @@ $\delta\phi_k \;\to\; \mathcal{R}_k \;\to\; \Phi_k \;\to\;
 \section{Scalar fluctuations in de~Sitter space}\label{sec:desitter_fluct}
 %% --------------------------------------------------------
 
-%%uk:c5ded2f4
+%%uk:c720a586
 Equation~\eqref{eq:klein_gordon} describes the background field $\bar{\phi}(t)$.
 Let us linearise it for a small perturbation $\delta\phi = \phi - \bar{\phi}$,
 neglecting the term $V''(\bar{\phi})\,\delta\phi$ in the sub-horizon regime
@@ -192,7 +192,7 @@ we obtain for the $k$-th mode \cite{mukhanov_2005}:
 \end{equation}
 where the prime is the derivative with respect to conformal time $\eta$, and $k \equiv |\mathbf{k}|$ is the
 wavenumber in the comoving coordinate system (the physical wavelength
-$\lambda_\mathrm{phys} = a/k$ grows with time, while the comoving $k$ remains constant).
+$\lambda_\mathrm{phys} = 2\pi a/k$ grows with time, while the comoving $k$ remains constant).
 The behaviour of each mode is determined by the relation between $\lambda_\mathrm{phys}$
 and the Hubble horizon $H^{-1}$:
 
@@ -329,7 +329,7 @@ are born with the same effective ``temperature'' of the de~Sitter vacuum,
 we obtain a spectrum that hardly depends on $k$.
 \end{keybox}
 
-%%uk:8031aa91
+%%uk:02aec602
 However, an important clarification must be made here: during real inflation
 the Hubble parameter is not a strict constant but slowly decreases in the slow-roll
 regime. For this reason the value of the temperature $T_\mathrm{dS}$ (and hence
@@ -364,25 +364,25 @@ a field perturbation, which is a purely mathematical artefact.
 %%uk:e668838b
 \subsection*{The physical mechanism: how a field fluctuation gives birth to curvature}
 
-%%uk:4b96cc57
+%%uk:4e9537d9
 To understand how quantum field noise is transformed into geometry, imagine the inflaton as a ``cosmic clock''
 that with its value $\phi(t)$ counts the time until the end of inflation. Because of quantum fluctuations
-this clock runs unevenly at different points of space. The quantity $\delta t = \delta\phi / \dot{\bar\phi}$
-has a fundamental meaning: it is the \emph{local time delay} (or ``lag'' of the field at a specific point
-compared with the average background motion).
+this clock runs unevenly at different points of space. The quantity $\delta t = -\delta\phi / \dot{\bar\phi}$
+has a fundamental meaning: it is the \emph{local time delay}. At a point with a fluctuation $\delta\phi$ the field
+reaches the same value later than the background by $\delta t$: $\bar\phi(t+\delta t)+\delta\phi=\bar\phi(t)$.
 
-%%uk:b735cc6f
-Since the Universe expands rapidly at the Hubble rate $H$, in those regions where the field lagged ($\delta\phi > 0$)
+%%uk:8ff59424
+Since the Universe expands rapidly at the Hubble rate $H$, in those regions where the field lagged ($\delta t > 0$, that is, the fluctuation threw it back up the slope of the potential)
 inflation lasts slightly longer, and space has time to expand locally by a factor of $e^{H \delta t}$ more.
 This additional nonuniform stretching of space geometrically means only one thing---the appearance of real
-ripples of spatial curvature: $\mathcal{R} \sim H \delta t = \frac{H}{\dot{\bar\phi}}\delta\phi$.
+ripples of spatial curvature: $\mathcal{R} \sim H \delta t = -\frac{H}{\dot{\bar\phi}}\delta\phi$.
 
 %%uk:cdfdb126
 %% --------------------------------------------------------
 \subsection*{Gauge-invariant description}
 %% --------------------------------------------------------
 
-%%uk:cd132fac
+%%uk:22fc3152
 To get rid of the coordinate ambiguity and to take this effect into account at any scales,
 we need a \emph{gauge-invariant} quantity that physically combines the field and geometry perturbations
 into a single monolithic object. In the conformal-Newtonian gauge such a \emph{comoving curvature perturbation\footnote{Not to be confused with the Riemann scalar curvature $R$
@@ -391,9 +391,10 @@ a metric perturbation, whereas $R$ has the dimension
 $[\text{length}^{-2}]$.}}
 is defined as \cite{bardeen_1980}
 \begin{equation}\label{eq:R_definition}
-  \mathcal{R}_k \equiv -\Psi_k + \frac{H}{\dot{\bar\phi}}\,\delta\phi_k.
+  \mathcal{R}_k \equiv -\Psi_k - \frac{H}{\dot{\bar\phi}}\,\delta\phi_k.
 \end{equation}%
-The sign is chosen so that in the comoving gauge ($\delta\phi=0$) the spatial metric has the form $g_{ij} = a^2(1+2\mathcal{R})\delta_{ij}$: $\mathcal{R}>0$ corresponds to regions where space is stretched more strongly.
+The invariance is easy to check: under a time shift $t \to t+\tau$ we have $\Psi \to \Psi + H\tau$ and
+$\delta\phi \to \delta\phi - \dot{\bar\phi}\tau$, so the contributions of $\tau$ cancel. The overall sign is chosen so that in the comoving gauge ($\delta\phi=0$) the spatial metric has the form $g_{ij} = a^2(1+2\mathcal{R})\delta_{ij}$: $\mathcal{R}>0$ corresponds to regions where space is stretched more strongly.
 
 %%uk:987a9533
 The equation of motion for $\mathcal{R}_k$ in Fourier space has the form \cite{mukhanov_2005} (the Mukhanov--Sasaki equation):
@@ -423,22 +424,22 @@ The equation of motion for $\mathcal{R}_k$ in Fourier space has the form \cite{m
       \end{align*}
       Here we have taken into account the background equation of motion of the field~\eqref{eq:klein_gordon} ($a^2 V_{,\phi} = -\dot{\bar{\phi}}' - 2\mathcal{H}\dot{\bar{\phi}}$). This equality shows how quantum inhomogeneities of the field energy density ($\delta\rho_k$) instantly press through the spatial geometry ($k^2\Psi_k$).
 
-%%uk:a5a1e872
+%%uk:901161f0
       \item \textbf{Space--time component ($\delta G^0_i = 8\pi G \delta T^0_i$) --- momentum balance:}
       \begin{align*}
-        \delta G^0_i &= \frac{2}{a^2} i k_i (\Psi_k' + \mathcal{H}\Psi_k), \\
-        \delta T^0_i &= \frac{1}{a^2} i k_i \left( \dot{\bar{\phi}} \delta\phi_k \right).
+        \delta G^0_i &= -\frac{2}{a^2} i k_i (\Psi_k' + \mathcal{H}\Psi_k), \\
+        \delta T^0_i &= -\frac{1}{a^2} i k_i \left( \dot{\bar{\phi}} \delta\phi_k \right).
       \end{align*}
       After cancelling the common wave factor $ik_i$ this equation reduces to a direct linear relation between the rate of change of the geometric potential and the amplitude of the field: $\Psi_k' + \mathcal{H}\Psi_k = 4\pi G \dot{\bar{\phi}} \delta\phi_k$.
     \end{enumerate}
 
-%%uk:92f431a7
+%%uk:de1b9cf9
     Since $\Psi_k$ and $\delta\phi_k$ are differentially intertwined in these components of GR, to disentangle the system
     one uses the definition~\eqref{eq:R_definition}. From the space--time component we have
     \begin{equation*}
       \Psi_k' + \mathcal{H}\Psi_k = 4\pi G\,\dot{\bar\phi}\,\delta\phi_k
       \;\Longrightarrow\;
-      \Psi_k = \frac{\mathcal{H}}{\dot{\bar\phi}}\,\delta\phi_k - \mathcal{R}_k
+      \Psi_k = -\frac{\mathcal{H}}{\dot{\bar\phi}}\,\delta\phi_k - \mathcal{R}_k
     \end{equation*}
     (the last step is from the definition~\eqref{eq:R_definition}).
     Substituting this into the time component and applying the conservation law
@@ -446,9 +447,10 @@ The equation of motion for $\mathcal{R}_k$ in Fourier space has the form \cite{m
     thanks to the background equation of motion~\eqref{eq:klein_gordon},
     and the system reduces to a single equation for $\mathcal{R}_k$:
     \begin{equation*}
-      \mathcal{R}_k'' + 2\left(\mathcal{H} + \frac{\ddot{\bar\phi}}{\dot{\bar\phi}} - \frac{\dot{H}}{H}\right)\mathcal{R}_k' + k^2\mathcal{R}_k = 0.
+      \mathcal{R}_k'' + 2\left[\mathcal{H} + a\left(\frac{\ddot{\bar\phi}}{\dot{\bar\phi}} - \frac{\dot{H}}{H}\right)\right]\mathcal{R}_k' + k^2\mathcal{R}_k = 0
     \end{equation*}
-    The cumbersome ``cosmic friction'' coefficient in brackets is mathematically identical to the logarithmic derivative $2z'/z$ of the function
+    (here the dot is again the derivative with respect to cosmic time $t$).
+    The cumbersome ``cosmic friction'' coefficient of $\mathcal{R}_k'$ is mathematically identical to the logarithmic derivative $2z'/z$ of the function
     $z \equiv \frac{a\dot{\bar\phi}}{H}$. Using the previously introduced background characteristics of the inflaton~\eqref{eq:inflaton_rho_p},
     this function can be written in a convenient thermodynamic form:
     \begin{equation*}
@@ -479,7 +481,7 @@ In Fourier space the evolution equation~\eqref{eq:R_eom} takes the form
 \end{equation}
 where the prime denotes the derivative with respect to conformal time $\eta$. The behaviour of the solutions of this equation is fully determined by the spatial scale of the wave relative to the causal Hubble horizon $\mathcal{H} = aH$. Depending on the ratio between the geometric and kinetic terms in the brackets, two fundamental regimes of perturbation evolution are distinguished:
 
-%%uk:450aa02a
+%%uk:d42bf729
 \begin{enumerate}
 \item \textbf{Deep sub-horizon regime ($k \gg \mathcal{H}$ or $\lambda \ll H^{-1}$):}
   At early stages of inflation the wavelength $\lambda$ of a perturbation is negligible compared with the causality radius. In this regime the conformal factor of the gravitational potential in the Mukhanov--Sasaki equation is negligibly small compared with the kinetic term: $k^2 \gg |z''/z| \approx 2/\eta^2$. Under this condition the general equation of motion for the quantum variable $u_k$ simplifies to
@@ -492,17 +494,17 @@ where the prime denotes the derivative with respect to conformal time $\eta$. Th
   \end{equation}
   In this regime the complex phase of the wave rotates rapidly, and its quantum mean value equals zero.
 
-%%uk:231caf74
+%%uk:8da350ac
   The metric potentials $\Psi_k$ and $\Phi_k$ are negligibly small here. From the linearised Einstein equations (the analogue of the Poisson equation) it follows that high-frequency oscillations of the inflaton generate a potential of amplitude $\Psi_k \sim \dot{\bar{\phi}}\delta\phi_k / (k M_{\mathrm{Pl}}^2)$. A direct comparison of the metric and field contributions in the full relativistic definition of curvature shows their ratio:
   \begin{equation}\label{eq:psi_suppression}
     \frac{\Psi_k}{\frac{\mathcal{H}}{\dot{\bar{\phi}}}\delta\phi_k} \sim \frac{\dot{\bar{\phi}}^2}{M_{\mathrm{Pl}}^2 H^2} \cdot \frac{\mathcal{H}}{k} \sim 2\varepsilon \left(\frac{\mathcal{H}}{k}\right) \ll 1.
   \end{equation}
-  Formula~\eqref{eq:psi_suppression} demonstrates a double suppression of the gravitational response: first, because of the smallness of the slow-roll parameter ($\varepsilon \ll 1$), and second---geometrically, since a microscopic wave ($k \gg \mathcal{H}$) does not manage to curve space appreciably on its own scales. Physically, spacetime appears practically flat to such a mode. Therefore, given the kinematic relation $u_k \approx a\,\delta\phi_k$, the comoving curvature perturbation reduces entirely to the pure oscillatory vacuum dynamics of the inflaton field itself \cite{mukhanov_2005}:
+  Formula~\eqref{eq:psi_suppression} demonstrates a double suppression of the gravitational response: first, because of the smallness of the slow-roll parameter ($\varepsilon \ll 1$), and second---geometrically, since a microscopic wave ($k \gg \mathcal{H}$) does not manage to curve space appreciably on its own scales. Physically, spacetime appears practically flat to such a mode. Therefore, given the kinematic relation $u_k \approx -a\,\delta\phi_k$, the comoving curvature perturbation reduces entirely to the pure oscillatory vacuum dynamics of the inflaton field itself \cite{mukhanov_2005}:
   \begin{equation}\label{eq:curvature_perturbation_sub}
-    \mathcal{R}_k \approx \frac{H}{\dot{\bar{\phi}}}\,\delta\phi_k.
+    \mathcal{R}_k \approx -\frac{H}{\dot{\bar{\phi}}}\,\delta\phi_k.
   \end{equation}
 
-%%uk:96d898e7
+%%uk:ef29bb4f
 \item \textbf{Super-horizon regime ($k \ll \mathcal{H}$ or $\lambda \gg H^{-1}$):}
   Since the Universe expands exponentially, the physical wavelength of a perturbation grows much faster than the almost constant Hubble radius $c/H$. The mode crosses the horizon ($k \approx \mathcal{H}$) and leaves it. In the super-horizon regime the spatial gradient term $k^2\mathcal{R}_k \to 0$. If this term is neglected, the Mukhanov--Sasaki equation is easily integrated in general form:
   \begin{equation}\label{eq:R_integration}
@@ -532,7 +534,7 @@ where the prime denotes the derivative with respect to conformal time $\eta$. Th
     \item \textbf{The dominant (constant) mode ($C_1 = \mathrm{const}$):} The first term is absolutely independent of time. This means that the amplitude of the wave is literally \emph{``frozen''} at the level it had at the moment of crossing the Hubble horizon ($k = aH$).
   \end{itemize}
 
-%%uk:86c87496
+%%uk:a82134b2
     Physically this freezing means that the crest and trough
     of a gigantic wave are separated in space by a distance
     larger than the causality radius $c/H$. Local regions of
@@ -551,11 +553,11 @@ where the prime denotes the derivative with respect to conformal time $\eta$. Th
   The stability of $\mathcal{R}_k = \mathrm{const}$ outside the horizon makes it insensitive to any microphysical processes at the end of inflation, in particular to the radical change of the equation of state of matter during the reheating of the Universe. \emph{This turns $\mathcal{R}_k$ into an ideal ``safe-deposit'' initial condition, in which the Universe carries the primordial information without any loss or noise from the quantum epoch ($t \sim 10^{-36}$ s) to the moment of entering the hot phase.}
 \end{enumerate}
 
-%%uk:f22feaaa
+%%uk:3c097669
 \begin{keybox}{The geometric link between Space and Time}
 It is important to avoid terminological confusion about the nature of the comoving curvature perturbation $\mathcal{R}_k$. The dimensionless quantity $\mathcal{R}_k$ sits in the \emph{spatial} part of the metric ($g_{ij} \approx a^2(1+2\mathcal{R})\delta_{ij}$), directly describing the local stretching or compression of the coordinate grid that moves together with the plasma.
 
-%%uk:165308f8
+%%uk:cdf2dfa1
 The mathematical link of this quantity with the true geometric curvature is revealed by computing the three-dimensional curvature scalar $^{(3)}R$ to first order in perturbation theory:
 \begin{equation}\label{eq:spatial_curvature}
   ^{(3)}R = -\frac{4}{a^2} \nabla^2 \mathcal{R}
@@ -572,7 +574,7 @@ However, in GR space and time are rigidly coupled by the Einstein equations ($G_
 The ``minus'' sign has a deep physical meaning: where space was stretched more strongly during inflation ($\mathcal{R}_k > 0$), a classical gravitational well arises ($\Phi_k < 0$). As soon as the corresponding mode re-enters the horizon after the end of inflation, this temporal well will begin to attract matter, forcing the photon--baryon fluid to contract and triggering the acoustic oscillations.
 \end{keybox}
 
-%%uk:3ed89983
+%%uk:88f0386a
 Since $\mathcal{R}_k$ is a classical random Gaussian quantity, we describe it through statistical characteristics. By definition, the dimensionless power spectrum of a random field is related to the mean square of its Fourier modes as $\mathcal{P}_X(k) \equiv \frac{k^3}{2\pi^2} \langle |X_k|^2 \rangle$. Multiplying relation~\eqref{eq:curvature_perturbation_sub} by the coefficient $\frac{k^3}{2\pi^2}$ at the moment of horizon crossing ($k = aH$), we obtain a direct relation between the primordial spectra of the field and of curvature:
 \begin{equation}\label{eq:spec_relation}
   \mathcal{P}_{\mathcal{R}}(k) = \left(\frac{H}{\dot{\bar{\phi}}}\right)^{\!2} \mathcal{P}_{\delta\phi}(k).
@@ -582,14 +584,14 @@ Substituting here the spectrum of quantum fluctuations of a free scalar field in
   \mathcal{P}_{\mathcal{R}}(k) = \left. \frac{H^4}{4\pi^2\dot{\bar{\phi}}^2} \right|_{k=aH}.
 \end{equation}
 
-%%uk:1daefae1
+%%uk:6e99b0eb
 The deviation from the strictly flat (scale-invariant) Harrison--Zeldovich spectrum is parametrised by the spectral index $n_s$:
 \begin{equation}\label{eq:ns}
   n_s - 1 \equiv \frac{d\ln\mathcal{P}_{\mathcal{R}}}{d\ln k} = 2\eta_V - 6\varepsilon,
 \end{equation}
 where $\varepsilon$ and $\eta_V$ are the slow-roll parameters \eqref{eq:eps} and \eqref{eq:eps_eta_V}, evaluated at the moment the mode $k$ leaves the horizon.
 
-%%uk:b0c8c8bc
+%%uk:1d1d55c6
 \begin{keybox}{Mathematical derivation of the relation for $n_s$}
 Since the mode crosses the horizon at $k = aH \approx \mathrm{const} \cdot a$, the differential of the wavenumber is directly related to the number of $e$-folds: $d\ln k \approx d\ln a = dN$. Then, differentiating equation~\eqref{eq:curvature_power_spec} with respect to the number of $e$-folds, we have
 \begin{equation*}
@@ -601,14 +603,14 @@ Differentiating with respect to time the equation of the classical slow-roll att
 \end{equation*}
 \end{keybox}
 
-%%uk:92909997
-The \textit{Planck}~2018 data determine this quantity with unprecedented precision: $n_s = 0.9649 \pm 0.0042$, which supports the slow-roll dynamics (the spectrum is ``red'', that is, tilted, $n_s < 1$, which excludes an exactly scale-invariant spectrum) \cite{planck_2018}.
+%%uk:e1871460
+The \textit{Planck}~2018 data determine this quantity with unprecedented precision: $n_s = 0.9649 \pm 0.0042$, which agrees with the slow-roll prediction: the spectrum is slightly ``red'' ($n_s < 1$), and exact scale invariance $n_s=1$ is excluded within $\Lambda$CDM at more than $8\sigma$ \cite{planck_2018}.
 
 %%uk:9c1a53c7
 However, if the inflaton encounters local anomalies of the potential on its way (for example, sharp changes of slope or steps), the rolling speed $\dot{\bar\phi}$ may drop sharply for a short time. Since the primordial spectrum~\eqref{eq:curvature_power_spec} is inversely proportional to the square of the velocity ($\mathcal{P}_{\mathcal{R}} \propto \dot{\bar{\phi}}^{-2}$), such braking causes a local burst of the fluctuation amplitude, forming the so-called \textbf{broken spectrum}. The physical consequences and phenomenological constraints on such anomalies will be examined in detail in Chapter~\ref{sec:future_research}.
 
-%%uk:fdb85d00
-On re-entering the Hubble horizon in the hot post-inflationary epoch, these stable classical modes $\mathcal{R}_k$ ``switch on'' pressure gradients and become the coherent initial conditions, in the cosine phase, for the hydrodynamics of the photon--baryon plasma, which we study in detail in the chapter on acoustic oscillations.
+%%uk:b2550391
+On re-entering the Hubble horizon in the hot post-inflationary epoch, these stable classical modes $\mathcal{R}_k$ ``switch on'' pressure gradients and become the coherent initial conditions, in the cosine phase, for the hydrodynamics of the photon--baryon plasma, which we study in detail in Chapter~\ref{sec:bao}.
 
 %%uk:b46bbc47
 %% --------------------------------------------------------
@@ -643,13 +645,13 @@ indistinguishable from a classical stochastic field---%
 regardless of whether full decoherence has occurred
 \cite{polarski_starobinsky_1996, kiefer_polarski_1998}.
 
-%%uk:a142e58b
+%%uk:32d89141
 The exact mechanism of the transition (the choice of the pointer basis, the role of the
 environment) remains an open conceptual question.
 However, this question is conceptual, not observational: the Gaussian
 statistics of the frozen modes agree perfectly with
 observations---in particular with the absence of primordial
-non-Gaussianity in the Planck~2018 data~\cite{planck_2018}.
+non-Gaussianity in the Planck~2018 data~\cite{planck_2018_ng}.
 \end{keybox}
 
 %%uk:b612df75
@@ -698,9 +700,9 @@ $\mathcal{P}_{\delta\phi}(k) = (H/2\pi)^2$.
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:7a726823
+%%uk:40e4c68b
 \begin{problem}{The curvature perturbation and its conservation outside the horizon}
-The comoving curvature perturbation is defined as $\mathcal{R}_k = -\Psi_k + \frac{H}{\dot{\bar\phi}}\delta\phi_k$.
+The comoving curvature perturbation is defined as $\mathcal{R}_k = -\Psi_k - \frac{H}{\dot{\bar\phi}}\delta\phi_k$.
 
 %%uk:71ba4d16
 \begin{enumerate}

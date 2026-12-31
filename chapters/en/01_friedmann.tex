@@ -404,7 +404,7 @@ a finite radius $\chi_{\rm hor} = c\eta(t)$. As we shall see in
 Chapter~\ref{sec:inflation_kinematics}, it is precisely the change of sign of $1 + 3w$ during inflation
 ($w \approx -1$) that turns $\eta_{\rm init} \to -\infty$ and solves the horizon problem.
 
-%%uk:ced6e083
+%%uk:a30d0d63
 \begin{keybox}{Particle horizon vs.\ the Hubble sphere}
 In cosmology two different scales are often confused---let us distinguish them clearly:
 \begin{itemize}
@@ -420,7 +420,7 @@ In cosmology two different scales are often confused---let us distinguish them c
 Beyond the Hubble sphere ($d_p > R_H$) galaxies recede faster than $c$,
 but this does \emph{not} violate special relativity: it is the expansion
 of the metric itself and not a local motion through space (moreover, we actually
-observe galaxies with $z > 1.4$ that are now beyond the Hubble sphere).
+observe galaxies with $z \gtrsim 1.5$ that are now beyond the Hubble sphere).
 For radiation and matter $d_{\rm hor}$ and $R_H$ coincide in order of magnitude
 ($d_{\rm hor} = R_H$ for $w=1/3$ and $d_{\rm hor} = 2R_H$ for $w=0$), but during
 inflation they behave in fundamentally different ways: $c\mathcal{H}^{-1}$ rapidly
@@ -802,7 +802,7 @@ neutrino states are non-relativistic and are included in $\Omega_m$.}.
 In an extended model with free curvature the combination \textit{Planck}+BAO gives
 $\Omega_k = 0.0007 \pm 0.0019$.
 
-%%uk:03e2ad6b
+%%uk:f1ea255f
 The same parameters allow us to compute the \textbf{age of the Universe}. From the definition
 $H = \dot a/a$ we have $dt = da/(aH)$, hence
 \begin{equation}\label{eq:age}
@@ -815,7 +815,7 @@ it can be taken analytically:
 $t_0 = \dfrac{2}{3H_0\sqrt{\Omega_\Lambda}}\,\mathrm{arcsinh}\sqrt{\Omega_\Lambda/\Omega_m}$.
 Substituting the \textit{Planck}~2018 parameters, we obtain
 \begin{equation*}
-  t_0 = 13.801 \pm 0.024 \text{ billion years.}
+  t_0 = 13.797 \pm 0.023 \text{ billion years.}
 \end{equation*}
 
 %%uk:39ae9f19
@@ -977,7 +977,7 @@ $z \lesssim 0.3$ has the curvature begun to be suppressed again as $a^{-2}$---th
 analogue of inflation, but the duration of this epoch up to now is still too short to
 change the order of magnitude significantly).
 
-%%uk:df8a8e08
+%%uk:8ea59361
 Let us estimate the scale of this instability. From the Planck epoch
 ($T_{\rm Pl} \sim 10^{32}$~K) to the present ($T_0 \approx 2.73$~K) the temperature
 of the relativistic component fell as $T \propto a^{-1}$ (from $\rho_r \propto a^{-4}$
@@ -993,8 +993,9 @@ had to be tuned with fantastic precision:
   |\Omega_{\rm tot} - 1|_{t = t_{\rm Pl}} \lesssim 10^{-60}.
 \end{equation*}
 A deviation from the critical density in the Planck epoch of even
-${\sim}10^{-58}$ would radically change the fate of the Universe: for $k > 0$ it would have
-collapsed back into a singularity long before the epoch of nucleosynthesis, and for $k < 0$
+${\sim}10^{-58}$ would radically change the fate of the Universe: for $k > 0$ the expansion would have
+turned into contraction already at $z \sim 100$, before the first galaxies appeared (and a deviation
+$\gtrsim 10^{-44}$ would have caused collapse even before nucleosynthesis), and for $k < 0$
 an overly rapid expansion would have made gravitational instability and the formation of
 galaxies impossible. Physicists call this situation the \textbf{fine-tuning problem}.
 
@@ -1034,7 +1035,7 @@ Let us compute the angular size on today's sky of the causally connected
 region (the particle horizon~\eqref{eq:particle_horizon}) at the time of recombination
 $z_{\rm rec} \approx 1090$ in the standard hot model without inflation.
 
-%%uk:285f0f8a
+%%uk:b5931b2e
 The comoving radius of the particle horizon at recombination is
 \begin{equation*}
   \chi_{\rm hor}(z_{\rm rec})
@@ -1054,7 +1055,7 @@ patch on the CMB map:
 \end{equation}
 Thus two points on the sky separated by an angle greater than $2\theta_{\rm hor} \approx 2.3^\circ$
 (${\sim}2^\circ$) had non-intersecting past light cones up to the moment of recombination.
-The whole celestial sphere consists of several thousand causally isolated regions---
+The whole celestial sphere consists of roughly $4/\theta_{\rm hor}^2 \sim 10^4$ causally isolated regions---
 yet all of them have the same temperature to within $10^{-5}$.
 
 %%uk:6a696a20
@@ -1233,7 +1234,7 @@ for $\Omega_k \neq 0$ see the formula with $\sinh$/$\sin$ in §\,\ref{sec:redshi
 and $r_d = 147.09\ \text{Mpc}$ is the comoving sound horizon at the baryon drag epoch
 (\emph{drag epoch}, fixed from \textit{Planck}~2018 data).
 
-%%uk:9b896aaa
+%%uk:78aec198
 \begin{center}
 \captionof{table}{BAO observational data: redshift $z$, value of $D_V/r_d$ and error $\sigma$}\label{tab:bao_data}
 \begin{tblr}{
@@ -1244,16 +1245,20 @@ and $r_d = 147.09\ \text{Mpc}$ is the comoving sound horizon at the baryon drag 
 $z$ & $D_V/r_d$ & $\sigma$ \\
 \midrule
 0.106 & 2.98  & 0.13  \\
-0.150 & 4.480 & 0.168 \\
+0.150 & 4.470 & 0.170 \\
 0.320 & 8.467 & 0.167 \\
-0.440 & 11.550 & 0.400 \\
+0.440 & 11.550 & 0.560 \\
 0.570 & 13.773 & 0.134 \\
-0.600 & 14.940 & 0.420 \\
-0.730 & 16.850 & 0.600 \\
-1.520 & 26.130 & 0.580 \\
+0.600 & 14.950 & 0.680 \\
+0.730 & 16.930 & 0.580 \\
+1.520 & 26.000 & 0.990 \\
 \bottomrule
 \end{tblr}
 \end{center}
+
+%%uk:182aa335
+Sources: 6dFGS ($z=0.106$), SDSS MGS ($0.15$), BOSS ($0.32$ and $0.57$), WiggleZ ($0.44$, $0.60$, $0.73$),
+eBOSS quasars ($1.52$). The three WiggleZ points are mutually correlated; in this exercise we neglect the correlations.
 
 %%uk:a5df46f4
 \textbf{Task.}

@@ -126,12 +126,12 @@ how exactly these laws of motion are derived from the energy--momentum tensor.
 \node[font=\tiny\bfseries, text=red!70!black, above=0.15cm of Dl] {Angular spectrum};
 \node[font=\tiny\bfseries, text=green!70!black, above=0.15cm of BAO,  align=center] {Standard\\ ruler};
 
-%%uk:0c8bb8e6
+%%uk:7e443ead
 % Explanations below
 \node[font=\scriptsize, gray, below=0.15cm of R] {$\Phi_k = -\frac{2}{3}\mathcal{R}_k$};
 \node[font=\scriptsize, gray, below=0.15cm of Phi] {driving force};
 \node[font=\scriptsize, gray, below=0.15cm of Theta] {$\Theta_0'' + c_s^2k^2\Theta_0 = -\frac{k^2}{3}\Phi$};
-\node[font=\scriptsize, gray, below=0.15cm of freeze] {$r_s \approx 147$ Mpc};
+\node[font=\scriptsize, gray, below=0.15cm of freeze] {$r_s \approx 144$ Mpc};
 \node[font=\scriptsize, gray, below=0.15cm of Dl] {acoustic peaks};
 \node[font=\scriptsize, gray, below=0.15cm of BAO] {excess of $P(k)$ at $r_s$};
 
@@ -139,7 +139,7 @@ how exactly these laws of motion are derived from the energy--momentum tensor.
 \end{tikzpicture}
 \end{center}
 
-%%uk:6a71b990
+%%uk:fbd0366b
 \medskip
 \noindent\textbf{Step 1: $\mathcal{R}_k \to \Phi_k$---the legacy of inflation.}
 The primordial curvature $\mathcal{R}_k$, frozen during inflation,
@@ -169,14 +169,14 @@ Each mode $k$ oscillates independently, but all start
 from the same cosine phase---a consequence of the coherence
 of the inflationary initial conditions.
 
-%%uk:aa643fc1
+%%uk:a1e77799
 \medskip
 \noindent\textbf{Step 3: $\Theta_0(k,\eta_{\text{rec}})$---a ``snapshot''.}
 At the moment of recombination ($z \approx 1100$) the photons detach
 from the baryons and fly freely toward us. The acoustic oscillations
 are ``frozen'' in the state in which recombination caught them.
 The maximum distance that a sound wave managed to travel---%
-the sound horizon $r_s \approx 147$~Mpc (the value at the drag epoch, $z_d \approx 1060$; at $z_*$ it is about $144$~Mpc)---is the only
+the sound horizon $r_s \approx 144$~Mpc (by the drag epoch, $z_d \approx 1060$, it grows to $r_d\approx147$~Mpc)---is the only
 linear scale in the problem.
 
 %%uk:3b2b4da9
@@ -205,7 +205,7 @@ a ``standard ruler'' for measuring $H(z)$.
 \label{sec:matter_perturbations}
 %% --------------------------------------------------------
 
-%%uk:5003da5b
+%%uk:61b26632
 The dynamics of any matter in curved spacetime
 is determined by the law of conservation of the energy--momentum tensor:
 \begin{equation}\label{eq:conservation_covariant}
@@ -230,13 +230,13 @@ The factor $1/a$ has a simple geometric meaning.
 The spatial coordinates $x^i$ in the FLRW metric are \emph{comoving}---%
 they do not change under Hubble expansion.
 The physical peculiar velocity (the deviation from the Hubble flow)
-is $v^i = a\dot{x}^i$, that is, $\dot{x}^i = v^i/a$.
-Since the spatial component of the 4-velocity in conformal time is
-$\delta u^i = dx^i/d\eta = a\,\dot{x}^i/a = \dot{x}^i$---%
-we get $\delta u^i = v^i/a$.
+is $v^i = a\dot{x}^i = dx^i/d\eta$, that is, $\dot{x}^i = v^i/a$.
+By definition $\delta u^i = dx^i/d\tau$, where $\tau$ is the proper time of the fluid;
+to first order in the perturbations $d\tau$ can be replaced here by $dt$, so
+$\delta u^i \approx \dot{x}^i = v^i/a$.
 In other words: $v^i$ is the physical peculiar velocity,
-and $\delta u^i$ is its analogue in conformal coordinates,
-reduced by the factor $a$ because of the stretching of the spatial grid.%
+and $\delta u^i$ is the rate of change of the comoving coordinates,
+smaller by the factor $a$ because of the stretching of the spatial grid.%
 }, where $\mathbf{v}$ is the physical
 peculiar velocity of the fluid.
 
@@ -264,10 +264,10 @@ The term $(1+w)(\theta - 3\Psi')$ is the flux of matter taking
 the metric perturbation into account; $3\mathcal{H}(c_s^2 - w)\delta$ is the
 Hubble dilution of the density.
 
-%%uk:62eddfff
+%%uk:d6f7ffc0
 For photons ($w = 1/3$, $c_s^2 = 1/3$,
 $\delta_\gamma \equiv \delta\rho_\gamma/\bar\rho_\gamma$)
-and at sub-horizon scales where $\Psi' \ll k^2\Psi$,
+the last term vanishes because $c_s^2 = w$, and for $\Phi=\Psi$
 equation~\eqref{eq:continuity_general} in Fourier space
 simplifies to
 \begin{equation}\label{eq:continuity_photon}
@@ -334,14 +334,14 @@ and taking tight coupling into account takes the form
 where $\Theta_0 \equiv \delta_\gamma/4 = \delta T/T$ is the
 temperature fluctuation.
 
-%%uk:6cae7910
+%%uk:56187114
 The physical meaning of the individual terms:
 \begin{itemize}
   \item The term $\mathcal{H}\frac{R}{1+R}\,\theta$ describes the
         effective friction due to the expansion of space.
-        It is smaller than in a pure photon plasma,
-        because baryons add inertia but do not
-        increase the friction proportionally.
+        It arises only because of the baryons: in a pure photon
+        plasma ($R\to0$) it is absent, and for $R\to\infty$ it
+        tends to $\mathcal{H}\theta$, as for ordinary matter.
   \item The term $\frac{k^2}{1+R}\,\Theta_0$ comes from the
         photon pressure gradient. The large inertia of
         baryons ($R>0$) reduces the acceleration
@@ -356,7 +356,7 @@ The physical meaning of the individual terms:
 \subsection*{From two equations to an acoustic oscillator}
 %% --------------------------------------------------------
 
-%%uk:e07fdea8
+%%uk:2107f972
 Acoustic oscillations arise only at \emph{sub-horizon}
 scales ($k \gg \mathcal{H}$): only then are different points of the
 plasma in causal contact and able to
@@ -417,14 +417,15 @@ completely encoded in the parameter $R$---through the
 effective inertia $(1+R)$ and the speed of sound
 $c_s = 1/\sqrt{3(1+R)}$.
 
-%%uk:09e9debe
+%%uk:3417dd31
 Each mode $k$ oscillates independently. The initial condition
 for all modes is set by the inflationary perturbation $\mathcal{R}_k$ (Chapter~\ref{sec:quantum}):
 on entering the horizon $\delta_\gamma \propto \mathcal{R}_k$
 and $\delta_\gamma' \approx 0$---that is, all modes start
-from maximum compression, in the cosine phase.
-The solution of the oscillator therefore has the form
-$\delta_\gamma(k,\eta) \propto \mathcal{R}_k\cos(k r_s(\eta))$,
+with zero velocity from the extreme displacement from equilibrium, in the cosine phase
+(in a potential well this is the state of \emph{least} compression: the plasma has not yet had time to fall in).
+The displacement from equilibrium therefore varies as
+$\mathcal{R}_k\cos(k r_s(\eta))$,
 where $r_s = \int_0^\eta c_s\,d\eta'$ is the sound horizon.
 Since the initial phase is the same for all modes with the same $k$
 regardless of their spatial position, the oscillations are
@@ -445,7 +446,7 @@ such as topological defects, which give only a smooth hump
 \definecolor{modesum}{RGB}{186,117,23}
 \definecolor{recline}{RGB}{31,119,180}
 
-%%uk:6efee474
+%%uk:118af11d
 \begin{tikzpicture}
 \begin{axis}[
     width  = \linewidth,
@@ -501,8 +502,9 @@ recombination---a superposition of modes frozen at different amplitudes
 (cf.\ Fig.~\ref{fig:acoustic_modes_A}).
 The amber curve is the observed signal that is encoded in the angular
 spectrum $\mathcal{D}_\ell^{TT}$.
-The dashed verticals are the scales $r_s$, $2r_s$, $3r_s \approx 147$~Mpc,
-corresponding to the acoustic peaks.}
+The dashed verticals are the scales $r_s$, $2r_s$, $3r_s$ (with $r_s\approx147$~Mpc taken for illustration):
+at these points all three modes have extrema.
+The figure is schematic: the relative amplitudes of the modes are arbitrary.}
 \label{fig:acoustic_modes_B}
 \end{figure}
 
@@ -547,8 +549,8 @@ Here $c_s$ is the speed of sound~\eqref{eq:sound_speed}.
 The right-hand side is a constant external force (a shift of the equilibrium
 by the gravitational potential of dark matter).
 
-%%uk:ba62dcf0
-The general solution is a cosine plus a shift of the equilibrium:
+%%uk:66cfe792
+If $R$ is treated as constant, the solution with $\Theta_0'(0)=0$ is a cosine plus a shift of the equilibrium:
 \[
   \Theta_0(k,\eta)
   = \bigl[\Theta_0(0) + (1+R)\Phi\bigr]\cos(k c_s \eta)
@@ -567,13 +569,16 @@ with its own frequency $\omega_k = k c_s$, but all start
 from the same phase---hence the coherence and the sharp peaks.
 (For modes entering the horizon in the radiation epoch the potential $\Phi$ is not constant but decays---this ``radiation driving'' additionally enhances the amplitude; here, for simplicity, $\Phi=\mathrm{const}$.)
 
-%%uk:6ec51527
+%%uk:832204f8
 \begin{keybox}{Why a cosine and not a sine?}
 The initial condition from inflation is $\delta_\gamma'(0) \approx 0$---%
-the plasma starts from a state of maximum compression, with no
-initial velocity. It is like releasing a spring from a compressed
-state---it starts from the maximum, not from zero.
-If the initial condition were $\delta_\gamma(0) = 0$, $\delta_\gamma'(0) \neq 0$---%
+the plasma starts with no initial velocity from the extreme displacement from
+the equilibrium $-\Phi$: in a potential well it is compressed the least.
+It is like releasing a stretched spring---it starts moving
+from the largest displacement, not from the equilibrium position.
+The plasma reaches maximum compression half a period later,
+at $k r_s = \pi$---this is the first acoustic peak.
+If the plasma started from the equilibrium position with a nonzero velocity,
 we would get a sine, and the CMB peaks would be shifted.
 That is why coherence (the same phase for all $k$) is
 a direct signature of the inflationary origin of the perturbations: incoherent
@@ -664,16 +669,18 @@ Thomson scattering switches off and photons begin to
 propagate freely. The plasma is ``frozen'' in the state
 in which recombination caught it.
 
-%%uk:92d62be9
+%%uk:006a50b4
 The maximum distance that a sound wave managed to travel
 from the beginning of the hot epoch to recombination is
 the \emph{sound horizon radius}:
 \begin{equation}\label{eq:sound_horizon}
   r_s(\eta_\mathrm{rec})
     = \int_{\eta_\mathrm{reh}}^{\eta_\mathrm{rec}} c_s(\eta)\,d\eta
-    \approx 147\,\mathrm{Mpc},
+    \approx 144\,\mathrm{Mpc}
 \end{equation}
-where $\eta_\mathrm{reh}$ is the moment of reheating (the beginning of the hot
+(for $z_*\approx1090$; by the drag epoch, $z_d\approx1060$, the horizon grows to
+$r_d\approx147$~Mpc, and it is this value that enters BAO).
+Here $\eta_\mathrm{reh}$ is the moment of reheating (the beginning of the hot
 epoch); since $c_s \to 1/\sqrt{3}$ at early times,
 the lower limit practically does not affect the result and one often
 writes $0$.
@@ -749,17 +756,19 @@ baryon drag ($z_d \approx 1060$, close to recombination).
 \label{fig:bao_profile}
 \end{figure}
 
-%%uk:e92c9649
+%%uk:6ffeecf9
 In the present epoch the BAO scale shows up as a fixed
 excess in the spatial correlation function of the galaxy distribution
 at a distance of $\sim 147$~Mpc. Since $r_s$ is
 fixed by the linear physics of the early
 Universe~\eqref{eq:sound_horizon}, BAO is an ideal
 ``standard ruler'': by measuring this scale at different
-redshifts one can reconstruct $H(z)$ and the
-parameters of dark energy independently of the CMB.
+redshifts one obtains the ratios $d_M(z)/r_d$ and $c/[H(z)\,r_d]$.
+By themselves BAO data determine only the product $H_0 r_d$; to find $H(z)$ and the
+parameters of dark energy, the length of the ruler $r_d$ is taken from the CMB or,
+independently of it, from big-bang nucleosynthesis.
 
-%%uk:1f3f5262
+%%uk:8997febc
 \begin{keybox}{Why is BAO a ``standard ruler''?}
 Imagine that in ancient times someone placed marks
 every $147$~Mpc in space. Now, by measuring the angular
@@ -829,15 +838,15 @@ where $c_s^2 = 1/3$.
 \begin{problem}{The sound horizon and its value}
 The sound horizon is defined as $r_s(\eta_{\text{rec}}) = \int_0^{\eta_{\text{rec}}} c_s(\eta)\,d\eta$.
 
-%%uk:99d4503d
+%%uk:7e1834d9
 \begin{enumerate}
     \item In the radiation-dominated epoch $c_s = 1/\sqrt{3}$ (in units $c=1$),
           and conformal time $\eta \propto a$. Show that $r_s(\eta_{\text{rec}}) \approx \frac{1}{\sqrt{3}}\eta_{\text{rec}}$.
     \item Using $\eta = \int da/(a^2 H)$ and
           $H(a) = H_0 \sqrt{\Omega_r a^{-4} + \Omega_m a^{-3}}$,
           perform the numerical integration or use the
-          known result: $r_s \approx 147$ Mpc.
-   \item Why is $r_s \approx 147$ Mpc a ``standard ruler'' for BAO?
+          known result: $r_s \approx 144$ Mpc at $z_*\approx1090$.
+   \item Why is the sound horizon at the drag epoch, $r_d \approx 147$ Mpc, a ``standard ruler'' for BAO?
           How would a change in $r_s$ affect the position of the acoustic peaks in the CMB spectrum?
 \end{enumerate}
 \end{problem}
@@ -850,9 +859,10 @@ The sound horizon is defined as $r_s(\eta_{\text{rec}}) = \int_0^{\eta_{\text{re
 The parameter $R = 3\bar\rho_b/4\bar\rho_\gamma$ grows with time because $\rho_b \propto a^{-3}$
 while $\rho_\gamma \propto a^{-4}$. At the moment of recombination $R \sim 0.6$.
 
-%%uk:dc141e24
+%%uk:c988a0f1
 \begin{enumerate}
-    \item Using the exact solution of equation \eqref{eq:Theta0_osc},
+    \item Let $R$ grow slowly from zero. Neglecting the factor $(1+R)^{-1/4}$ in the amplitude
+          of the solution of equation \eqref{eq:Theta0_osc},
           show that the total perturbation that determines the temperature anisotropy
           has the form $(\Theta_0 + \Phi)_{\text{rec}} = [\Theta_0(0)+\Phi]\cos(k r_s) - R\Phi$.
     \item Explain why the odd acoustic peaks ($\cos(k r_s) = -1$)

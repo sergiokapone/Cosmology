@@ -7,7 +7,7 @@
 \label{sec:appendix_efolds}
 %% --------------------------------------------------------
 
-%%uk:b4a4fa42
+%%uk:27cd5980
 For the mechanism of inflation to solve the fundamental cosmological problems (the horizon and flatness problems), the duration of accelerated expansion must exceed a certain critical value. Here we derive quantitatively the minimum required number of $e$-folds ($N_{\mathrm{total}} \sim 50$--$60$), and also determine the physical boundaries of the observable window of the relic-radiation anisotropy ($N_{\mathrm{CMB}} \sim 7$--$8$).
 
 %%uk:ff2e9fbb
@@ -36,7 +36,7 @@ By definition, the number of $e$-folds during inflation is $N_{\mathrm{total}} =
   N_{\mathrm{total}} \ge \ln \left( \frac{a_{\mathrm{end}}}{a_0} \right) + \ln \left( \frac{H_{\mathrm{inf}}}{H_0} \right).
 \end{equation}
 
-%%uk:c901a54a
+%%uk:76c64cad
 To estimate the ratio $a_{\mathrm{end}}/a_0$, we use the law of entropy conservation in a comoving volume $S = a^3 s = \text{const}$ from the end of inflation and reheating to the present day. The entropy density of a relativistic plasma is
 \begin{equation}
 s = \frac{2\pi^2}{45} g_* T^3,
@@ -44,26 +44,26 @@ s = \frac{2\pi^2}{45} g_* T^3,
 where $g_*$ is the effective number of relativistic degrees of freedom. Neglecting the change in $g_*$ during the evolution (which gives an error $\Delta N \sim 1$), we obtain
 \begin{equation}
 \label{eq:app_entropy}
-\frac{a_{\mathrm{end}}}{a_0} \approx \frac{T_0}{T_{\mathrm{reht}}},
+\frac{a_{\mathrm{end}}}{a_0} \approx \frac{T_0}{T_{\mathrm{reh}}},
 \end{equation}
-where $T_0 \approx 2.73~\text{K} \approx 2.3 \times 10^{-4}~\text{eV}$ is the present CMB temperature and $T_{\mathrm{reht}}$ is the reheating temperature of the Universe.
+where $T_0 \approx 2.73~\text{K} \approx 2.3 \times 10^{-4}~\text{eV}$ is the present CMB temperature and $T_{\mathrm{reh}}$ is the reheating temperature of the Universe.
 
-%%uk:e30274d7
-The energy density at the end of inflation is determined by the Friedmann equation $\rho_{\mathrm{inf}} = 3 M_{\mathrm{Pl}}^2 H_{\mathrm{inf}}^2$. Assuming fast reheating, when all the energy of the field goes into radiation, we have $\rho_{\mathrm{inf}} \approx \rho_{\mathrm{rad}} = \frac{\pi^2}{30} g_* T_{\mathrm{reht}}^4$. From this we express the Hubble parameter:
+%%uk:4707e644
+The energy density at the end of inflation is determined by the Friedmann equation $\rho_{\mathrm{inf}} = 3 M_{\mathrm{Pl}}^2 H_{\mathrm{inf}}^2$. Assuming fast reheating, when all the energy of the field goes into radiation, we have $\rho_{\mathrm{inf}} \approx \rho_{\mathrm{rad}} = \frac{\pi^2}{30} g_* T_{\mathrm{reh}}^4$. From this we express the Hubble parameter:
 \begin{equation}
 \label{eq:app_hinf}
-H_{\mathrm{inf}} \approx \frac{\pi}{3} \sqrt{\frac{g_*}{10}} \frac{T_{\mathrm{reht}}^2}{M_{\mathrm{Pl}}}.
+H_{\mathrm{inf}} \approx \frac{\pi}{3} \sqrt{\frac{g_*}{10}} \frac{T_{\mathrm{reh}}^2}{M_{\mathrm{Pl}}}.
 \end{equation}
 
-%%uk:f2be690b
+%%uk:b471acda
 Substituting the relations \eqref{eq:app_entropy} and \eqref{eq:app_hinf} into the bounding equation \eqref{eq:app_nmin}:
 \begin{equation}
-N_{\mathrm{total}} \ge \ln \left( \frac{T_0}{T_{\mathrm{reht}}} \right) + \ln \left( \frac{\pi}{3} \sqrt{\frac{g_*}{10}} \frac{T_{\mathrm{reht}}^2}{M_{\mathrm{Pl}} H_0} \right).
+N_{\mathrm{total}} \ge \ln \left( \frac{T_0}{T_{\mathrm{reh}}} \right) + \ln \left( \frac{\pi}{3} \sqrt{\frac{g_*}{10}} \frac{T_{\mathrm{reh}}^2}{M_{\mathrm{Pl}} H_0} \right).
 \end{equation}
-Grouping the terms with $T_{\mathrm{reht}}$, we obtain the final analytic formula for the minimum duration of inflation:
+Grouping the terms with $T_{\mathrm{reh}}$, we obtain the final analytic formula for the minimum duration of inflation:
 \begin{equation}
 \label{eq:app_final_n}
-N_{\mathrm{total}} \ge \ln \left( \frac{T_0}{H_0} \right) + \ln \left( \frac{T_{\mathrm{reht}}}{M_{\mathrm{Pl}}} \right) + \mathcal{C},
+N_{\mathrm{total}} \ge \ln \left( \frac{T_0}{H_0} \right) + \ln \left( \frac{T_{\mathrm{reh}}}{M_{\mathrm{Pl}}} \right) + \mathcal{C},
 \end{equation}
 where the constant $\mathcal{C} = \ln \left( \frac{\pi}{3} \sqrt{\frac{g_*}{10}} \right) \approx 1$ for typical values $g_* \sim 100$ (below we neglect it, which gives an error $\Delta N\sim1$).
 
@@ -75,14 +75,14 @@ Let us substitute the numerical values of the present observed constants:
     \item $M_{\mathrm{Pl}} \approx 2.4 \times 10^{18}~\text{GeV} = 2.4 \times 10^{27}~\text{eV}$.
 \end{itemize}
 
-%%uk:0fada288
-The exact value of the second logarithm depends on the reheating energy scale $T_{\mathrm{reht}}$, which is unknown to us:
+%%uk:395a7968
+The exact value of the second logarithm depends on the reheating energy scale $T_{\mathrm{reh}}$, which is unknown to us:
 \begin{enumerate}
-    \item \textbf{Upper bound (the Grand Unification scale):} If inflation took place at the maximum allowed energies $T_{\mathrm{reht}} \sim 10^{16}~\text{GeV}$, then $\ln(T_{\mathrm{reht}}/M_{\mathrm{Pl}}) = \ln(4\times10^{-3}) \approx -5.5$. Then
+    \item \textbf{Upper bound (the Grand Unification scale):} If inflation took place at the maximum energies allowed by the limit $r<0.036$, that is, $T_{\mathrm{reh}} \approx 6\times10^{15}~\text{GeV}$, then $\ln(T_{\mathrm{reh}}/M_{\mathrm{Pl}}) = \ln(2.4\times10^{-3}) \approx -6.0$. Then
     \begin{equation}
-    N_{\mathrm{total}} \ge 67.2 - 5.5 \approx \mathbf{62}.
+    N_{\mathrm{total}} \ge 67.2 - 6.0 \approx \mathbf{61}.
     \end{equation}
-    \item \textbf{Lower bound (low-energy reheating):} If inflation took place at much lower energies, close to the electroweak scale, $T_{\mathrm{reht}} \sim 10^{3}~\text{GeV}$ (nucleosynthesis allows much less, $T_{\mathrm{reht}} \gtrsim$ a few MeV), then $\ln(T_{\mathrm{reht}}/M_{\mathrm{Pl}}) = \ln(4\times10^{-16}) \approx -35.4$. Then
+    \item \textbf{Lower bound (low-energy reheating):} If inflation took place at much lower energies, close to the electroweak scale, $T_{\mathrm{reh}} \sim 10^{3}~\text{GeV}$ (nucleosynthesis allows much less, $T_{\mathrm{reh}} \gtrsim$ a few MeV), then $\ln(T_{\mathrm{reh}}/M_{\mathrm{Pl}}) = \ln(4\times10^{-16}) \approx -35.4$. Then
     \begin{equation}
     N_{\mathrm{total}} \ge 67.2 - 35.4 \approx \mathbf{32}.
     \end{equation}
@@ -90,19 +90,19 @@ The exact value of the second logarithm depends on the reheating energy scale $T
 Since most realistic supersymmetric and string models tend toward high energy scales ($10^{13}$--$10^{15}$~GeV), let us substitute this range explicitly:
 \begin{enumerate}
     \setcounter{enumi}{2}
-    \item \textbf{Typical range ($T_{\mathrm{reht}} \sim 10^{13}$--$10^{15}$~GeV):}
+    \item \textbf{Typical range ($T_{\mathrm{reh}} \sim 10^{13}$--$10^{15}$~GeV):}
     \begin{itemize}
-        \item At $T_{\mathrm{reht}} \sim 10^{15}$~GeV: $\ln(T_{\mathrm{reht}}/M_{\mathrm{Pl}}) \approx -7.8$, so $N_{\mathrm{total}} \ge 67.2 - 7.8 \approx 59$.
-        \item At $T_{\mathrm{reht}} \sim 10^{13}$~GeV: $\ln(T_{\mathrm{reht}}/M_{\mathrm{Pl}}) \approx -12.4$, so $N_{\mathrm{total}} \ge 67.2 - 12.4 \approx 55$.
+        \item At $T_{\mathrm{reh}} \sim 10^{15}$~GeV: $\ln(T_{\mathrm{reh}}/M_{\mathrm{Pl}}) \approx -7.8$, so $N_{\mathrm{total}} \ge 67.2 - 7.8 \approx 59$.
+        \item At $T_{\mathrm{reh}} \sim 10^{13}$~GeV: $\ln(T_{\mathrm{reh}}/M_{\mathrm{Pl}}) \approx -12.4$, so $N_{\mathrm{total}} \ge 67.2 - 12.4 \approx 55$.
     \end{itemize}
 \end{enumerate}
-This is exactly where the standard window $N_{\mathrm{total}} \sim 50$--$60$ comes from: the lower bound 32 is technically sufficient to solve the horizon problem, but corresponds to an unrealistically low reheating ($T_{\mathrm{reht}} \sim 10^3$~GeV---close to the electroweak scale). For physically motivated models with high reheating $N_{\mathrm{total}} \sim 55$--$63$.
+This is exactly where the standard window $N_{\mathrm{total}} \sim 50$--$60$ comes from: the lower bound 32 is technically sufficient to solve the horizon problem, but corresponds to an unrealistically low reheating ($T_{\mathrm{reh}} \sim 10^3$~GeV---close to the electroweak scale). For physically motivated models with high reheating $N_{\mathrm{total}} \gtrsim 55$--$61$.
 
 %%uk:905525c3
 \section{Derivation of the boundaries of the CMB observational window ($N_{\mathrm{CMB}}$)}
 
-%%uk:72c1279b
-We see the relic radiation not from all of space but only from inside our current Hubble horizon. Waves of primordial quantum inflaton perturbations left the horizon during inflation, when their physical wavelength $\lambda_{\mathrm{phys}}(t) = \frac{2\pi}{k} a(t)$ became equal to the Hubble radius $H_{\mathrm{inf}}^{-1}$.
+%%uk:2762ab15
+We see the relic radiation not from all of space but only from the last-scattering surface at a comoving distance of $\approx13.9$~Gpc---almost at the edge of the particle horizon and about three times farther than the present Hubble radius $c/H_0\approx4.4$~Gpc. Waves of primordial quantum inflaton perturbations left the horizon during inflation, when their physical wavelength $\lambda_{\mathrm{phys}}(t) = \frac{2\pi}{k} a(t)$ became equal (up to a factor of $2\pi$) to the Hubble radius $H_{\mathrm{inf}}^{-1}$.
 
 %%uk:d1b1d0e6
 The condition for a mode to exit the horizon has the form
@@ -133,7 +133,7 @@ Computing the natural logarithm:
 \Delta N_{\mathrm{CMB}} = 3 \cdot \ln(10) \approx 3 \times 2.302 = \mathbf{6.91}.
 \end{equation}
 
-%%uk:05fdaaf0
+%%uk:3ea9c77f
 If one allows for an additional widening of the window owing to the polarisation spectrum and large-scale structure (the range of scales extends to roughly $e^8$), the full window on primordial perturbations accessible to observation is
 \begin{equation}
 N_{\mathrm{CMB}} \sim \mathbf{7 - 8 \text{ \textit{e}-folds}}.

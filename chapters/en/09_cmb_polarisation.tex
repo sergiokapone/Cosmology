@@ -109,14 +109,14 @@ rotated by $45^\circ$ relative to the E-mode, with a pronounced twist
 \end{figure}
 %% --------------------------------------------------------
 
-%%uk:0079bdec
+%%uk:8d2d01e0
 \begin{center}
 \begin{tblr}{XXX}
 \toprule
 Type & Source & Status \\
 \midrule
 E-modes (gradient, symmetric pattern) & Scalar fluctuations & Measured \\
-B-modes (rotational, twisted pattern)  & Tensor fluctuations (GW) & Not yet found \\
+B-modes (rotational, twisted pattern)  & Tensor fluctuations (GW) & Primordial ones not yet found (lensing ones measured) \\
 \bottomrule
 \end{tblr}
 \end{center}
@@ -125,7 +125,7 @@ B-modes (rotational, twisted pattern)  & Tensor fluctuations (GW) & Not yet foun
 Why two types of perturbations give different polarisation modes is
 a question of symmetry, not only of statistics:
 
-%%uk:002472a8
+%%uk:4891d79a
 \begin{keybox}{Why do scalar perturbations not produce B-modes?}
 Scalar perturbations have a potential (parity-even) character:
 $\Phi(\mathbf{x})$ determines the velocity field $\mathbf{v} = \nabla\Phi$.
@@ -174,7 +174,7 @@ Universe cannot single out such a sign. A nonzero $C_\ell^{TB}$ or
 $C_\ell^{EB}$ is either a systematic measurement error (most often)
 or, in principle, a sign of new parity-violating physics.
 
-%%uk:f7ce05a6
+%%uk:190741c6
 By contrast, $C_\ell^{TE}$ is allowed and carries important information: both
 fields, $T$ and $E$, originate from the same source---acoustic oscillations of the
 plasma before recombination. But polarisation is sourced not by the monopole
@@ -195,13 +195,13 @@ oscillator. This gives a characteristic picture:
           \textbf{reionisation bump} appears in $C_\ell^{EE}$: photons
           rescatter off free electrons during the epoch of
           reionisation ($z_{\text{re}} \sim 7$--$10$), generating a new
-          quadrupole and hence new polarisation on the super-horizon
-          scales of that epoch. The amplitude of this bump is practically
+          quadrupole and hence new polarisation at scales
+          close to the Hubble radius of that epoch. The amplitude of this bump is practically
           the only way to measure the optical depth of reionisation
           $\tau$ independently, without relying on the shape of the Sachs--Wolfe plateau in $TT$.
 \end{itemize}
 
-%%uk:c57090c0
+%%uk:16508772
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
@@ -212,27 +212,27 @@ oscillator. This gives a characteristic picture:
     ylabel={$\mathcal{D}_\ell$ [arbitrary units]},
     xmin=2, xmax=1000,
     xmode=log,
-    ymin=-2, ymax=6,
-    legend pos=north east,
+    ymin=-3, ymax=6,
+    legend pos=north west,
     legend style={font=\scriptsize},
     axis lines=left,
     grid=major,
     grid style={gray!15},
 ]
 \addplot[
-    domain=2:1000, samples=300, thick, color=orange!85!black,
-] {2.2*exp(-x/900)*(1+0.7*cos(3.14159*(x)/165))^2 + (x<15)*1.1*exp(-(x-2)/4)};
+    domain=2:1000, samples=600, thick, color=orange!85!black,
+] {3.5*(x/400)^1.2*exp(-(x/1100)^2)*sin(deg(pi*(x+75)/300))^2 + 0.9*exp(-(ln(x/4.5))^2/0.35)};
 \addlegendentry{$C_\ell^{EE}\cdot \ell^2$ (schematic)}
 
-%%uk:5a04970c
+%%uk:f77cb6f9
 \addplot[
-    domain=2:1000, samples=300, thick, dashed, color=teal,
-] {1.8*exp(-x/700)*sin(3.14159*(x-40)/165)};
+    domain=2:1000, samples=600, thick, dashed, color=teal,
+] {2.4*(x/400)^0.8*exp(-(x/1000)^2)*sin(deg(2*pi*(x-225)/300))};
 \addlegendentry{$C_\ell^{TE}\cdot \ell^2$ (schematic)}
 
-%%uk:6a5009c2
-\draw[->, gray!70, thin] (axis cs:5,3.6) -- (axis cs:9,1.9);
-\node[font=\tiny, text=gray!70, align=center] at (axis cs:6,4.1) {reionisation\\bump};
+%%uk:798f6f18
+\draw[->, gray!70, thin] (axis cs:4.5,1.9) -- (axis cs:4.5,1.1);
+\node[font=\tiny, text=gray!70, align=center] at (axis cs:4.5,2.4) {reionisation\\bump};
 \end{axis}
 \end{tikzpicture}
 \caption{A qualitative illustration of the shape of the spectra $C_\ell^{EE}$ and
@@ -244,10 +244,10 @@ $\ell \lesssim 10$.}
 \label{fig:ee_te_spectra}
 \end{figure}
 
-%%uk:fd2afb52
+%%uk:094581a7
 The spectrum $C_\ell^{BB}$ is hard to show in the same figure: the primordial
-(tensor) signal is $2$--$3$ orders of magnitude smaller in amplitude than
-$C_\ell^{EE}$, and in addition there is a \emph{secondary} $C_\ell^{BB}$
+(tensor) signal is much weaker than
+$C_\ell^{EE}$ (near the acoustic peaks by several orders of magnitude, depending on $r$), and in addition there is a \emph{secondary} $C_\ell^{BB}$
 produced by gravitational lensing of E-modes by large-scale
 structure (see below).
 
@@ -257,7 +257,7 @@ structure (see below).
 \label{subsec:tensor_scalar_ratio}
 %% --------------------------------------------------------
 
-%%uk:d31de0cd
+%%uk:014862e9
 The amplitude of primordial B-modes is parametrised by the \emph{tensor-to-scalar
 ratio}
 \begin{equation}\label{eq:r_def}
@@ -268,7 +268,7 @@ waves) and scalar (density) perturbations at the moment of horizon exit during
 inflation. For single-field slow-roll models this ratio
 is directly related to the energy scale of inflation:
 \begin{equation}\label{eq:r_energy_scale}
-    V^{1/4} \approx 1.06\times10^{16}\,\text{GeV}\times\left(\frac{r}{0.01}\right)^{1/4}.
+    V^{1/4} \approx 1.02\times10^{16}\,\text{GeV}\times\left(\frac{r}{0.01}\right)^{1/4}.
 \end{equation}
 In addition, in this class of models the \emph{consistency relation} holds---%
 a relation that links $r$ with the tilt of the tensor spectrum $n_t$
@@ -329,7 +329,7 @@ of sensitivity to $r$ at the level of $r \sim 10^{-3}$.
 \label{subsec:experiments}
 %% --------------------------------------------------------
 
-%%uk:03db98c8
+%%uk:c7e4cb8a
 \begin{center}
 \begin{tblr}{XXXX}
 \toprule
@@ -337,7 +337,7 @@ Experiment & Type & Status & Target for $r$ \\
 \midrule
 Planck & Satellite & Completed (2018) & --- \\
 BICEP/Keck & Ground-based & Operating & $r < 0.036$ \cite{bicep_keck_2021} \\
-Simons Observatory & Ground-based & Under construction & $\sigma(r) \sim 0.002$--$0.003$ \\
+Simons Observatory & Ground-based & Operating (since 2024) & $\sigma(r) \sim 0.002$--$0.003$ \\
 CMB-S4 & Ground-based & Project cancelled (2025); goals pass to SO/SPT-3G and subsequent initiatives & $\sigma(r) \sim 0.0005$ (initial goal) \\
 LiteBIRD & Satellite & Planned (2030s) & $\sigma(r) \sim 0.001$ \\
 \bottomrule
@@ -420,7 +420,7 @@ Use the relation~\eqref{eq:r_energy_scale}.
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:256f6a1c
+%%uk:0f279913
 \begin{problem}{The optical depth of reionisation from the EE bump}
 The reionisation bump in $C_\ell^{EE}$ at scales $\ell \lesssim 10$
 is approximately proportional in amplitude to $\tau^2$ (in the approximation of small

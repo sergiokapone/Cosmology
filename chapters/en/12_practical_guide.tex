@@ -7,7 +7,7 @@
 \label{sec:practical}
 %% --------------------------------------------------------
 
-%%uk:ed39c0ae
+%%uk:d1139af1
 This chapter answers one question: how can a person who has read
 these notes take real Planck data and extract the cosmological parameters from it
 on their own? Below is a step-by-step
@@ -39,13 +39,12 @@ A minimal script that computes $\mathcal{D}_\ell^{TT}
 = \ell(\ell+1)C_\ell^{TT}/(2\pi)$ for the standard
 $\Lambda$CDM model with the Planck~2018 parameters:
 
-%%uk:b2937c82
+%%uk:054bbd13
 \begin{minted}{python}
 import camb
 import numpy as np
 import matplotlib.pyplot as plt
 
-%%uk:4627353c
 # --- Set the model parameters ---
 pars = camb.CAMBparams()
 pars.set_cosmology(
@@ -60,14 +59,12 @@ pars.InitPower.set_params(
 )
 pars.set_for_lmax(2500)
 
-%%uk:03d5e866
 # --- Compute the spectrum ---
 results = camb.get_results(pars)
 powers  = results.get_cmb_power_spectra(pars, CMB_unit='muK')
 Dl_TT   = powers['total'][:, 0]   # D_ell^TT [muK^2]
 ells    = np.arange(len(Dl_TT))
 
-%%uk:55d08cce
 # --- Plot ---
 plt.figure(figsize=(8, 4))
 plt.plot(ells[2:], Dl_TT[2:])
@@ -104,11 +101,10 @@ To begin with, the binned TT data from the file
 \texttt{COM\_PowerSpect\_CMB-TT-binned\_R3.01.txt} are sufficient
 (columns: $\ell$, $\mathcal{D}_\ell$, $\sigma^-$, $\sigma^+$).
 
-%%uk:cc31f50c
+%%uk:4d0c994c
 \begin{minted}{python}
 import numpy as np
 
-%%uk:03bd55ea
 data = np.loadtxt('COM_PowerSpect_CMB-TT-binned_R3.01.txt')
 ell_data  = data[:, 0]
 Dl_data   = data[:, 1]
@@ -131,12 +127,11 @@ without the Planck likelihood, but with the correct physical logic:
 \end{equation}
 where $\theta = \{H_0, \Omega_b h^2, \Omega_c h^2, \tau, A_s, n_s\}$.
 
-%%uk:d3944ffc
+%%uk:8c5c13ce
 \begin{minted}{python}
 from scipy.optimize import minimize
 from scipy.interpolate import interp1d
 
-%%uk:7a13b996
 def get_theory(H0, ombh2, omch2, tau, As, ns):
     """Returns D_ell^TT at the points ell_data."""
     pars = camb.CAMBparams()
@@ -153,26 +148,24 @@ def get_theory(H0, ombh2, omch2, tau, As, ns):
                       kind='linear', fill_value='extrapolate')
     return interp(ell_data)
 
-%%uk:11a9275a
 def chi2(params):
     H0, ombh2, omch2, tau, log_As, ns = params
     As = np.exp(log_As) * 1e-10
     Dl_th = get_theory(H0, ombh2, omch2, tau, As, ns)
     return np.sum(((Dl_data - Dl_th) / sigma)**2)
 
-%%uk:eb2f446d
 # Starting point --- the Planck 2018 values
 x0 = [67.36, 0.02237, 0.1200, 0.0544, np.log(21.0), 0.9649]
 result = minimize(chi2, x0, method='Nelder-Mead',
                   options={'maxiter': 500, 'xatol': 1e-5, 'fatol': 1e-2})
 print("Best-fit params:", result.x)
-print("chi2_min / N_dof:", result.fun / len(ell_data))
+print("chi2_min / N_dof:", result.fun / (len(ell_data) - len(x0)))
 \end{minted}
 
-%%uk:b33ed1c9
+%%uk:4bc89a1b
 \noindent
 \textit{A caveat.} This $\chi^2$ is an approximation: the true
-Planck likelihood takes into account the non-Gaussianity of the errors and
+Planck likelihood takes into account the non-Gaussianity of the errors at small $\ell$ and
 inter-multipole correlations. For publication-grade results
 one uses the official package \texttt{clik} or
 \texttt{candl}. But for understanding the principle this is enough.
@@ -202,8 +195,8 @@ $\theta_i$ is the posterior.
 %%uk:f3bbd05d
 \subsection{Installation and configuration}
 
-%%uk:30f934b8
-\begin{minted}{python}
+%%uk:077cd985
+\begin{minted}{bash}
 pip install cobaya
 cobaya-install camb --packages-path ./packages
 \end{minted}
@@ -211,61 +204,57 @@ cobaya-install camb --packages-path ./packages
 %%uk:973464d4
 The configuration in YAML format (\texttt{lcdm\_fit.yaml}):
 
-%%uk:a9e868f4
-\begin{minted}{python}
+%%uk:26153fbd
+\begin{minted}{yaml}
 likelihood:
   planck_2018_highl_plik.TT:
     path: ./packages/data/planck_2018
 
-%%uk:9499374d
 theory:
   camb:
     path: ./packages/code/CAMB
 
-%%uk:288f046e
 params:
   H0:
     prior: {min: 60, max: 80}
-    ref:   {mean: 67.36, std: 0.5}
+    ref:   {dist: norm, loc: 67.36, scale: 0.5}
     latex: H_0
   ombh2:
     prior: {min: 0.018, max: 0.026}
-    ref:   {mean: 0.02237, std: 0.0002}
+    ref:   {dist: norm, loc: 0.02237, scale: 0.0002}
     latex: \Omega_b h^2
   omch2:
     prior: {min: 0.10, max: 0.14}
-    ref:   {mean: 0.1200, std: 0.001}
+    ref:   {dist: norm, loc: 0.1200, scale: 0.001}
     latex: \Omega_c h^2
   tau:
     prior: {dist: norm, loc: 0.0544, scale: 0.0073}   # without low-ell EE tau is unconstrained
-    ref:   {mean: 0.0544, std: 0.007}
+    ref:   {dist: norm, loc: 0.0544, scale: 0.007}
     latex: \tau
   logA:
     prior: {min: 2.5, max: 3.5}
-    ref:   {mean: 3.044, std: 0.014}
+    ref:   {dist: norm, loc: 3.044, scale: 0.014}
     drop:  true
     latex: \ln(10^{10}A_s)
   ns:
     prior: {min: 0.9, max: 1.05}
-    ref:   {mean: 0.9649, std: 0.004}
+    ref:   {dist: norm, loc: 0.9649, scale: 0.004}
     latex: n_s
   As:
     value: "lambda logA: 1e-10*np.exp(logA)"
     latex: A_s
 
-%%uk:f43196f2
 sampler:
   mcmc:
     Rminus1_stop: 0.01    # Gelman-Rubin convergence criterion
-    max_samples:  10000
+    max_samples:  100000  # a safeguard; Rminus1_stop should stop the run
 
-%%uk:b7ca17c6
 output: chains/lcdm
 \end{minted}
 
-%%uk:f7162ec8
+%%uk:61a4d31a
 Run:
-\begin{minted}{python}
+\begin{minted}{bash}
 cobaya-run lcdm_fit.yaml
 \end{minted}
 
@@ -285,21 +274,21 @@ a few hours for the TT likelihood.
 %%uk:4375612b
 \subsection{The triangle plot (corner plot)}
 
-%%uk:d0cd83e4
-\begin{minted}{python}
+%%uk:82c81ad3
+\begin{minted}{bash}
 pip install getdist
+\end{minted}
 
-%%uk:24fdecf9
+%%uk:e38502e7
+\begin{minted}{python}
 from getdist import plots, MCSamples
 import getdist.plots as gdplt
 
-%%uk:593cf952
 # Read the chain
 from getdist import loadMCSamples
 samples = loadMCSamples('chains/lcdm',
                         settings={'ignore_rows': 0.3})  # discard burn-in
 
-%%uk:2c30850a
 # Triangle plot for three parameters
 g = gdplt.get_subplot_plotter()
 g.triangle_plot(
@@ -319,14 +308,15 @@ The result is a matrix of plots: on the diagonal the marginalised
 %%uk:5ca77ce3
 \subsection{How to read a posterior}
 
-%%uk:c4785966
+%%uk:847e8bb4
 \begin{itemize}
   \item \textbf{The width of the 1D posterior} is the uncertainty
         of the parameter: the narrower, the better the data constrain it.
   \item \textbf{The tilt of a 2D contour} is the correlation between parameters.
         A classic example: $H_0$ and $\Omega_m$ are anticorrelated
-        through the CMB---their combination $\Omega_m h^2$ is determined
-        better than each separately.
+        through the CMB---the combination $\Omega_m h^3$ is determined
+        to $\sim0.3\%$, much better than $H_0$ ($0.8\%$)
+        or $\Omega_m$ ($2\%$) separately.
   \item \textbf{A shift of the centre}---if your best fit is far
         from the Planck~2018 table, check the likelihood and the prior.
 \end{itemize}
@@ -341,7 +331,7 @@ But physically more interesting are often the \emph{derived} parameters---%
 functions of the basic ones. Cobaya can compute them automatically and
 include them in the chain.
 
-%%uk:61174c51
+%%uk:0cdc5de4
 \textbf{Matter parameters.} The total matter density
 $\Omega_m = \Omega_b + \Omega_c$ is derived from the basic ones through
 \begin{equation}
@@ -351,9 +341,7 @@ In the Cobaya configuration:
 \begin{minted}{yaml}
 params:
   omegam:
-    derived: >
-      lambda ombh2, omch2, H0:
-        (ombh2 + omch2) / (H0/100)**2
+    derived: "lambda ombh2, omch2, H0: (ombh2 + omch2) / (H0/100)**2"
     latex: \Omega_m
   omegab:
     derived: "lambda ombh2, H0: ombh2 / (H0/100)**2"
@@ -372,10 +360,11 @@ params:
     latex: \sigma_8
 \end{minted}
 
-%%uk:483bc8f3
-\textbf{The parameter $S_8$.} The combination best
-measured by weak lensing---it is ``orthogonal''
-to $H_0$ and is therefore an independent test of the model:
+%%uk:bf43e710
+\textbf{The parameter $S_8$.} Weak lensing distinguishes poorly between
+$\sigma_8$ and $\Omega_m$ separately: in the $(\Omega_m,\sigma_8)$ plane its contours
+are elongated. It measures best the combination that varies across
+this band:
 \begin{equation}
   S_8 \equiv \sigma_8\sqrt{\frac{\Omega_m}{0.3}}.
 \end{equation}
@@ -386,49 +375,82 @@ params:
     latex: S_8
 \end{minted}
 
-%%uk:f18ff754
+%%uk:48da1253
 After the MCMC run all these parameters will appear in the chain
 and getdist will show their posterior distributions alongside the basic ones.
 The classic question: is $S_8$ consistent between Planck and the weak-lensing
 data of DES/KiDS? It is precisely this \emph{$S_8$ tension}
-($\sim 2$--$3\sigma$) that is the second open contradiction of
-$\Lambda$CDM after the Hubble tension.
+($\sim 2$--$3\sigma$ in early surveys; the KiDS-Legacy data, 2025, already agree with Planck)
+that is the second debated discrepancy of $\Lambda$CDM after the Hubble tension.
 
 %%uk:354c5760
 \subsection{A modified spectrum: a broken primordial spectrum}
 
-%%uk:0dd003d4
-To test a model with a break, it is enough to replace the standard
-primordial spectrum in CAMB. We add two new parameters:
+%%uk:edd377f1
+To test a model with a break, the standard primordial spectrum in CAMB
+has to be replaced by our own. We add two new parameters:
 $k_{\rm break}$ is the position of the break, $\Delta n$ is the jump in the
-spectral index:
+spectral index. The spectrum function is wrapped in a
+\texttt{Theory} class, which passes it from Cobaya to CAMB
+(the file \texttt{broken\_pk.py} next to the configuration):
 
-%%uk:045c7148
+%%uk:869d0819
 \begin{minted}{python}
+import numpy as np
+from cobaya.theory import Theory
+
 def broken_pk(k, As, ns, k_break, delta_n):
     """Primordial spectrum with a break."""
     pk = As * (k / 0.05) ** (ns - 1)
     pk[k > k_break] *= (k[k > k_break] / k_break) ** delta_n
     return pk
+
+class BrokenPk(Theory):
+    params = {'As': None, 'ns': None,
+              'k_break': None, 'delta_n': None}
+
+    def get_can_provide(self):
+        return ['primordial_scalar_pk']
+
+    def calculate(self, state, want_derived=True, **p):
+        k = np.logspace(-6, 2, 2000)          # [1/Mpc]
+        pk = broken_pk(k, p['As'], p['ns'],
+                       p['k_break'], p['delta_n'])
+        state['primordial_scalar_pk'] = {
+            'kmin': k[0], 'kmax': k[-1],
+            'log_regular': True, 'Pk': pk}
+
+    def get_primordial_scalar_pk(self):
+        return self.current_state['primordial_scalar_pk']
 \end{minted}
 
-%%uk:d21d96f3
-In the Cobaya configuration we add the new parameters:
+%%uk:7eae06e9
+In the Cobaya configuration we switch on the external spectrum and add the new parameters
+(without the \texttt{theory} block Cobaya stops with the message that nothing uses
+\texttt{k\_break} and \texttt{delta\_n}):
 \begin{minted}{yaml}
+theory:
+  camb:
+    external_primordial_pk: true
+  broken_pk.BrokenPk:
+    python_path: .
+
 params:
   k_break:
-    prior: {min: 0.01, max: 1.0}   # [1/Mpc]
-    ref:   {mean: 0.1, std: 0.02}
+    prior: {min: 0.01, max: 0.2}   # [1/Mpc]; beyond this the CMB is insensitive
+    ref:   {dist: norm, loc: 0.1, scale: 0.02}
     latex: k_{\rm break}
   delta_n:
     prior: {min: -1.0, max: 1.0}
-    ref:   {mean: 0.0, std: 0.1}
+    ref:   {dist: norm, loc: 0.0, scale: 0.1}
     latex: \Delta n
 \end{minted}
 
-%%uk:024478e8
+%%uk:3bed6b9b
 If the posterior for $\Delta n$ shifts from zero by more than
-$2\sigma$, this is evidence in favour of a nonstandard spectrum.
+$2\sigma$, this is only a hint of a non-standard spectrum: at $\Delta n=0$
+the position of the break is undefined, so the models should also be compared
+by $\Delta\chi^2$, taking the two extra parameters into account.
 
 %%uk:ce71e844
 %% --------------------------------------------------------
