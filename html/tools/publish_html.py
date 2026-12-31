@@ -7,7 +7,7 @@ Usage: publish_html.py <work dir> <out dir> <lang>
  - language switch (uk <-> en) and a link to the PDF are injected into every page
  - for uk the folder en/ inside <out> is never touched
 """
-import re, shutil, sys
+import html, re, shutil, sys
 from pathlib import Path
 work, out, lang = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
 HTML = Path(__file__).resolve().parents[1]
@@ -25,7 +25,7 @@ if imgdir.exists():
     (out / 'img').mkdir()
     for f in imgdir.iterdir():
         if f.suffix == '.svg':
-            if f.stat().st_size == 0: print('WARNING: empty image', f.name)
+            if f.stat().st_size < 100: sys.exit('empty image (not converted yet): ' + f.name)
             else: shutil.copy(f, out / 'img' / f.name)
 shutil.copytree(HTML / 'assets', out / 'assets')
 SW = {'uk': ('EN', '../' if False else 'en/', 'Cosmology_en.pdf'), 'en': ('UK', '../', 'Cosmology.pdf')}
@@ -34,6 +34,34 @@ other_href = 'en/' if lang == 'uk' else '../'
 pdf_href = '../Cosmology.pdf' if lang == 'uk' else '../../Cosmology_en.pdf'
 pdf_label = 'PDF'
 used = set()
+# Listings: lwarp takes the text from the PDF, so the indentation and the empty lines are lost and copied Python/YAML does
+# not run. All whitespace is put back from the .tex source; the code itself must match it character by character.
+LISTINGS = [re.sub(r'^[ \t]*\n|\s+$', '', m.group(2)) for f in sorted((work / 'chapters').rglob('*.tex'))
+            for m in re.finditer(r'\\begin\{(minted|verbatim)\}(?:\[[^\]]*\])?(?:\{\w+\})?(.*?)\\end\{\1\}',
+                                 f.read_text(encoding='utf-8').replace('\r\n', '\n'), re.S)]
+LISTINGS = {re.sub(r'\s+', '', s): s for s in LISTINGS}
+
+
+def restore_spaces(m):
+    toks = re.findall(r'<[^>]*>|&#?\w+;|[^<&]|[<&]', m.group(2))
+    plain = [k if k[0] == '<' and len(k) > 1 else html.unescape(k) for k in toks]
+    key = ''.join(c for c in plain if len(c) == 1 and not c.isspace())
+    src = LISTINGS.get(key)
+    if src is None:
+        sys.exit('listing not found in the .tex sources: ' + key[:80])
+    out, i = [], 0
+    for k, c in zip(toks, plain):
+        if len(c) > 1:
+            out.append(k)                       # tag
+        elif not c.isspace():
+            j = i
+            while src[j].isspace():
+                j += 1
+            out.append(src[i:j] + k)
+            i = j + 1
+    return m.group(1) + ''.join(out) + '\n' + m.group(3)
+
+
 # Contents entries are a flex row (number | title): a formula in the title became a row item of its own and fell under
 # the number. The whole title goes into one span.
 TOC_ENTRY = re.compile(r'(<a\b[^>]*\bclass="toc\w+"[^>]*>\s*<span class="sectionnumber">[^<]*</span>)'
@@ -41,6 +69,7 @@ TOC_ENTRY = re.compile(r'(<a\b[^>]*\bclass="toc\w+"[^>]*>\s*<span class="section
 pages = sorted(work.glob('ch*.html')) + [work / 'main-html.html']
 for p in pages:
     t = p.read_text(encoding='utf-8')
+    t = re.sub(r'(<pre class="verbatim">\n?)(.*?)(</pre>)', restore_spaces, t, flags=re.S)
     t = t.replace('main-html-images\\', 'img/').replace('main-html-images/', 'img/')
     # lwarp bug: the heading of a \part is cut by a comment line (the title ends up inside <!-- -->): put it together
     t = re.sub(r'(<h2 [^>]*>[^<]*<span)\s*((?:<a id="[^"]*"></a>\s*)*)<!--\s*(class="sectionnumber">.*?</h2>)\s*\.{3,}[^\n]*\n-->',

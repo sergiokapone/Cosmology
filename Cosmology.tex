@@ -21,6 +21,14 @@
     BoldItalicFont = Bookman_Old_Style_Bold_Italic.ttf
 ]
 \fi
+\ifdefined\BookArxiv\else
+% моноширинний із кирилицею: у Latin Modern Mono її немає, і коментарі в лістингах зникали
+\setmonofont{cmuntt.otf}[
+    BoldFont       = cmuntb.otf,
+    ItalicFont     = cmunit.otf,
+    BoldItalicFont = cmuntx.otf
+]
+\fi
 \ifdefined\BookArxiv
   \setmathfont{texgyreschola-math.otf}% arXiv: by file name (system font lookup by family name is not available there)
 \else
@@ -91,6 +99,7 @@
 
 \usepackage{geometry}
 \geometry{margin=2cm}
+\setlength{\emergencystretch}{2em}% діє лише в абзацах, рядки яких інакше вилазять на поле
 
 \usepackage[psdextra]{hyperref}
 

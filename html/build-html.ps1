@@ -53,7 +53,19 @@ try {
     Copy-Item main-html.bbl main-html_html.bbl -Force
     Run 'lwarpmk again' { lwarpmk again -p main-html }
     Run 'lwarpmk html' { lwarpmk html -p main-html }
-    if (-not $NoImages) { Run 'lwarpmk limages' { lwarpmk limages -p main-html } }
+    if (-not $NoImages) {
+        Run 'lwarpmk limages' { lwarpmk limages -p main-html }
+        # lwarpmk returns while the converters still run in the background; until then an SVG holds only the word "empty":
+        # wait, otherwise these placeholders get published instead of the figures
+        $img = Join-Path $work 'main-html-images'
+        $limit = (Get-Date).AddMinutes(5)
+        do {
+            Start-Sleep -Milliseconds 500
+            $busy = @(Get-ChildItem $img -File | Where-Object { $_.Name -like 'lateximagetemp-*' -or ($_.Extension -eq '.svg' -and $_.Length -lt 100) })
+        } while ($busy.Count -and (Get-Date) -lt $limit)
+        if ($busy.Count) { throw "images not converted: $($busy.Name -join ', ')" }
+        Write-Host '   images converted' -ForegroundColor Green
+    }
     if (-not $NoPublish) {
         Run 'publish' { & $py "$PSScriptRoot\tools\publish_html.py" $work $OutDir $Lang }
         # search index (Pagefind) of this language only: pages ch*.html directly in $OutDir (not the en\ subfolder)

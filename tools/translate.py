@@ -41,9 +41,30 @@ def h(block):
     return hashlib.sha1(re.sub(r'\s+', ' ', block.strip()).encode('utf-8')).hexdigest()[:8]
 
 
+VERB = r'(minted|verbatim|Verbatim|lstlisting)'
+VBEG = re.compile(r'^[^%]*\\begin\{' + VERB + r'\}')
+VEND = re.compile(r'\\end\{' + VERB + r'\}')
+
+
 def split_blocks(text):
-    text = text.replace('\r\n', '\n').strip('\n')
-    return [b.strip('\n') for b in re.split(r'\n[ \t]*\n', text) if b.strip()]
+    """Абзаци, розділені порожнім рядком; лістинг (minted, verbatim) порожніми рядками не ріжеться,
+    інакше службовий рядок %%uk: потрапляє всередину коду й друкується в книзі."""
+    blocks, cur, verb = [], [], False
+    for l in text.replace('\r\n', '\n').split('\n'):
+        if not verb and not l.strip():
+            if cur:
+                blocks.append('\n'.join(cur)); cur = []
+            continue
+        if not verb and VBEG.match(l):
+            verb = True
+        if verb and VEND.search(l):
+            verb = False
+        cur.append(l)
+    if verb:
+        sys.exit('Незакритий лістинг: ' + cur[0][:80])
+    if cur:
+        blocks.append('\n'.join(cur))
+    return blocks
 
 
 def read_src(name):
@@ -121,6 +142,9 @@ def en_tikz(body):
 def render(res):
     out = []
     for hh, todo, body in res:
+        if hh == '--------':          # блок без позначки лишається як є
+            out.append(body)
+            continue
         out.append(f'%%uk:{hh}{" TODO" if todo else ""}\n{en_tikz(body)}')
     return '\n\n'.join(out) + '\n'
 
@@ -186,17 +210,14 @@ def cmd_apply(a):
         items[m.group(1)] = m.group(2).strip('\n')
     used = set()
     for f in sorted(DST.glob('*.tex')):
-        t = f.read_text(encoding='utf-8')
-        blocks = re.split(r'(\n[ \t]*\n)', t.replace('\r\n', '\n'))
-        ch = False
-        for i, b in enumerate(blocks):
-            first, _, rest = b.strip('\n').partition('\n')
-            m = MARK.match(first)
-            if m and m.group(2) and m.group(1) in items:
-                blocks[i] = f'%%uk:{m.group(1)}\n{items[m.group(1)]}'
-                used.add(m.group(1)); ch = True
+        res, ch = [], False
+        for hh, todo, body in read_dst(f.stem):
+            if todo and hh in items:
+                todo, body = False, items[hh]
+                used.add(hh); ch = True
+            res.append((hh, todo, body))
         if ch:
-            f.write_text(''.join(blocks), encoding='utf-8', newline='\n')
+            f.write_text(render(res), encoding='utf-8', newline='\n')
             print('записано', f.relative_to(ROOT))
     miss = set(items) - used
     if miss:
