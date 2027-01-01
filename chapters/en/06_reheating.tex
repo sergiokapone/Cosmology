@@ -7,17 +7,17 @@
 \label{sec:reheating}
 %% --------------------------------------------------------
 
-%%uk:43835812
+%%uk:362fd885
 When the inflaton reaches a steep part of the potential $V(\phi)$ near the minimum, the condition for
 inflation is violated ($\varepsilon = 1$) and the accelerated
 expansion stops; then the field oscillates around the minimum. But at this moment the Universe
 is in a paradoxical state: it has expanded by a factor of
-$e^{50} - e^{60}$, has cooled almost to absolute zero
+$e^{50}$--$e^{60}$, has cooled almost to absolute zero
 and is practically empty---all the energy is concentrated in
 the form of homogeneous classical oscillations of the field $\phi$ around the
 minimum. No plasma, no particles of the Standard Model.
 
-%%uk:df1ac50d
+%%uk:7765188d
 The transition from this ``cold'' state to the hot
 ultrarelativistic Universe with which
 standard Big Bang cosmology begins is described by the theory of
@@ -38,7 +38,7 @@ in which the remnants of the inflaton decay and the system thermalises.
 \begin{center}
 \begin{tikzpicture}[roadmap]
 
-%%uk:76e48961
+%%uk:ad7686a6
 \node[box] (osc) {$\phi(t) \approx \Phi_0\sin(mt)$};
 \node[box, right=of osc] (pre) {Preheating};
 \node[box, right=of pre] (pert) {Decay};
@@ -67,7 +67,7 @@ in which the remnants of the inflaton decay and the system thermalises.
 \end{tikzpicture}
 \end{center}
 
-%%uk:6128b2b2
+%%uk:595f0854
 %%% --------------------------------------------------------
 %\section{Preheating and parametric resonance}
 %%% --------------------------------------------------------
@@ -113,41 +113,42 @@ in which the remnants of the inflaton decay and the system thermalises.
 \section{Preheating and parametric resonance}\label{sec:preheating}
 %% --------------------------------------------------------
 
-%%uk:add545cc
+%%uk:0f048872
 Near the minimum of the parabolic potential $V(\phi) = \frac{1}{2}m^2\phi^2$, equation \eqref{eq:klein_gordon} takes the form
 \begin{equation*}
      \ddot{\phi} + 3H\dot{\phi} + m^2\phi = 0.
 \end{equation*}
-Since the frequency of the mass oscillations greatly exceeds the expansion rate of the Universe ($m \gg H$), in the WKB approximation of a slowly varying amplitude the solution is sought in the form
+Since the oscillation frequency of the field (equal to its mass $m$) greatly exceeds the expansion rate of the Universe ($m \gg H$), in the approximation of a slowly varying amplitude (WKB) the solution is sought in the form
 \begin{equation*}
     \phi(t) \approx \Phi_0(t)\sin(mt),
 \end{equation*}
 which after substitution and neglecting higher derivatives ($\dot{\Phi}_0 \ll m\Phi_0$) reduces the equation to the first-order differential equation $\dot{\Phi}_0 + \frac{3}{2}H\Phi_0 = 0$. Integrating this gives a power-law decay of the amplitude $\Phi_0(t) \propto a(t)^{-3/2}$, as a result of which the energy density of the field averaged over an oscillation period falls as $\rho_\phi \approx \frac{1}{2}m^2\Phi_0^2 \propto a^{-3}$, so that the coherent inflaton condensate mimics pressureless dust.
 
-%%uk:d860cafe
+%%uk:7f9db440
 If the inflaton is coupled to another quantised scalar field $\chi$ through the interaction Lagrangian $\mathcal{L}_{\mathrm{int}} = -\frac{1}{2}g^2\phi^2\chi^2$, then the oscillations of the inflaton create a periodic external background. The effective mass of the field $\chi$ begins to oscillate in time: $m_{\mathrm{eff}}^2(t) = m_\chi^2 + g^2\Phi_0^2\sin^2(mt)$. The equation of motion for the $k$-th Fourier mode $\chi_k$ takes the form of the Mathieu equation in an expanding space \cite{kofman_1994, kofman_1997}:
 \begin{equation}\label{eq:mathieu}
-  \ddot{\chi}_k + 3H\dot{\chi}_k + \bigl[k_\mathrm{phys}^2 + m_\chi^2 + g^2\Phi_0^2\sin^2(mt)\bigr]\chi_k = 0.
+  \ddot{\chi}_k + 3H\dot{\chi}_k + \bigl[k_\mathrm{phys}^2 + m_\chi^2 + g^2\Phi_0^2\sin^2(mt)\bigr]\chi_k = 0,
 \end{equation}
+where $k_\mathrm{phys} = k/a$ is the physical wavenumber.
 
-%%uk:4250ff4a
-To understand why it is the Mathieu equation that governs particle production, it is useful to draw an analogy with mechanics: equation~\eqref{eq:mathieu} is an exact analogue of the equation of a pendulum with a variable suspension length. If one rhythmically tugs the string of a pendulum at twice its natural frequency, the swinging will grow exponentially---even from an infinitesimal initial deviation. In our case the role of the ``suspension'' is played by the effective mass of the field $\chi$: oscillations of the inflaton periodically change $m_{\rm eff}^2(t)$, and hence the ``stiffness of the spring'' in the equation of motion for each mode $\chi_k$. The fundamental difference from a mechanical pendulum is quantum: even if the field $\chi$ is initially in the vacuum state ($N_k = 0$), zero-point oscillations provide a nonzero ``initial amplitude'' from which the resonance starts to swing. That is why parametric resonance needs no ``seed'' thermal background (although it is itself effective only for modes that fall into instability bands and for a sufficiently large $q$, because the expansion reduces $q\propto a^{-3}$).
+%%uk:a739bf37
+To understand why it is the Mathieu equation that governs particle production, it is useful to draw an analogy with mechanics: equation~\eqref{eq:mathieu} is an exact analogue of the equation of a pendulum with a variable suspension length. If one rhythmically tugs the string of a pendulum at twice its natural frequency, the swinging will grow exponentially---even from an infinitesimal initial deviation. In our case the role of the ``suspension'' is played by the effective mass of the field $\chi$: oscillations of the inflaton periodically change $m_{\rm eff}^2(t)$, and hence the ``stiffness of the spring'' in the equation of motion for each mode $\chi_k$. The fundamental difference from a mechanical pendulum is quantum: even if the field $\chi$ is initially in the vacuum state (the occupation numbers of the modes are $N_k = 0$), zero-point oscillations provide a nonzero ``initial amplitude'' from which the resonance starts to swing. That is why parametric resonance needs no ``seed'' thermal background (although it is itself effective only for modes that fall into instability bands and only as long as the oscillation amplitude $\Phi_0$, which is reduced by the expansion, is large enough).
 
-%%uk:898222a4
-To analyse the instability it is convenient to make the substitution $\chi_k = X_k \cdot a^{-3/2}$ and pass to the dimensionless time $z = mt$, which eliminates the Hubble friction and brings the expression to the canonical form $\frac{d^2 X_k}{dz^2} + [A_k - 2q\cos(2z)]X_k = 0$, where the resonance parameter is $q = \frac{g^2\Phi_0^2}{4m^2}$. This differential equation with periodic coefficients has well-defined instability bands in the parameter plane $(A_k, q)$. When the frequency of the background oscillations of the inflaton falls into a resonance band, the amplitude of the mode $X_k$ begins to grow exponentially: $X_k \propto e^{\mu_k mt}$, where $\mu_k$ is the instability exponent.
+%%uk:35beeedc
+To analyse the instability it is convenient to make the substitution $\chi_k = X_k \cdot a^{-3/2}$ and pass to the dimensionless time $z = mt$, which eliminates the Hubble friction (the terms $-\frac{9}{4}H^2 - \frac{3}{2}\dot{H}$ that appear in the process cancel each other for $w \approx 0$) and brings the equation to the canonical form $\frac{d^2 X_k}{dz^2} + [A_k - 2q\cos(2z)]X_k = 0$. Here $q = \frac{g^2\Phi_0^2}{4m^2} \propto a^{-3}$ is the resonance parameter and $A_k = \frac{k_\mathrm{phys}^2 + m_\chi^2}{m^2} + 2q$. This differential equation with periodic coefficients has well-defined instability bands in the parameter plane $(A_k, q)$. When the frequency of the background oscillations of the inflaton falls into a resonance band, the amplitude of the mode $X_k$ begins to grow exponentially: $X_k \propto e^{\mu_k mt}$, where $\mu_k$ is the instability exponent.
 
-%%uk:fad989b1
-In the language of quantum field theory this process is described as \emph{parametric resonance}, which leads to a nonadiabatic evolution of the vacuum state. The production of $\chi$ particles is determined through the Bogoliubov coefficients $\beta_k$, and the occupation number of quantum states grows as $N_k(t) = |\beta_k|^2 \propto e^{2\mu_k mt}$. This production occurs not one particle at a time but explosively: bosonic fields exhibit stimulated production into already occupied states (a direct consequence of Bose--Einstein quantum statistics), so the occupation of each resonant mode grows exponentially---by an order of magnitude or more within a few oscillations of the inflaton. This initial stage---\textbf{preheating}---is essentially nonlinear and in an extremely short time pumps a significant fraction of the kinetic energy of the homogeneous inflaton condensate into high-energy quanta of the field $\chi$, laying the foundation for the subsequent complete thermalisation of the Universe.
+%%uk:707dfd25
+In the language of quantum field theory this process is described as \emph{parametric resonance}, which leads to a nonadiabatic evolution of the vacuum state. The production of $\chi$ particles is determined through the Bogoliubov coefficients $\beta_k$, and the occupation numbers of quantum states grow as $N_k(t) = |\beta_k|^2 \propto e^{2\mu_k mt}$. This production occurs not one particle at a time but explosively: for bosons the production into already occupied states is stimulated (a direct consequence of Bose--Einstein quantum statistics), so the occupation of each resonant mode grows exponentially---by an order of magnitude or more within a few oscillations of the inflaton. This initial stage---\textbf{preheating}---is essentially nonlinear and in an extremely short time pumps a significant fraction of the energy of the homogeneous inflaton condensate into high-energy quanta of the field $\chi$, laying the foundation for the subsequent complete thermalisation of the Universe.
 
 %%uk:85ab4976
 %% --------------------------------------------------------
 \section{Perturbative decay and thermalisation}\label{sec:perturbative_decay}
 %% --------------------------------------------------------
 
-%%uk:5cbf9fbf
-When the amplitude of the inflaton oscillations falls below a critical threshold $\Phi_0 \ll \Phi_{\mathrm{crit}}$, the nonlinear effects of nonadiabatic preheating die out and the parametric resonance switches off completely. The further dissipation of the remaining energy of the homogeneous inflaton condensate proceeds slowly at the quantum level through particle-by-particle decay into light degrees of freedom of the Standard Model. This stage is described by the perturbative theory of decays, where microphysical processes are accounted for through a phenomenological decay width $\Gamma_\phi$, calculated by Fermi's golden rule for the corresponding Feynman diagrams.
+%%uk:fe924684
+When the amplitude of the inflaton oscillations falls so much that $q \lesssim 1$ (that is, $\Phi_0 \lesssim 2m/g$), the nonlinear effects of nonadiabatic preheating die out and the parametric resonance switches off completely. The further dissipation of the remaining energy of the homogeneous inflaton condensate proceeds slowly at the quantum level through particle-by-particle decay into light degrees of freedom of the Standard Model. This stage is described by the perturbative theory of decays, where microphysical processes are accounted for through a phenomenological decay width $\Gamma_\phi$, calculated by Fermi's golden rule for the corresponding Feynman diagrams.
 
-%%uk:287918c5
+%%uk:d9a84f78
 From the viewpoint of classical macroscopic physics, this process is a direct analogue of the dissipation of mechanical energy of a pendulum immersed in a liquid through Newtonian viscous friction, where the work of the resistance forces irreversibly turns into heat. The evolution of the energy densities of the system is given by a system of coupled differential balance equations, which generalise the classical Rutherford--Soddy law of radioactive decay for two successive reservoirs:
 \begin{align}
   \dot{\rho}_\phi + 3H\rho_\phi
@@ -157,9 +158,9 @@ From the viewpoint of classical macroscopic physics, this process is a direct an
     &= +\Gamma_\phi\,\rho_\phi.
     \label{eq:reheat_rho_r}
 \end{align}
-Equation \eqref{eq:reheat_rho_phi} describes the exponential decrease of the inflaton energy through the decay channel, while equation \eqref{eq:reheat_rho_r} describes the production of secondary ultrarelativistic radiation sourced by these decays (a gas of particles whose kinetic energy greatly exceeds their rest mass, $E \approx pc \gg m_0 c^2$).
+Equation \eqref{eq:reheat_rho_phi} describes the exponential decrease of the inflaton energy through the decay channel, while equation \eqref{eq:reheat_rho_r} describes the production of secondary ultrarelativistic radiation sourced by these decays (a gas of particles whose kinetic energy greatly exceeds their rest mass, $E \approx p \gg m_0$).
 
-%%uk:f9cf8fcd
+%%uk:ded70562
 The terms $3H\rho_\phi$ and $4H\rho_r$ on the left-hand sides are purely classical hydrodynamic consequences of~\eqref{eq:conservation_law}. The difference in the coefficients is fixed by the corresponding equations of state. Recall (§\,\ref{sec:eos}): an oscillating inflaton with $w \approx 0$ is diluted as $\rho_\phi \propto a^{-3}$, and the ultrarelativistic
 decay products with $w = 1/3$ as $\rho_r \propto a^{-4}$;
 it is this difference that determines the dynamics of energy transfer during reheating.
@@ -226,7 +227,7 @@ As long as the expansion rate greatly exceeds the rate of microphysical processe
 \addplot[only marks, mark=*, mark size=2.5pt, planckblue]
     coordinates {(6, 6.75)};
 
-%%uk:74c02b1c
+%%uk:cb292a06
 \end{axis}
 \end{tikzpicture}
 \caption{Evolution of the Hubble parameter from inflation to the radiation epoch
@@ -244,27 +245,27 @@ As long as the expansion rate greatly exceeds the rate of microphysical processe
 %%uk:d078df6f
 The primary high-energy decay products, which were in a strongly nonequilibrium state, begin to interact intensively.
 
-%%uk:26fa1a3c
+%%uk:d7192631
 By \textbf{thermalisation} in cosmology is meant the relaxation of a system from a strongly nonequilibrium kinetic state to a state of local thermodynamic equilibrium, accompanied by an increase of entropy. This process proceeds through a cascade of elastic and inelastic (particle-number-changing) scattering processes. Mathematically this stage is described by the classical Boltzmann kinetic equation, in which the collision integral rapidly redistributes energy among the degrees of freedom. This leads to the erasure of any memory of the initial spectrum of the decay products and establishes thermal (Bose--Einstein or Fermi--Dirac) distributions with a single temperature for all relativistic components of the plasma.
 
-%%uk:ff2bfd1a
+%%uk:669c06fe
 \begin{keybox}{The reheating temperature $T_\mathrm{reh}$}
-The reheating temperature is determined from the condition of equality of the Hubble parameter and the decay width $H \approx \Gamma_\phi$. Substituting the classical Stefan--Boltzmann law for the energy density of a black body $\rho_r = \frac{\pi^2}{30}g_* T^4$ into the first Friedmann equation $H^2 = \frac{8\pi G}{3}\rho_r = \frac{8\pi}{3 M_{\mathrm{Pl}}^2}\rho_r$, we obtain the final value of the temperature at the end of reheating:
+The reheating temperature is determined from the condition of equality of the Hubble parameter and the decay width $H \approx \Gamma_\phi$. Substituting the classical Stefan--Boltzmann law for the energy density of a black body $\rho_r = \frac{\pi^2}{30}g_* T^4$ into the first Friedmann equation $H^2 = \frac{8\pi G}{3}\rho_r = \frac{\rho_r}{3 M_{\mathrm{Pl}}^2}$, we obtain the final value of the temperature at the end of reheating:
 \begin{equation}\label{eq:t_reheating}
   T_\mathrm{reh}
-    = \left(\frac{90}{8\pi^3 g_*}\right)^{\!1/4}
+    = \left(\frac{90}{\pi^2 g_*}\right)^{\!1/4}
       \sqrt{M_\mathrm{Pl}\,\Gamma_\phi},
 \end{equation}
-where $M_{\mathrm{Pl}} = G^{-1/2} \approx 1.22 \times 10^{19}$~GeV is the (full) Planck mass (note that elsewhere in these notes, from Chapter~\ref{sec:inflaton} on, $M_{\mathrm{Pl}} = (8\pi G)^{-1/2}\approx 2.4\times10^{18}$~GeV denotes the reduced Planck mass, whereas this formula is written for the full one), and $g_* \sim 100$ is the effective number of relativistic degrees of freedom of the Standard Model at high energies.
+where $M_{\mathrm{Pl}} = (8\pi G)^{-1/2} \approx 2.4\times10^{18}$~GeV is the reduced Planck mass, as everywhere in this book (in terms of the full mass $G^{-1/2} \approx 1.22 \times 10^{19}$~GeV, which is also used in the literature, the factor reads $90/(8\pi^3 g_*)$), and $g_* \sim 100$ is the effective number of relativistic degrees of freedom of the Standard Model at high energies.
 \end{keybox}
 
-%%uk:8e0c333e
+%%uk:e163d9b7
 The quantity $T_\mathrm{reh}$ is a fundamental cosmological parameter that sets the initial thermodynamic conditions for the entire subsequent hot history of the Universe: from baryogenesis and the electroweak phase transition to primordial nucleosynthesis (BBN) and the thermal freeze-out of dark matter.
 
-%%uk:8e2b3d9e
+%%uk:1f8dbe3d
 For our purposes the following transition is critically important: at the very moment of final thermalisation the hot photon--baryon plasma thus created \enquote{inherits} the spatial pattern of the primordial curvature inhomogeneities $\mathcal{R}_k$, which were generated by quantum fluctuations and frozen outside the Hubble horizon during inflation. As the Hubble radius grows, super-horizon perturbations enter the horizon one after another (small scales first, the largest ones later). After entering they cease to be static: the pressure gradient of the ultrarelativistic photon gas acts as a restoring force, making the plasma oscillate.
 
-%%uk:91ff8b74
+%%uk:0a7dea4d
 This process is entirely equivalent to the classical hydrodynamic problem of sound propagation in a continuous medium: the pressure gradient plays the role of the elastic force, and the baryons provide the inertial mass. It is precisely these hydrodynamic acoustic oscillations, frozen at the epoch of recombination, that we observe today in the form of temperature anisotropy on the map of the relic radiation (Fig.~\ref{fig:planck_map}) and in the form of a regular sequence of acoustic peaks in its angular power spectrum (Fig.~\ref{fig:cmb_tt}).
 
 %%uk:2b402a4f
@@ -293,19 +294,20 @@ the inflaton oscillates according to $\phi(t) \approx \Phi_0(t)\sin(mt)$.
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:8277ff75
+%%uk:ec475671
 \begin{problem}{The Mathieu equation and parametric resonance}
 The equation for the mode $\chi_k$ during preheating has the form of
 a damped Mathieu equation.
 
-%%uk:57330c5b
+%%uk:5612d64e
 \begin{enumerate}
     \item Make the substitution $\chi_k = X_k \cdot a^{-3/2}$ and pass to the dimensionless
           time $z = mt$. Show that equation \eqref{eq:mathieu} reduces to
           \[
           \frac{d^2 X_k}{dz^2} + \bigl[A_k - 2q\cos(2z)\bigr] X_k = 0,
           \]
-          where $q = \dfrac{g^2\Phi_0^2}{4m^2}$. Why does the Hubble friction disappear after this substitution?
+          where $q = \dfrac{g^2\Phi_0^2}{4m^2}$, $A_k = \dfrac{k_\mathrm{phys}^2 + m_\chi^2}{m^2} + 2q$
+          (assume $a \propto t^{2/3}$). Why does the Hubble friction disappear after this substitution?
     \item Explain the physical meaning of the parameter $q$. In which case is the resonance most efficient?
     \item Why does the production of $\chi$ particles occur even from an initially vacuum state
           ($N_k = 0$)? What role do zero-point oscillations play here?
@@ -315,21 +317,21 @@ a damped Mathieu equation.
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:bed353b7
+%%uk:28011ad1
 \begin{problem}{Perturbative decay and the reheating temperature}
 After the end of preheating the remnants of the inflaton energy decay
 perturbatively with width $\Gamma_\phi$.
 
-%%uk:fb2b055f
+%%uk:3ea8975e
 \begin{enumerate}
     \item Using the system of equations \eqref{eq:reheat_rho_phi}--\eqref{eq:reheat_rho_r},
           show that in the regime $H \gg \Gamma_\phi$ the radiation density is
           $\rho_r \propto a^{-3/2}$. (Hint: assume that $\rho_\phi$ dominates
           and decays slowly.)
     \item The condition for the end of reheating: $H \approx \Gamma_\phi$. Using
-          $H^2 = \dfrac{8\pi G}{3}\rho_r$ and $\rho_r = \dfrac{\pi^2}{30}g_* T^4$,
+          $H^2 = \dfrac{\rho_r}{3M_{\mathrm{Pl}}^2}$ and $\rho_r = \dfrac{\pi^2}{30}g_* T^4$,
           derive the formula for the reheating temperature $T_{\mathrm{reh}} =
-          \left(\dfrac{90}{8\pi^3 g_*}\right)^{1/4} \sqrt{M_{\mathrm{Pl}}\Gamma_\phi}$.
+          \left(\dfrac{90}{\pi^2 g_*}\right)^{1/4} \sqrt{M_{\mathrm{Pl}}\Gamma_\phi}$.
     \item For a typical decay width $\Gamma_\phi \sim 10^5\ \text{GeV}$ estimate $T_{\mathrm{reh}}$.
           Is this temperature sufficient for the electroweak phase transition ($T \sim 100\ \text{GeV}$)?
 \end{enumerate}
@@ -338,7 +340,7 @@ perturbatively with width $\Gamma_\phi$.
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:668ec0ce
+%%uk:a76c5550
 \begin{problem}{Can preheating create an excess of dark matter?}
 
 %%uk:69aa1534
@@ -346,14 +348,21 @@ Parametric resonance can produce $\chi$ particles very efficiently,
 even if $\chi$ has no perturbative decay channels. Suppose
 that $\chi$ is a stable or long-lived dark matter candidate.
 
-%%uk:fd8ba2aa
+%%uk:7b241787
 \begin{enumerate}
-    \item Estimate the maximum number density $n_\chi$ that can be obtained
-          during preheating if the instability exponent is $\mu_k \sim 0.1$.
-    \item The present observed value of the dark matter density is $\Omega_{\mathrm{DM}} \approx 0.27$.
-          What mass $m_\chi$ must the particle have in order to make up all the dark matter
-          produced during preheating?
+    \item After how many oscillations of the inflaton do the occupation numbers $N_k \propto e^{2\mu_k mt}$
+          grow from ${\sim}1$ to ${\sim}10^{10}$ if the instability exponent is $\mu_k \sim 0.1$?
+    \item Suppose that a tenth of the inflaton energy density has been transferred to $\chi$ particles with
+          energies of order $m \approx 1.4\times10^{13}\ \text{GeV}$. Express their number density $n_\chi$
+          through $\rho_\phi$ and explain why the ratio $n_\chi/\rho_\phi$ does not change until the end of reheating.
+    \item Reheating ends at $T_{\mathrm{reh}} = 10^{9}\ \text{GeV}$, after which the ratio
+          $n_\chi/s$ is conserved, where $s = \dfrac{2\pi^2}{45}g_* T^3$ is the entropy density (today
+          $s_0 \approx 2.9\times10^3\ \text{cm}^{-3}$). For which mass $m_\chi$ would these particles make up
+          all the dark matter, $\Omega_c \approx 0.26$?
     \item Why is such a mechanism called \emph{non-perturbative} production of dark matter?
-          What advantages does it have over the thermal scenario?
+          How does it differ from the thermal scenario, in which the particles are at first
+          in equilibrium with the plasma and then stop annihilating (``freeze out'')?
 \end{enumerate}
+\textit{Answer:} part~1: about $20$ oscillations; part~2: $n_\chi \approx 0.1\,\rho_\phi/m$;
+part~3: $m_\chi \sim 0.1\ \text{MeV}$.
 \end{problem}

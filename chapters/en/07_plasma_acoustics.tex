@@ -25,18 +25,18 @@ gravitational attraction tries to compress matter into
 potential wells $\Phi$, while the internal pressure of the photon gas
 resists. The result is acoustic oscillations.
 
-%%uk:49e2ee5f
+%%uk:865ed673
 Before turning to the rigorous quantitative equations of relativistic
 kinetics, let us picture these processes physically and visually.
 
-%%uk:350a1bc3
+%%uk:c8ec7e4a
 The cosmological medium of that time can be compared to a giant
 elastic trampoline. The role of the trampoline fabric itself is played by the fabric of
 spacetime (the gravitational field). The primordial curvature perturbations
 $\mathcal{R}_k$ that the Universe inherited from inflation are the initial
 irregularities---the ``dents'' and ``bumps'' on the fabric of this trampoline.
 
-%%uk:615e2996
+%%uk:08f525f9
 Cold dark matter, which has almost no pressure of its own and is completely
 ``transparent'' to photon radiation, tries to react to the
 primordial irregularities $\mathcal{R}_k$ first.
@@ -44,7 +44,7 @@ However, in the radiation-dominated epoch the growth of its perturbations is hin
 the so-called \emph{M\'esz\'aros effect} \cite{Meszaros1974}: since the
 radiation energy density prevails, the Hubble parameter is
 determined by it, and this retards the gravitational collapse of dark
-matter---the perturbations of its density grow only logarithmically in $a$,
+matter---the perturbations of its density grow only as $\ln a$,
 not as a power law.
 The situation changes radically after the epoch of matter--radiation
 equality ($z_{\text{eq}} \approx 3400$). Having shed these constraints,
@@ -97,7 +97,7 @@ how exactly these laws of motion are derived from the energy--momentum tensor.
 \begin{center}
 \begin{tikzpicture}[roadmap]
 
-%%uk:3d18e0ef
+%%uk:18f38ea4
 % Main nodes
 \node[box] (R) {$\mathcal{R}_k$};
 \node[box, right=of R] (Phi) {$\Phi_k$};
@@ -126,14 +126,14 @@ how exactly these laws of motion are derived from the energy--momentum tensor.
 \node[font=\tiny\bfseries, text=red!70!black, above=0.15cm of Dl] {Angular spectrum};
 \node[font=\tiny\bfseries, text=green!70!black, above=0.15cm of BAO,  align=center] {Standard\\ ruler};
 
-%%uk:7e443ead
+%%uk:72b9d909
 % Explanations below
 \node[font=\scriptsize, gray, below=0.15cm of R] {$\Phi_k = -\frac{2}{3}\mathcal{R}_k$};
 \node[font=\scriptsize, gray, below=0.15cm of Phi] {driving force};
 \node[font=\scriptsize, gray, below=0.15cm of Theta] {$\Theta_0'' + c_s^2k^2\Theta_0 = -\frac{k^2}{3}\Phi$};
-\node[font=\scriptsize, gray, below=0.15cm of freeze] {$r_s \approx 144$ Mpc};
+\node[font=\scriptsize, gray, fill=white, inner sep=1pt, below=0.25cm of freeze] {$r_s \approx 144$ Mpc};
 \node[font=\scriptsize, gray, below=0.15cm of Dl] {acoustic peaks};
-\node[font=\scriptsize, gray, below=0.15cm of BAO] {excess of $P(k)$ at $r_s$};
+\node[font=\scriptsize, gray, below=0.15cm of BAO] {excess of correlations at $r_d$};
 
 %%uk:c9074094
 \end{tikzpicture}
@@ -169,32 +169,32 @@ Each mode $k$ oscillates independently, but all start
 from the same cosine phase---a consequence of the coherence
 of the inflationary initial conditions.
 
-%%uk:a1e77799
+%%uk:22692d75
 \medskip
 \noindent\textbf{Step 3: $\Theta_0(k,\eta_{\text{rec}})$---a ``snapshot''.}
-At the moment of recombination ($z \approx 1100$) the photons detach
+At the moment of recombination ($z_* \approx 1090$) the photons detach
 from the baryons and fly freely toward us. The acoustic oscillations
 are ``frozen'' in the state in which recombination caught them.
 The maximum distance that a sound wave managed to travel---%
-the sound horizon $r_s \approx 144$~Mpc (by the drag epoch, $z_d \approx 1060$, it grows to $r_d\approx147$~Mpc)---is the only
-linear scale in the problem.
+the sound horizon $r_s \approx 144$~Mpc---is the main
+linear scale in the problem. (By the baryon drag epoch, $z_d \approx 1060$, it grows to $r_d\approx147$~Mpc.)
 
-%%uk:3b2b4da9
+%%uk:a94ddc6c
 \medskip
 \noindent\textbf{Step 4: $\Theta_0(k,\eta_{\text{rec}}) \to \mathcal{D}_\ell^{TT}$---projection onto the sky.}
 The spatial field $\Theta_0(\mathbf{r},\eta_{\text{rec}})$ is projected
 onto the celestial sphere: the modes that at the moment of recombination were at the point of
 maximum compression or expansion give the peaks of the angular
 spectrum $\mathcal{D}_\ell^{TT}$. The positions of the peaks are set
-by $r_s$ (together with the distance to the last scattering surface), and their relative heights by the baryon density
+by the ratio $r_s/d_M$, where $d_M$ is the distance to the last scattering surface, and their relative heights by the baryon density
 $\Omega_b h^2$ and dark matter $\Omega_c h^2$.
 
-%%uk:14790a53
+%%uk:52bdc9b2
 \medskip
-\noindent\textbf{Step 5: BAO---the same $r_s$ in galaxies.}
-The same sound horizon leaves a trace in baryonic
+\noindent\textbf{Step 5: BAO---the trace of the sound horizon in galaxies.}
+The sound horizon at the baryon drag epoch, $r_d$, leaves a trace in baryonic
 matter as well: after recombination the baryons ``freeze'' at
-the radius $r_s$ around each primordial inhomogeneity.
+the radius $r_d$ around each primordial inhomogeneity.
 Today this shows up as an excess in the galaxy correlation
 function at a distance of $\sim 147$~Mpc---%
 a ``standard ruler'' for measuring $H(z)$.
@@ -307,7 +307,7 @@ $\theta > 0$ means divergence, $\theta < 0$ means contraction.) Here:
         wells ($\Phi<0$ gives $\theta'<0$, that is, contraction).
 \end{itemize}
 
-%%uk:886ef458
+%%uk:8ab4d207
 For the combined photon--baryon fluid with the parameter
 $R \equiv 3\bar\rho_b/4\bar\rho_\gamma$\footnote{%
 The factor $3/4$ is not arbitrary: in relativistic
@@ -326,7 +326,9 @@ so the baryon pressure is negligible and the pressure of the plasma is
 determined exclusively by the photons.%
 }
 the Euler equation~\eqref{eq:euler_general} after linearisation
-and taking tight coupling into account takes the form
+and taking tight coupling into account (frequent Thomson scattering holds photons and
+baryons together as a single fluid with a common velocity and the inertia
+$\tfrac{4}{3}\bar\rho_\gamma(1+R)$) takes the form
 \begin{equation}\label{eq:euler_photon_baryon}
   \theta' + \mathcal{H}\frac{R}{1+R}\,\theta
   = \frac{k^2}{1+R}\,\Theta_0 + k^2\Phi,
@@ -363,15 +365,15 @@ plasma in causal contact and able to
 oscillate coherently. At super-horizon scales
 ($k \ll \mathcal{H}$) the modes are frozen.
 
-%%uk:29488cd1
+%%uk:45b12d92
 To see the structure of the oscillator explicitly, let us eliminate
 $\theta$ from the system~\eqref{eq:continuity_photon}
 and~\eqref{eq:euler_photon_baryon}: differentiate the first
 equation with respect to $\eta$ and substitute $\theta'$ from the second.
-In the conformal-Newtonian gauge $\Phi = \Psi$;
-neglecting the terms with $\mathcal{H}$ and $\Phi'$ at sub-horizon
-scales---we obtain the equation of a forced acoustic
-oscillator:
+In the absence of anisotropic stress $\Phi = \Psi$; at sub-horizon scales we neglect
+the derivatives of the potential $\Phi'$ but keep the term with $\mathcal{H}$: since
+$R \propto a$, we have $R' = \mathcal{H}R$, and this term yields the derivative of the factor $(1+R)$.
+We obtain the equation of a forced acoustic oscillator:
 \begin{equation}\label{eq:acoustic_preview}
   \frac{d}{d\eta}\bigl[(1+R)\,\delta_\gamma'\bigr]
   + \frac{k^2}{3}\,\delta_\gamma
@@ -417,7 +419,7 @@ completely encoded in the parameter $R$---through the
 effective inertia $(1+R)$ and the speed of sound
 $c_s = 1/\sqrt{3(1+R)}$.
 
-%%uk:3417dd31
+%%uk:85313686
 Each mode $k$ oscillates independently. The initial condition
 for all modes is set by the inflationary perturbation $\mathcal{R}_k$ (Chapter~\ref{sec:quantum}):
 on entering the horizon $\delta_\gamma \propto \mathcal{R}_k$
@@ -427,8 +429,8 @@ with zero velocity from the extreme displacement from equilibrium, in the cosine
 The displacement from equilibrium therefore varies as
 $\mathcal{R}_k\cos(k r_s(\eta))$,
 where $r_s = \int_0^\eta c_s\,d\eta'$ is the sound horizon.
-Since the initial phase is the same for all modes with the same $k$
-regardless of their spatial position, the oscillations are
+Since the initial phase is the same for all modes with a given $|\mathbf{k}|$
+regardless of the direction of the wavevector, the oscillations are
 \emph{coherent}---this is what produces the sharp acoustic
 peaks in the CMB spectrum, in contrast to incoherent sources
 such as topological defects, which give only a smooth hump
@@ -446,7 +448,7 @@ such as topological defects, which give only a smooth hump
 \definecolor{modesum}{RGB}{186,117,23}
 \definecolor{recline}{RGB}{31,119,180}
 
-%%uk:118af11d
+%%uk:f3913cb2
 \begin{tikzpicture}
 \begin{axis}[
     width  = \linewidth,
@@ -492,7 +494,7 @@ such as topological defects, which give only a smooth hump
     { ( -cos(deg(pi*x/147))
         + 0.6*cos(deg(2*pi*x/147))
         - 0.35*cos(deg(3*pi*x/147)) ) / 1.3 };
-\addlegendentry{$\sum \delta_\gamma$ — observed distribution}
+\addlegendentry{$\sum \delta_\gamma$---observed distribution}
 \node[recline, font=\scriptsize, anchor=north] at (axis cs:147,-1.52)
     {$147\,\text{Mpc}$};
 \end{axis}
@@ -508,13 +510,13 @@ The figure is schematic: the relative amplitudes of the modes are arbitrary.}
 \label{fig:acoustic_modes_B}
 \end{figure}
 
-%%uk:7fea0a46
+%%uk:d726a511
 It is convenient to introduce a short notation for the direction-averaged
 temperature fluctuation\footnote{%
 Strictly speaking, $\Theta_0$ is the zeroth moment (monopole) of the
 expansion of $\delta T/T$ in spherical harmonics over the direction of the
-photon momentum; this will become clearer in the chapter on CMB anisotropies, where the full hierarchy
-$\Theta_0, \Theta_1, \Theta_2,\ldots$ is considered}:
+photon momentum. The higher moments ($\Theta_1$, the dipole, $\Theta_2$, the quadrupole, etc.) are not
+needed here; the quadrupole will be needed for polarisation (Chapter~\ref{sec:pol}).}:
 \begin{equation}\label{eq:Theta0_def}
   \Theta_0 \equiv \frac{\delta_\gamma}{4} = \frac{\delta T}{T},
 \end{equation}
@@ -524,7 +526,7 @@ so $\delta_\gamma \equiv \delta\rho_\gamma/\bar\rho_\gamma
 = 4\,\delta T/T$.
 The factor~$4$ is simply the exponent.}.
 
-%%uk:44ec010a
+%%uk:de1a8e16
 Let us substitute $\delta_\gamma = 4\Theta_0$ into the oscillator
 equation~\eqref{eq:acoustic_preview}:
 \begin{equation*}
@@ -549,14 +551,20 @@ Here $c_s$ is the speed of sound~\eqref{eq:sound_speed}.
 The right-hand side is a constant external force (a shift of the equilibrium
 by the gravitational potential of dark matter).
 
-%%uk:66cfe792
+%%uk:33c236d0
 If $R$ is treated as constant, the solution with $\Theta_0'(0)=0$ is a cosine plus a shift of the equilibrium:
 \[
   \Theta_0(k,\eta)
   = \bigl[\Theta_0(0) + (1+R)\Phi\bigr]\cos(k c_s \eta)
     - (1+R)\Phi.
 \]
-For adiabatic initial conditions in the radiation epoch ($\Theta_0(0) = -\Phi/2$,
+For adiabatic initial conditions\footnote{Outside the horizon ($k \ll \mathcal{H}$,
+$\Phi = \mathrm{const}$) the time component of the Einstein equations gives
+$\delta\rho/\bar\rho = -2\Phi$. In the radiation epoch this means $\delta_\gamma = -2\Phi$,
+that is, $\Theta_0 = -\Phi/2$. In the matter-dominated epoch $\delta_m = -2\Phi$, and for
+adiabatic perturbations (a common time shift of all components)
+$\delta_\gamma = \tfrac{4}{3}\delta_m$, whence $\Theta_0 = -\tfrac{2}{3}\Phi$.}
+in the radiation epoch ($\Theta_0(0) = -\Phi/2$,
 $\Theta_0'(0) = 0$) in the approximation $R \ll 1$:
 \begin{equation}\label{eq:Theta0_solution}
   \Theta_0(k,\eta) \approx \frac{\Phi}{2}\cos(k c_s \eta) - \Phi,
@@ -597,7 +605,7 @@ a smeared hump instead of sharp peaks.
 \definecolor{modethree}{RGB}{127,119,221}
 \definecolor{recline}{RGB}{31,119,180}
 
-%%uk:810a3780
+%%uk:691c1112
 \begin{tikzpicture}
 \begin{axis}[
     width  = \linewidth,
@@ -661,15 +669,15 @@ recombination $\eta_{\rm rec}$.}
 \section{Recombination, the sound horizon and BAO}\label{sec:recombination}
 %% --------------------------------------------------------
 
-%%uk:95aff0ca
+%%uk:84a6a32c
 Acoustic oscillations continue until \emph{recombination}
-($z_\mathrm{rec} \approx 1100$, $T \approx 3000$~K):
+($z_* \approx 1090$, $T \approx 3000$~K):
 protons capture electrons, ionisation stops,
 Thomson scattering switches off and photons begin to
 propagate freely. The plasma is ``frozen'' in the state
 in which recombination caught it.
 
-%%uk:006a50b4
+%%uk:fd34fc57
 The maximum distance that a sound wave managed to travel
 from the beginning of the hot epoch to recombination is
 the \emph{sound horizon radius}:
@@ -678,13 +686,16 @@ the \emph{sound horizon radius}:
     = \int_{\eta_\mathrm{reh}}^{\eta_\mathrm{rec}} c_s(\eta)\,d\eta
     \approx 144\,\mathrm{Mpc}
 \end{equation}
-(for $z_*\approx1090$; by the drag epoch, $z_d\approx1060$, the horizon grows to
+(for $z_*\approx1090$; by the baryon drag epoch, $z_d\approx1060$, the horizon grows to
 $r_d\approx147$~Mpc, and it is this value that enters BAO).
 Here $\eta_\mathrm{reh}$ is the moment of reheating (the beginning of the hot
 epoch); since $c_s \to 1/\sqrt{3}$ at early times,
 the lower limit practically does not affect the result and one often
 writes $0$.
-This is the only linear scale in the problem. Modes that at the moment of
+This is the main linear scale in the problem. A second, smaller scale
+arises because the mean free path of photons is finite: they diffuse from hot
+regions into cold ones and smooth out oscillations with $k \gtrsim 0.1\ \text{Mpc}^{-1}$.
+This is \emph{Silk damping}; it cuts off the CMB spectrum at $\ell \gtrsim 1000$. Modes that at the moment of
 recombination were at the point of maximum compression
 or expansion show up in the CMB temperature spectrum
 as a series of \emph{acoustic peaks}---in more detail
@@ -693,17 +704,17 @@ The spatial distribution $\delta_\gamma(r)$ at that moment---%
 a ``snapshot'' of the frozen oscillations---is shown in
 Fig.~\ref{fig:acoustic_modes_B}.
 
-%%uk:46908a80
+%%uk:c1351ff8
 But acoustic waves leave a trace not only in photons.
 After recombination the photons went away, and baryonic matter
-``froze'' in the form of a spherical shell of radius $r_s$
+``froze'' in the form of a spherical shell of radius $r_d$
 around each initial dark matter inhomogeneity
 (Fig.~\ref{fig:bao_profile}). These are \textbf{baryon
 acoustic oscillations (BAO)} \cite{eisenstein_2005}.
 The figure shows the baryon density profile around
 a point-like primordial perturbation: the $r$ axis is the distance
 from the centre of the perturbation, the curve is the excess of baryon density.
-The sharp peak at $r \approx r_s \approx 147$~Mpc is
+The sharp peak at $r \approx r_d \approx 147$~Mpc is
 the ``echo'' of the sound wave frozen at the epoch of
 baryon drag ($z_d \approx 1060$, close to recombination).
 
@@ -735,13 +746,13 @@ baryon drag ($z_d \approx 1060$, close to recombination).
     ] {exp(-0.015*x) + 0.35*exp(-((x-147)/12)^2)};
     \addlegendentry{Matter density profile}
 
-%%uk:96e39c35
+%%uk:efa02f61
     \draw[dashed, color=theoryred, line width=1pt]
       (axis cs:147,-0.05) -- (axis cs:147,0.9);
     \node[anchor=south, color=theoryred, font=\footnotesize]
-      at (axis cs:147,0.9) {$r_s \approx 147\text{ Mpc}$};
+      at (axis cs:147,0.9) {$r_d \approx 147\text{ Mpc}$};
 
-%%uk:a578453f
+%%uk:9f2b4c2b
     \node[anchor=west, color=gray, font=\scriptsize]
       at (axis cs:165,0.2) {Silk damping};
     \draw[->, color=gray, >=stealth]
@@ -751,20 +762,21 @@ baryon drag ($z_d \approx 1060$, close to recombination).
 \caption{A schematic profile of the propagation of a primordial
   adiabatic perturbation in the baryon component of the plasma
   (a model curve). The excess of matter at the radius of the
-  sound horizon $r_s$ corresponds to the present-day
+  sound horizon $r_d$ corresponds to the present-day
   BAO scale.}
 \label{fig:bao_profile}
 \end{figure}
 
-%%uk:6ffeecf9
+%%uk:4d7edde4
 In the present epoch the BAO scale shows up as a fixed
 excess in the spatial correlation function of the galaxy distribution
-at a distance of $\sim 147$~Mpc. Since $r_s$ is
+at a distance of $\sim 147$~Mpc. Since $r_d$ is
 fixed by the linear physics of the early
 Universe~\eqref{eq:sound_horizon}, BAO is an ideal
 ``standard ruler'': by measuring this scale at different
 redshifts one obtains the ratios $d_M(z)/r_d$ and $c/[H(z)\,r_d]$.
-By themselves BAO data determine only the product $H_0 r_d$; to find $H(z)$ and the
+By themselves BAO data determine not $H_0$ but only the product $H_0 r_d$ (and $\Omega_m$, from the
+dependence on $z$); to find $H(z)$ and the
 parameters of dark energy, the length of the ruler $r_d$ is taken from the CMB or,
 independently of it, from big-bang nucleosynthesis.
 
@@ -779,9 +791,9 @@ physics of the early Universe (the speed of sound and the moment when the
 baryons were released from the photons), which is well known---so the ``ruler'' is reliable.
 \end{keybox}
 
-%%uk:c5390761
-The same sound horizon $r_s$ that determines the BAO scale
-in the galaxy distribution is also responsible for the position of the
+%%uk:39df260d
+The sound horizon sets the BAO scale in the galaxy distribution ($r_d$), and,
+taken at recombination ($r_s$), it is also responsible for the position of the
 acoustic peaks in the CMB temperature spectrum. Exactly how
 these peaks are formed---and which other effects are
 superimposed on them---is considered in the next chapter.
@@ -838,7 +850,7 @@ where $c_s^2 = 1/3$.
 \begin{problem}{The sound horizon and its value}
 The sound horizon is defined as $r_s(\eta_{\text{rec}}) = \int_0^{\eta_{\text{rec}}} c_s(\eta)\,d\eta$.
 
-%%uk:7e1834d9
+%%uk:fdda9619
 \begin{enumerate}
     \item In the radiation-dominated epoch $c_s = 1/\sqrt{3}$ (in units $c=1$),
           and conformal time $\eta \propto a$. Show that $r_s(\eta_{\text{rec}}) \approx \frac{1}{\sqrt{3}}\eta_{\text{rec}}$.
@@ -878,19 +890,19 @@ while $\rho_\gamma \propto a^{-4}$. At the moment of recombination $R \sim 0.6$.
 %%uk:24f0fd64
 \begin{problem}{Can acoustic oscillations be seen in the distribution of galaxies today?}
 
-%%uk:9b48ce31
+%%uk:659d435a
 After recombination baryonic matter ``freezes'' at the radius of the sound
-horizon $r_s$ around each primordial dark matter inhomogeneity.
-This creates an excess probability of finding galaxies at a distance of $\sim r_s$
+horizon $r_d$ around each primordial dark matter inhomogeneity.
+This creates an excess probability of finding galaxies at a distance of $\sim r_d$
 from one another.
 
-%%uk:08a61aa9
+%%uk:e48afbf9
 \begin{enumerate}
-    \item Estimate the physical scale $r_s$ in the present epoch (taking the expansion into account).
+    \item Estimate the physical scale $r_d$ in the present epoch (taking the expansion into account).
           Express it in Mpc.
     \item What angular scale $\theta$ on the sky corresponds to this distance
           at redshift $z \sim 0.5$? ($d_A(z)$ is the angular distance.)
-    \item Why does measuring BAO at different $z$ make it possible to determine $H(z)$
-          independently of the distance calibration?
+    \item Why does measuring BAO at different $z$ make it possible to determine $H(z)\,r_d$
+          without the distance ladder? What else is needed to find $H(z)$ itself?
 \end{enumerate}
 \end{problem}

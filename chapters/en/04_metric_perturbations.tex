@@ -56,16 +56,16 @@ studied separately:
 \section{The Conformal Newtonian Gauge}\label{sec:conformal_newtonian}
 %% --------------------------------------------------------
 
-%%uk:773e19bb
+%%uk:ee31f4cb
 The equations of general relativity are generally covariant, which gives
 freedom in the choice of spacetime coordinates. In the linearised theory of
 cosmological perturbations this covariance leads to purely
 gauge degrees of freedom, which are artefacts of the coordinate
 description and have no direct physical meaning. To remove this
 ambiguity and fix the physical modes we use the
-\emph{conformal Newtonian} (longitudinal) gauge. In this formulation
-the off-diagonal components of the metric vanish identically, and the perturbed
-interval takes the form:
+\emph{conformal Newtonian} (longitudinal) gauge. In it scalar perturbations contribute neither to $g_{0i}$ nor to the off-diagonal
+part of $g_{ij}$; together with tensor perturbations (vector ones decay quickly, so they are
+dropped) the interval takes the form:
 \begin{equation}\label{eq:perturbed_metric}
   ds^2 = a^2(\eta)\Bigl[
     -(1 + 2\Phi)\,d\eta^2
@@ -77,7 +77,7 @@ potentials $\Phi$ and $\Psi$ \cite{bardeen_1980}, which in the quasi-static
 limit on sub-horizon scales reduce to the classical
 Newtonian potential, while $h_{ij}$ accounts for the tensor perturbations.
 
-%%uk:3697f053
+%%uk:20bd527b
 The physical meaning of each term:
 \begin{enumerate}
   \item $\Phi$~--- the Newtonian gravitational potential:
@@ -123,10 +123,14 @@ of the inflaton~--- is the subject of the next chapter.
 In the linear theory of cosmological perturbations the FLRW metric with small deviations
 is decomposed into scalar, vector and tensor sectors.
 
-%%uk:c64076fb
+%%uk:f3104008
 \begin{enumerate}
     \item How many independent degrees of freedom does each sector
-          (S, V, T) have in the perturbed metric? Explain why tensor perturbations
+          (S, V, T) have in the perturbed metric before and after gauge fixing?
+          (\emph{Hint:} decompose the ten components $\delta g_{\mu\nu}$ as follows: $\delta g_{00}$ is a scalar;
+          $\delta g_{0i}$ is the gradient of a scalar plus a divergence-free vector; $\delta g_{ij}$ is two
+          scalars, a divergence-free vector and a transverse traceless tensor. A change of
+          coordinates removes two scalars and one vector.) Explain why tensor perturbations
           describe only two polarisations of gravitational waves.
     \item Why do scalar, vector and tensor perturbations evolve
           independently at linear order? Which property of the background
@@ -147,7 +151,7 @@ In the conformal Newtonian (longitudinal) gauge the perturbed metric has the for
 ds^2 = a^2(\eta)\left[-(1 + 2\Phi)\,d\eta^2 + \bigl((1 - 2\Psi)\,\delta_{ij} + h_{ij}\bigr)\,dx^i dx^j\right].
 \]
 
-%%uk:c869b714
+%%uk:448fca19
 \begin{enumerate}
     \item Explain the physical meaning of the potentials $\Phi$ and $\Psi$.
           When do they coincide ($\Phi = \Psi$)?

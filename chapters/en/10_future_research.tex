@@ -19,28 +19,28 @@ Models with a local break in the primordial power spectrum are interesting becau
 \label{sec:tensions}
 %% --------------------------------------------------------
 
-%%uk:04ee62ba
-Despite its outstanding empirical success, the $\Lambda$CDM model is under pressure from two
-persistent observational discrepancies---so-called \emph{tensions}---%
+%%uk:29393655
+Despite its outstanding empirical success, the $\Lambda$CDM model faces several
+observational discrepancies of varying reliability---so-called \emph{tensions}---%
 between independent methods of measuring its parameters. Unlike the problems of
 flatness, the horizon and the initial perturbations (which inflation solves),
 these tensions remain open and are an active field of current research.
 
-%%uk:dffe65c6
+%%uk:6dd7ff54
 \textbf{The Hubble tension.}
-A direct local measurement of $H_0$ using nearby objects (calibration of type Ia supernovae through Cepheids and the TRGB) gives $H_0 \approx 73.0 \pm 1.0\,\text{km/s/Mpc}$. However, the value inferred within standard $\Lambda$CDM from the angular scale of the CMB acoustic peaks measured by \emph{Planck} (that is, from the physics of the early Universe at $z \sim 1100$) is $H_0 = 67.4 \pm 0.5\,\text{km/s/Mpc}$. The statistical significance of the discrepancy exceeds $5\sigma$.
+A direct local measurement of $H_0$ using nearby objects (calibration of type Ia supernovae through Cepheids, the SH0ES project) gives $H_0 \approx 73.0 \pm 1.0\,\text{km/s/Mpc}$. However, the value inferred within standard $\Lambda$CDM from the angular scale of the CMB acoustic peaks measured by \emph{Planck} (that is, from the physics of the early Universe at $z \sim 1100$) is $H_0 = 67.4 \pm 0.5\,\text{km/s/Mpc}$. The statistical significance of the discrepancy reaches ${\sim}5\sigma$.
 
-%%uk:08fb4f60
-Local measurements are not unanimous: calibration through TRGB/JWST (CCHP) gives values closer to $70\,\text{km/s/Mpc}$. Note that $H_0$ from the CMB is fixed mainly by the angular scale $\theta_*=r_s/D_M$, where $r_s$ is determined by the physics before recombination ($\Omega_bh^2$, $\Omega_mh^2$), and not by the primordial spectrum at small scales; the inverse BAO+BBN distance ladder also gives $H_0\approx 68$. Therefore a modification of the primordial spectrum at small scales by itself is unlikely to shift $H_0$ to $73$; this is a question for quantitative testing (MCMC), not an established mechanism. More realistic candidates are a change in $r_s$ (early dark energy, etc.).
+%%uk:7f76ffb3
+Local measurements are not unanimous: calibration of supernovae by the brightness of the brightest red giants (TRGB, \emph{tip of the red giant branch}) and by other indicators from JWST data (the CCHP programme, Chicago--Carnegie Hubble Program) gives values closer to $70\,\text{km/s/Mpc}$. Note that $H_0$ from the CMB is fixed mainly by the angular scale $\theta_*=r_s/d_M$, where $r_s$ is determined by the physics before recombination ($\Omega_bh^2$, $\Omega_mh^2$), and not by the primordial spectrum at small scales; the inverse distance ladder (BAO, with $r_d$ taken from the baryon density given by primordial nucleosynthesis, BBN) also gives $H_0\approx 68$. Therefore a modification of the primordial spectrum at small scales by itself is unlikely to shift $H_0$ to $73$; this is a question for quantitative testing (MCMC), not an established mechanism. More realistic candidates are a change in $r_s$ (early dark energy, etc.).
 
-%%uk:d7dfa8de
-A further complication comes from the results of the \emph{DESI} survey~\cite{DESI2024}. BAO measurements in seven redshift bins (effective $z \approx 0.3$--$2.33$, Fig.~\ref{fig:bao_all}, DR1) in combination with CMB and supernova data show ($2.5\sigma$--$3.9\sigma$, depending on the supernova dataset; with DR2 data, 2025, the significance rose to $\sim 2.8$--$4.2\sigma$) a deviation of the dark energy equation of state from $w=-1$. In particular, in the $w_0 w_a$CDM model the best fit gives $w_0 > -1$, $w_a < 0$---that is, $w(z)$ crosses the value $-1$, and the density of dark energy in the present epoch decreases with time (dark energy weakens). If this is confirmed by future data, the standard cosmological constant $\Lambda$ will turn out to be only an approximation. This is essential for our approach: dynamical dark energy changes the background evolution $H(z)$ and the distances $D_M(z)$ at $z\lesssim2$, and hence the derived $H_0$, $\Omega_m$ (it changes the sound horizon $r_s$ itself only if it is significant in the early Universe). A complete analysis must take both sources of freedom into account simultaneously.
+%%uk:ea421236
+A further complication comes from the results of the \emph{DESI} survey~\cite{DESI2024}. BAO measurements in seven redshift bins (effective $z \approx 0.3$--$2.33$, Fig.~\ref{fig:bao_all}, DR1) in combination with CMB and supernova data show ($2.5\sigma$--$3.9\sigma$, depending on the supernova dataset; with DR2 data, 2025, the significance rose to $\sim 2.8$--$4.2\sigma$) a deviation of the dark energy equation of state from $w=-1$. In particular, in the $w_0 w_a$CDM model, where $w(a) = w_0 + w_a(1-a)$, the best fit gives $w_0 > -1$, $w_a < 0$---that is, $w(z)$ crosses the value $-1$, and the density of dark energy in the present epoch decreases with time (dark energy weakens). If this is confirmed by future data, the standard cosmological constant $\Lambda$ will turn out to be only an approximation. This is also essential for models with a spectral break: dynamical dark energy changes the background evolution $H(z)$ and the distances $d_M(z)$ at $z\lesssim2$, and hence the derived $H_0$, $\Omega_m$ (it changes the sound horizon $r_s$ itself only if it is significant in the early Universe). A complete analysis must take both sources of freedom into account simultaneously: the shape of the primordial spectrum and the change of $w$ with time.
 
 %%uk:1c45e469
 \pgfplotstableread[col sep=space]{data/DV_data.dat}{\dvobs}
 \pgfplotstableread[col sep=space]{data/DM_data.dat}{\dmobs}
 
-%%uk:69ccc4a2
+%%uk:4d828a53
 % -------------------------------------------------------
 % Plot: D_M/r_d and D_V/r_d — all points together
 % -------------------------------------------------------
@@ -53,7 +53,7 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
     xmin = 0.0, xmax = 2.6,
     ymin = 0,   ymax = 44,
     xlabel = {Redshift $z$},
-    ylabel = {$D_M/r_d$ or $D_V/r_d$},
+    ylabel = {$d_M/r_d$ or $D_V/r_d$},
     label style      = {font=\small},
     tick label style = {font=\footnotesize},
     axis lines  = left,
@@ -80,9 +80,9 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
     set samples 300;
     plot [x=0.01:2.6] DMfun(x)/147.09
 };
-\addlegendentry{Planck: $D_M/r_d$, $H_0{=}67.4$, $\Omega_m{=}0.315$}
+\addlegendentry{Planck: $d_M/r_d$, $H_0{=}67.4$, $\Omega_m{=}0.315$}
 
-%%uk:41bb4212
+%%uk:9a0bc683
 % Крива SH0ES H0=73.0
 \addplot[
     dashed, color=red!80!black, line width=1.5pt,
@@ -93,7 +93,7 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
     set samples 300;
     plot [x=0.01:2.6] DMfun(x)/147.09
 };
-\addlegendentry{SH0ES: $D_M/r_d$, $H_0{=}73.0$, $\Omega_m{=}0.315$}
+\addlegendentry{SH0ES: $d_M/r_d$, $H_0{=}73.0$, $\Omega_m{=}0.315$}
 
 %%uk:3f238bf8
 % D_V для Planck
@@ -109,7 +109,7 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
 };
 \addlegendentry{Planck: $D_V/r_d$}
 
-%%uk:fbe67426
+%%uk:44db3874
 % D_M точки (DESI LRG, ELG, Lya) — зелені кружки
 \addplot[
     only marks, mark=*, mark size=2.2pt,
@@ -119,7 +119,7 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
         error bar style={line width=0.8pt, color=green!60!black},
         error mark options={rotate=90, mark size=3pt, line width=0.8pt},
 ] table[x=z, y=DM_rd, y error=eDM] {\dmobs};
-\addlegendentry{$D_M/r_d$ (DESI LRG, ELG, Ly$\alpha$)}
+\addlegendentry{$d_M/r_d$ (DESI LRG, ELG, Ly$\alpha$)}
 
 %%uk:4100dfcd
 % D_V точки (6dFGS, SDSS MGS, DESI BGS, DESI QSO) — сині квадрати
@@ -148,12 +148,12 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
 \node[font=\scriptsize, anchor=west] at (axis cs:0.305, 7.93)  {DESI BGS};
 \node[font=\scriptsize, anchor=north west] at (axis cs:1.50, 25.9) {DESI QSO};
 
-%%uk:5911f294
+%%uk:40368ae0
 \end{axis}
 \end{tikzpicture}
-\caption{BAO distances $D_\text{M}/r_d$ (circles) and $D_\text{V}/r_d$ (squares) as functions of
-redshift. The solid curve is $D_\text{M}/r_d$ for Planck $\Lambda$CDM ($H_0 = 67.4\,\text{km/s/Mpc}$),
-the dashed one is the same for SH0ES ($H_0 = 73.0\,\text{km/s/Mpc}$), the dotted one is $D_\text{V}/r_d$ for Planck;
+\caption{BAO distances: $d_M/r_d$ (circles) and $D_V/r_d$ (squares) as functions of
+redshift. The solid curve is $d_M/r_d$ for Planck $\Lambda$CDM ($H_0 = 67.4\,\text{km/s/Mpc}$),
+the dashed one is the same for SH0ES ($H_0 = 73.0\,\text{km/s/Mpc}$), the dotted one is $D_V/r_d$ for Planck;
 $\Omega_m = 0.315$, $r_d = 147.09\,\text{Mpc}$. Data from DESI~DR1~\cite{DESI2024}, 6dFGS and SDSS~MGS.
 At small $z$ both quantities tend to $cz/(H_0 r_d)$ and almost coincide (at $z=0.3$ the difference is $\sim3\%$),
 while at larger $z$ they diverge, so the squares should be compared with the dotted curve.}
@@ -167,21 +167,22 @@ where $\Omega_m$ is the total relative matter density in the Universe, and $\sig
 key cosmological parameter that determines the root-mean-square amplitude
 of linear matter density fluctuations within a sphere of radius $8\,h^{-1}\,\text{Mpc}$.
 
-%%uk:d6a787bd
-The scale $8\,h^{-1}\,\text{Mpc} \approx 11\,\text{Mpc}$ is not chosen arbitrarily: it is
+%%uk:93cdcd6d
+The scale $8\,h^{-1}\,\text{Mpc} \approx 12\,\text{Mpc}$ is not chosen arbitrarily: it is
 at this scale that nonlinear collapse of matter is just beginning today
 ($\delta\rho/\rho \sim 1$), that is, it is the natural threshold between the linear and
 nonlinear regimes of structure formation. A value $\sigma_8 \approx 0.8$ means
-that a typical density fluctuation in a sphere of radius $\sim 11\,\text{Mpc}$ reaches
+that a typical density fluctuation in a sphere of radius $\sim 12\,\text{Mpc}$ reaches
 $\sim 80\%$ of the mean density---the Universe at this scale is already noticeably
 ``lumpy''.
 
-%%uk:c1bed78d
-The parameter $\sigma_8$ first acquired importance as a normalisation constant in fitting the
+%%uk:d6849bbe
+Historically this radius was chosen from galaxy counts: in such spheres the relative scatter of
+the number of galaxies is close to unity. Today $\sigma_8$ is also computed from the
 CMB angular spectrum: Planck precisely measures the product $A_s e^{-2\tau}$, where $A_s$ is the
 amplitude of the primordial spectrum and $\tau$ is the optical depth of reionisation. After
-fixing $\tau$ from large-scale polarisation we obtain $A_s$, and through the
-transfer function---$\sigma_8$. This is why $\sigma_8$ is a \emph{computed}
+fixing $\tau$ from polarisation on large angular scales we obtain $A_s$, and through the
+transfer function---$\sigma_8$. In such an analysis $\sigma_8$ is a \emph{computed}
 parameter of the $\Lambda$CDM model, not a directly measured one.
 
 %%uk:86ae5c62
@@ -193,17 +194,17 @@ than is predicted by evolution from the epoch of recombination in $\Lambda$CDM
 ($S_8 \approx 0.83$). The discrepancy was $\sim 2$--$3\sigma$; the most recent KiDS-Legacy analysis (2025)
 gives a value compatible with Planck, so the status of this tension is currently ambiguous.
 
-%%uk:a036511f
+%%uk:0fffb2e6
 The physical meaning of the tension is this: the Universe we observe today is
 \emph{less} clustered than the one predicted by direct evolution from the well-measured
-state at $z=1100$. Possible explanations fall into three classes:
+state at $z\approx1090$. Possible explanations fall into three classes:
 (i)~systematic errors in the calibration of photometric redshifts or in
 the modelling of the intrinsic shapes of galaxies (intrinsic alignment);
 (ii)~new physics in the dark sector---interacting dark matter or massive
 neutrinos suppressing the growth of structure;
 (iii)~a modification of the primordial spectrum of perturbations.
 
-%%uk:74783db3
+%%uk:28578dcc
 The third route: introducing a break or exponential
 suppression in the primordial spectrum of curvature perturbations at the scales of galaxy clusters
 ($k \sim 0.1$--$1\,\text{Mpc}^{-1}$) lowers the initial
@@ -212,8 +213,8 @@ This naturally slows down the rate of gravitational collapse of matter
 at late times and may substantially relieve the $S_8$ tension, although a quantitative
 estimate of this effect depends on the specific parametrisation of the break and requires
 a full MCMC analysis with up-to-date lensing data. Note that suppression
-at these scales is opposite in direction to the enhancement needed for JWST (next section),
-and is also constrained by Planck data at $k\lesssim0.2\,\text{Mpc}^{-1}$ and by the Lyα forest at $k\sim1$--$10\,\text{Mpc}^{-1}$.
+at these scales is opposite in direction to the enhancement needed for JWST (§\,\ref{sec:jwst}),
+and is also constrained by Planck data at $k\lesssim0.2\,\text{Mpc}^{-1}$ and by the Ly$\alpha$ forest (absorption lines of intergalactic hydrogen in the spectra of distant quasars) at $k\sim1$--$10\,\text{Mpc}^{-1}$.
 
 %%uk:e34b9522
 %% --------------------------------------------------------
@@ -221,14 +222,14 @@ and is also constrained by Planck data at $k\lesssim0.2\,\text{Mpc}^{-1}$ and by
 \label{sec:jwst}
 %% --------------------------------------------------------
 
-%%uk:f3b52049
-An additional powerful impetus for the development of models with a nontrivial shape of the primordial spectrum was the launch of the James Webb Space Telescope (\emph{JWST}). Observations of deep fields at high redshifts ($z \sim 7\text{--}15$) revealed an unexpectedly large number of bright galaxies in the very early Universe~\cite{Labbe2023,Finkelstein2023}; some of the massive candidates were later reassessed (the contribution of active nuclei, smaller masses).
+%%uk:1755b857
+An additional powerful impetus for the development of models with a nonstandard shape of the primordial spectrum was the launch of the James Webb Space Telescope (\emph{JWST}). Observations of deep fields at high redshifts ($z \sim 7\text{--}15$) revealed an unexpectedly large number of bright galaxies in the very early Universe~\cite{Labbe2023,Finkelstein2023}; some of the massive candidates were later reassessed (the contribution of active nuclei, smaller masses).
 
-%%uk:ff65a075
+%%uk:04d51987
 From the viewpoint of the standard Press--Schechter formalism for an almost scale-invariant primordial spectrum ($n_s \approx 0.965$), the probability of forming the most massive structures in the first $300\text{--}500$ million years after the Big Bang is small. To reconcile the most extreme data with the standard model, a very high star-formation efficiency is required ($\epsilon_\mathrm{SF} \sim 1$), whereas typical hydrodynamical simulations give $\sim10$--$20\%$. However, bursty star formation, low dust content or a modified stellar initial mass function can relieve the tension without new cosmology, so the ``anomaly'' is not yet established.
 
-%%uk:dc609cc1
-Models of inflation with regions of ultra-slow roll (USR) or local steps of the potential, considered in Chapter~\ref{sec:inflaton}, offer a natural explanation of this paradox. A local burst of the amplitude of the primordial spectrum $\mathcal{P}_{\mathcal{R}}(k)$ at scales $k \sim 2\text{--}10\,\text{Mpc}^{-1}$ (halo masses $\sim10^{10}$--$10^{12}\,M_\odot$; this range is already constrained by the Ly$\alpha$ forest) locally increases the variance of matter density fluctuations. This accelerates gravitational collapse in early epochs, shifting the exponential tail of the halo mass function toward larger redshifts $z$---which may explain the increased number of massive early structures in JWST data without invoking exotic astrophysics of star formation. However, this explanation remains qualitative for now: a quantitative agreement with the JWST luminosity function at $z > 10$ is the subject of active research~\cite{boylan_kolchin_2023}.
+%%uk:085aa987
+Models of inflation with regions of ultra-slow roll (USR) or local steps of the potential, considered in Chapter~\ref{sec:inflaton}, offer a natural explanation of this paradox. A local burst of the amplitude of the primordial spectrum $\mathcal{P}_{\mathcal{R}}(k)$ at scales $k \sim 2\text{--}10\,\text{Mpc}^{-1}$ (halo masses $\sim10^{10}$--$10^{12}\,M_\odot$; this range is already constrained by the Ly$\alpha$ forest) locally increases the variance of matter density fluctuations. This accelerates gravitational collapse in early epochs, shifting the exponential tail of the halo mass function toward larger redshifts $z$---which may explain the increased number of massive early structures in JWST data without changing the star-formation model. However, this explanation remains qualitative for now: a quantitative agreement with the JWST luminosity function at $z > 10$ is the subject of active research~\cite{boylan_kolchin_2023}.
 
 %%uk:d6f42835
 %% --------------------------------------------------------
@@ -239,10 +240,10 @@ Models of inflation with regions of ultra-slow roll (USR) or local steps of the 
 %%uk:5e38cdea
 The theoretical predictions of models with a modified spectrum of perturbations can be directly tested and constrained by the next generation of large astrophysical instruments in the coming years. The main expected data and objects of testing are summarised in Table~\ref{tab:future_experiments}.
 
-%%uk:e7c05326
+%%uk:21b8c4ba
 \begin{table}[t!]
 \centering
-\caption{Expected experimental data from future cosmological missions}
+\caption{Expected data from current and future cosmological experiments}
 \label{tab:future_experiments}
 \begin{tblr}{
   colspec = {Q[l,m, 0.2\linewidth]Q[l,m, 0.15\linewidth]X[l]},
@@ -256,7 +257,7 @@ Instrument & {Data\\ epoch} & Object of testing of the theoretical model \\
   &  The three-dimensional galaxy power spectrum $P(k)$ at scales $k \sim 0.1$--$5\,h/\text{Mpc}$, which is critical for accurately fixing the position of the break $k_\mathrm{break}$. \\
 \emph{Nancy Grace Roman} \cite{Roman2019}
   & Launched in 2026; data 2027+
-  & Weak gravitational lensing surveys and galaxy counts at $z \sim 2$--$4$, which will impose tight constraints on the amplitude of the tilt $\Delta n$. \\
+  & Weak gravitational lensing surveys and galaxy counts at $z \sim 2$--$4$, which will impose tight constraints on the jump of the tilt $\Delta n$. \\
 \emph{Simons Observatory} \cite{SimonsObs2019}
   & Current / 2025+
   & CMB polarisation ($EE$, $BB$ spectra) at multipoles $\ell \sim 30$--$3000$. Increased sensitivity to $r$ and to primordial features of the spectrum at large angular scales. \\
@@ -265,7 +266,7 @@ Instrument & {Data\\ epoch} & Object of testing of the theoretical model \\
   & Baryon acoustic oscillations (BAO) and the full $P(k)$ spectrum in the range $z \sim 0.1$--$3.5$. The first results of 2024 already impose new constraints on $w(z)$ and $\Omega_m$. \\
 \emph{CMB-S4} \cite{CMBS4_2022}
   & The CMB-S4 project lost DOE/NSF support in 2025; its goals pass to SO/SPT-3G and subsequent initiatives
-  & Very high CMB angular multipoles ($\ell \sim 3000$--$5000$). Studying this region will make it possible to detect fine damped oscillations (primordial features) in the TT and EE polarisation spectra, generated by models with a rapid violation of the slow-roll regime. \\
+  & Very high CMB angular multipoles ($\ell \sim 3000$--$5000$). Studying this region will make it possible to detect weak damped oscillations (primordial features) in the $TT$ and $EE$ spectra, predicted by models with a rapid violation of the slow-roll regime. \\
 \bottomrule
 \end{tblr}
 \end{table}
@@ -276,7 +277,7 @@ Instrument & {Data\\ epoch} & Object of testing of the theoretical model \\
 \label{sec:pbh}
 %% --------------------------------------------------------
 
-%%uk:3b64c73f
+%%uk:1bdb23a1
 One of the most intriguing consequences of models with an enhanced primordial spectrum of perturbations is the possibility of forming \emph{primordial black holes} (PBH). If the amplitude of scalar perturbations $\mathcal{P}_{\mathcal{R}}(k)$ at small scales reaches a threshold value $\mathcal{P}_{\mathcal{R}} \sim 10^{-2}$---seven orders of magnitude above the value at CMB scales---then in the epoch of radiation domination individual overdense regions can collapse directly into black holes~\cite{Carr1974}.
 
 %%uk:f258fd13
@@ -286,8 +287,8 @@ The mass of a PBH formed at redshift $z_\mathrm{form}$ is determined by the hori
 \end{equation}
 Thus, depending on the position of the break $k_\mathrm{break}$, models predict PBHs in a wide range of masses---from extremely small ($M \lesssim 10^{15}$~g $\approx 5\times10^{-19}\,M_\odot$, which have already evaporated or are evaporating today, giving a gamma-ray background from Hawking radiation) through the window of asteroid-class masses ($M \sim 10^{-17}$--$10^{-12}\,M_\odot$, where PBHs can still make up all of dark matter) to stellar masses ($M \sim 10$--$100\,M_\odot$, corresponding to the mergers detected by \emph{LIGO/Virgo}).
 
-%%uk:d0c239b9
-Current observational constraints on the fraction of dark matter in the form of PBHs $f_\mathrm{PBH} \equiv \Omega_\mathrm{PBH}/\Omega_\mathrm{DM}$ are tight over almost the entire mass range~\cite{Carr2021}: gravitational microlensing (EROS, HSC/Subaru), the gamma-ray background from Hawking radiation, the dynamics of wide binary stars and constraints from accretion onto PBHs (CMB) together leave only narrow ``windows'' where $f_\mathrm{PBH} \sim 1$ remains allowed. Nevertheless, even a subdominant population of PBHs ($f_\mathrm{PBH} \ll 1$) may have important observational manifestations---in particular as seeds for supermassive black holes in the early galaxies observed by \emph{JWST}.
+%%uk:0e493508
+Current observational constraints on the fraction of dark matter in the form of PBHs $f_\mathrm{PBH} \equiv \Omega_\mathrm{PBH}/\Omega_c$ are tight over almost the entire mass range~\cite{Carr2021}: gravitational microlensing (EROS, HSC/Subaru), the gamma-ray background from Hawking radiation, the dynamics of wide binary stars and constraints from accretion onto PBHs (CMB) together leave only narrow ``windows'' where $f_\mathrm{PBH} \sim 1$ remains allowed. Nevertheless, even a subdominant population of PBHs ($f_\mathrm{PBH} \ll 1$) may have important observational manifestations---in particular as seeds for supermassive black holes in the early galaxies observed by \emph{JWST}.
 
 %%uk:9302cb3b
 %% --------------------------------------------------------
@@ -295,7 +296,7 @@ Current observational constraints on the fraction of dark matter in the form of 
 \label{sec:sgwb}
 %% --------------------------------------------------------
 
-%%uk:2b9e181d
+%%uk:de69e911
 The enhancement of the primordial scalar spectrum is inevitably accompanied by the generation of a second-order \emph{stochastic gravitational-wave background} (SGWB)~\cite{Kohri2018}. This is a classic second-order effect of perturbation theory: scalar perturbations on entering the horizon interact nonlinearly in pairs and source tensor modes---gravitational waves---even in the absence of a primordial tensor spectrum.
 
 %%uk:e8ee9594
@@ -318,7 +319,7 @@ Of particular importance is the fact that in 2023 the NANOGrav~\cite{NANOGrav202
 %%uk:0677556d
 In summary, let us single out the key open questions, each of which may become the subject of an independent study:
 
-%%uk:4a2da74c
+%%uk:ef46a13c
 \begin{enumerate}
   \item \textbf{Uniqueness of the model.} Can a break in the primordial spectrum simultaneously relieve the $S_8$ tension and explain the excess of early JWST galaxies, if this requires changes of opposite sign at neighbouring scales? How does its observational signature differ from the competing explanations (early dark energy, massive neutrinos, modified gravity)?
 

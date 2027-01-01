@@ -17,7 +17,7 @@ Of course, this coincidence is only partial and has a deep explanation
 (Birkhoff's theorem, discussed below), but the pedagogical value of
 such an approach can hardly be overestimated.
 
-%%uk:32e71d42
+%%uk:3923099c
 \begin{keybox}{On the ``heuristic'' status of the derivation}
 It should be stressed that the derivation below is \emph{heuristic},
 not rigorous within Newtonian theory. Newtonian mechanics
@@ -38,13 +38,13 @@ as a visual illustration that lets one guess the form of the
 Friedmann equations, but not as an alternative to general relativity.
 \end{keybox}
 
-%%uk:ee068094
+%%uk:c87dc1db
 \textbf{Cutting out a ball.}
 Consider a homogeneous isotropic Universe of density $\rho(t)$.
 We cut out an imaginary ball of radius $r = a(t)\,r_0$,
 where $r_0$ is a fixed comoving coordinate.
 By Gauss's law for Newtonian gravity (the shell theorem),
-the matter outside the ball exerts no net force on the particle.
+the matter outside the ball exerts no net force on the particle (Fig.~\ref{fig:newton_sphere}).
 Therefore a test particle of mass $m$ on the surface of the ball is acted on only by the
 gravity of the interior mass
 \[
@@ -54,7 +54,7 @@ gravity of the interior mass
 %%uk:e00ddc9b
 \input{chapters/en/tikz/fig_newton_sphere.tikz}
 
-%%uk:612c2cfb
+%%uk:544cd38d
 \textbf{The law of conservation of energy.}
 The total mechanical energy of the particle on the surface is
 \[
@@ -78,19 +78,19 @@ energies are both proportional to $r_0^2$), so the ratio
 $E/(m r_0^2)$ does not depend on the choice of $r_0$. The parameter
 $k$ is a global characteristic of the geometry of the Universe,
 and does not depend on which ball we cut out.
-In the Newtonian picture $k$ is simply the sign of the total
-energy per unit mass. In general relativity the same parameter
-acquires a geometric meaning: it determines the sign of the
-spatial curvature and (after normalising the scale factor so that $k$ becomes dimensionless,
-and with a suitable choice of units) takes only the values $-1, 0, +1$.
+In the Newtonian picture $k$ is the total energy per unit mass
+taken with the opposite sign and divided by $r_0^2/2$. In general relativity the same parameter
+acquires a geometric meaning: $k = \kappa/R_0^2$, where $R_0$ is
+the present radius of curvature and $\kappa$ is its sign, which
+takes only the values $-1, 0, +1$ (Chapter~\ref{sec:friedmann}).
 }:
 \begin{itemize}
-  \item $E < 0$ (a bound system) $\leftrightarrow$ $k = +1$ (a closed Universe),
+  \item $E < 0$ (a bound system) $\leftrightarrow$ $k > 0$ (a closed Universe),
   \item $E = 0$ (a parabolic orbit) $\leftrightarrow$ $k = 0$ (a flat Universe),
-  \item $E > 0$ (an unbound system) $\leftrightarrow$ $k = -1$ (an open Universe).
+  \item $E > 0$ (an unbound system) $\leftrightarrow$ $k < 0$ (an open Universe).
 \end{itemize}
 
-%%uk:63bc796e
+%%uk:aa663f8d
 \textbf{The second Friedmann equation.}
 Newton's second law for the same particle:
 \[
@@ -110,7 +110,7 @@ in strong fields and at high velocities Newtonian
 cosmology fails. For non-relativistic matter
 ($p \ll \rho c^2$) both expressions coincide.
 
-%%uk:22c6eaa2
+%%uk:bf06a700
 \begin{keybox}{A dangerous coincidence for photons}
 If one differentiates equation~\eqref{eq:newton_friedmann}
 with respect to time and substitutes $\rho \propto a^{-4}$ (radiation),
@@ -138,7 +138,7 @@ inflaton the correct answer comes out only because
 the conservation law with pressure is taken from general relativity.
 \end{keybox}
 
-%%uk:27cced6f
+%%uk:c7f9551b
 \textbf{Why does this work? Birkhoff's theorem.}
 In general relativity there is an exact analogue of Gauss's theorem---%
 \emph{Birkhoff's theorem}: the metric outside a spherically symmetric
@@ -155,7 +155,7 @@ exact in general relativity---up to the role of pressure and the cosmological co
 %%uk:eb06c131
 \subsection*{In the Newtonian picture}
 
-%%uk:9dee33d2
+%%uk:0a7067f6
 In the derivation above we wrote $E = \text{const}$---and this is
 literally the law of conservation of total mechanical energy.
 Equation~\eqref{eq:newton_friedmann} is nothing other than
@@ -171,7 +171,7 @@ energies exactly compensate each other.
 %%uk:9e560138
 \subsection*{In general relativity: the conservation equation and its status}
 
-%%uk:04c29091
+%%uk:72668211
 The third Friedmann equation:
 \[
   \dot\rho = -3H(\rho + p)
@@ -196,17 +196,17 @@ consequence of the expansion of the metric. Second, in cosmology there is no
 of the work of pressure is fundamentally incomplete here. The physical interpretation
 depends on the nature of the component---as we shall see below.
 
-%%uk:6522af93
+%%uk:eddb9c1d
 But there is a subtlety: \textbf{for photons} ($p = \rho/3$,
 $\rho \propto a^{-4}$) the total energy
 $E = \rho V \propto a^{-4} \cdot a^3 = a^{-1}$
 \emph{decreases}. Where does this energy go? The right-hand side
-$-p\,dV < 0$: photons do positive work on the
-expanding volume---and this work is \emph{not accumulated
-anywhere}. It simply dissolves into the geometry of the
-expanding space.
+$-p\,dV < 0$ formally corresponds to positive work of the photon pressure,
+but there is no body on which it would be done: this energy \emph{does not
+go anywhere}. A global energy that would have to be conserved
+simply does not exist in an expanding space (see the box below).
 
-%%uk:c56ebf3e
+%%uk:8fde0145
 The opposite situation is \textbf{dark energy}
 ($p = -\rho$, $w = -1$): the right-hand side
 $-p\,dV = +\rho\,dV > 0$, that is, in the expansion the
@@ -217,7 +217,7 @@ the total energy grows. But this is not ``work on an external
 environment'': in cosmology there is no external environment.
 Mathematically this simply reflects the fact that the
 density $\rho \approx \text{const}$ while the volume grows.
-This growth is a consequence of the constancy of $\rho$; the cause of the acceleration
+The growth of the energy is a consequence of the constancy of $\rho$; the cause of the acceleration
 is the negative pressure ($\rho+3p<0$).
 
 %%uk:b8dd62d6
@@ -256,7 +256,7 @@ the FLRW metric depends explicitly on time through $a(t)$.
 Therefore there is no global law of conservation of energy---%
 and this is not a mathematical defect of the formalism but a physical reality.
 
-%%uk:d9ab1691
+%%uk:f4ecdf9e
 \begin{keybox}{Is the law of conservation of energy violated in cosmology?}
 A more precise question: \emph{does there exist a global energy that
 would be conserved?} The answer is no, and not because energy
@@ -280,10 +280,10 @@ defined.} for the FLRW metric
 (it exists only for stationary spacetimes; among the FLRW metrics
 an exception is, in particular, de~Sitter space, where such a vector exists inside the horizon).
 
-%%uk:fef1f8e5
-Thus photons really do ``redden'' and lose energy.
-This energy does not go anywhere---it simply disappears
-into the geometry of the expanding space.
+%%uk:64612488
+Thus photons really do ``redden'': for comoving observers
+their energy decreases. This energy does not go anywhere, because there is
+no global quantity that would have to be conserved.
 This is precisely why cosmology requires giving up some
 intuitive notions of classical physics.
 \end{keybox}
@@ -291,7 +291,7 @@ intuitive notions of classical physics.
 %%uk:2ed5a4ed
 \subsection*{A practical summary}
 
-%%uk:03326b53
+%%uk:a6adba32
 \begin{itemize}
     \item \textbf{The Newtonian derivation of the Friedmann equation}
           is correct only under the postulate
@@ -299,7 +299,8 @@ intuitive notions of classical physics.
           only for dust ($p=0$).
     \item \textbf{The curvature parameter $k$} arises as
           $-2E/(mr_0^2)$ and does not depend on the choice of $r_0$;
-          in general relativity (with the corresponding normalisation of $a$) it takes only the values $-1, 0, +1$.
+          its sign is opposite to the sign of the energy $E$ and coincides with the sign
+          of the spatial curvature $\kappa$.
     \item \textbf{The second Friedmann equation in the Newtonian
           version} contains no pressure. The coincidence for radiation
           after differentiating the first equation is not accidental:
@@ -316,8 +317,8 @@ intuitive notions of classical physics.
           ``external environment''.
     \item \textbf{For photons} ($w=1/3$) the total energy
           $E = \rho V \propto a^{-1}$ decreases; this energy
-          does not go anywhere but ``dissolves'' into the
-          geometry of spacetime.
+          does not go anywhere, because there is no global law
+          of energy conservation here.
     \item \textbf{For dark energy and the inflaton}
           ($w\approx -1$) the energy density remains
           constant, so $E = \rho V \propto a^3$ grows.

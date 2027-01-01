@@ -13,7 +13,7 @@ Modern theoretical and observational cosmology is a high-technology discipline i
 %%uk:f82abdd9
 Below we list and classify the main software packages that are standard in modern cosmological research:
 
-%%uk:32ce7b94
+%%uk:ac71f2e2
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Packages for linear perturbation analysis and CMB evolution:}
     \begin{itemize}
@@ -28,15 +28,15 @@ Below we list and classify the main software packages that are standard in moder
         \item \href{https://github.com/brinckmann/montepython_public}{\texttt{MontePython}} --- a popular MCMC sampler traditionally used together with the \texttt{CLASS} code for comparing theoretical models with cosmological observations and constructing confidence contours.
     \end{itemize}
 
-%%uk:37d01f36
+%%uk:f813c345
     \item \textbf{General astrophysical frameworks and data processing:}
     \begin{itemize}
         \item \href{https://www.astropy.org/}{\texttt{Astropy}} --- a fundamental library for astronomical research. The module \texttt{astropy.cosmology} contains ready-made classes for the fast computation of various kinds of distances (comoving, angular-diameter, luminosity) and of the evolution of the energy density for standard models ($\Lambda\text{CDM}$, $w\text{CDM}$).
-        \item \href{https://healpy.readthedocs.io/}{\texttt{healpy}} --- a Python wrapper for the HEALPix library (\emph{Hierarchical Equal Area isoLatitude Pixelization}). It is a critically important tool for working with maps of the relic radiation and of large-scale structure pixelised on the sphere. The package performs spherical harmonic transforms to obtain the multipole coefficients $C_\ell$.
+        \item \href{https://healpy.readthedocs.io/}{\texttt{healpy}} --- a Python wrapper for the HEALPix library (\emph{Hierarchical Equal Area isoLatitude Pixelization}). It is a critically important tool for working with maps of the relic radiation and of large-scale structure pixelised on the sphere. The package performs spherical harmonic transforms to obtain the angular spectrum $C_\ell$.
     \end{itemize}
 \end{enumerate}
 
-%%uk:40fb9b87
+%%uk:9630cc4f
 For the numerical solution of nonstandard dynamical systems (for example, for accurate integration of the Klein--Gordon equation with complicated inflaton potentials at the reheating stage) the basic scientific packages \href{https://numpy.org/}{\texttt{NumPy}} and \href{https://scipy.org/}{\texttt{SciPy}} are usually used (in particular, the modules for solving stiff systems of ordinary differential equations \texttt{scipy.integrate}). Visualisation of the obtained spectra and evolution tracks is traditionally done with the \href{https://matplotlib.org/}{\texttt{Matplotlib}} library.
 
 %%uk:ae07f233
@@ -93,9 +93,11 @@ MCMC analysis.
 %%uk:1ba0e375
 \subsection*{CMB-S4, SPT-3G, Advanced SO}
 
-%%uk:ba21085f
-For future and operating experiments there exist \emph{mock} data, which are
-used to forecast the precision of future measurements.
+%%uk:3ce4c151
+For current and future experiments there exist simulated (\emph{mock}) data, which are
+used to forecast the precision of measurements. (The CMB-S4 project lost its funding
+in 2025, see Table~\ref{tab:future_experiments}; its mock data are still suitable for
+training forecasts.)
 
 %%uk:175778d0
 \begin{itemize}
@@ -113,7 +115,7 @@ used to forecast the precision of future measurements.
           cosmological parameters. \cite{raghunathan_2025}
 \end{itemize}
 
-%%uk:552f6a24
+%%uk:6e2a158d
 \subsection*{BAO and SNe data}
 
 %%uk:29317f95
@@ -130,7 +132,7 @@ used to forecast the precision of future measurements.
 %%uk:255accab
 \subsection*{Measurements of $H_0$ (the Hubble tension)}
 
-%%uk:af8cd2a0
+%%uk:d231de43
 For the analysis of the Hubble tension \texttt{Cobaya} provides built-in
 Gaussian \texttt{likelihood}s for local measurements of $H_0$:
 \begin{itemize}

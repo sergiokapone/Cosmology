@@ -30,9 +30,9 @@ Thomson scattering polarises a photon \emph{only} if around the electron
 there is a \textbf{quadrupole} temperature anisotropy: if the temperature
 is the same on all sides, there is no polarisation.
 
-%%uk:13643fc4
-Right before recombination the coupling of photons and electrons is still strong enough to
-isotropise the radiation, so the quadrupole is small and the polarisation is weak.
+%%uk:e48b3f93
+Before recombination photons scatter so often that their distribution around
+each electron is almost isotropic, so the quadrupole is small and the polarisation is weak.
 But during recombination itself ($\Delta z \sim 80$) the optical depth
 falls quickly---the quadrupole has time to grow and the polarisation is ``imprinted''
 on the surface of last scattering.
@@ -109,14 +109,14 @@ rotated by $45^\circ$ relative to the E-mode, with a pronounced twist
 \end{figure}
 %% --------------------------------------------------------
 
-%%uk:8d2d01e0
+%%uk:67698561
 \begin{center}
 \begin{tblr}{XXX}
 \toprule
 Type & Source & Status \\
 \midrule
 E-modes (gradient, symmetric pattern) & Scalar fluctuations & Measured \\
-B-modes (rotational, twisted pattern)  & Tensor fluctuations (GW) & Primordial ones not yet found (lensing ones measured) \\
+B-modes (rotational, twisted pattern)  & Tensor fluctuations (gravitational waves) & Primordial ones not yet found (lensing ones measured) \\
 \bottomrule
 \end{tblr}
 \end{center}
@@ -125,10 +125,10 @@ B-modes (rotational, twisted pattern)  & Tensor fluctuations (GW) & Primordial o
 Why two types of perturbations give different polarisation modes is
 a question of symmetry, not only of statistics:
 
-%%uk:4891d79a
+%%uk:83619031
 \begin{keybox}{Why do scalar perturbations not produce B-modes?}
 Scalar perturbations have a potential (parity-even) character:
-$\Phi(\mathbf{x})$ determines the velocity field $\mathbf{v} = \nabla\Phi$.
+$\Phi(\mathbf{x})$ determines the velocity field $\mathbf{v} \propto \nabla\Phi$.
 E-modes have the same parity symmetry---they are even.
 B-modes are pseudoscalar (odd), and a linear scalar perturbation does not generate them.
 A tensor perturbation $h_{ij}$ has both states, including the odd one---%
@@ -137,7 +137,7 @@ hence B-modes from gravitational waves.
 E-modes into B-modes---this must be taken into account when searching for primordial B-modes.
 \end{keybox}
 
-%%uk:de5a500d
+%%uk:4d2f01c3
 Formally E- and B-modes are defined through the (anti)symmetric combination of
 the coefficients $a_{\pm2,\ell m}$ from equation~\eqref{eq:QU_expansion}:
 \begin{equation}\label{eq:E_B_def}
@@ -174,23 +174,24 @@ Universe cannot single out such a sign. A nonzero $C_\ell^{TB}$ or
 $C_\ell^{EB}$ is either a systematic measurement error (most often)
 or, in principle, a sign of new parity-violating physics.
 
-%%uk:190741c6
+%%uk:31665446
 By contrast, $C_\ell^{TE}$ is allowed and carries important information: both
 fields, $T$ and $E$, originate from the same source---acoustic oscillations of the
 plasma before recombination. But polarisation is sourced not by the monopole
-temperature $\Theta_0$ itself but by the baryon velocity $v_b \propto \dot\Theta_0$,
+temperature $\Theta_0$ itself but by the baryon velocity $v_b \propto \Theta_0'$,
 which is shifted in phase by $\pi/2$ relative to $\Theta_0$ in the acoustic
-oscillator. This gives a characteristic picture:
+oscillator. This gives a characteristic picture (Fig.~\ref{fig:ee_te_spectra}):
 \begin{itemize}
     \item The spectrum $C_\ell^{EE}$ also oscillates with peaks of acoustic
           nature, but its peaks are \textbf{shifted in phase} relative to the
-          peaks of $C_\ell^{TT}$---where the temperature spectrum has an
-          extremum, the polarisation one passes through zero (and vice versa).
+          peaks of $C_\ell^{TT}$: the maxima of $EE$ fall approximately at the
+          minima of $TT$, and the minima of $EE$ at the maxima of $TT$.
     \item The spectrum $C_\ell^{TE}$ changes sign several times; the first
           pronounced dip (anticorrelation) at $\ell \sim 150$ is a
           direct consequence of the \textbf{adiabaticity} of the primordial perturbations
           and is used as an independent test against isocurvature
-          alternatives.
+          perturbations (in which at first only the fractions of the components
+          are perturbed and not the total density).
     \item At small multipoles ($\ell \lesssim 10$) an additional
           \textbf{reionisation bump} appears in $C_\ell^{EE}$: photons
           rescatter off free electrons during the epoch of
@@ -244,7 +245,7 @@ $\ell \lesssim 10$.}
 \label{fig:ee_te_spectra}
 \end{figure}
 
-%%uk:094581a7
+%%uk:f984d6bb
 The spectrum $C_\ell^{BB}$ is hard to show in the same figure: the primordial
 (tensor) signal is much weaker than
 $C_\ell^{EE}$ (near the acoustic peaks by several orders of magnitude, depending on $r$), and in addition there is a \emph{secondary} $C_\ell^{BB}$
@@ -257,13 +258,13 @@ structure (see below).
 \label{subsec:tensor_scalar_ratio}
 %% --------------------------------------------------------
 
-%%uk:014862e9
+%%uk:2317585b
 The amplitude of primordial B-modes is parametrised by the \emph{tensor-to-scalar
 ratio}
 \begin{equation}\label{eq:r_def}
     r \equiv \frac{A_t}{A_s},
 \end{equation}
-where $A_t$ and $A_s$ are the amplitudes of the power spectra of tensor (gravitational
+where $A_t = \mathcal{P}_h(k_*)$ and $A_s = \mathcal{P}_{\mathcal{R}}(k_*)$ are the amplitudes of the power spectra of tensor (gravitational
 waves) and scalar (density) perturbations at the moment of horizon exit during
 inflation. For single-field slow-roll models this ratio
 is directly related to the energy scale of inflation:
@@ -281,15 +282,15 @@ separately) is one of the cleanest tests of single-field inflation---%
 but at the present sensitivity measuring $n_t$ separately from $r$ is
 unrealistic.
 
-%%uk:8ecbb229
+%%uk:825b47ca
 %% --------------------------------------------------------
 \section{Practical challenges: foregrounds, lensing and delensing}
 \label{subsec:foregrounds}
 %% --------------------------------------------------------
 
-%%uk:898d8109
-Besides the gravitational lensing mentioned in the box above, the search for
-primordial B-modes is complicated by two further effects.
+%%uk:48f06207
+Primordial B-modes have to be separated not only from the lensing ones mentioned
+in the box above but also from the emission of our own Galaxy.
 
 %%uk:dc5ffdda
 \textbf{Galactic foregrounds.} Polarised emission from (thermal) dust
@@ -300,7 +301,7 @@ The cosmological signal and the foreground can be separated only
 thanks to their different frequency dependence---hence the need for
 multi-frequency measurements (tens to hundreds of GHz).
 
-%%uk:34de136d
+%%uk:6836b5ba
 \begin{keybox}{The lesson of BICEP2 (2014)}
 In March 2014 the BICEP2 collaboration announced the detection of
 primordial B-modes with $r \approx 0.2$---a sensational result that
@@ -314,7 +315,7 @@ foregrounds at several frequencies before claiming a
 cosmological origin of the signal.
 \end{keybox}
 
-%%uk:156dc9fc
+%%uk:ba65e046
 \textbf{Delensing.} Since lensing B-modes are generated by a known
 (and independently measurable) field of E-modes and by the gravitational potential of
 large-scale structure, their contribution can be statistically
@@ -329,7 +330,7 @@ of sensitivity to $r$ at the level of $r \sim 10^{-3}$.
 \label{subsec:experiments}
 %% --------------------------------------------------------
 
-%%uk:c7e4cb8a
+%%uk:11a2d695
 \begin{center}
 \begin{tblr}{XXXX}
 \toprule
@@ -349,10 +350,10 @@ Finding primordial B-modes means obtaining direct proof of primordial gravitatio
 and of the energy scale of inflation.
 The current upper limit: $r < 0.036$ (95\% CL, BICEP/Keck~2021 \cite{bicep_keck_2021}).
 
-%%uk:b4743c02
+%%uk:01998eb4
 Thus the CMB is a full-fledged ``two-channel'' source of information:
 the temperature spectrum constrains scalar perturbations and the $\Lambda$CDM parameters,
-while the polarisation B-modes are the only direct probe of tensor perturbations and of
+while the polarisation B-modes are the most sensitive direct probe of tensor perturbations on cosmological scales and of
 the energy scale of inflation. Together the two channels form the
 most powerful tool for testing inflationary models---%
 including the one considered in the following chapters.
@@ -401,7 +402,7 @@ Y_{\ell m}(\hat{\mathbf n})$:
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:ce156efc
+%%uk:a7951d80
 \begin{problem}{The tensor-to-scalar ratio and the energy scale of inflation}
 Use the relation~\eqref{eq:r_energy_scale}.
 \begin{enumerate}
@@ -420,7 +421,7 @@ Use the relation~\eqref{eq:r_energy_scale}.
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:0f279913
+%%uk:edcd9faa
 \begin{problem}{The optical depth of reionisation from the EE bump}
 The reionisation bump in $C_\ell^{EE}$ at scales $\ell \lesssim 10$
 is approximately proportional in amplitude to $\tau^2$ (in the approximation of small
@@ -428,15 +429,16 @@ $\tau$), whereas the contribution of the primordial Sachs--Wolfe plateau in $C_\
 at the same scales is practically independent of $\tau$.
 \begin{enumerate}
     \item Explain physically why the amplitude of the $EE$ bump depends precisely
-          on $\tau^2$ and not linearly on $\tau$ (hint: how many
-          times must a photon scatter in order to acquire polarisation
-          \emph{and} for this effect to reach the observer with the correct
-          statistical weight).
+          on $\tau^2$ and not linearly on $\tau$ (hint: what
+          fraction of the photons has scattered once more, and how does the power
+          spectrum depend on the amplitude of the signal).
     \item Why does measuring $\tau$ precisely through polarisation (and not only
           through the shape of $C_\ell^{TT}$) substantially reduce the degeneracy
           between $\tau$ and the amplitude of scalar perturbations $A_s$
           in a $\Lambda$CDM fit?
-    \item To what extent does an error in the measurement of $\tau$ affect the estimate of
-          $r$ obtained from the low-$\ell$ part of the spectrum $C_\ell^{BB}$?
+    \item Reionisation creates the same kind of bump in the primordial spectrum
+          $C_\ell^{BB}$ at $\ell \lesssim 10$, with an amplitude
+          $\propto r\,\tau^2$. To what extent does an error in the measurement of $\tau$
+          affect the estimate of $r$ from this part of the spectrum?
 \end{enumerate}
 \end{problem}

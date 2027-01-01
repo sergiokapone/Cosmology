@@ -65,8 +65,8 @@ corresponding to the past (a smaller Universe) and $a > 1$ to the future.
 \end{tikzpicture}
 \end{center}
 
-%%uk:e120e1a5
-In the \emph{cosmological (proper) time}~$t$ the FLRW metric for the general case of
+%%uk:c42865c7
+In the \emph{cosmic (proper) time}~$t$ the FLRW metric for the general case of
 a three-dimensional space of constant curvature is written as
 \begin{equation}\label{eq:FLRW_general}
   ds^2 = -c^2 dt^2 + a(t)^2 \left[ \frac{dr^2}{1 - kr^2} + r^2(d\theta^2 + \sin^2\theta\,d\phi^2) \right].
@@ -118,7 +118,7 @@ The quantity $H(t)$ is called the \textbf{Hubble parameter}: it
 is the key characteristic of cosmological kinematics and determines the
 instantaneous relative expansion rate of the Universe.
 
-%%uk:5de26b61
+%%uk:508e373f
 Substituting these expressions into the Einstein equations, we obtain the system of
 \textbf{Friedmann equations}:
 \begin{subequations}\label{eq:friedmann_system}
@@ -279,7 +279,7 @@ the components that dominate after the hot Big Bang; the \textbf{inflationary ep
 ($w \approx -1$), which precedes the hot stage, is considered separately in
 Chapter~\ref{sec:inflation_kinematics}.
 
-%%uk:bcec0bd6
+%%uk:253e48b0
 \begin{table}[h!]
 \centering\small
 \caption{Summary of the cosmological epochs: the equation of state~$w$, the evolution laws of the density~$\rho(a)$ and of the scale factor $a(t)$ in a flat Universe}
@@ -322,14 +322,14 @@ from the geometry of space.
 \label{sec:horizon}
 %% --------------------------------------------------------
 
-%%uk:01e46027
-In the physical (cosmic) time $t$ measured by the clock of a comoving observer,
+%%uk:1a827168
+In the cosmic time $t$ measured by the clock of a comoving observer,
 the analysis of the global causal structure is inconvenient: although the speed of light $c$
 is locally constant, the coordinate speed of photons $dr/dt = c/a(t)$ changes with the
 expansion of space. As a consequence, in $(t, r)$ diagrams the trajectories of light
 rays (light cones) are curved depending on the history $a(t)$.
 
-%%uk:9ed13024
+%%uk:c2c417c2
 To restore a simple causal geometry of spacetime, one introduces the
 \textbf{conformal time} $\eta$:
 \begin{equation}\label{eq:conformal_time_def}
@@ -337,7 +337,7 @@ To restore a simple causal geometry of spacetime, one introduces the
 \end{equation}
 In the variables $(\eta, x^i)$ the spatially flat ($k=0$)\footnote{The choice $k=0$
 is justified by observations: \emph{Planck} data~\cite{planck_2018} combined
-with BAO indicate that the geometry of the Universe is flat to within $|\Omega_k| \lesssim 0.5\%$.}
+with baryon acoustic oscillations (BAO) indicate that the geometry of the Universe is flat to within $|\Omega_k| \lesssim 0.5\%$.}
 FLRW metric takes the conformally flat form
 \begin{equation}\label{eq:conformal_metric}
   ds^2 = a^2(\eta)\bigl(-c^2 d\eta^2 + \delta_{ij}\,dx^i dx^j\bigr).
@@ -404,9 +404,9 @@ a finite radius $\chi_{\rm hor} = c\eta(t)$. As we shall see in
 Chapter~\ref{sec:inflation_kinematics}, it is precisely the change of sign of $1 + 3w$ during inflation
 ($w \approx -1$) that turns $\eta_{\rm init} \to -\infty$ and solves the horizon problem.
 
-%%uk:a30d0d63
-\begin{keybox}{Particle horizon vs.\ the Hubble sphere}
-In cosmology two different scales are often confused---let us distinguish them clearly:
+%%uk:ac8a6183
+\begin{keybox}{Particle and event horizons and the Hubble sphere}
+In cosmology three different scales are often confused---let us distinguish them clearly:
 \begin{itemize}
   \item The \textbf{particle horizon} $\chi_{\rm hor}(t) = c\int_0^t dt'/a(t')$
         (physical size $d_{\rm hor} = a\chi_{\rm hor}$) is an \emph{integral}
@@ -416,6 +416,9 @@ In cosmology two different scales are often confused---let us distinguish them c
         (in comoving coordinates, the \textbf{conformal Hubble horizon}
         $c\mathcal{H}^{-1} = c/(aH)$). It separates objects whose recession
         velocity $\dot d_p = H d_p$ is smaller or larger than $c$.
+  \item The \textbf{event horizon} $\chi_{\rm ev}(t) = c\int_t^{\infty} dt'/a(t')$
+        delimits the places from which light emitted now will \emph{never} reach us.
+        It exists when this integral is finite, that is, for eternal accelerated expansion.
 \end{itemize}
 Beyond the Hubble sphere ($d_p > R_H$) galaxies recede faster than $c$,
 but this does \emph{not} violate special relativity: it is the expansion
@@ -465,8 +468,8 @@ relation between geometry and observations:
 This equation allows one to replace the unobservable, model-dependent coordinate $t_e$
 by the directly measurable spectroscopic parameter~$z$.
 
-%%uk:adc00942
-Reference values of $z$ in the history of the Universe (in chronological order going back into the past):
+%%uk:490fc691
+Reference values of $z$ in the history of the Universe (from today back into the past):
 \begin{align*}
   z &= 0             && \text{(today, the observer)}, \\
   z &\approx 0.30    && \text{(equality $\Omega_m(z) = \Omega_\Lambda(z)$)}, \\
@@ -554,7 +557,7 @@ compensates the interchange of the limits), we arrive at the working formula for
 In the general case this integral cannot be expressed in elementary functions and
 is computed numerically.
 
-%%uk:9660ba57
+%%uk:4de60d3a
 \medskip\noindent
 \textbf{Non-zero curvature.} If $\Omega_k \neq 0$, the formulas for observable
 distances contain the \emph{comoving transverse distance} instead of $d_C$:
@@ -564,15 +567,15 @@ distances contain the \emph{comoving transverse distance} instead of $d_C$:
 \]
 where $\mathrm{sinn} = \sinh$ for $\Omega_k > 0$ (an open Universe) and
 $\mathrm{sinn} = \sin$ for $\Omega_k < 0$ (a closed Universe); for $\Omega_k = 0$
-we have $d_M = d_C$. Below, in the flat case $d_M = d_C$, and in the general
-case $d_L = (1+z)d_M$ and $d_A = d_M/(1+z)$.
+we have $d_M = d_C$. In the general case the luminosity and angular diameter distances,
+which we define next, equal $d_L = (1+z)d_M$ and $d_A = d_M/(1+z)$.
 
 %%uk:66186e40
 %% --------------------------------------------------------
 \subsection*{The system of cosmological distances}
 %% --------------------------------------------------------
 
-%%uk:61fe87cd
+%%uk:893214e1
 In static Euclidean space the distance between two points is unambiguous.
 In the expanding FLRW Universe an observer can directly measure
 only three quantities---the redshift $z$, the energy flux $F$ and the angular size
@@ -736,13 +739,14 @@ a joint statistical analysis of observational data of various types.
         and the function $E(z) = \sqrt{\Omega_r(1+z)^4 + \Omega_m(1+z)^3
         + \Omega_k(1+z)^2 + \Omega_\Lambda}$.
 
-%%uk:2d1d51d8
+%%uk:3ba665d6
   \item \textbf{Computing theoretical predictions:}
         for a given set of parameters one numerically computes $d_C(z)$, $d_M(z)$,
         $d_L(z) = (1+z)d_M(z)$, $d_A(z) = d_M(z)/(1+z)$, and, if needed,
-        the sound horizon $r_d$ and the theoretical spectrum $C_\ell$.
+        the sound horizon $r_d$ (Chapter~\ref{sec:bao}) and the theoretical spectrum $C_\ell$
+        (Chapter~\ref{sec:sachs_wolfe}).
 
-%%uk:f6b0d516
+%%uk:14ebd1e6
   \item \textbf{Likelihood function and $\chi^2$:} one compares the observed
         quantities with the theoretical expressions, for example:
         \begin{align*}
@@ -750,23 +754,24 @@ a joint statistical analysis of observational data of various types.
           \delta\theta^{\text{th}}(z) &= \frac{r_d}{d_M(z)} = \frac{r_d}{(1+z)\,d_A(z)}
           \qquad (r_d\ \text{--- comoving sound horizon}),
         \end{align*}
-        computing the quadratic form
+        where $M$ is the absolute magnitude of the ``standard candle'', and computes the quadratic form
         $\chi^2 = \Delta d^{\,T} C^{-1} \Delta d$
         (where $\Delta d = d_{\rm obs} - d_{\rm th}$ and $C$ is the covariance matrix
         of the errors; for independent measurements this reduces to a weighted sum of squared
         deviations).
 
-%%uk:6fd762ed
+%%uk:a6c82e49
   \item \textbf{Bayesian analysis (MCMC):} Markov chain Monte Carlo
         (MCMC) methods sample the posterior probability distribution
         $P(\theta \mid D) \propto \mathcal{L}(D \mid \theta)\,\pi(\theta)$
-        in the parameter space $\theta$,
-        where for Gaussian errors $\mathcal{L} \propto \exp(-\chi^2/2)$. This
+        in the parameter space $\theta$, where $\pi(\theta)$ is the prior
+        (what is known about the parameters before the measurement), and
+        for Gaussian errors $\mathcal{L} \propto \exp(-\chi^2/2)$. This
         yields not only the best-fit parameter values but also their confidence intervals and
         mutual correlations (see Chapter~\ref{sec:practical} for details).
 \end{enumerate}
 
-%%uk:23406293
+%%uk:50cc24f5
 The basic flat \textbf{$\Lambda$CDM} model describes the cosmological data remarkably well with only
 \textbf{six free parameters}:
 \begin{itemize}
@@ -775,14 +780,17 @@ The basic flat \textbf{$\Lambda$CDM} model describes the cosmological data remar
         at the surface of last scattering $\theta_*$ (which in the flat model
         uniquely fixes $H_0$ and $\Omega_\Lambda$);
   \item two parameters of the primordial perturbations: the amplitude $A_s$ and the spectral
-        index $n_s$---it is these that the inflaton generates (Part~II);
+        index $n_s$ in the spectrum $\mathcal{P}_{\mathcal{R}}(k) = A_s (k/k_*)^{n_s-1}$
+        with the pivot scale $k_* = 0.05\ \text{Mpc}^{-1}$ (for $n_s = 1$ the perturbation
+        amplitude does not depend on scale)---it is these that the inflaton generates (Part~II);
   \item one parameter of late ionisation: the optical depth of reionisation $\tau$
         (Part~III).
 \end{itemize}
 
-%%uk:de64a47b
+%%uk:8870a3e5
 According to the precision \textit{Planck}~2018 data~\cite{planck_2018} (the
-TT,TE,EE+lowE+lensing column, flat model) the basic background density parameters are:
+TT,TE,EE+lowE+lensing column, that is, the CMB temperature and polarisation spectra
+together with lensing; flat model) the basic background density parameters are:
 \begin{equation}\label{eq:LCDM_params}
 \begin{split}
     \Omega_m &= 0.3153 \pm 0.0073,        \\
@@ -949,7 +957,7 @@ stages of evolution, the result turns out to be conceptually paradoxical.
 %%uk:9ebd01cb
 \subsection*{The flatness paradox: the fine-tuning problem}
 
-%%uk:457e9bcd
+%%uk:e31248c2
 Let us trace how the deviation from flatness behaved in the past.
 From equation~\eqref{eq:omega_sum_k_integrated} one sees that it is determined by
 the combination $a^2 H^2$ in the denominator (provided $|\Omega_{\rm tot} - 1| \ll 1$):
@@ -968,16 +976,16 @@ the combination $a^2 H^2$ in the denominator (provided $|\Omega_{\rm tot} - 1| \
         \end{equation}
 \end{itemize}
 
-%%uk:31d8fc2c
+%%uk:26acc6f1
 Both equations show that in a Universe with decelerating expansion
 ($w > -1/3$) the flat geometry $\Omega_{\rm tot} = 1$ is a point of \emph{unstable
 equilibrium}. Any initial deviation from the critical density does not die out but
-relentlessly grows with time (only in the present $\Lambda$-dominated epoch at
-$z \lesssim 0.3$ has the curvature begun to be suppressed again as $a^{-2}$---this is a late
+relentlessly grows with time (only since the onset of accelerated expansion, that is, at
+$z \lesssim 0.6$, has the curvature begun to be suppressed again, in the limit of a pure $\Lambda$ as $a^{-2}$; this is a late
 analogue of inflation, but the duration of this epoch up to now is still too short to
 change the order of magnitude significantly).
 
-%%uk:8ea59361
+%%uk:fac906fe
 Let us estimate the scale of this instability. From the Planck epoch
 ($T_{\rm Pl} \sim 10^{32}$~K) to the present ($T_0 \approx 2.73$~K) the temperature
 of the relativistic component fell as $T \propto a^{-1}$ (from $\rho_r \propto a^{-4}$
@@ -990,7 +998,7 @@ the factor is $\sim 10^{54}$).
 For $|\Omega_k(t_0)| < 0.005$ to hold today, the initial conditions at the start
 had to be tuned with fantastic precision:
 \begin{equation*}
-  |\Omega_{\rm tot} - 1|_{t = t_{\rm Pl}} \lesssim 10^{-60}.
+  |\Omega_{\rm tot} - 1|_{t = t_{\rm Pl}} \lesssim \frac{0.005}{10^{60}} \sim 10^{-62}.
 \end{equation*}
 A deviation from the critical density in the Planck epoch of even
 ${\sim}10^{-58}$ would radically change the fate of the Universe: for $k > 0$ the expansion would have
@@ -1007,7 +1015,7 @@ Then the behaviour of $a^2H^2$ is reversed. During inflation a scalar
 field with $w \approx -1$ dominates, the Hubble parameter remains almost constant, and the scale
 factor grows rapidly as $a(t) \propto e^{Ht}$.
 
-%%uk:01e1d157
+%%uk:cf969382
 During this period the denominator $a^2H^2$ grows exponentially, and the deviation from
 flatness is strongly suppressed:
 \begin{equation}\label{eq:flatness_suppression}
@@ -1015,10 +1023,10 @@ flatness is strongly suppressed:
 \end{equation}
 This is enough to ``smooth out'' an arbitrary initial deviation
 $|\Omega - 1| \sim 1$ to a level compatible with the subsequent evolution: after
-$N = 60$ $e$-folds we obtain
+$N = 60$ $e$-folds (increases of the scale factor by a factor of $e$) we obtain
 $|\Omega - 1| \lesssim e^{-2 \times 60} \approx 10^{-52}$.
 After inflation the deviation again \emph{grows} according to the law~\eqref{eq:omega_sum_k_integrated}
-(by roughly a factor of $10^{52}$ for a reheating temperature $T_{\rm reh} \sim 10^{15}$~GeV),
+(by roughly a factor of $10^{52}$ if after inflation the Universe was heated to $T_{\rm reh} \sim 10^{15}$~GeV),
 so to ensure $|\Omega_k(t_0)| < 0.005$~\cite{planck_2018} with such a
 $T_{\rm reh}$ one needs $N \gtrsim 60\text{--}62$ (in detail---§\,\ref{sec:flatness_efolds}).
 \end{keybox}
@@ -1081,14 +1089,14 @@ large scales~\cite{planck_2018}.
 Despite its outstanding empirical success, this model is a theory of \emph{evolution},
 not of \emph{initial conditions}. It leaves three fundamental questions unanswered:
 
-%%uk:ed3990a6
+%%uk:7eefcbc2
 \begin{enumerate}
   \item \textbf{The flatness problem.}
   Why is $|\Omega_k(t_0)| < 0.005$, if flat geometry is a point of
   dynamical instability~\eqref{eq:omega_sum_k_integrated} and any
   initial deviation should have grown enormously?
   Extrapolation to the Planck epoch requires fine-tuning
-  $|\Omega_{\rm tot} - 1|_{t_{\rm Pl}} \lesssim 10^{-60}$.
+  $|\Omega_{\rm tot} - 1|_{t_{\rm Pl}} \lesssim 10^{-62}$.
 
 %%uk:56fe9a39
   \item \textbf{The horizon problem.}
@@ -1098,14 +1106,14 @@ not of \emph{initial conditions}. It leaves three fundamental questions unanswer
   in causal contact before the moment of recombination. Thermodynamic
   equilibrium without causal contact is impossible---this is the horizon problem.
 
-%%uk:cd58fe4c
+%%uk:25d06d97
   \item \textbf{The problem of primordial perturbations.}
   Within the standard $\Lambda$CDM model the presence of initial density perturbations,
   which became the seeds of all the large-scale structure of the Universe, is specified as a
   purely phenomenological initial condition (the parameters $A_s$ and $n_s$). Classical
   Friedmann cosmology cannot explain the microphysical nature of these
   inhomogeneities and the origin of their \emph{almost scale-invariant
-  power-law spectrum of small amplitude}~\footnote{To this list one sometimes
+  power-law spectrum of small amplitude}\footnote{To this list one sometimes
   adds the \textbf{entropy problem}: the observable Universe has a colossal
   entropy $S \sim 10^{88}$---where did it come from? Reheating after inflation
   gives a natural answer: all the entropy is born in the thermalisation of the inflaton
@@ -1146,7 +1154,7 @@ The next chapter is devoted to the kinematic analysis of inflation.
     \end{enumerate}
 \end{problem}
 
-%%uk:754804af
+%%uk:c288f4db
 \begin{problem}{Comoving distance and particle horizon for constant $w$}\label{prob:dC_general}
     Consider a flat Universe ($k = 0$) filled with a single component with
     a constant equation of state $w > -1/3$.
@@ -1161,7 +1169,7 @@ The next chapter is devoted to the kinematic analysis of inflation.
     \end{enumerate}
 \end{problem}
 
-%%uk:2fc82be5
+%%uk:8cd93734
 \begin{problem}{The age of the Universe in different models}
     Using the relation $dt = da/(aH)$ and the evolution law
     $a(t) \propto t^{2/[3(1+w)]}$ for the dominant component in a flat Universe:
@@ -1177,7 +1185,7 @@ The next chapter is devoted to the kinematic analysis of inflation.
     \end{enumerate}
 \end{problem}
 
-%%uk:a5a47ba3
+%%uk:5008ffd4
 \begin{problem}{The flatness problem in numbers}
     Today $|\Omega_k(t_0)| < 0.005$ at $t_0 \approx 13.8$~billion years.
     In the matter-dominated epoch ($t_{\rm eq} < t \lesssim t_0$, where the time of
@@ -1191,11 +1199,11 @@ The next chapter is devoted to the kinematic analysis of inflation.
               at the time of primordial nucleosynthesis ($t_{\rm BBN} \approx 1$~s).
         \item Estimate $|\Omega_{\rm tot} - 1|$ at the Planck time
               ($t_{\rm Pl} \approx 5.4 \times 10^{-44}$~s) and compare it with the
-              estimate ${\sim}10^{-60}$ from §\,\ref{subsec:flatness_paradox}.
+              estimate ${\sim}10^{-62}$ from §\,\ref{subsec:flatness_paradox}.
     \end{enumerate}
 \end{problem}
 
-%%uk:48d5e805
+%%uk:f06fcea8
 \begin{problem}{The turning point of the angular distance}\label{prob:d_A_max}
     Investigate analytically the effect of the maximum of the angular distance
     (the ``cosmological magnifying glass'') in the Einstein--de Sitter Universe
@@ -1263,7 +1271,7 @@ eBOSS quasars ($1.52$). The three WiggleZ points are mutually correlated; in thi
 %%uk:a5df46f4
 \textbf{Task.}
 
-%%uk:fcf980b2
+%%uk:695a3e81
 \begin{enumerate}
     \item Write a program (in Python, Julia, C++ or another language of your choice)
           that:
@@ -1290,14 +1298,14 @@ eBOSS quasars ($1.52$). The three WiggleZ points are mutually correlated; in thi
 %%uk:315928f6
     \item Compute the age of the Universe $t_0$ using formula~\eqref{eq:age} for the obtained parameters.
 
-%%uk:08a305fa
+%%uk:8ff65bcb
     \item \textbf{Investigation.} Change the model by allowing $\Omega_k \neq 0$
           (that is, $\Omega_\Lambda$ and $\Omega_m$ are free, and
           $\Omega_k = 1 - \Omega_m - \Omega_\Lambda - \Omega_r$), computing
           $d_M(z)$ through $\sinh$ (for $\Omega_k > 0$) or $\sin$ (for $\Omega_k < 0$).
           Does $\chi^2$ improve? Is the obtained $\Omega_k$ compatible with zero?
-          Note that BAO data without external knowledge of $r_d$ determine only the
-          product $H_0 r_d$, and for a fixed $r_d$ in a non-flat model
+          Note that BAO data without external knowledge of $r_d$ determine not $H_0$ but only the
+          product $H_0 r_d$ (and $\Omega_m$, from the dependence on $z$), and for a fixed $r_d$ in a non-flat model
           a degeneracy between $\Omega_m$ and $\Omega_\Lambda$ remains---
           estimate it by plotting $\Delta\chi^2$ contours in the $(\Omega_m,\Omega_\Lambda)$ plane.
 \end{enumerate}

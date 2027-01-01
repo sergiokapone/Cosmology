@@ -7,7 +7,7 @@
 \label{sec:inflaton}
 %% --------------------------------------------------------
 
-%%uk:6fbfbd61
+%%uk:ce9d6000
 In the previous chapter we showed that accelerated expansion lasting
 $N \gtrsim 60$ $e$-folds \emph{kinematically} solves the horizon
 and flatness problems and prepares the conditions for the birth of primordial perturbations. We also
@@ -15,11 +15,11 @@ saw (§\,\ref{sec:kinematics_bridge}) why this requires not a
 cosmological constant $\Lambda$ but a dynamical source with $w \approx -1$
 that is able to switch off in time and reheat the Universe.
 
-%%uk:67ba7a98
+%%uk:bc1986be
 Within quantum field theory the simplest such source is a
 \textbf{scalar field---the inflaton} $\phi(\mathbf{x}, t)$ with a flat
 potential $V(\phi)$. Continuing to work in natural units
-$\hbar = c = k_B = 1$ (introduced in Chapter~2, where $[\phi] = \text{GeV}$,
+$\hbar = c = k_B = 1$ (introduced in Chapter~\ref{sec:inflation_kinematics}, where $[\phi] = \text{GeV}$,
 $[V] = \text{GeV}^4$, $M_{\rm Pl} \equiv (8\pi G)^{-1/2} \approx 2.435\times 10^{18}\ \text{GeV}$),
 we shall build the complete theory of the background dynamics of the inflaton, derive the criteria of
 slow roll and compare the leading classes of
@@ -94,7 +94,7 @@ with the observational CMB constraints.
 \label{subsec:inflaton_dynamics}
 %% --------------------------------------------------------
 
-%%uk:5ad16112
+%%uk:6aaec9d0
 \begin{keybox}{How the idea of the inflaton was born: from phase transitions to slow roll}
 Alan Guth came to inflation in 1980--1981 not through the flatness
 problem as such, but through the physics of \emph{phase transitions} in Grand Unified
@@ -107,7 +107,7 @@ and a nonzero energy density that is not diluted by the expansion.
 This gives the equation of state $w = -1$ and the acceleration $\ddot{a} > 0$.
 Guth called this the \emph{repulsive gravity of the false vacuum}~\cite{guth_1981}.
 
-%%uk:554aaa33
+%%uk:1581ef6a
 However, in the same paper he openly admitted a fundamental flaw of
 his model---the \textbf{exit problem} (\emph{graceful exit
 problem}): bubbles of the true vacuum nucleate and expand
@@ -115,7 +115,7 @@ at the speed of light, but the space between them expands with acceleration---
 exponentially. The bubbles never manage to merge into a homogeneous
 hot Universe, which gives a catastrophically inhomogeneous picture.
 
-%%uk:0a10fe4c
+%%uk:8e44523a
 The solution came in 1982, independently, from Linde~\cite{linde_1982}
 and from Albrecht and Steinhardt~\cite{albrecht_1982}: if one abandons
 tunnelling through a barrier and replaces it by the \emph{slow
@@ -242,7 +242,7 @@ $\bar{p}_\phi$: it follows directly from the fact that the potential enters the 
 $-V(\phi) g_{\mu\nu}$ (that is, exactly like the cosmological constant $\Lambda$).
 When the kinetic energy is small compared to the potential one, we have $\bar{p}_\phi \approx -\bar{\rho}_\phi$.
 
-%%uk:389298e0
+%%uk:93db45b9
 Let us relate the acceleration condition $\ddot{a} > 0$ to the rate of change of the Hubble parameter
 $H \equiv \dot{a}/a$. Direct differentiation gives
 \begin{equation*}
@@ -267,7 +267,7 @@ use $\eta_{\rm H}$ from~\eqref{eq:eta}.}:
   \eta_{\mathrm{H}} \equiv -\frac{\ddot{\phi}}{H\dot{\phi}}.
 \end{equation}
 
-%%uk:6d98d5d9
+%%uk:4f2e1d98
 Let us write the Friedmann equation~\eqref{eq:F1} for a flat Universe ($k=0$) dominated
 by the inflaton:
 \begin{equation}\label{eq:friedmann_inflaton}
@@ -290,10 +290,10 @@ $K_\phi \equiv \dot\phi^2/2$ and the equation of state $w_\phi \equiv \bar p_\ph
               = \frac{3}{2}\bigl(1 + w_\phi\bigr).
 \end{equation}
 The identity $\varepsilon = \frac{3}{2}(1 + w_\phi)$ immediately shows that the kinematic
-condition $w_\phi < -1/3$ from Chapter~2 is equivalent to $\varepsilon < 1$, and the
+condition $w_\phi < -1/3$ from Chapter~\ref{sec:inflation_kinematics} is equivalent to $\varepsilon < 1$, and the
 slow-roll regime $\varepsilon \ll 1$ physically means $K_\phi \ll V(\phi)$.
 
-%%uk:50372093
+%%uk:1a9a50a3
 In the \textbf{slow-roll approximation} ($\varepsilon \ll 1$, $|\eta_{\rm H}| \ll 1$)
 the dynamics simplifies greatly:
 \begin{equation}\label{eq:sr_approximations}
@@ -313,11 +313,11 @@ first-order equation---the \textbf{dynamical attractor}:
 \end{equation}
 Why is it precisely an \emph{attractor}? If the field is given an arbitrary initial velocity
 $\dot\phi_0$, the deviation from~\eqref{eq:sr_attractor} decays exponentially
-through Hubble friction ($\delta\dot\phi \propto a^{-3} = e^{-3N}$, see Problem~3.2):
+through Hubble friction ($\delta\dot\phi \propto a^{-3} = e^{-3N}$, see Problem~\ref{prob:attractor}):
 the system quickly ``forgets'' the initial velocity and settles onto the unique limiting
 velocity determined only by the local slope $V'(\phi)$.
 
-%%uk:d456c870
+%%uk:15547e4a
 Thanks to the attractor~\eqref{eq:sr_attractor} the slow-roll conditions can be expressed
 solely through the local geometry of the potential $V(\phi)$ by introducing the dimensionless
 \textbf{potential slow-roll parameters}:
@@ -341,7 +341,7 @@ $H^2 \approx V/(3M_{\rm Pl}^2)$ into~\eqref{eq:epsilon_energy_ratio}, we obtain
   = \frac{M_{\mathrm{Pl}}^2}{2}\left(\frac{V'}{V}\right)^2 \equiv \epsilon_V.
 \end{equation*}
 (The derivation of the second relation $\eta_{\rm H} \approx \eta_V - \epsilon_V$
-is left to Problem~3.3.) Thus, for long-lasting inflation the potential must be
+is left to Problem~\ref{prob:eta_H_V}.) Thus, for long-lasting inflation the potential must be
 extremely flat ($\epsilon_V \ll 1$, $|\eta_V| \ll 1$).
 
 %%uk:76f656d1
@@ -363,12 +363,12 @@ formula
 number of $e$-folds $N_* \approx 50\text{--}60$ before the end of inflation, at the moment the
 CMB scales leave the horizon; the total duration $N_{\rm tot}$ may be much larger.)
 
-%%uk:d5206b3f
+%%uk:28a5f0a7
 \begin{keybox}{Looking ahead: how $V(\phi)$ determines the observables $A_s, n_s, r$}
 In Chapter~\ref{sec:quantum} we shall rigorously derive from quantum field theory how
 fluctuations of the inflaton and of the metric turn into the primordial power spectra
 of scalar perturbations $\mathcal{P}_{\mathcal{R}}(k)$ and of gravitational waves
-$\mathcal{P}_T(k)$. To first order in slow roll the three main observable
+$\mathcal{P}_h(k)$. To first order in slow roll the three main observable
 numbers are expressed directly through the potential at the point $\phi_*$ (at $N_* \approx 50\text{--}60$
 $e$-folds before the end of inflation):
 \begin{equation}\label{eq:sr_observables_preview}
@@ -376,7 +376,7 @@ $e$-folds before the end of inflation):
   \qquad
   n_s - 1 \approx 2\eta_V - 6\epsilon_V,
   \qquad
-  r \equiv \frac{\mathcal{P}_T}{\mathcal{P}_{\mathcal{R}}} \approx 16\epsilon_V.
+  r \equiv \frac{\mathcal{P}_h}{\mathcal{P}_{\mathcal{R}}} \approx 16\epsilon_V.
 \end{equation}
 From~\eqref{eq:N_potential} and $r \approx 16\epsilon_V$ the famous
 \textbf{Lyth bound} follows at once: the total field excursion during the CMB
@@ -402,13 +402,13 @@ happens at the minimum $\phi_{\min}$; in fact, from~\eqref{eq:epsilon_energy_rat
 the equality $3K_\phi/(K_\phi + V) = 1$ gives $K_\phi = \frac{1}{2}V$, which is reached
 still on the slope (Fig.~\ref{fig:slow_roll}).
 
-%%uk:97b3c47c
+%%uk:1364de1b
 At this point the acceleration stops ($\ddot{a} = 0$), but by inertia the field
 overshoots the minimum $\phi_{\min}$, climbs the opposite slope and starts
 to oscillate about the minimum. Right at $\varepsilon = 1$ the natural frequency of
 oscillations (the mass of the inflaton quanta in the quadratic minimum,
 $m_\phi \equiv \sqrt{V''(\phi_{\min})}$) is still comparable to the expansion rate
-($m_\phi / H_{\rm end} \sim 2\text{--}3$). However, as the Hubble
+($m_\phi / H_{\rm end} \sim 2\text{--}4$). However, as the Hubble
 friction $3H\dot\phi$ damps the amplitude of the oscillations and the expansion rate falls
 ($H \propto a^{-3/2}$), a regime of high-frequency coherent
 oscillations is quickly established:
@@ -514,7 +514,7 @@ and eternal inflation lives on in the class of \textbf{$\alpha$-attractor} model
 parametrised by a number $\alpha$) and in inflation with non-minimal coupling to
 curvature: a plateau sharply lowers $\epsilon_V$ and $r$, bringing the theory fully into agreement with the data.
 
-%%uk:ecc67501
+%%uk:8e25dc60
 At the same time all smooth ``successful'' models predict a monotonic spectrum
 at small spatial scales ($k \gtrsim 1\,h\,\text{Mpc}^{-1}$, where
 $h \equiv H_0/(100\,\text{km/(s}\cdot\text{Mpc)})$), which are hardly constrained by
@@ -528,8 +528,9 @@ spectrum: if the potential has a flat inflection point---a stretch of
 $V'(\phi) \approx 0$,---the classical velocity $\dot\phi$ drops sharply because of
 Hubble friction ($\ddot\phi + 3H\dot\phi \approx 0 \Rightarrow \dot\phi \propto a^{-3}$),
 the parameter $\varepsilon \propto \dot\phi^2$ decreases rapidly, and the amplitude
-$\mathcal{P}_{\mathcal{R}} \propto H^2/\varepsilon$ forms a local peak---a
-\emph{broken power spectrum} (Fig.~\ref{fig:jwst_feature}).
+$\mathcal{P}_{\mathcal{R}} \propto H^2/\varepsilon$ forms a local peak (Fig.~\ref{fig:jwst_feature}). A local change in the amplitude or tilt of the
+primordial spectrum near some scale $k_{\rm break}$---a peak, a step or a kink---is called below
+a \emph{spectral break}.
 Observational tests of this idea (JWST, primordial black holes, gravitational waves)
 are considered in detail in Chapter~\ref{sec:future_research}.
 
@@ -620,7 +621,7 @@ are considered in detail in Chapter~\ref{sec:future_research}.
 \section{The shape of the potential and observational constraints}\label{sec:potential_shape}
 %% --------------------------------------------------------
 
-%%uk:7befbe45
+%%uk:03c1b3ad
 CMB observations give us information not about the whole potential $V(\phi)$, but
 only about a very narrow stretch of it. The \textit{Planck} mission reliably measures
 multipoles from $\ell \sim 2$ to $\ell \sim 2500$, that is, a range of scales
@@ -640,7 +641,7 @@ constraints are much weaker. Table~\ref{tab:inflation_models} compares the
 predictions of the main classes of models with the \textit{Planck}~2018~\cite{planck_2018}
 and BICEP/Keck~\cite{bicep_keck_2021} data.
 
-%%uk:a5b461f8
+%%uk:6b5edac1
 \begin{table}[ht]
 \centering\small
 \caption{Predictions of the main classes of inflationary models for $N = 50$--$60$
@@ -664,7 +665,7 @@ Higgs inflation \cite{bezrukov_2008}
   & consistent \\
 Natural inflation \cite{freese_1990}
   & $1 - \cos(\phi/f)$ & $0.95$--$0.97$ & $0.04$--$0.1$
-  & excluded ($>2\sigma$ by BK18) \\
+  & excluded ($>2\sigma$ by BICEP/Keck~2018) \\
 Chaotic, $\phi^2$ \cite{linde_1983}
   & $\frac{1}{2}m^2\phi^2$ & $1 - \frac{2}{N}$ & $\frac{8}{N}$
   & excluded ($r \sim 0.13$) \\
@@ -678,21 +679,22 @@ With a step / USR
 \end{tblr}
 \end{table}
 
-%%uk:1b374a43
+%%uk:1d0f5e0a
 Among all the models in Table~\ref{tab:inflation_models} the Starobinsky model
 occupies a special place: at $N \approx 55$ it gives $n_s \approx 0.964$ and
 $r \approx 0.004$, falling right in the centre of the confidence region of
 \textit{Planck}+BICEP/Keck\footnote{The latest data from the ground-based CMB telescope
 ACT~DR6 (2025), combined with \textit{Planck} and the baryon acoustic
 oscillations of the DESI spectroscopic survey (the P-ACT-LB combination), give a somewhat
-higher $n_s \approx 0.974 \pm 0.003$, which creates a moderate (${\sim}2\sigma$)
-tension with the classical Starobinsky model. Whether this is a real shift
+higher $n_s \approx 0.974 \pm 0.003$, which creates a
+tension with the classical Starobinsky model (${\sim}3.5\sigma$ for $N \approx 55$ and
+${\sim}2.4\sigma$ for $N \approx 60$). Whether this is a real shift
 remains an open question (data from the SPT telescope together with \textit{Planck}
 preserve $n_s \approx 0.965$).}. Moreover, this model is built without
 introducing a new field ``by hand''---only through a quantum modification of the
 geometry itself. Let us examine it in detail.
 
-%%uk:a6bd9bb4
+%%uk:42f94287
 %% --------------------------------------------------------
 \section{The Starobinsky model and $f(R)$ gravity}
 \label{sec:starobinsky}
@@ -705,7 +707,7 @@ quantum corrections of matter fields on a curved background: the renormalisation
 energy--momentum tensor naturally generates in the gravitational action terms that are quadratic
 in curvature (in particular $R^2$).
 
-%%uk:1dcadcff
+%%uk:ae8bcca8
 %% --------------------------------------------------------
 \subsection*{What is $f(R)$ gravity?}\label{sec:fR_gravity}
 %% --------------------------------------------------------
@@ -757,7 +759,7 @@ Varying with respect to $\chi$ gives the equation $f''(\chi)(R - \chi) = 0$. Pro
 $f''(\chi) \neq 0$ this fixes $\chi = R$, that is,~\eqref{eq:fR_auxiliary} exactly
 reproduces the original action.
 
-%%uk:7969c6e7
+%%uk:fc1fe32f
 \medskip
 \noindent\textit{Step 2. Renaming and the Jordan frame.}
 Let us introduce the dimensionless scalar field $\varphi \equiv f'(\chi) = f'(R) > 0$.
@@ -854,7 +856,7 @@ quadratic correction:
 where $M$ is the mass parameter of the scalaron, fixed by the amplitude of the primordial
 spectrum $A_s$.
 
-%%uk:ecf01cfe
+%%uk:3d401234
 \textbf{The scalaron potential.}
 From~\eqref{eq:starobinsky_action} we have $\varphi = f'(R) = 1 + R/(3M^2)$,
 whence $R = 3M^2(\varphi - 1)$ and
@@ -866,13 +868,13 @@ into~\eqref{eq:fR_canonical_field}, we obtain
           = \frac{3M^2 M_\mathrm{Pl}^2}{4}
             \left(1 - e^{-\sqrt{2/3}\,\phi/M_\mathrm{Pl}}\right)^2.
 \end{equation}
-Remarkably, Higgs inflation with a large non-minimal coupling $\xi h^2 R$
+Remarkably, Higgs inflation with a large non-minimal coupling $\frac{1}{2}\xi h^2 R$
 ($\xi \gg 1$) after the conformal transformation to the Einstein frame reduces
-to \emph{the same} plateau potential~\eqref{eq:starobinsky_potential}---%
+to \emph{the same} plateau potential~\eqref{eq:starobinsky_potential} (Fig.~\ref{fig:starobinsky_potential})---%
 which is why in Table~\ref{tab:inflation_models} both models give identical
-predictions for $n_s$ and $r$ (see also Problem~3.6).
+predictions for $n_s$ and $r$ (see also Problem~\ref{prob:higgs_inflaton}).
 
-%%uk:32d50b51
+%%uk:18a3ca56
 %---------------------------------------------------------
 \begin{figure}[ht]
 \centering
@@ -900,16 +902,17 @@ At large $\phi \gg M_{\rm Pl}$ the potential exponentially approaches the platea
 $V \to V_0$, ensuring a small $r$. (For $\phi < 0$ the potential rises steeply
 as $e^{2\sqrt{2/3}|\phi|/M_{\rm Pl}}$, forming a ``wall'' from which the field
 bounces during oscillations around $\phi = 0$.)}
+\label{fig:starobinsky_potential}
 \end{figure}
 %---------------------------------------------------------
 
-%%uk:102ca85d
+%%uk:65f4a42d
 \textbf{Slow-roll parameters and predictions.}
 On the plateau ($\phi \gg M_{\rm Pl}$) let us introduce a small parameter
 $x \equiv e^{-\sqrt{2/3}\,\phi/M_{\rm Pl}} \ll 1$.
 Then the integral~\eqref{eq:N_potential} gives
 $N(\phi) \approx \frac{3}{4}\,e^{\sqrt{2/3}\,\phi/M_{\rm Pl}} = \frac{3}{4x}$,
-that is, $x \approx \frac{3}{4N}$ (a detailed calculation is in Problem~3.5). Then
+that is, $x \approx \frac{3}{4N}$ (a detailed calculation is in Problem~\ref{prob:starobinsky}). Then
 the potential parameters~\eqref{eq:slow_roll_pot} are
 \begin{align}
   \epsilon_V &\approx \frac{4}{3}\,e^{-2\sqrt{2/3}\,\phi/M_\mathrm{Pl}}
@@ -930,7 +933,7 @@ Both values fall right in the centre of the confidence region of
 \textit{Planck}~2018~\cite{planck_2018} and BICEP/Keck~\cite{bicep_keck_2021}---%
 which is why the Starobinsky model is the ``gold standard'' of modern inflation.
 
-%%uk:dd1171b7
+%%uk:b9c80445
 \medskip\noindent
 \textbf{The scale $M$ and the energy of inflation.}
 The amplitude of the primordial spectrum at $N = 55$ fixes the scalaron mass:
@@ -945,7 +948,7 @@ The characteristic energy scale of inflation on the plateau is
             \approx 8.1\times 10^{15}\ \text{GeV},
 \end{equation*}
 which lies slightly below the Grand Unification scale (GUT, $\sim 10^{16}$~GeV)
-and comfortably satisfies the observational upper bound of BICEP/Keck ($V^{1/4} < 1.5\times 10^{16}$~GeV).
+and comfortably satisfies the observational upper bound of BICEP/Keck ($V^{1/4} < 1.4\times 10^{16}$~GeV).
 
 %%uk:decd6cfe
 \begin{keybox}{Conceptual remark: the physical equivalence of frames}
@@ -964,10 +967,10 @@ renormalisation) remains debatable.
 \subsection*{A generalisation: Horndeski theories (G-inflation)}\label{sec:horndeski}
 %% --------------------------------------------------------
 
-%%uk:cb7f612f
+%%uk:44c25135
 In this chapter we have already met several seemingly different inflationary scenarios:
 canonical slow roll, Starobinsky's $f(R)$ gravity and Higgs inflation
-with the non-minimal coupling $\xi h^2 R$. All of them reduce to a metric plus
+with the non-minimal coupling $\frac{1}{2}\xi h^2 R$. All of them reduce to a metric plus
 one scalar field and satisfy a fundamental physical requirement---their equations of
 motion do not exceed \emph{second} order in derivatives.
 Why is this critical? By the \textbf{Ostrogradsky theorem}, a non-degenerate theory
@@ -975,7 +978,7 @@ with derivatives higher than second order inevitably contains a \emph{ghost} (a 
 freedom with negative kinetic energy), which makes the vacuum instantly
 unstable.
 
-%%uk:9d125a86
+%%uk:88fd173b
 In 1974 G.~Horndeski~\cite{horndeski_1974} proved a general theorem by
 constructing the \textbf{most general 4-dimensional scalar--tensor theory of gravity
 with equations of motion of no higher than second order} (in cosmology it was rediscovered as
@@ -1006,7 +1009,7 @@ where each block has a transparent physical meaning (the index ${}_{,X}$ denotes
         additional friction at large curvatures.
 \end{itemize}
 
-%%uk:4312c715
+%%uk:c9daefbd
 \begin{keybox}{Observational signatures of G-inflation and the lesson of GW170817}
 Horndeski theories provide a single ``map'' of practically all single-field models of
 inflation and give distinct differences from canonical slow roll:
@@ -1015,7 +1018,7 @@ inflation and give distinct differences from canonical slow roll:
         ($f_{\rm NL} \sim c_s^{-2}$), which is tightly constrained by \textit{Planck}
         ($c_s \gtrsim 0.02$).
   \item The standard consistency relation for gravitational
-        waves $r = -8 n_T$ may be violated, up to a ``blue'' tensor spectrum ($n_T > 0$).
+        waves $r = -8 n_t$ ($n_t$ is the tilt of the tensor spectrum) may be violated, up to a ``blue'' tensor spectrum ($n_t > 0$).
   \item The event \textbf{GW170817} (2017) established that the speed of gravitational
         waves coincides with the speed of light to within $|c_T - 1| \lesssim 10^{-15}$, which
         almost excluded $G_{4,X}$ and $G_5$ for \emph{late-time dark energy}
@@ -1067,8 +1070,8 @@ is exactly $1/3$ of the total energy density $\bar\rho_\phi$).
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:7c836981
-\begin{problem}{Stability of the slow-roll attractor}
+%%uk:7d4554ce
+\begin{problem}{Stability of the slow-roll attractor}\label{prob:attractor}
 Consider the Klein--Gordon equation $\ddot{\phi} + 3H\dot{\phi} + V'(\phi) = 0$.
 \begin{enumerate}
   \item Explain why the condition $|\eta_{\rm H}| \ll 1$ allows one to neglect
@@ -1087,8 +1090,8 @@ Consider the Klein--Gordon equation $\ddot{\phi} + 3H\dot{\phi} + V'(\phi) = 0$.
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:5fe36c18
-\begin{problem}{The relation between $\eta_{\rm H}$ and $\eta_V$}
+%%uk:b1ddb552
+\begin{problem}{The relation between $\eta_{\rm H}$ and $\eta_V$}\label{prob:eta_H_V}
 The kinematic parameter $\eta_{\rm H} = -\ddot{\phi}/(H\dot{\phi})$ and the potential
 parameter $\eta_V = M_{\mathrm{Pl}}^2 V''/V$ are not identical even in the slow-roll regime.
 \begin{enumerate}
@@ -1110,8 +1113,8 @@ $\epsilon_V = \eta_V = 2M_{\rm Pl}^2/\phi^2$, so $\eta_{\rm H} \approx 0$
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:6ec47f40
-\begin{problem}{The number of $e$-folds and the super-Planckian field excursion}
+%%uk:a0a7ed59
+\begin{problem}{The number of $e$-folds and the super-Planckian field excursion}\label{prob:N_and_lyth}
 Consider inflation lasting from $\phi_{\rm start}$ to $\phi_{\rm end}$
 ($N = \int_{t_{\rm start}}^{t_{\rm end}} H\,dt$).
 \begin{enumerate}
@@ -1135,8 +1138,8 @@ part~3: $\phi_{\rm start} \approx \sqrt{242}\,M_{\rm Pl} \approx 15.6\,M_{\rm Pl
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:44428114
-\begin{problem}{The Starobinsky model: analytic calculation of $n_s$, $r$ and $M$}
+%%uk:0c37d8bc
+\begin{problem}{The Starobinsky model: analytic calculation of $n_s$, $r$ and $M$}\label{prob:starobinsky}
 For the scalaron potential~\eqref{eq:starobinsky_potential}
 $V(\phi) = V_0\bigl(1 - e^{-\sqrt{2/3}\,\phi/M_{\rm Pl}}\bigr)^2$, where
 $V_0 = \frac{3}{4}M^2 M_{\rm Pl}^2$:
@@ -1159,8 +1162,8 @@ $V_0^{1/4} \approx 8.1\times 10^{15}$~GeV.
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:51c4c32e
-\begin{problem}{Why can a minimally coupled Higgs field not be the inflaton?}
+%%uk:f3a2bff1
+\begin{problem}{Why can a minimally coupled Higgs field not be the inflaton?}\label{prob:higgs_inflaton}
 The Higgs potential of the Standard Model has the form
 $V(h) = \frac{\lambda}{4}\bigl(h^2 - v^2\bigr)^2$,
 where $v \approx 246$~GeV, $\lambda \approx 0.13$, and $M_{\mathrm{Pl}} \approx 2.435\times 10^{18}$~GeV.
@@ -1186,11 +1189,11 @@ part~3: $\lambda \approx \frac{3\pi^2 A_s}{2(N+1)^3} \approx 1.4\times 10^{-13}$
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:7923561e
+%%uk:1a369e8c
 \begin{problem}{Chaotic inflation $V = \frac{1}{2}m^2\phi^2$ and eternal inflation}
 For the quadratic potential $V(\phi) = \frac{1}{2}m^2\phi^2$:
 \begin{enumerate}
-  \item Using the result of Problem~3.4, express $\epsilon_V$, $\eta_V$,
+  \item Using the result of Problem~\ref{prob:N_and_lyth}, express $\epsilon_V$, $\eta_V$,
         $n_s = 1 + 2\eta_V - 6\epsilon_V$ and $r = 16\epsilon_V$ as functions of $N$
         and compute them for $N = 60$. Compare with the \textit{Planck} + BICEP/Keck data
         ($n_s = 0.9649 \pm 0.0042$, $r < 0.036$) and explain which parameter

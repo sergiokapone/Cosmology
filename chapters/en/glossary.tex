@@ -33,25 +33,25 @@ The terms are arranged in alphabetical order.
 \newcommand{\glossletter}[1]{\end{itemize}\glossbadge{#1}\begin{itemize}[topsep=0pt]}
 \small\emergencystretch=4em\relax
 
-%%uk:4cd5c4ae
+%%uk:6888d350
 \glossletterfirst{A}
 	\item \textbf{Acoustic peaks}---the sequence of maxima of the angular spectrum $\mathcal D_\ell^{TT}$ that reflects the sound oscillations of the photon--baryon plasma ``frozen'' by recombination (\gs{subsec:acoustic_oscillations}).
 	\item \textbf{Adiabatic perturbations}---perturbations in which all components (photons, baryons, dark matter) are shifted in time identically, so the relative perturbations of their densities are related; they are exactly what a single field---the inflaton---produces. For them in the radiation epoch $\Theta_0(0)=-\Phi/2$ (\gs{subsec:baryon_loading_effects}).
 	\item \textbf{Age of the Universe} $t_0=\int_0^1 da/(aH)$---in the $\Lambda$CDM model from \textit{Planck} data $\approx13.8$ Gyr (\gs{sec:lcdm_and_flatness}).
 	\item \textbf{Angular diameter distance} $d_A=\ell/\delta\theta$---the distance determined from the apparent angular size of an object of known size (a ``standard ruler''); in a flat Universe $d_A=d_C/(1+z)$, and the function is nonmonotonic (\gs{sec:ang_dist}).
-	\item \textbf{Angular power spectrum} $C_\ell$---the variance of the coefficients $a_{\ell m}$ over $m$; in practice the scaled $\mathcal D_\ell=\ell(\ell+1)C_\ell T_0^2/2\pi$ is used (\gs{subsec:harmonic_analysis}).
+	\item \textbf{Angular power spectrum} $C_\ell$---the ensemble average $\langle|a_{\ell m}|^2\rangle$, estimated by averaging over $m$; in practice the scaled $\mathcal D_\ell=\ell(\ell+1)C_\ell T_0^2/2\pi$ is used (\gs{subsec:harmonic_analysis}).
 	\item \textbf{Attractor, slow-roll}---see \emph{Slow-roll attractor}.
 \glossletter{B}
-	\item \textbf{$B$-modes}---the rotational (parity-odd) component of CMB polarisation; linear scalar perturbations do not produce it, so primordial $B$-modes are a signature of gravitational waves (\gs{sec:pol}).
+	\item \textbf{$B$-modes}---the rotational (parity-odd) component of CMB polarisation; linear scalar perturbations do not produce it, so primordial $B$-modes are a signature of gravitational waves (\gc{sec:pol}).
 	\item \textbf{Bardeen potentials} $\Phi,\Psi$---two scalar potentials of the perturbed metric in the conformal Newtonian gauge: $\Phi$ is the Newtonian one, $\Psi$ is the spatial-curvature potential (\gs{sec:conformal_newtonian}).
-	\item \textbf{Baryon acoustic oscillations, BAO}---the imprint of the sound wave of the early plasma in the distribution of galaxies: an excess of correlations at the distance of the sound horizon $r_s\approx147$~Mpc (\gs{sec:recombination}).
-	\item \textbf{Baryon loading} $R=3\rho_b/4\rho_\gamma$---the ratio of the inertia of baryons to the elasticity of photons; it reduces the sound speed, shifts the equilibrium of the oscillator and makes odd acoustic peaks higher than even ones (\gs{sec:matter_perturbations}; \gs{subsec:baryon_loading_effects}).
+	\item \textbf{Baryon acoustic oscillations, BAO}---the imprint of the sound wave of the early plasma in the distribution of galaxies: an excess of correlations at the distance of the sound horizon of the baryon drag epoch, $r_d\approx147$~Mpc (\gs{sec:recombination}).
+	\item \textbf{Baryon loading} $R=3\rho_b/4\rho_\gamma$---the ratio of the inertia of baryons to the inertia of photons; it reduces the sound speed, shifts the equilibrium of the oscillator and makes odd acoustic peaks higher than even ones (\gs{sec:matter_perturbations}; \gs{subsec:baryon_loading_effects}).
 	\item \textbf{Big Bang nucleosynthesis, BBN}---the formation of light nuclei at $T\sim0.1$--$1$~MeV ($z\sim10^9$); it sets the lower bound on the reheating temperature (\gs{sec:redshift_distances}; \ga{app:data}).
 	\item \textbf{Birkhoff's theorem}---the metric outside a spherically symmetric matter distribution does not depend on its internal structure; the Newtonian derivation of the Friedmann equations rests on it (\ga{app:newton_energy}).
-	\item \textbf{Boltzmann codes}, CAMB and CLASS---programs that numerically integrate linear plasma perturbations and compute the CMB angular spectra (\gc{sec:python_packages}; \gs{sec:practical}).
-	\item \textbf{Broken (feature) power spectrum}---a local change of the slope or amplitude of the primordial spectrum at the scale $k_{\rm break}$, for example because of a region of ultra-slow roll (\gs{sec:chaotic}; \gs{sec:jwst}; \gs{sec:practical}).
+	\item \textbf{Boltzmann codes}, CAMB and CLASS---programs that numerically integrate linear plasma perturbations and compute the CMB angular spectra (\gc{sec:python_packages}; \gc{sec:practical}).
+	\item \textbf{Broken (feature) power spectrum}---a local change of the slope or amplitude of the primordial spectrum at the scale $k_{\rm break}$, for example because of a region of ultra-slow roll (\gs{sec:chaotic}; \gs{sec:jwst}; \gc{sec:practical}).
 	\item \textbf{Bunch--Davies vacuum}---the initial state of inflaton fluctuations: at sub-horizon scales it coincides with the ordinary Minkowski vacuum (\gs{sec:desitter_fluct}).
-	\item \textbf{Burn-in}---the initial part of an MCMC chain that is discarded as not yet converged (\gs{sec:practical}).
+	\item \textbf{Burn-in}---the initial part of an MCMC chain that is discarded as not yet converged (\gc{sec:practical}).
 \glossletter{C}
 	\item \textbf{Chaotic inflation}---inflation with a potential $V\propto\phi^n$ and arbitrary initial field values; the quadratic variant is excluded by the data on $r$ (\gs{sec:chaotic}).
 	\item \textbf{CMB window}, $N_{\rm CMB}$---an interval of about $7$--$8$ $e$-folds in which all modes measured in the CMB exit the horizon (\gs{sec:potential_shape}; \ga{sec:appendix_efolds}).
@@ -60,8 +60,9 @@ The terms are arranged in alphabetical order.
 	\item \textbf{Comoving frame}---the frame of an observer moving together with the expansion (\gc{sec:friedmann}).
 	\item \textbf{Conformal Hubble parameter} $\mathcal H=a'/a=aH$---the rate of expansion in conformal time (\gs{sec:horizon}).
 	\item \textbf{Conformal time} $\eta$, $d\eta=dt/a$---the time in which light cones are straight lines at $45^\circ$ (\gs{sec:horizon}).
-	\item \textbf{Corner plot, triangle plot}---a matrix of 1D and 2D projections of the posterior distribution of parameters (\gs{sec:practical}).
+	\item \textbf{Corner plot, triangle plot}---a matrix of 1D and 2D projections of the posterior distribution of parameters (\gc{sec:practical}).
 	\item \textbf{Cosmic microwave background, CMB}---thermal radiation propagating freely since recombination; $T_0\approx2.7255$~K (\gc{sec:sachs_wolfe}).
+	\item \textbf{Cosmic variance}---the irreducible statistical error $\Delta C_\ell/C_\ell=\sqrt{2/(2\ell+1)}$: we see only one realisation of the Universe, and each $\ell$ has only $2\ell+1$ modes (\gs{subsec:harmonic_analysis}).
 	\item \textbf{Cosmological constant} $\Lambda$---a component with $w=-1$ and a density that does not change with expansion (\gs{sec:eos}).
 	\item \textbf{Cosmological principle}---the postulate of homogeneity and isotropy of the Universe at scales $\gtrsim100$~Mpc, which fixes the FLRW metric (\gc{sec:friedmann}).
 	\item \textbf{Critical density} $\rho_{\rm cr}=3H^2/8\pi G$---the density that corresponds to spatially flat geometry (\gc{sec:friedmann}).
@@ -75,18 +76,19 @@ The terms are arranged in alphabetical order.
 	\item \textbf{Delensing}---statistical subtraction of lensing $B$-modes using the known $E$-mode field and the lensing potential (\gs{subsec:foregrounds}).
 	\item \textbf{Density parameters} $\Omega_i=\rho_i/\rho_{\rm cr}$---the fractions of the components in the critical density; $\Omega_k$ is a geometric, not a material contribution (\gc{sec:friedmann}).
 \glossletter{E}
-	\item \textbf{$E$-modes}---the gradient (parity-even) component of CMB polarisation; they are generated by scalar perturbations; measured (\gs{sec:pol}).
+	\item \textbf{$E$-modes}---the gradient (parity-even) component of CMB polarisation; they are generated by scalar perturbations; measured (\gc{sec:pol}).
 	\item \textbf{Einstein and Jordan frames}---two mathematically equivalent formulations of an $f(R)$ theory: in the Jordan frame matter is minimally coupled to the metric while the gravitational constant depends on the field; in the Einstein frame gravity is standard and a canonical scalar field appears (\gs{sec:starobinsky}).
 	\item \textbf{Equation of state} $w=p/\rho c^2$---the ratio of pressure to energy density: $1/3$, $0$, $-1$ for radiation, matter and $\Lambda$ (\gs{sec:eos}).
 	\item \textbf{Eternal inflation}---a regime in which the quantum jump of the field exceeds its classical drift, so that in some regions inflation never ends (\gs{sec:chaotic}).
 	\item \textbf{Etherington reciprocity theorem} $d_L=(1+z)^2d_A$---a relation between the luminosity distance and the angular diameter distance that is independent of dynamics; a test for the absence of exotic physics (\gs{sec:ang_dist}).
+	\item \textbf{Event horizon} $\chi_{\rm ev}=c\int_t^\infty dt'/a$---the comoving distance from which light emitted now will still reach us in the future; it exists only for accelerated expansion (\gs{sec:horizon}).
 \glossletter{F}
-	\item \textbf{Flatness problem}---the requirement of fine tuning $|\Omega_{\rm tot}-1|\lesssim10^{-60}$ at the beginning, since flatness is unstable (\gs{subsec:flatness_paradox}; \gs{sec:flatness_efolds}).
+	\item \textbf{Flatness problem}---the requirement of fine tuning $|\Omega_{\rm tot}-1|\lesssim10^{-62}$ at the beginning, since flatness is unstable (\gs{subsec:flatness_paradox}; \gs{sec:flatness_efolds}).
 	\item \textbf{Foregrounds}---galactic dust and synchrotron emission that create their own $B$-modes (\gs{subsec:foregrounds}).
 	\item \textbf{Friedmann equations}---the system that reduces the Einstein equations for FLRW to the dynamics of $a(t)$ (\gc{sec:friedmann}).
 \glossletter{G}
 	\item \textbf{Gauge}---the choice of spacetime coordinates in the perturbed Universe; gauge degrees of freedom carry no physical meaning (\gs{sec:conformal_newtonian}).
-	\item \textbf{Gelman--Rubin criterion} $\hat R-1$---an MCMC convergence criterion based on the difference between several parallel chains (\gs{sec:practical}).
+	\item \textbf{Gelman--Rubin criterion} $\hat R-1$---an MCMC convergence criterion based on the difference between several parallel chains (\gc{sec:practical}).
 	\item \textbf{Graceful exit}---the problem of the transition from accelerated expansion to the hot Big Bang; it is not solved by a pure $\Lambda$, but is solved by slow rolling of the field and reheating (\gs{subsec:inflaton_dynamics}).
 	\item \textbf{Gravitational lensing}---the deflection of light by the gravitational field of structures; it converts part of the $E$-modes into $B$-modes and is an independent way to measure the clustering $S_8$ (\gs{subsec:foregrounds}; \gs{sec:tensions}).
 	\item \textbf{Gravitational-wave background, stochastic (SGWB)}---a collection of incoherent gravitational waves; the enhancement of the primordial spectrum inevitably produces its second-order part (\gs{sec:sgwb}).
@@ -113,7 +115,7 @@ The terms are arranged in alphabetical order.
 	\item \textbf{Luminosity distance} $d_L=(1+z)d_M$---the distance determined from the flux from a ``standard candle'' (\gs{sec:lum_dist}).
 	\item \textbf{Lyth bound}---the relation $\Delta\phi/M_{\rm Pl}\sim\sqrt{r/8}\,\Delta N$: appreciable primordial gravitational waves require a super-Planckian field excursion (\gs{subsec:slowroll_dynamics}).
 \glossletter{M}
-	\item \textbf{Markov chain Monte Carlo, MCMC}---a method of sampling the posterior distribution of parameters; implemented, in particular, in the Cobaya package (\gs{sec:practical}).
+	\item \textbf{Markov chain Monte Carlo, MCMC}---a method of sampling the posterior distribution of parameters; implemented, in particular, in the Cobaya package (\gc{sec:practical}).
 	\item \textbf{Mathieu equation}---the equation of an oscillator with a periodic frequency that describes parametric resonance in preheating (\gs{sec:preheating}).
 	\item \textbf{Matter--radiation equality} $z_{\rm eq}\approx3400$---the moment when $\rho_m=\rho_r$ (\gs{sec:redshift_distances}).
 	\item \textbf{M\'esz\'aros effect}---the slowing of the growth of dark matter perturbations in the radiation epoch: they grow only logarithmically (\gc{sec:bao}).
@@ -131,26 +133,26 @@ The terms are arranged in alphabetical order.
 	\item \textbf{Peculiar velocity}---the velocity of an object relative to the comoving frame, not related to the expansion (\gs{sec:horizon}).
 	\item \textbf{Photon--baryon plasma}---a single fluid of photons and baryons coupled by Thomson scattering until recombination (\gc{sec:bao}).
 	\item \textbf{Planck mass, reduced} $M_{\rm Pl}=(8\pi G)^{-1/2}\approx2.4\cdot10^{18}$~GeV---the scale in natural units; the full Planck mass $G^{-1/2}$ is $\sqrt{8\pi}$ times larger (\gc{sec:inflation_kinematics}; \gs{sec:perturbative_decay}).
-	\item \textbf{Posterior}---the distribution of parameters given the data, $P(\theta|D)\propto\mathcal L\,\pi$, where $\mathcal L$ is the likelihood and $\pi$ is the prior (\gs{sec:practical}).
+	\item \textbf{Posterior}---the distribution of parameters given the data, $P(\theta|D)\propto\mathcal L\,\pi$, where $\mathcal L$ is the likelihood and $\pi$ is the prior (\gc{sec:practical}).
 	\item \textbf{Preheating}---the explosive nonlinear stage of particle production by parametric resonance (\gs{sec:preheating}).
 	\item \textbf{Primordial black holes, PBH}---black holes formed from large density perturbations when a mode enters the horizon (\gs{sec:pbh}).
 	\item \textbf{Primordial gravitational waves}---tensor perturbations of the metric $h_{ij}$ produced during inflation (\gs{sec:tensor_gw}).
 	\item \textbf{Primordial power spectrum}---the distribution of the variance of $\mathcal R$ over $k$, $\mathcal P_{\mathcal R}=A_s(k/k_*)^{n_s-1}$ (\gs{sec:desitter_fluct}; \gs{sec:curvature_pert}).
 \glossletter{R}
-	\item \textbf{Recombination}---the capture of electrons by protons at $z\approx1100$, after which Thomson scattering switches off (\gs{sec:recombination}).
+	\item \textbf{Recombination}---the capture of electrons by protons at $z_*\approx1090$, after which Thomson scattering switches off (\gs{sec:recombination}).
 	\item \textbf{Redshift} $z$, $1+z=a(t_0)/a(t_e)$---the stretching of the wavelength in the expansion (\gs{sec:redshift_distances}).
 	\item \textbf{Reheating}---the conversion of the energy of the oscillating inflaton into a hot relativistic plasma; characterised by $T_{\rm reh}$ (\gc{sec:reheating}).
 	\item \textbf{Reheating temperature} $T_{\rm reh}$---the plasma temperature after thermalisation; from the condition $H\approx\Gamma_\phi$ (\gs{sec:perturbative_decay}).
 	\item \textbf{Reionisation}---the repeated ionisation of the intergalactic gas by the first stars at $z\sim7$--$10$ (\gs{subsec:pol_spectra}).
 \glossletter{S}
 	\item \textbf{$S_8$ tension}---the discrepancy of the clustering $S_8=\sigma_8\sqrt{\Omega_m/0.3}$ between the CMB and weak lensing; the status after KiDS-Legacy is ambiguous (\gs{sec:tensions}).
-	\item \textbf{Sachs--Wolfe effect}---the shift in the temperature of CMB photons caused by the gravitational potential at the surface of last scattering; at large scales it gives the plateau of $\mathcal D_\ell$. The \emph{integrated} one (\emph{ISW}) accounts for the change of the potentials along the ray (\gs{sec:sachs_wolfe}; \gs{subsec:acoustic_oscillations}).
+	\item \textbf{Sachs--Wolfe effect}---the shift in the temperature of CMB photons caused by the gravitational potential at the surface of last scattering; at large scales it gives the plateau of $\mathcal D_\ell$. The \emph{integrated} one (\emph{ISW}) accounts for the change of the potentials along the ray (\gc{sec:sachs_wolfe}; \gs{subsec:acoustic_oscillations}).
 	\item \textbf{Scale factor} $a(t)$---a dimensionless function that sets the expansion of the Universe; normalised to $a(t_0)=1$ (\gc{sec:friedmann}).
 	\item \textbf{Scale invariance}---independence of the amplitude of the perturbation spectrum from $k$, $n_s=1$ (\gs{sec:desitter_fluct}).
 	\item \textbf{Silk damping}---the damping of acoustic oscillations at small scales because of the finite mean free path of photons; it cuts off the spectrum at large $\ell$ (\gs{sec:recombination}).
 	\item \textbf{Slow-roll attractor}---the solution $3H\dot\phi\approx-V'(\phi)$ to which trajectories with an arbitrary initial field velocity quickly converge thanks to Hubble friction (\gs{subsec:slowroll_dynamics}).
 	\item \textbf{Slow-roll parameters} $\varepsilon,\eta_{\rm H}$ and the potential ones $\epsilon_V,\eta_V$---dimensionless measures of the rate of change of $H$ and of the slope of the potential (\gs{subsec:slowroll_dynamics}).
-	\item \textbf{Sound horizon} $r_s=\int c_s\,d\eta$---the distance travelled by a sound wave before recombination; the single linear scale that sets both the CMB peaks and the BAO (\gs{sec:recombination}).
+	\item \textbf{Sound horizon} $r_s=\int c_s\,d\eta$---the distance travelled by a sound wave before recombination, $r_s\approx144$~Mpc; the main linear scale, which sets the positions of the CMB peaks. By the baryon drag epoch it grows to $r_d\approx147$~Mpc, the BAO scale (\gs{sec:recombination}).
 	\item \textbf{Sound speed} $c_s$---the speed of acoustic perturbations; in the photon--baryon plasma $c_s^2=1/[3(1+R)]$ (\gs{sec:matter_perturbations}).
 	\item \textbf{Spectral index} $n_s$---the slope of the primordial spectrum, $n_s-1=2\eta_V-6\epsilon_V$; from \textit{Planck} $n_s=0.9649\pm0.0042$ (\gs{sec:curvature_pert}).
 	\item \textbf{Spherical harmonics} $Y_{\ell m}$---the basis for the expansion of the CMB temperature on the celestial sphere; for polarisation spin-weighted harmonics ${}_{\pm2}Y_{\ell m}$ are used (\gs{subsec:harmonic_analysis}; \gs{subsec:stokes}).

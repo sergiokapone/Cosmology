@@ -49,9 +49,9 @@ next chapter.
 \end{tikzpicture}
 \end{center}
 
-%%uk:10d0de69
+%%uk:f58c4948
 \begin{keybox}{Transition to natural units ($\hbar = c = k_B = 1$)}
-In Chapter~1 we explicitly kept the speed of light $c$, measured distances in
+In Chapter~\ref{sec:friedmann} we explicitly kept the speed of light $c$, measured distances in
 Mpc and temperatures in kelvins. From this chapter on
 (in the physics of the inflaton and of quantum perturbations) we switch to the
 \textbf{system of natural units} $\hbar = c = k_B = 1$, standard in
@@ -149,7 +149,7 @@ At the point $\eta_{\rm end} = 0$ the scale factor $a(\eta)$, its derivative
 $a'(\eta)$ and the conformal horizon $\mathcal{H}^{-1}(\eta)$ are all strictly
 continuous (Fig.~\ref{fig:conformal_inflation}).
 
-%%uk:0f8e0e15
+%%uk:84d8d60e
 Let us mark the key moments on the conformal-time axis:
 \begin{align*}
   \eta_{\rm init} &< 0 &&\text{--- start of inflation ($|\eta_{\rm init}| \gg \eta_0$),} \\
@@ -306,7 +306,7 @@ by an angle greater than ${\sim}2^\circ$~\eqref{eq:theta_hor} were never
 in causal contact before the moment of recombination. Where, then, does the identical
 temperature in roughly $10^4$ isolated regions come from?
 
-%%uk:b974f8c8
+%%uk:cbb43167
 \textbf{Solution via conformal time.}
 Recall from §\,\ref{sec:horizon} that in natural units ($c = 1$)
 the physical particle horizon---the maximum distance light has travelled from the
@@ -431,7 +431,7 @@ points of the CMB surface have time to intersect in the region $\eta < 0$).
 \end{figure}
 %---------------------------------------------------------
 
-%%uk:cc13522a
+%%uk:0ea86c6f
 \textbf{The required number of $e$-folds.}
 Let us characterise the duration of inflation by the \textbf{number of $e$-folds}---the logarithm of
 the growth of the scale factor during inflation:
@@ -458,7 +458,7 @@ Let us now compute both intervals in condition~\eqref{eq:horizon_condition}:
         on the contrary, is determined by the \emph{upper} limit $t_0$ and in order of magnitude
         equals the present Hubble horizon:
         $\Delta\eta_{\rm bb} \sim (a_0 H_0)^{-1} = \mathcal{H}_0^{-1}$
-        (the exact $\Lambda$CDM integral from Chapter~1 gives
+        (the exact $\Lambda$CDM integral from Chapter~\ref{sec:friedmann} gives
         $\Delta\eta_{\rm bb} \approx 3.2\,\mathcal{H}_0^{-1}$, which adds to the estimate of
         $N$ only $\ln 3.2 \approx 1.2$).
 \end{itemize}
@@ -475,7 +475,7 @@ that is, the condition for solving the horizon problem reduces to a simple geome
 relation: the initial conformal Hubble horizon must be no smaller than the
 present one ($\mathcal{H}_{\rm init}^{-1} \gtrsim \mathcal{H}_0^{-1}$).
 
-%%uk:f49e6191
+%%uk:626d463e
 To turn~\eqref{eq:horizon_ratio} into numbers, we need a connection between the end of
 inflation and the hot stage. During inflation the Universe exponentially cools
 and empties; after it ends, the energy of the inflaton goes into a hot
@@ -525,11 +525,12 @@ a tiny causally connected patch of size ${\sim}10^{-27}$~m (12 orders of magnitu
 smaller than a proton!) grows to ${\sim}0.1$~m, and during the following
 $13.8$~billion years of ordinary expansion---to the whole observable Universe.
 
-%%uk:3f49f660
+%%uk:53ed4cde
 \begin{keybox}{Dependence on the reheating temperature and $N_{\rm tot}$ vs $N_*$}
 The bound~\eqref{eq:N_horizon_bound} depends logarithmically on $T_{\rm reh}$,
 which is limited from above by the non-detection of primordial gravitational waves in the
-\textit{Planck}+BICEP/Keck data ($r < 0.036 \Rightarrow T_{\rm reh} \lesssim 5.8\times 10^{15}$~GeV),
+\textit{Planck}+BICEP/Keck data ($r < 0.036 \Rightarrow T_{\rm reh} \lesssim 5.8\times 10^{15}$~GeV, where $r$ is the ratio of the amplitudes of tensor and scalar
+perturbations, Chapter~\ref{sec:inflaton}),
 and from below by the requirement of successful primordial nucleosynthesis ($T_{\rm reh} \gtrsim \text{a few MeV}$):
 \begin{itemize}
   \item High reheating ($T_{\rm reh} \sim 10^{15}$~GeV):
@@ -539,11 +540,16 @@ and from below by the requirement of successful primordial nucleosynthesis ($T_{
   \item Electroweak scale ($T_{\rm reh} \sim 10^3$~GeV):
         $\ln(T_{\rm reh}/M_{\rm Pl}) \approx -35.4 \;\Rightarrow\; N \gtrsim 32$.
 \end{itemize}
-A prolonged (non-instantaneous) reheating with an effective $w_{\rm reh} \approx 0$ additionally
-reduces the required $N$ by a few $e$-folds. It is important to remember that
+These numbers refer to instantaneous reheating, when $H_{\rm inf} \sim T_{\rm reh}^2/M_{\rm Pl}$.
+If reheating is prolonged (effectively $w_{\rm reh} \approx 0$), then for the same $T_{\rm reh}$ the
+required $N$ is \emph{larger} by $\frac{1}{6}\ln(\rho_{\rm end}/\rho_{\rm reh})$, where $\rho_{\rm end}$
+and $\rho_{\rm reh}$ are the energy densities at the end of inflation and of reheating (for an inflation
+scale of $10^{16}$~GeV and $T_{\rm reh} \sim 10^{13}$~GeV, by ${\approx}4$ $e$-folds); for the same
+$H_{\rm inf}$ it is, on the contrary, smaller than for instantaneous reheating.
+It is important to remember that
 $N_{\rm tot} \gtrsim 55\text{--}60$ is only a \textbf{lower bound} on the total
 duration of inflation (it could have lasted $100$ or $10^{10}$ $e$-folds),
-whereas the observable CMB scales were formed during the last
+whereas the observable CMB scales left the horizon approximately
 $N_* \approx 50\text{--}60$ $e$-folds \emph{before the end} of inflation (Appendix~\ref{sec:appendix_efolds}).
 \end{keybox}
 
@@ -626,7 +632,7 @@ $n_s \approx 0.965$). Where these fluctuations came from, why they are correlate
 on scales above $2^\circ$ and why their spectrum is almost scale-invariant---
 classical cosmology cannot explain.
 
-%%uk:c0a45fbb
+%%uk:b2acd61c
 \textbf{The kinematic role of inflation.}
 Although an exact calculation of the amplitude $A_s$ requires the quantum field theory of the
 inflaton (Chapter~\ref{sec:quantum}), the kinematics of
@@ -645,8 +651,9 @@ of the primordial spectrum:
         during inflation the expansion rate $H_{\rm inf}$ changes very slowly.
         Therefore different scales $k$ cross the horizon under almost identical physical
         conditions and acquire almost the same fluctuation amplitude. The small
-        deviation $1 - n_s \approx 0.035$ is a direct imprint of the slow
-        decrease of $H(t)$ as inflation nears its end!
+        deviation $1 - n_s \approx 0.035$ is an imprint of the fact that these conditions
+        do change as inflation nears its end: $H(t)$ decreases slightly and, more importantly,
+        the speed of the field that drives inflation increases (Chapter~\ref{sec:quantum}).
 \end{enumerate}
 
 %%uk:f786e16f
@@ -661,7 +668,7 @@ We have established that inflation solves the horizon and flatness problems
 almost scale-invariant perturbations. The main question remains: \emph{what}
 physically drives the accelerated expansion?
 
-%%uk:cccdb84b
+%%uk:3a3999a1
 By criterion~\eqref{eq:inflation_equiv} the condition $\ddot a > 0$ requires an exotic
 equation of state (in natural units $c = 1$):
 \begin{equation*}
@@ -675,15 +682,16 @@ moving on to the dynamics of the field:
         homogeneous Universe is identically zero. Instead, in GR the pressure itself is
         a source of gravity through the active gravitational density $\rho + 3p$: when
         $p < -\rho/3$, gravity changes sign and becomes \emph{repulsion}.
-  \item \emph{Why will the ordinary cosmological constant $\Lambda$ from Chapter~1 not do?}
+  \item \emph{Why will the ordinary cosmological constant $\Lambda$ from Chapter~\ref{sec:friedmann} not do?}
         It does have $w = -1$, but it is strictly constant: a pure $\Lambda$ never
         switches off, so inflation could not end and turn into the hot
         Big Bang (the ``exit from inflation'' problem---\emph{graceful exit}).
   \item \emph{Does inflation not violate the law of energy conservation, since the volume grows
         by a factor of $e^{180}$ at an almost constant density $\rho$?}
         The local conservation equation~\eqref{eq:conservation_law}
-        ($\dot\rho + 3H(\rho + p) = 0$) holds exactly: the negative pressure
-        does positive work $dE = -p\,dV > 0$, which maintains $\rho \approx \mathrm{const}$.
+        ($\dot\rho + 3H(\rho + p) = 0$) holds exactly: for a negative pressure
+        the work $p\,dV$ is negative, so the energy in an expanding volume increases,
+        $dE = -p\,dV > 0$, and this maintains $\rho \approx \mathrm{const}$.
         A global law of conservation of total energy in FLRW spacetime, however,
         does not exist because there is no timelike Killing vector (Appendix~\ref{app:newton_energy}).
 \end{itemize}
@@ -694,13 +702,13 @@ switch off in time and pass its energy to ordinary matter. The simplest
 microphysical realisation is a scalar field, the \textbf{inflaton} $\phi$, with a
 flat potential $V(\phi)$. Its dynamics is the subject of the next chapter.
 
-%%uk:596f8ca5
+%%uk:ea44674c
 \begin{keybox}{Chapter summary}
 Inflation is a universal kinematic mechanism ($\ddot a > 0 \Leftrightarrow d\mathcal{H}^{-1}/dt < 0$)
 which, for a duration $N \gtrsim 60$ $e$-folds (at $T_{\rm reh} \sim 10^{15}$~GeV):
 \begin{enumerate}
   \item solves the horizon problem ($\Delta\eta_{\rm inf} \gtrsim \Delta\eta_{\rm bb}$);
-  \item solves the flatness problem through the same condition $\mathcal{H}_{\rm init}/\mathcal{H}_0 \lesssim 0.07$;
+  \item solves the flatness problem through a stronger form of the same condition: $\mathcal{H}_{\rm init}/\mathcal{H}_0 \lesssim 0.07$ instead of $\lesssim 1$;
   \item pulls microscopic modes beyond the horizon, creating the kinematic basis
         for almost scale-invariant primordial perturbations.
 \end{enumerate}
@@ -735,7 +743,7 @@ scalar field---the inflaton.
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:3a4bee55
+%%uk:024d2907
 \begin{problem}{The minimum number of $e$-folds and the reheating scale}
   Using the constants from the box on natural units
   ($M_{\rm Pl} \approx 2.435\times 10^{18}$~GeV, $T_0 \approx 2.35\times 10^{-4}$~eV,
@@ -756,13 +764,13 @@ scalar field---the inflaton.
 %%uk:32126139
 % -------------------------------------------------------------------
 
-%%uk:e6b8f515
+%%uk:0ddbfee8
 \begin{problem}{Analytic estimate of the horizon problem (Einstein--de~Sitter Universe)}
   Estimate analytically the angular radius $\theta_{\rm hor}$ of the causally connected region
   at the moment of recombination ($z_* \approx 1090$) in the simplified
   Einstein--de~Sitter model ($\Omega_m = 1$, $\Omega_\Lambda = \Omega_r = 0$, no inflation).
   \begin{enumerate}
-    \item Using the result of Chapter~1 for $w = 0$, write the physical
+    \item Using the result of Chapter~\ref{sec:friedmann} for $w = 0$, write the physical
           particle horizon $d_{\rm hor}(z_*) = 2/H(z_*)$ and the angular distance
           $d_A(z_*) = \frac{2}{H_0(1+z_*)}\bigl[1 - (1+z_*)^{-1/2}\bigr]$.
     \item Show that for $z_* \gg 1$ the angular radius equals
@@ -774,9 +782,10 @@ scalar field---the inflaton.
           is smaller than the estimate in the Einstein--de~Sitter model.
   \end{enumerate}
   \textit{Answer:} part~2: $\theta_{\rm hor}^{\rm EdS} \approx 0.030\ \text{rad} \approx 1.7^\circ$,
-  $N_{\rm patch} \approx 4(1+z_*) \approx 4.4\times 10^3$; part~3: early radiation
-  accelerated $H(z)$ and reduced $d_{\rm hor}(z_*)$, while late dark energy
-  increased $d_C(z_*)$ from $2/H_0$ to $3.12/H_0$.
+  $N_{\rm patch} \approx 4(1+z_*) \approx 4.4\times 10^3$; part~3: the angle is reduced by
+  early radiation, which increases $H$ before recombination and shortens $d_{\rm hor}(z_*)$ by a
+  factor of about $1.7$. The smaller $\Omega_m$ (because of dark energy) increases $d_{\rm hor}(z_*)$ and
+  $d_C(z_*)$ (from $2/H_0$ to $3.12/H_0$) almost equally, so it hardly affects the angle.
 \end{problem}
 
 %%uk:32126139
