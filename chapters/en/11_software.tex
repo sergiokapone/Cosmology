@@ -7,8 +7,8 @@
 \label{sec:python_packages}
 %% --------------------------------------------------------
 
-%%uk:24929aa2
-Modern theoretical and observational cosmology is a high-technology discipline in which testing theoretical models and analysing experimental data (from \emph{Planck}, \emph{Euclid} or \emph{JWST}) rely on a powerful toolkit of numerical modelling. The most widespread in the academic community is the Python ecosystem, which combines specialised cosmological packages with general scientific libraries for data analysis and machine learning.
+%%uk:68243893
+Modern theoretical and observational cosmology is a high-technology discipline in which testing theoretical models and analysing experimental data (from \textit{Planck}, \emph{Euclid} or \emph{JWST}) rely on a powerful toolkit of numerical modelling. The most widespread in the academic community is the Python ecosystem, which combines specialised cosmological packages with general scientific libraries for data analysis and machine learning.
 
 %%uk:f82abdd9
 Below we list and classify the main software packages that are standard in modern cosmological research:
@@ -21,10 +21,10 @@ Below we list and classify the main software packages that are standard in moder
         \item \href{https://camb.readthedocs.io/}{\texttt{CAMB}} (\emph{Code for Anisotropy in the Microwave Background}) --- a classic tool for computing CMB anisotropies. Its computational core is implemented in Fortran, but the Python version is fully integrated into modern data-processing pipelines and allows flexible modification of the dark energy equation of state or of the parameters of the primordial perturbation spectrum.
     \end{itemize}
 
-%%uk:8a78689b
+%%uk:1c5c087f
     \item \textbf{Statistical analysis and parameter estimation (MCMC sampling):}
     \begin{itemize}
-        \item \href{https://cobaya.readthedocs.io/}{\texttt{Cobaya}} --- a modern framework for Bayesian analysis of cosmological data, developed to work with the \emph{Planck} archives and future missions. \texttt{Cobaya} allows one to couple computations with \texttt{CAMB} or \texttt{CLASS} and to run Markov chain Monte Carlo (MCMC) algorithms to find constraints on cosmological parameters ($\Omega_m$, $H_0$, $n_s$, etc.).
+        \item \href{https://cobaya.readthedocs.io/}{\texttt{Cobaya}} --- a modern framework for Bayesian analysis of cosmological data, developed to work with the \textit{Planck} archives and future missions. \texttt{Cobaya} allows one to couple computations with \texttt{CAMB} or \texttt{CLASS} and to run Markov chain Monte Carlo (MCMC) algorithms to find constraints on cosmological parameters ($\Omega_m$, $H_0$, $n_s$, etc.).
         \item \href{https://github.com/brinckmann/montepython_public}{\texttt{MontePython}} --- a popular MCMC sampler traditionally used together with the \texttt{CLASS} code for comparing theoretical models with cosmological observations and constructing confidence contours.
     \end{itemize}
 
@@ -50,19 +50,19 @@ observational data. Below are the key repositories that store
 the data of the main space missions in a format ready for use with
 frameworks such as \texttt{Cobaya} and \texttt{MontePython}.
 
-%%uk:ec8b9250
-\subsection*{Planck (2018 release, PR3/PR4)}
+%%uk:54174b58
+\subsection*{\textit{Planck} (2018 release, PR3/PR4)}
 
-%%uk:566d68f2
-The official data of the \emph{Planck} mission are the gold standard for CMB analysis.
+%%uk:03d240f2
+The official data of the \textit{Planck} mission are the gold standard for CMB analysis.
 The repositories contain both power spectra and the \texttt{likelihood} for
 MCMC analysis.
 
-%%uk:17363036
+%%uk:31ec2869
 \begin{itemize}
     \item \href{https://github.com/heatherprince/planck-lite-py}{\texttt{planck-lite-py}} ---
           a Python implementation of the simplified \texttt{plik-lite} likelihood for
-          Planck 2015/2018. It allows fast computation of $\chi^2$ for
+          \textit{Planck} 2015/2018. It allows fast computation of $\chi^2$ for
           the TT, TE, EE spectra. \cite{prince_dunkley_2019}
 
 %%uk:5b1c7f41
@@ -71,22 +71,22 @@ MCMC analysis.
           temperature and $E$-mode polarisation. Optimal for joint
           analyses with other experiments. \cite{prince_low_2021}
 
-%%uk:88332aca
+%%uk:a2adab55
     \item \href{https://github.com/benabed/clipy}{\texttt{clipy}} ---
-          a pure Python implementation of the official Planck \texttt{clik} with
+          a pure Python implementation of the official \textit{Planck} \texttt{clik} with
           \texttt{jax} support. Compatible with \texttt{plik} (high $\ell$),
           \texttt{simall} (low-$\ell$ polarisation) and
           \texttt{commander} (low-$\ell$ temperature). \cite{benabed_2025}
 
-%%uk:cf059e03
+%%uk:74d62b44
     \item \href{https://github.com/carronj/planck_PR4_lensing}{\texttt{planck\_PR4\_lensing}} ---
           CMB gravitational lensing data from the results of
-          Planck PR4 (NPIPE). Includes lensing convergence maps
+          \textit{Planck} PR4 (NPIPE). Includes lensing convergence maps
           (TT, polarisation-only, MV) and MCMC chains. \cite{carron_2022}
 
-%%uk:67ce74c5
+%%uk:173a65b3
     \item \href{https://github.com/CobayaSampler/planck_lensing_external}{\texttt{planck\_lensing\_external}} ---
-          an example of an external likelihood for Planck 2018 lensing,
+          an example of an external likelihood for \textit{Planck} 2018 lensing,
           compatible with \texttt{Cobaya}.
 \end{itemize}
 
@@ -155,8 +155,8 @@ git clone https://github.com/heatherprince/planck-lite-py.git
 git clone https://github.com/sriniraghunathan/CMB_BAO_SNe_likelihoods.git
 \end{verbatim}
 
-%%uk:2d02d0de
-For the official Planck data (spectra, maps) use the
+%%uk:26cf10f5
+For the official \textit{Planck} data (spectra, maps) use the
 \href{https://pla.esac.esa.int/pla}{Planck Legacy Archive (PLA)}.
 The PR4 (NPIPE) data are also available through the
 \href{https://cmbdata.org/planck_pr4.html}{CMBdata Portal}.

@@ -5,7 +5,7 @@
 \label{sec:python_packages}
 %% --------------------------------------------------------
 
-Сучасна теоретична та спостережна космологія є високотехнологічною дисципліною, де перевірка теоретичних моделей та аналіз даних експериментів (таких як \emph{Planck}, \emph{Euclid} чи \emph{JWST}) спираються на потужний інструментарій чисельного моделювання. Найбільшого поширення в академічному середовищі набула екосистема мови Python, яка об'єднує спеціалізовані космологічні пакети та загальнонаукові бібліотеки для аналізу даних і машинного навчання.
+Сучасна теоретична та спостережна космологія є високотехнологічною дисципліною, де перевірка теоретичних моделей та аналіз даних експериментів (таких як \textit{Planck}, \emph{Euclid} чи \emph{JWST}) спираються на потужний інструментарій чисельного моделювання. Найбільшого поширення в академічному середовищі набула екосистема мови Python, яка об'єднує спеціалізовані космологічні пакети та загальнонаукові бібліотеки для аналізу даних і машинного навчання.
 
 Нижче наведено та класифіковано основні програмні пакети, які є стандартом у сучасних космологічних дослідженнях:
 
@@ -18,7 +18,7 @@
 
     \item \textbf{Статистичний аналіз та оцінка параметрів (MCMC sampling):}
     \begin{itemize}
-        \item \href{https://cobaya.readthedocs.io/}{\texttt{Cobaya}} --- сучасний фреймворк для байєсівського аналізу космологічних даних, розроблений для роботи з архівами \emph{Planck} та майбутніх місій. \texttt{Cobaya} дозволяє зв'язувати розрахунки з \texttt{CAMB} або \texttt{CLASS} та запускати алгоритми Монте-Карло за схемами марковських ланцюгів (MCMC) для пошуку обмежень на космологічні параметри ($\Omega_m$, $H_0$, $n_s$ тощо).
+        \item \href{https://cobaya.readthedocs.io/}{\texttt{Cobaya}} --- сучасний фреймворк для байєсівського аналізу космологічних даних, розроблений для роботи з архівами \textit{Planck} та майбутніх місій. \texttt{Cobaya} дозволяє зв'язувати розрахунки з \texttt{CAMB} або \texttt{CLASS} та запускати алгоритми Монте-Карло за схемами марковських ланцюгів (MCMC) для пошуку обмежень на космологічні параметри ($\Omega_m$, $H_0$, $n_s$ тощо).
         \item \href{https://github.com/brinckmann/montepython_public}{\texttt{MontePython}} --- популярний MCMC-семплер, який традиційно використовується у зв'язці з кодом \texttt{CLASS} для порівняння теоретичних моделей із космологічними спостереженнями та побудови контурів довірчих інтервалів.
     \end{itemize}
 
@@ -41,16 +41,16 @@
 дані основних космічних місій у форматі, готовому для використання з
 фреймворками типу \texttt{Cobaya} та \texttt{MontePython}.
 
-\subsection*{Planck (2018 release, PR3/PR4)}
+\subsection*{\textit{Planck} (2018 release, PR3/PR4)}
 
-Офіційні дані місії \emph{Planck} є еталоном для аналізу CMB.
+Офіційні дані місії \textit{Planck} є еталоном для аналізу CMB.
 Репозиторії містять як спектри потужності, так і \texttt{likelihood} для
 MCMC-аналізу.
 
 \begin{itemize}
     \item \href{https://github.com/heatherprince/planck-lite-py}{\texttt{planck-lite-py}} ---
           Python-реалізація спрощеного \texttt{plik-lite} likelihood для
-          Planck 2015/2018. Дозволяє швидко обчислювати $\chi^2$ для
+          \textit{Planck} 2015/2018. Дозволяє швидко обчислювати $\chi^2$ для
           TT, TE, EE спектрів. \cite{prince_dunkley_2019}
 
     \item \href{https://github.com/heatherprince/planck-low-py}{\texttt{planck-low-py}} ---
@@ -59,18 +59,18 @@ MCMC-аналізу.
           аналізів із іншими експериментами. \cite{prince_low_2021}
 
     \item \href{https://github.com/benabed/clipy}{\texttt{clipy}} ---
-          Чиста Python-реалізація офіційного Planck \texttt{clik} з
+          Чиста Python-реалізація офіційного \textit{Planck} \texttt{clik} з
           підтримкою \texttt{jax}. Сумісна з \texttt{plik} (високі $\ell$),
           \texttt{simall} (низькі $\ell$ поляризації) та
           \texttt{commander} (низькі $\ell$ температура). \cite{benabed_2025}
 
     \item \href{https://github.com/carronj/planck_PR4_lensing}{\texttt{planck\_PR4\_lensing}} ---
           Дані гравітаційного лінзування CMB за результатами
-          Planck PR4 (NPIPE). Включає карти збіжності лінзування
+          \textit{Planck} PR4 (NPIPE). Включає карти збіжності лінзування
           (TT, polarization-only, MV) та MCMC-ланцюжки. \cite{carron_2022}
 
     \item \href{https://github.com/CobayaSampler/planck_lensing_external}{\texttt{planck\_lensing\_external}} ---
-          Приклад зовнішнього likelihood для лінзування Planck 2018,
+          Приклад зовнішнього likelihood для лінзування \textit{Planck} 2018,
           сумісний з \texttt{Cobaya}.
 \end{itemize}
 
@@ -129,7 +129,7 @@ git clone https://github.com/heatherprince/planck-lite-py.git
 git clone https://github.com/sriniraghunathan/CMB_BAO_SNe_likelihoods.git
 \end{verbatim}
 
-Для офіційних даних Planck (спектри, карти) використовуйте
+Для офіційних даних \textit{Planck} (спектри, карти) використовуйте
 \href{https://pla.esac.esa.int/pla}{Planck Legacy Archive (PLA)}.
 Дані PR4 (NPIPE) також доступні через
 \href{https://cmbdata.org/planck_pr4.html}{CMBdata Portal}.

@@ -26,12 +26,12 @@ between independent methods of measuring its parameters. Unlike the problems of
 flatness, the horizon and the initial perturbations (which inflation solves),
 these tensions remain open and are an active field of current research.
 
-%%uk:6dd7ff54
+%%uk:ad2689e1
 \textbf{The Hubble tension.}
-A direct local measurement of $H_0$ using nearby objects (calibration of type Ia supernovae through Cepheids, the SH0ES project) gives $H_0 \approx 73.0 \pm 1.0\,\text{km/s/Mpc}$. However, the value inferred within standard $\Lambda$CDM from the angular scale of the CMB acoustic peaks measured by \emph{Planck} (that is, from the physics of the early Universe at $z \sim 1100$) is $H_0 = 67.4 \pm 0.5\,\text{km/s/Mpc}$. The statistical significance of the discrepancy reaches ${\sim}5\sigma$.
+A direct local measurement of $H_0$ using nearby objects (calibration of type Ia supernovae through Cepheids, the SH0ES project) gives $H_0 \approx 73.0 \pm 1.0\,\text{km/(s}\cdot\text{Mpc)}$. However, the value inferred within standard $\Lambda$CDM from the angular scale of the CMB acoustic peaks measured by \textit{Planck} (that is, from the physics of the early Universe at $z \sim 1100$) is $H_0 = 67.4 \pm 0.5\,\text{km/(s}\cdot\text{Mpc)}$. The statistical significance of the discrepancy reaches ${\sim}5\sigma$.
 
-%%uk:7f76ffb3
-Local measurements are not unanimous: calibration of supernovae by the brightness of the brightest red giants (TRGB, \emph{tip of the red giant branch}) and by other indicators from JWST data (the CCHP programme, Chicago--Carnegie Hubble Program) gives values closer to $70\,\text{km/s/Mpc}$. Note that $H_0$ from the CMB is fixed mainly by the angular scale $\theta_*=r_s/d_M$, where $r_s$ is determined by the physics before recombination ($\Omega_bh^2$, $\Omega_mh^2$), and not by the primordial spectrum at small scales; the inverse distance ladder (BAO, with $r_d$ taken from the baryon density given by primordial nucleosynthesis, BBN) also gives $H_0\approx 68$. Therefore a modification of the primordial spectrum at small scales by itself is unlikely to shift $H_0$ to $73$; this is a question for quantitative testing (MCMC), not an established mechanism. More realistic candidates are a change in $r_s$ (early dark energy, etc.).
+%%uk:fc7106c3
+Local measurements are not unanimous: calibration of supernovae by the brightness of the brightest red giants (TRGB, \emph{tip of the red giant branch}) and by other indicators from JWST data (the CCHP programme, Chicago--Carnegie Hubble Program) gives values closer to $70\,\text{km/(s}\cdot\text{Mpc)}$. Note that $H_0$ from the CMB is fixed mainly by the angular scale $\theta_*=r_s/d_M$, where $r_s$ is determined by the physics before recombination ($\Omega_bh^2$, $\Omega_mh^2$), and not by the primordial spectrum at small scales; the inverse distance ladder (BAO, with $r_d$ taken from the baryon density given by primordial nucleosynthesis, BBN) also gives $H_0\approx 68$. Therefore a modification of the primordial spectrum at small scales by itself is unlikely to shift $H_0$ to $73$; this is a question for quantitative testing (MCMC), not an established mechanism. More realistic candidates are a change in $r_s$ (early dark energy, etc.).
 
 %%uk:ea421236
 A further complication comes from the results of the \emph{DESI} survey~\cite{DESI2024}. BAO measurements in seven redshift bins (effective $z \approx 0.3$--$2.33$, Fig.~\ref{fig:bao_all}, DR1) in combination with CMB and supernova data show ($2.5\sigma$--$3.9\sigma$, depending on the supernova dataset; with DR2 data, 2025, the significance rose to $\sim 2.8$--$4.2\sigma$) a deviation of the dark energy equation of state from $w=-1$. In particular, in the $w_0 w_a$CDM model, where $w(a) = w_0 + w_a(1-a)$, the best fit gives $w_0 > -1$, $w_a < 0$---that is, $w(z)$ crosses the value $-1$, and the density of dark energy in the present epoch decreases with time (dark energy weakens). If this is confirmed by future data, the standard cosmological constant $\Lambda$ will turn out to be only an approximation. This is also essential for models with a spectral break: dynamical dark energy changes the background evolution $H(z)$ and the distances $d_M(z)$ at $z\lesssim2$, and hence the derived $H_0$, $\Omega_m$ (it changes the sound horizon $r_s$ itself only if it is significant in the early Universe). A complete analysis must take both sources of freedom into account simultaneously: the shape of the primordial spectrum and the change of $w$ with time.
@@ -40,7 +40,7 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
 \pgfplotstableread[col sep=space]{data/DV_data.dat}{\dvobs}
 \pgfplotstableread[col sep=space]{data/DM_data.dat}{\dmobs}
 
-%%uk:4d828a53
+%%uk:89942ca2
 % -------------------------------------------------------
 % Plot: D_M/r_d and D_V/r_d — all points together
 % -------------------------------------------------------
@@ -80,7 +80,7 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
     set samples 300;
     plot [x=0.01:2.6] DMfun(x)/147.09
 };
-\addlegendentry{Planck: $d_M/r_d$, $H_0{=}67.4$, $\Omega_m{=}0.315$}
+\addlegendentry{\textit{Planck}: $d_M/r_d$, $H_0{=}67.4$, $\Omega_m{=}0.315$}
 
 %%uk:9a0bc683
 % Крива SH0ES H0=73.0
@@ -95,7 +95,7 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
 };
 \addlegendentry{SH0ES: $d_M/r_d$, $H_0{=}73.0$, $\Omega_m{=}0.315$}
 
-%%uk:3f238bf8
+%%uk:8056c947
 % D_V для Planck
 \addplot[
     dotted, color=blue!70!black, line width=1.2pt,
@@ -107,7 +107,7 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
     set samples 300;
     plot [x=0.01:2.6] DVfun(x)/147.09
 };
-\addlegendentry{Planck: $D_V/r_d$}
+\addlegendentry{\textit{Planck}: $D_V/r_d$}
 
 %%uk:44db3874
 % D_M точки (DESI LRG, ELG, Lya) — зелені кружки
@@ -148,12 +148,12 @@ A further complication comes from the results of the \emph{DESI} survey~\cite{DE
 \node[font=\scriptsize, anchor=west] at (axis cs:0.305, 7.93)  {DESI BGS};
 \node[font=\scriptsize, anchor=north west] at (axis cs:1.50, 25.9) {DESI QSO};
 
-%%uk:40368ae0
+%%uk:d9c57b8e
 \end{axis}
 \end{tikzpicture}
 \caption{BAO distances: $d_M/r_d$ (circles) and $D_V/r_d$ (squares) as functions of
-redshift. The solid curve is $d_M/r_d$ for Planck $\Lambda$CDM ($H_0 = 67.4\,\text{km/s/Mpc}$),
-the dashed one is the same for SH0ES ($H_0 = 73.0\,\text{km/s/Mpc}$), the dotted one is $D_V/r_d$ for Planck;
+redshift. The solid curve is $d_M/r_d$ for \textit{Planck} $\Lambda$CDM ($H_0 = 67.4\,\text{km/(s}\cdot\text{Mpc)}$),
+the dashed one is the same for SH0ES ($H_0 = 73.0\,\text{km/(s}\cdot\text{Mpc)}$), the dotted one is $D_V/r_d$ for \textit{Planck};
 $\Omega_m = 0.315$, $r_d = 147.09\,\text{Mpc}$. Data from DESI~DR1~\cite{DESI2024}, 6dFGS and SDSS~MGS.
 At small $z$ both quantities tend to $cz/(H_0 r_d)$ and almost coincide (at $z=0.3$ the difference is $\sim3\%$),
 while at larger $z$ they diverge, so the squares should be compared with the dotted curve.}
@@ -176,23 +176,23 @@ that a typical density fluctuation in a sphere of radius $\sim 12\,\text{Mpc}$ r
 $\sim 80\%$ of the mean density---the Universe at this scale is already noticeably
 ``lumpy''.
 
-%%uk:d6849bbe
+%%uk:31a7822a
 Historically this radius was chosen from galaxy counts: in such spheres the relative scatter of
 the number of galaxies is close to unity. Today $\sigma_8$ is also computed from the
-CMB angular spectrum: Planck precisely measures the product $A_s e^{-2\tau}$, where $A_s$ is the
+CMB angular spectrum: \textit{Planck} precisely measures the product $A_s e^{-2\tau}$, where $A_s$ is the
 amplitude of the primordial spectrum and $\tau$ is the optical depth of reionisation. After
 fixing $\tau$ from polarisation on large angular scales we obtain $A_s$, and through the
 transfer function---$\sigma_8$. In such an analysis $\sigma_8$ is a \emph{computed}
 parameter of the $\Lambda$CDM model, not a directly measured one.
 
-%%uk:86ae5c62
+%%uk:5b67bc52
 By contrast, observations of large-scale structure at late times
 ($z \lesssim 1$) by weak gravitational lensing (the KiDS,
 DES and HSC surveys) \emph{directly} measure the clustering of matter through the deformation
 of galaxy shapes. Early measurements found less clustering ($S_8 \approx 0.77$)
 than is predicted by evolution from the epoch of recombination in $\Lambda$CDM
 ($S_8 \approx 0.83$). The discrepancy was $\sim 2$--$3\sigma$; the most recent KiDS-Legacy analysis (2025)
-gives a value compatible with Planck, so the status of this tension is currently ambiguous.
+gives a value compatible with \textit{Planck}, so the status of this tension is currently ambiguous.
 
 %%uk:0fffb2e6
 The physical meaning of the tension is this: the Universe we observe today is
@@ -204,7 +204,7 @@ the modelling of the intrinsic shapes of galaxies (intrinsic alignment);
 neutrinos suppressing the growth of structure;
 (iii)~a modification of the primordial spectrum of perturbations.
 
-%%uk:28578dcc
+%%uk:aa5d63d2
 The third route: introducing a break or exponential
 suppression in the primordial spectrum of curvature perturbations at the scales of galaxy clusters
 ($k \sim 0.1$--$1\,\text{Mpc}^{-1}$) lowers the initial
@@ -214,7 +214,7 @@ at late times and may substantially relieve the $S_8$ tension, although a quanti
 estimate of this effect depends on the specific parametrisation of the break and requires
 a full MCMC analysis with up-to-date lensing data. Note that suppression
 at these scales is opposite in direction to the enhancement needed for JWST (§\,\ref{sec:jwst}),
-and is also constrained by Planck data at $k\lesssim0.2\,\text{Mpc}^{-1}$ and by the Ly$\alpha$ forest (absorption lines of intergalactic hydrogen in the spectra of distant quasars) at $k\sim1$--$10\,\text{Mpc}^{-1}$.
+and is also constrained by \textit{Planck} data at $k\lesssim0.2\,\text{Mpc}^{-1}$ and by the Ly$\alpha$ forest (absorption lines of intergalactic hydrogen in the spectra of distant quasars) at $k\sim1$--$10\,\text{Mpc}^{-1}$.
 
 %%uk:e34b9522
 %% --------------------------------------------------------

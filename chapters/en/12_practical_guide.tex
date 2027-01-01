@@ -7,18 +7,18 @@
 \label{sec:practical}
 %% --------------------------------------------------------
 
-%%uk:98c5f47f
+%%uk:dcb084d1
 This chapter answers one question: how can a person who has read
-these notes take real Planck data and extract the cosmological parameters from it
+these notes take real \textit{Planck} data and extract the cosmological parameters from it
 on their own? Below is a step-by-step
 route from installing the packages to a triangle plot of
 posterior distributions.
 
-%%uk:a8c67a24
+%%uk:b8757e59
 The route consists of four steps:
 \begin{enumerate}
   \item Compute the theoretical spectrum $C_\ell^{TT}$ with CAMB.
-  \item Download the Planck data and implement a simple $\chi^2$ fit by hand.
+  \item Download the \textit{Planck} data and implement a simple $\chi^2$ fit by hand.
   \item Connect the Bayesian sampler Cobaya and run an MCMC.
   \item Read the result: posterior distributions and confidence contours.
 \end{enumerate}
@@ -34,12 +34,12 @@ Installation:
 pip install camb
 \end{minted}
 
-%%uk:77731fde
+%%uk:dca729e0
 A minimal script that computes $\mathcal{D}_\ell^{TT}
 = \ell(\ell+1)C_\ell^{TT}/(2\pi)$ for the standard
-$\Lambda$CDM model with the Planck~2018 parameters:
+$\Lambda$CDM model with the \textit{Planck}~2018 parameters:
 
-%%uk:1b05ff6b
+%%uk:5f55b396
 \begin{minted}{python}
 import camb
 import numpy as np
@@ -48,7 +48,7 @@ import matplotlib.pyplot as plt
 # --- Set the model parameters ---
 pars = camb.CAMBparams()
 pars.set_cosmology(
-    H0=67.36,          # Hubble constant [km/s/Mpc]
+    H0=67.36,          # Hubble constant [km/(s*Mpc)]
     ombh2=0.02237,     # physical baryon density Omega_b h^2
     omch2=0.1200,      # physical cold dark matter density Omega_c h^2
     tau=0.0544,        # optical depth of reionisation
@@ -81,22 +81,22 @@ If everything is installed correctly, you will get a plot with three
 clearly visible acoustic peaks---the same spectrum as
 in Fig.~\ref{fig:cmb_tt}.
 
-%%uk:2624cd48
+%%uk:44fd5c66
 \textit{A remark on units.} CAMB returns
-$\mathcal{D}_\ell = \ell(\ell+1)C_\ell/(2\pi)$ in \textmu{}K$^2$.
-These are precisely the units in which the Planck data are published, so the comparison
+$\mathcal{D}_\ell = \ell(\ell+1)C_\ell/(2\pi)$ in $\mu\mathrm{K}^2$.
+These are precisely the units in which the \textit{Planck} data are published, so the comparison
 is direct.
 
-%%uk:e52425db
+%%uk:28f16b48
 %% --------------------------------------------------------
-\section{Step 2. Planck data and a simple $\chi^2$ fit}
+\section{Step 2. \textit{Planck} data and a simple $\chi^2$ fit}
 %% --------------------------------------------------------
 
 %%uk:743f236d
 \subsection{Downloading the data}
 
-%%uk:7416fbf9
-The official Planck~2018 data are available on the \href{https://pla.esac.esa.int/}{ESA} server.
+%%uk:aaf72e87
+The official \textit{Planck}~2018 data are available on the \href{https://pla.esac.esa.int/}{ESA} server.
 To begin with, the binned TT data from the file
 \texttt{COM\_PowerSpect\_CMB-TT-binned\_R3.01.txt} are sufficient
 (columns: $\ell$, $\mathcal{D}_\ell$, $\sigma^-$, $\sigma^+$).
@@ -116,9 +116,9 @@ sigma     = 0.5 * (sigma_m + sigma_p)   # symmetrised error
 %%uk:1b5e7e20
 \subsection{A simple $\chi^2$ statistic}
 
-%%uk:8e039e9d
+%%uk:5c3d2db4
 To understand the principle, we implement a naive $\chi^2$ fit by hand---%
-without the Planck likelihood, but with the correct physical logic:
+without the \textit{Planck} likelihood, but with the correct physical logic:
 \begin{equation}\label{eq:chi2}
   \chi^2(\theta) = \sum_\ell
     \frac{\bigl[\mathcal{D}_\ell^{\rm data}
@@ -162,26 +162,26 @@ print("Best-fit params:", result.x)
 print("chi2_min / N_dof:", result.fun / (len(ell_data) - len(x0)))
 \end{minted}
 
-%%uk:bb6e6560
+%%uk:292e0d11
 \noindent
 \textit{A caveat.} This $\chi^2$ is an approximation: the true
-Planck likelihood takes into account the non-Gaussianity of the errors at small $\ell$ and
+\textit{Planck} likelihood takes into account the non-Gaussianity of the errors at small $\ell$ and
 inter-multipole correlations. For publication-grade results
 one uses the official package \texttt{clik} or
 \texttt{candl}. But for understanding the principle this is enough.
 
-%%uk:b6a121a5
+%%uk:73be2b08
 \textit{What to expect.} The file contains 83 bins ($\ell$ from 48 to 2499), and the minimisation
 takes about a minute. The result is $\chi^2_{\min}/N_{\rm dof}\approx 60/77\approx0.8$,
 $H_0\approx67.6$, $\Omega_b h^2\approx0.0224$, $\Omega_c h^2\approx0.119$, $n_s\approx0.966$~---
-close to the Planck values. But $\tau\approx0.16$ instead of $0.054$, and $A_s$ is too high as well.
+close to the \textit{Planck} values. But $\tau\approx0.16$ instead of $0.054$, and $A_s$ is too high as well.
 This is not a bug. The height of the $TT$ peaks at $\ell\gtrsim50$ depends mainly on the product
 $A_s e^{-2\tau}\approx1.88\times10^{-9}$, which is the same in both cases, so $A_s$ and $\tau$
 separately are poorly determined. They are pushed upward by the gravitational lensing of the CMB:
-it smooths the peaks the more strongly, the larger $A_s$ is, and the Planck $TT$ data prefer slightly
+it smooths the peaks the more strongly, the larger $A_s$ is, and the \textit{Planck} $TT$ data prefer slightly
 stronger smoothing than $\Lambda$CDM predicts (the well-known $A_L\approx1.2$ anomaly). A reliable
 separation of $A_s$ and $\tau$ is provided by polarisation on large angular scales (Chapter~\ref{sec:pol}),
-so in Step~3 we use the ready-made Planck constraint on $\tau$ as a prior.
+so in Step~3 we use the ready-made \textit{Planck} constraint on $\tau$ as a prior.
 
 %%uk:cefb70ad
 %% --------------------------------------------------------
@@ -209,12 +209,12 @@ $\theta_i$ is the posterior.
 %%uk:f3bbd05d
 \subsection{Installation and configuration}
 
-%%uk:4c632da8
+%%uk:cc016293
 \begin{minted}{bash}
 pip install cobaya
 cobaya-install planck_2018_highl_plik.TT --packages-path ./packages
 \end{minted}
-CAMB is already there from Step~1, so here we download only the likelihood: the Planck data
+CAMB is already there from Step~1, so here we download only the likelihood: the \textit{Planck} data
 (about 100~MB) and the \texttt{clipy} package that reads them. On Windows keep the
 \texttt{packages} folder close to the root of the drive: if the full path of a file is longer than
 260 characters, unpacking fails.
@@ -403,12 +403,12 @@ params:
     latex: S_8
 \end{minted}
 
-%%uk:f816ada0
+%%uk:e7bdc4b1
 After the MCMC run all these parameters will appear in the chain
 and getdist will show their posterior distributions alongside the basic ones.
-The classic question: is $S_8$ consistent between Planck and the weak-lensing
+The classic question: is $S_8$ consistent between \textit{Planck} and the weak-lensing
 data of DES/KiDS? It is precisely this \emph{$S_8$ tension}
-($\sim 2$--$3\sigma$ in early surveys; the KiDS-Legacy data, 2025, already agree with Planck)
+($\sim 2$--$3\sigma$ in early surveys; the KiDS-Legacy data, 2025, already agree with \textit{Planck})
 that is the second debated discrepancy of $\Lambda$CDM after the Hubble tension.
 
 %%uk:59859239
@@ -537,20 +537,20 @@ by $\Delta\chi^2$, taking the two extra parameters into account.
 \section{What to read next}
 %% --------------------------------------------------------
 
-%%uk:2b1d9dc3
+%%uk:c2d1501a
 \begin{itemize}
   \item \textbf{CAMB documentation:}
         \url{https://camb.readthedocs.io}---a complete description of
         all parameters and examples.
   \item \textbf{Cobaya documentation:}
         \url{https://cobaya.readthedocs.io}---including
-        a tutorial on the Planck likelihood.
+        a tutorial on the \textit{Planck} likelihood.
   \item \textbf{Lesgourgues~(2011)} \cite{lesgourgues_2011}---%
         a detailed description of the physics behind the CLASS code.
   \item \textbf{Lewis \& Bridle~(2002)} \cite{lewis_2002}---%
         the original paper on CosmoMC, which explains the idea of
         MCMC for cosmological parameters.
-  \item \textbf{The Planck~2018 likelihood paper}
+  \item \textbf{The \textit{Planck}~2018 likelihood paper}
         \cite{planck_2018_like}---how the official
         likelihood is organised and what \texttt{Plik} is.
 \end{itemize}

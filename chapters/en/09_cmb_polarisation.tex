@@ -7,7 +7,7 @@
 \label{sec:pol}
 %% --------------------------------------------------------
 
-%%uk:9f9e4e76
+%%uk:b7e0cf39
 The temperature spectrum $C_\ell^{TT}$ considered in the previous
 chapter carries information mainly about scalar perturbations.
 But the CMB contains a second channel of information---\emph{polarisation}.
@@ -16,7 +16,7 @@ distinguish two types of primordial perturbations: scalar (density
 fluctuations) and tensor (gravitational waves). The detection of a tensor
 signal in the CMB polarisation would be direct evidence for the existence of
 primordial gravitational waves (and, under certain assumptions, for the quantum
-origin of the gravitational field)---which is why the search for B-modes is
+origin of the gravitational field)---which is why the search for $B$-modes is
 one of the central tasks of modern cosmology.
 
 %%uk:09887ea5
@@ -79,9 +79,9 @@ ordinary spherical harmonics $Y_{\ell m}$. Instead one uses
     (Q \pm iU)(\hat{\mathbf{n}}) = \sum_{\ell m} a_{\pm 2,\,\ell m}\;\, _{\pm2}Y_{\ell m}(\hat{\mathbf{n}}).
 \end{equation}
 
-%%uk:c37ef6af
+%%uk:c231becd
 %% --------------------------------------------------------
-\section{E- and B-modes}
+\section{$E$- and $B$-modes}
 %% --------------------------------------------------------
 
 %%uk:00deb4ac
@@ -91,7 +91,7 @@ to the decomposition of a vector into potential and vortical parts.
 These two components have different physical sources and different
 observational status (Fig.~\ref{fig:eb-modes}):
 
-%%uk:92f00411
+%%uk:85156ce1
 %% --------------------------------------------------------
 \begin{figure}[htbp]
 \centering
@@ -100,23 +100,23 @@ observational status (Fig.~\ref{fig:eb-modes}):
 scattering. The dashes indicate the direction of polarisation and are deliberately
 drawn without arrows---polarisation is a \emph{headless} direction (defined
 up to $180^\circ$, not $360^\circ$ like an ordinary vector).
-\textbf{E-modes} ($E<0$, $E>0$) are a radial or tangential
+\textbf{$E$-modes} ($E<0$, $E>0$) are a radial or tangential
 pattern, even under reflection (like the scalar source
-that generates it). \textbf{B-modes} ($B<0$, $B>0$) are a pattern
-rotated by $45^\circ$ relative to the E-mode, with a pronounced twist
+that generates it). \textbf{$B$-modes} ($B<0$, $B>0$) are a pattern
+rotated by $45^\circ$ relative to the $E$-mode, with a pronounced twist
 (handedness), which reflects their odd parity.}
 \label{fig:eb-modes}
 \end{figure}
 %% --------------------------------------------------------
 
-%%uk:67698561
+%%uk:2a0b6532
 \begin{center}
 \begin{tblr}{XXX}
 \toprule
 Type & Source & Status \\
 \midrule
-E-modes (gradient, symmetric pattern) & Scalar fluctuations & Measured \\
-B-modes (rotational, twisted pattern)  & Tensor fluctuations (gravitational waves) & Primordial ones not yet found (lensing ones measured) \\
+$E$-modes (gradient, symmetric pattern) & Scalar fluctuations & Measured \\
+$B$-modes (rotational, twisted pattern)  & Tensor fluctuations (gravitational waves) & Primordial ones not yet found (lensing ones measured) \\
 \bottomrule
 \end{tblr}
 \end{center}
@@ -125,20 +125,20 @@ B-modes (rotational, twisted pattern)  & Tensor fluctuations (gravitational wave
 Why two types of perturbations give different polarisation modes is
 a question of symmetry, not only of statistics:
 
-%%uk:83619031
-\begin{keybox}{Why do scalar perturbations not produce B-modes?}
+%%uk:46079189
+\begin{keybox}{Why do scalar perturbations not produce $B$-modes?}
 Scalar perturbations have a potential (parity-even) character:
 $\Phi(\mathbf{x})$ determines the velocity field $\mathbf{v} \propto \nabla\Phi$.
-E-modes have the same parity symmetry---they are even.
-B-modes are pseudoscalar (odd), and a linear scalar perturbation does not generate them.
+$E$-modes have the same parity symmetry---they are even.
+$B$-modes are pseudoscalar (odd), and a linear scalar perturbation does not generate them.
 A tensor perturbation $h_{ij}$ has both states, including the odd one---%
-hence B-modes from gravitational waves.
+hence $B$-modes from gravitational waves.
 \textit{A practical contaminant:} gravitational lensing by large-scale structure converts
-E-modes into B-modes---this must be taken into account when searching for primordial B-modes.
+$E$-modes into $B$-modes---this must be taken into account when searching for primordial $B$-modes.
 \end{keybox}
 
-%%uk:4d2f01c3
-Formally E- and B-modes are defined through the (anti)symmetric combination of
+%%uk:5b539113
+Formally $E$- and $B$-modes are defined through the (anti)symmetric combination of
 the coefficients $a_{\pm2,\ell m}$ from equation~\eqref{eq:QU_expansion}:
 \begin{equation}\label{eq:E_B_def}
     a_{\ell m}^{E} = -\tfrac{1}{2}\left(a_{2,\ell m} + a_{-2,\ell m}\right),
@@ -231,13 +231,13 @@ oscillator. This gives a characteristic picture (Fig.~\ref{fig:ee_te_spectra}):
 ] {2.4*(x/400)^0.8*exp(-(x/1000)^2)*sin(deg(2*pi*(x-225)/300))};
 \addlegendentry{$C_\ell^{TE}\cdot \ell^2$ (schematic)}
 
-%%uk:798f6f18
+%%uk:d3bdd73e
 \draw[->, gray!70, thin] (axis cs:4.5,1.9) -- (axis cs:4.5,1.1);
 \node[font=\tiny, text=gray!70, align=center] at (axis cs:4.5,2.4) {reionisation\\bump};
 \end{axis}
 \end{tikzpicture}
 \caption{A qualitative illustration of the shape of the spectra $C_\ell^{EE}$ and
-$C_\ell^{TE}$ (not an approximation of the real Planck data, only to
+$C_\ell^{TE}$ (not an approximation of the real \textit{Planck} data, only to
 explain the phase relations). Note the phase shift of the $EE$
 peaks relative to $TT$ (Fig.~\ref{fig:cmb_tt} in the previous chapter),
 the sign changes of $TE$ and the additional reionisation bump at
@@ -245,11 +245,11 @@ $\ell \lesssim 10$.}
 \label{fig:ee_te_spectra}
 \end{figure}
 
-%%uk:f984d6bb
+%%uk:d70a0413
 The spectrum $C_\ell^{BB}$ is hard to show in the same figure: the primordial
 (tensor) signal is much weaker than
 $C_\ell^{EE}$ (near the acoustic peaks by several orders of magnitude, depending on $r$), and in addition there is a \emph{secondary} $C_\ell^{BB}$
-produced by gravitational lensing of E-modes by large-scale
+produced by gravitational lensing of $E$-modes by large-scale
 structure (see below).
 
 %%uk:45b7c138
@@ -258,8 +258,8 @@ structure (see below).
 \label{subsec:tensor_scalar_ratio}
 %% --------------------------------------------------------
 
-%%uk:2317585b
-The amplitude of primordial B-modes is parametrised by the \emph{tensor-to-scalar
+%%uk:5d71546d
+The amplitude of primordial $B$-modes is parametrised by the \emph{tensor-to-scalar
 ratio}
 \begin{equation}\label{eq:r_def}
     r \equiv \frac{A_t}{A_s},
@@ -288,36 +288,36 @@ unrealistic.
 \label{subsec:foregrounds}
 %% --------------------------------------------------------
 
-%%uk:48f06207
-Primordial B-modes have to be separated not only from the lensing ones mentioned
+%%uk:0e942eda
+Primordial $B$-modes have to be separated not only from the lensing ones mentioned
 in the box above but also from the emission of our own Galaxy.
 
-%%uk:dc5ffdda
+%%uk:9f9112a0
 \textbf{Galactic foregrounds.} Polarised emission from (thermal) dust
 and synchrotron emission from the Milky Way
-themselves create B-modes at the same angular scales as the
+themselves create $B$-modes at the same angular scales as the
 primordial signal, and may substantially exceed it in amplitude.
 The cosmological signal and the foreground can be separated only
 thanks to their different frequency dependence---hence the need for
 multi-frequency measurements (tens to hundreds of GHz).
 
-%%uk:6836b5ba
+%%uk:cccbb289
 \begin{keybox}{The lesson of BICEP2 (2014)}
 In March 2014 the BICEP2 collaboration announced the detection of
-primordial B-modes with $r \approx 0.2$---a sensational result that
+primordial $B$-modes with $r \approx 0.2$---a sensational result that
 would have corresponded to a direct observation of gravitational waves from inflation.
-A subsequent joint analysis with Planck dust data showed that
+A subsequent joint analysis with \textit{Planck} dust data showed that
 most of the signal is explained by polarised emission of
 galactic dust, which had been underestimated at the time of the first publication
 \cite{bicep2_2014, planck_bicep2_joint_2015}. This episode is a standard
-example of why the detection of B-modes requires confident control of
+example of why the detection of $B$-modes requires confident control of
 foregrounds at several frequencies before claiming a
 cosmological origin of the signal.
 \end{keybox}
 
-%%uk:ba65e046
-\textbf{Delensing.} Since lensing B-modes are generated by a known
-(and independently measurable) field of E-modes and by the gravitational potential of
+%%uk:8c56986f
+\textbf{Delensing.} Since lensing $B$-modes are generated by a known
+(and independently measurable) field of $E$-modes and by the gravitational potential of
 large-scale structure, their contribution can be statistically
 subtracted---a procedure known as \emph{delensing}. This is one of the
 main directions of development of the next generation of experiments,
@@ -330,13 +330,13 @@ of sensitivity to $r$ at the level of $r \sim 10^{-3}$.
 \label{subsec:experiments}
 %% --------------------------------------------------------
 
-%%uk:11a2d695
+%%uk:ef1f42eb
 \begin{center}
 \begin{tblr}{XXXX}
 \toprule
 Experiment & Type & Status & Target for $r$ \\
 \midrule
-Planck & Satellite & Completed (2018) & --- \\
+\textit{Planck} & Satellite & Completed (2018) & --- \\
 BICEP/Keck & Ground-based & Operating & $r < 0.036$ \cite{bicep_keck_2021} \\
 Simons Observatory & Ground-based & Operating (since 2024) & $\sigma(r) \sim 0.002$--$0.003$ \\
 CMB-S4 & Ground-based & Project cancelled (2025); goals pass to SO/SPT-3G and subsequent initiatives & $\sigma(r) \sim 0.0005$ (initial goal) \\
@@ -345,15 +345,15 @@ LiteBIRD & Satellite & Planned (2030s) & $\sigma(r) \sim 0.001$ \\
 \end{tblr}
 \end{center}
 
-%%uk:ae0886fd
-Finding primordial B-modes means obtaining direct proof of primordial gravitational waves
+%%uk:293a8a0b
+Finding primordial $B$-modes means obtaining direct proof of primordial gravitational waves
 and of the energy scale of inflation.
 The current upper limit: $r < 0.036$ (95\% CL, BICEP/Keck~2021 \cite{bicep_keck_2021}).
 
-%%uk:01998eb4
+%%uk:709ebd3e
 Thus the CMB is a full-fledged ``two-channel'' source of information:
 the temperature spectrum constrains scalar perturbations and the $\Lambda$CDM parameters,
-while the polarisation B-modes are the most sensitive direct probe of tensor perturbations on cosmological scales and of
+while the polarisation $B$-modes are the most sensitive direct probe of tensor perturbations on cosmological scales and of
 the energy scale of inflation. Together the two channels form the
 most powerful tool for testing inflationary models---%
 including the one considered in the following chapters.

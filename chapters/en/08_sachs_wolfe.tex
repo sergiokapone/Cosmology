@@ -10,12 +10,12 @@
 %%uk:e81a891a
 The angular anisotropy of the temperature of the cosmic microwave background (CMB) that we observe today (Fig.~\ref{fig:planck_map}) is a direct \enquote{snapshot} of the state of the early Universe at the epoch of recombination ($z_* \approx 1090$). The temperature fluctuations on the celestial sphere are formed by the superposition of several physical processes that took place on the surface of last scattering (LSS).
 
-%%uk:3f9aefa8
+%%uk:74bd164d
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{planck_cmb_map.png}
 \caption{Map of CMB temperature anisotropies from the
-         Planck~2018 mission \cite{planck_2018}. The colours show
+         \textit{Planck}~2018 mission \cite{planck_2018}. The colours show
          deviations from the mean $T_0 = 2.725\,\mathrm{K}$
          in the range $\pm 300\,\mu\mathrm{K}$---the observable
          imprint of the primordial inflaton fluctuations after
@@ -36,7 +36,7 @@ The angular anisotropy of the temperature of the cosmic microwave background (CM
 \begin{center}
 \begin{tikzpicture}[roadmap]
 
-%%uk:3114fe40
+%%uk:b18d3531
 \node[box] (Theta) {$\Theta_0(\eta_{\text{rec}})$};
 \node[box, right=of Theta] (Phi) {$\Phi$};
 \node[box, right=of Phi] (SW) {SW effect};
@@ -133,8 +133,8 @@ accelerates the expansion and the potentials change again---%
 this is the late ISW, which shows up as a weak rise of the spectrum
 at the lowest $\ell \lesssim 10$.
 
-%%uk:50ebee9d
-Equation \eqref{eq:cmb_sources_combined} is fundamental because it fully describes the local microphysics on the last scattering surface. However, a direct comparison of this expression with astrophysical observations runs into a fundamental obstacle: we are able to measure the parameters of the plasma not at every three-dimensional point of the early Universe, but only record the two-dimensional projection of these processes onto the celestial sphere. Moreover, the specific pattern of hot and cold spots in our patch of the Universe is a random realisation of the primordial quantum fluctuations. To test theoretical models we need not the local values of $\delta T / T$ in a specific direction but objective statistical characteristics that are invariant with respect to the position of the observer. It is this need that forces the transition from configuration space to the harmonic analysis of signals on the sphere.
+%%uk:3ae2618d
+Equation \eqref{eq:cmb_sources_combined} is fundamental because it fully describes the local microphysics on the last scattering surface. However, a direct comparison of this expression with astrophysical observations runs into a fundamental obstacle: we are able to measure the parameters of the plasma not at every three-dimensional point of the early Universe, but only record the two-dimensional projection of these processes onto the celestial sphere. Moreover, the pattern of hot and cold spots that we see is a random realisation of the primordial quantum fluctuations. To test theoretical models we need not the local values of $\delta T / T$ in a specific direction but objective statistical characteristics that are invariant with respect to the position of the observer. It is this need that forces the transition from configuration space to the harmonic analysis of signals on the sphere.
 
 %%uk:1ec69bb1
 %% --------------------------------------------------------
@@ -156,8 +156,8 @@ To build a theory free of the choice of a particular coordinate system or orient
 \end{equation}
 In fact we see only one realisation, so $C_\ell$ is estimated by averaging over the $2\ell+1$ values of $m$. This leaves an irreducible statistical error $\Delta C_\ell/C_\ell = \sqrt{2/(2\ell+1)}$, the \emph{cosmic variance}, which is largest at small $\ell$.
 
-%%uk:e7e78a09
-However, in real experiments (for example, with the \emph{Planck} satellite) fluctuations are measured directly in units of thermodynamic temperature (microkelvins, $\mu\text{K}$). In practice, instead of the raw spectrum $C_\ell$ it is customary to work with the \emph{scaled angular power spectrum} $\mathcal{D}_\ell^{TT}$, defined as
+%%uk:3b5f9862
+However, in real experiments (for example, with the \textit{Planck} satellite) fluctuations are measured directly in units of thermodynamic temperature (microkelvins, $\mu\text{K}$). In practice, instead of the raw spectrum $C_\ell$ it is customary to work with the \emph{scaled angular power spectrum} $\mathcal{D}_\ell^{TT}$, defined as
 \begin{equation}\label{eq:Dl_definition}
     \mathcal{D}_\ell^{TT} \equiv \frac{\ell(\ell+1)}{2\pi} T_0^2 \, C_\ell^{TT},
 \end{equation}
@@ -170,7 +170,7 @@ The direct physical relation between the three-dimensional modes of the primordi
 \end{equation}
 where $d_M = (1+z_*)\,d_A \approx 14$~Gpc (for a \emph{comoving} $k$ it is precisely this distance that is needed, not the angular-diameter distance $d_A$).
 
-%%uk:fc7eee11
+%%uk:5eb56d82
 The rigorous mathematical transition is carried out by integration with spherical Bessel functions $j_\ell(kd_M)$:
 \begin{equation}\label{eq:bessel_integral_main}
     C_\ell \propto \int_0^{\infty}|\Theta_k(\eta_\text{rec})|^2\cdot j_\ell^2(kd_M)\cdot k^2\,dk.
@@ -241,8 +241,8 @@ The presence of a heavy baryon component, described by the parameter $R$, breaks
 \end{equation}
 where $\Theta_0(0)$ is the initial value at $\eta=0$ (for adiabatic conditions in the radiation epoch $\Theta_0(0)=-\Phi/2$), $r_s=\int_0^{\eta_\text{rec}}c_s\,d\eta$ is the sound horizon, and $R$ is taken at recombination. (More precisely, the amplitude of the cosine is also reduced by a factor of $(1+R)^{1/4}\approx1.1$; this factor is the same for all peaks and we omit it. For constant $R$ the bracket would contain $\Theta_0(0)+(1+R)\Phi$, but for the real plasma, where $R(0)\approx0$, that formula does not apply.)
 
-%%uk:f5b6000b
-Taking the Sachs--Wolfe effect into account, the total effective perturbation that escapes from the potential well is determined by the combination $\Theta_0 + \Phi$. Substituting the solution \eqref{eq:shifted_oscillator_final_fixed} here, we find
+%%uk:7a958418
+Taking the Sachs--Wolfe effect into account, the observed temperature perturbation is determined by the combination $\Theta_0 + \Phi$. Substituting the solution \eqref{eq:shifted_oscillator_final_fixed} here, we find
 \begin{equation}\label{eq:baryon_loading_shift_result}
     \left( \Theta_0 + \Phi \right)_{\mathrm{rec}} = \bigl[\Theta_0(0) + \Phi\bigr]\cos\!\left(kr_s\right) - R\Phi,
 \end{equation}
@@ -274,7 +274,7 @@ Since $\Phi < 0$ in a potential well, the amplitude $\Phi/2$ is negative
 %%uk:1fb2ec66
 Since both the metric potential $\Phi$ and the initial perturbation of the plasma $\Theta_0(0)$ were born from a single primordial scalar field, their ratio is a dimensionless constant of order unity. If there were no baryons in the Universe ($R=0 \implies \Delta = 0$), the oscillator would oscillate symmetrically about zero, and in this model the first and second peaks would have the same height. Hence a precision measurement of the relative height of the first two peaks of the spectrum $\mathcal{D}_\ell^{TT}$ allows cosmologists to \enquote{weigh} the baryon content of the Universe with high accuracy, separating it from the contribution of cold dark matter (see Fig.~\ref{fig:cmb_tt}).
 
-%%uk:fbe04a29
+%%uk:9ae77066
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
@@ -307,16 +307,16 @@ Since both the metric potential $\Phi$ and the initial perturbation of the plasm
     clip = true,
 ]
 
-%%uk:4bf8b784
+%%uk:0df10ec6
     %--- LambdaCDM Best-fit Curve ---
     \addplot[
         color     = theoryred,
         width     = 1.6pt,
         smooth,
     ] table[x=ell, y=Dl] {\theorydata};
-    \addlegendentry{$\Lambda$CDM (CAMB, Planck\,2018 best-fit)}
+    \addlegendentry{$\Lambda$CDM (CAMB, \textit{Planck}\,2018 best-fit)}
 
-%%uk:b3e974bc
+%%uk:a229793b
     %--- Planck 2018 data with error bars ---
     \addplot[
         only marks,
@@ -332,7 +332,7 @@ Since both the metric potential $\Phi$ and the initial perturbation of the plasm
         y error minus = errm,
         y error plus  = errp
     ] {\planckdata};
-    \addlegendentry{Planck\,2018 (binned TT data)}
+    \addlegendentry{\textit{Planck}\,2018 (binned TT data)}
 
 %%uk:57f2dfe1
     %--- Annotate acoustic peaks ---
@@ -345,14 +345,14 @@ Since both the metric potential $\Phi$ and the initial perturbation of the plasm
     \draw[->, gray!60, thin] (axis cs:6,1300) -- (axis cs:30,1100);
     \node[font=\tiny, text=gray!70, anchor=south, align=center] at (axis cs:12,1350) {Sachs--Wolfe\\plateau};
 
-%%uk:c23a0f9d
+%%uk:35d1bf7a
   \end{semilogxaxis}
 \end{tikzpicture}
-\caption{The angular power spectrum of the temperature anisotropy of the relic radiation from the \emph{Planck}~2018 data. The solid red line corresponds to the best fit of the standard cosmological model $\Lambda$CDM. The position of the first acoustic peak ($\ell \approx 220$) fixes the angular size of the sound horizon at the moment of recombination, serving as a sensitive indicator of the spatial curvature of the Universe ($\Omega_k \approx 0$). The relative height of the even and odd peaks reflects the baryon loading effect: the ratio of the second peak to the first allows one to compute the physical baryon density $\Omega_b h^2$ with high accuracy, while the third peak controls the cold dark matter density $\Omega_c h^2$.}
+\caption{The angular power spectrum of the temperature anisotropy of the relic radiation from the \textit{Planck}~2018 data. The solid red line corresponds to the best fit of the standard cosmological model $\Lambda$CDM. The position of the first acoustic peak ($\ell \approx 220$) fixes the angular size of the sound horizon at the moment of recombination, serving as a sensitive indicator of the spatial curvature of the Universe ($\Omega_k \approx 0$). The relative height of the even and odd peaks reflects the baryon loading effect: the ratio of the second peak to the first allows one to compute the physical baryon density $\Omega_b h^2$ with high accuracy, while the third peak controls the cold dark matter density $\Omega_c h^2$.}
 \label{fig:cmb_tt}
 \end{figure}
 
-%%uk:f3be38bc
+%%uk:3b36df5a
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
@@ -388,7 +388,7 @@ Since both the metric potential $\Phi$ and the initial perturbation of the plasm
     ] table[x=ell, y=Dl] {\theorydata};
     \addlegendentry{$\Lambda$CDM (CAMB)}
 
-%%uk:4e85e447
+%%uk:fac0b257
     %--- Planck 2018 data with error bars ---
     \addplot[
         only marks,
@@ -404,7 +404,7 @@ Since both the metric potential $\Phi$ and the initial perturbation of the plasm
         y error minus  = errm,
         y error plus   = errp,
     ] {\planckdata};
-    \addlegendentry{Planck\,2018}
+    \addlegendentry{\textit{Planck}\,2018}
 
 %%uk:767aa896
     %--- n_s = 1 horizontal reference (Harrison-Zeldovich) ---
@@ -418,7 +418,7 @@ Since both the metric potential $\Phi$ and the initial perturbation of the plasm
     ] {819};
     \addlegendentry{$n_s = 1$ (scale-invariant)}
 
-%%uk:5c7bf05a
+%%uk:a2615d82
     %--- n_s = 0.9649 (Planck best-fit) ---
     \addplot[
         domain  = 2:80,
@@ -427,7 +427,7 @@ Since both the metric potential $\Phi$ and the initial perturbation of the plasm
         line width = 1.5pt,
         color   = orange!90!black,
     ] {819 * (x/10)^(0.9649 - 1)};
-    \addlegendentry{$n_s = 0.965$ (Planck\,2018)}
+    \addlegendentry{$n_s = 0.965$ (\textit{Planck}\,2018)}
 
 %%uk:3cb53d7c
     %--- n_s = 0.94 ---
@@ -453,19 +453,19 @@ Since both the metric potential $\Phi$ and the initial perturbation of the plasm
         at (axis cs:10, 1110)
         {Sachs--Wolfe\\plateau};
 
-%%uk:fdb13486
+%%uk:4bbed809
 \end{axis}
 \end{tikzpicture}
 \caption{%
     A magnified view of the Sachs--Wolfe plateau ($2 \leq \ell \lesssim 80$)
     of the angular power spectrum $\mathcal{D}_\ell^{TT}$
-    from the data of the \emph{Planck\,2018} mission~\cite{planck_2018}.
+    from the data of the \textit{Planck}~2018 mission~\cite{planck_2018}.
     The dashed lines illustrate the slope of the primordial spectrum
     $\mathcal{D}_\ell^{TT} \propto \ell^{\,n_s - 1}$
     for three values of the spectral index~$n_s$.
     The horizontal line corresponds to the scale-invariant
     Harrison--Zeldovich spectrum ($n_s = 1$);
-    the deviation from it for the Planck value
+    the deviation from it for the \textit{Planck} value
     $n_s = 0.965 \pm 0.004$ shows the \emph{red tilt}
     of the primordial scalar perturbations---a basic prediction
     of slow-roll inflationary models.
@@ -574,7 +574,7 @@ spectrum $\mathcal{P}_{\mathcal{R}}(k)$ by the relation
 \begin{enumerate}
     \item Assuming a power-law form $\mathcal{P}_{\mathcal{R}}(k) = A_s (k/k_*)^{n_s-1}$,
           show that $\mathcal{D}_\ell^{TT} \propto \ell^{\,n_s-1}$.
-    \item Using the Planck value $n_s = 0.965 \pm 0.004$,
+    \item Using the \textit{Planck} value $n_s = 0.965 \pm 0.004$,
           compute the ratio $\mathcal{D}_{30}^{TT} / \mathcal{D}_{10}^{TT}$.
     \item Why is the deviation of $n_s$ from unity (the so-called ``red tilt'')
           an important confirmation of the inflationary paradigm?

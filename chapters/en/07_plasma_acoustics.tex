@@ -152,7 +152,7 @@ at super-horizon scales} ($k \ll aH$) the relation has the form
 These are the ``gravitational wells'' and ``hills'' inherited from the quantum
 noise---the initial conditions for all the subsequent dynamics.
 
-%%uk:1de8dc29
+%%uk:0491b230
 \medskip
 \noindent\textbf{Step 2: $\Phi_k \to \Theta_0(k,\eta)$---the acoustic oscillator.}
 The photon--baryon plasma reacts to these wells through a competition of two forces:
@@ -166,8 +166,7 @@ c_s = \frac{1}{\sqrt{3(1+R)}},
 where $\Theta_0 = \delta T/T$ is the temperature fluctuation and
 $c_s$ is the speed of sound in the plasma.
 Each mode $k$ oscillates independently, but all start
-from the same cosine phase---a consequence of the coherence
-of the inflationary initial conditions.
+from the same phase.
 
 %%uk:22692d75
 \medskip
@@ -307,7 +306,7 @@ $\theta > 0$ means divergence, $\theta < 0$ means contraction.) Here:
         wells ($\Phi<0$ gives $\theta'<0$, that is, contraction).
 \end{itemize}
 
-%%uk:8ab4d207
+%%uk:2e877d44
 For the combined photon--baryon fluid with the parameter
 $R \equiv 3\bar\rho_b/4\bar\rho_\gamma$\footnote{%
 The factor $3/4$ is not arbitrary: in relativistic
@@ -331,10 +330,22 @@ baryons together as a single fluid with a common velocity and the inertia
 $\tfrac{4}{3}\bar\rho_\gamma(1+R)$) takes the form
 \begin{equation}\label{eq:euler_photon_baryon}
   \theta' + \mathcal{H}\frac{R}{1+R}\,\theta
-  = \frac{k^2}{1+R}\,\Theta_0 + k^2\Phi,
+  = \frac{k^2}{1+R}\,\Theta_0 + k^2\Phi.
 \end{equation}
-where $\Theta_0 \equiv \delta_\gamma/4 = \delta T/T$ is the
-temperature fluctuation.
+Here $\Theta_0$ is the direction-averaged temperature fluctuation\footnote{%
+Strictly speaking, $\Theta_0$ is the zeroth moment (monopole) of the
+expansion of $\delta T/T$ in spherical harmonics over the direction of the
+photon momentum. The higher moments ($\Theta_1$, the dipole, $\Theta_2$, the quadrupole, etc.) are not
+needed here; the quadrupole will be needed for polarisation (Chapter~\ref{sec:pol}).}:
+\begin{equation}\label{eq:Theta0_def}
+  \Theta_0 \equiv \frac{\delta_\gamma}{4} = \frac{\delta T}{T},
+\end{equation}
+where the last relation\footnote{%
+$\delta\rho_\gamma = 4(\rho_\gamma/T)\,\delta T$,
+so $\delta_\gamma \equiv \delta\rho_\gamma/\bar\rho_\gamma
+= 4\,\delta T/T$.
+The factor~$4$ is simply the exponent.}
+follows from $\rho_\gamma \propto T^4$.
 
 %%uk:56187114
 The physical meaning of the individual terms:
@@ -365,7 +376,7 @@ plasma in causal contact and able to
 oscillate coherently. At super-horizon scales
 ($k \ll \mathcal{H}$) the modes are frozen.
 
-%%uk:45b12d92
+%%uk:a412bbaa
 To see the structure of the oscillator explicitly, let us eliminate
 $\theta$ from the system~\eqref{eq:continuity_photon}
 and~\eqref{eq:euler_photon_baryon}: differentiate the first
@@ -382,12 +393,9 @@ We obtain the equation of a forced acoustic oscillator:
 The \textbf{left-hand side} is an oscillator with a variable effective mass
 $(1+R)$ in the first term (the derivative) and a frequency that depends
 on $1/(1+R)$.
-Why exactly $(1+R)$? In a relativistic fluid
-the restoring force is determined by pressure, and the inertia by the
-enthalpy $\rho + p$, not just $\rho$.
-For the photon--baryon mixture the effective inertia is
-$\rho_\gamma + p_\gamma + \rho_b = \tfrac{4}{3}\rho_\gamma(1+R)$,
-whence the speed of sound:
+The factor $(1+R)$ shows by how many times the baryons increase the
+inertia of the photon gas, whereas the restoring force is created only by
+the photon pressure. Hence the speed of sound:
 \begin{equation}\label{eq:sound_speed}
   c_s(\eta) = \frac{1}{\sqrt{3\bigl(1+R(\eta)\bigr)}}.
 \end{equation}
@@ -403,7 +411,7 @@ oscillator: baryons ``roll down'' into the dark matter wells,
 which enhances the compression and raises the odd peaks relative to the
 even ones.
 
-%%uk:60852a1c
+%%uk:a4f979f7
 Note that equation~\eqref{eq:acoustic_preview}
 is written only for the photon component $\delta_\gamma$---%
 but this is not a simplification.
@@ -415,26 +423,194 @@ $\delta_b \approx \tfrac{3}{4}\delta_\gamma$ and the
 peculiar-velocity fields of the two components coincide
 ($\theta_b = \theta_\gamma$, where $\theta \equiv \partial_i v^i$ is the
 divergence of the velocity field). The influence of baryons is
-completely encoded in the parameter $R$---through the
-effective inertia $(1+R)$ and the speed of sound
-$c_s = 1/\sqrt{3(1+R)}$.
+completely encoded in the parameter~$R$.
 
-%%uk:85313686
+%%uk:57a7dd95
 Each mode $k$ oscillates independently. The initial condition
 for all modes is set by the inflationary perturbation $\mathcal{R}_k$ (Chapter~\ref{sec:quantum}):
 on entering the horizon $\delta_\gamma \propto \mathcal{R}_k$
-and $\delta_\gamma' \approx 0$---that is, all modes start
-with zero velocity from the extreme displacement from equilibrium, in the cosine phase
-(in a potential well this is the state of \emph{least} compression: the plasma has not yet had time to fall in).
-The displacement from equilibrium therefore varies as
+and $\delta_\gamma' \approx 0$. The displacement from equilibrium therefore varies as
 $\mathcal{R}_k\cos(k r_s(\eta))$,
-where $r_s = \int_0^\eta c_s\,d\eta'$ is the sound horizon.
-Since the initial phase is the same for all modes with a given $|\mathbf{k}|$
-regardless of the direction of the wavevector, the oscillations are
-\emph{coherent}---this is what produces the sharp acoustic
-peaks in the CMB spectrum, in contrast to incoherent sources
-such as topological defects, which give only a smooth hump
-(Fig.~\ref{fig:acoustic_modes_A}).
+where $r_s = \int_0^\eta c_s\,d\eta'$ is the sound horizon
+(Fig.~\ref{fig:acoustic_modes_A}). What this phase, common to all modes, implies
+is explained below in the box ``Why a cosine and not a sine?''.
+
+%%uk:7f5e2b6a
+%% ======================================================================
+%% Рисунок А: еволюція мод у конформному часі
+%% ======================================================================
+\begin{figure}[h!]
+\centering
+\definecolor{modeone}{RGB}{232,89,60}
+\definecolor{modetwo}{RGB}{29,158,117}
+\definecolor{modethree}{RGB}{127,119,221}
+\definecolor{recline}{RGB}{31,119,180}
+
+%%uk:cd93ea76
+\begin{tikzpicture}
+\begin{axis}[
+    width  = \linewidth,
+    height = 0.42\linewidth,
+    xmin = 0, xmax = 1.15,
+    ymin = -1.3, ymax = 1.3,
+    xlabel = {Conformal time $\eta$ (arb.\ units)},
+    ylabel = {$\Theta_0(\eta)$},
+    label style     = {font=\small},
+    tick label style= {font=\footnotesize},
+    axis lines = left,
+    xtick = {0, 0.25, 0.5, 0.75, 1.0},
+    xticklabels = {$0$, $0.25$, $0.5$, $0.75$, $\eta_{\rm rec}$},
+    ytick = {-1, 0, 1},
+    yticklabels = {$-1$, $0$, $1$},
+    grid = both,
+    grid style      = {line width=0.2pt, color=gray!25},
+    major grid style= {line width=0.4pt, color=gray!35},
+    clip = true,
+    legend style = {
+        at={(0.02,0.98)}, anchor=north west,
+        font=\scriptsize, fill=white, fill opacity=0.85,
+        draw=gray!50, inner sep=3pt, row sep=0pt,
+        cells={anchor=west}
+    },
+]
+\draw[gray!50, dashed, thin] (axis cs:0,0) -- (axis cs:1.15,0);
+\draw[recline, dashed, line width=0.8pt]
+    (axis cs:1.0,-1.3) -- (axis cs:1.0,1.3);
+\addplot[modeone, line width=1.6pt, domain=0:1.15, samples=200]
+    { cos(deg(pi * x)) };
+\addlegendentry{$k_1$: $\lambda = 2r_s$, 1st peak}
+\addplot[modetwo, line width=1.6pt, domain=0:1.15, samples=200]
+    { cos(deg(2*pi * x)) };
+\addlegendentry{$k_2$: $\lambda = r_s$, 2nd peak}
+\addplot[modethree, line width=1.6pt, domain=0:1.15, samples=200]
+    { cos(deg(3*pi * x)) };
+\addlegendentry{$k_3$: $\lambda = 2r_s/3$, 3rd peak}
+\addplot[modeone,   only marks, mark=*, mark size=2.5pt]
+    coordinates {(1.0, {cos(deg(pi))})};
+\addplot[modetwo,   only marks, mark=*, mark size=2.5pt]
+    coordinates {(1.0, {cos(deg(2*pi))})};
+\addplot[modethree, only marks, mark=*, mark size=2.5pt]
+    coordinates {(1.0, {cos(deg(3*pi))})};
+\node[modeone,   font=\scriptsize, anchor=west] at (axis cs:1.02,-1.0) {1st peak};
+\node[modetwo,   font=\scriptsize, anchor=west] at (axis cs:1.02, 1.0) {2nd peak};
+\node[modethree, font=\scriptsize, anchor=west] at (axis cs:1.02,-0.75){3rd peak};
+\node[font=\scriptsize, recline, anchor=north west]
+    at (axis cs:1.01, 1.28) {$\eta_{\rm rec}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Evolution of three characteristic modes $\Theta_0(\eta) = \delta_\gamma/4$
+in conformal time (normalised to $\eta_{\rm rec}$). All modes start from the same phase.
+The dots show the amplitude of each mode at the moment of the ``snapshot''---%
+recombination $\eta_{\rm rec}$.}
+\label{fig:acoustic_modes_A}
+\end{figure}
+
+%%uk:92a66274
+Let us pass to the temperature fluctuation~\eqref{eq:Theta0_def}.
+Substitute $\delta_\gamma = 4\Theta_0$ into the oscillator
+equation~\eqref{eq:acoustic_preview}:
+\begin{equation*}
+  \frac{d}{d\eta}\bigl[(1+R)\cdot 4\Theta_0'\bigr]
+  + \frac{k^2}{3}\cdot 4\Theta_0
+  = -\frac{4k^2}{3}(1+R)\,\Phi.
+\end{equation*}
+The factor $4$ cancels. Expanding the derivative on the left-hand side:
+\begin{equation*}
+  (1+R)\,\Theta_0'' + R'\,\Theta_0'
+  + \frac{k^2}{3}\,\Theta_0
+  = -\frac{k^2}{3}(1+R)\,\Phi.
+\end{equation*}
+Dividing by $(1+R)$ we obtain the \textbf{equation of a harmonic oscillator}
+with an external force and a damping term:
+\begin{equation}\label{eq:Theta0_osc}
+  \Theta_0'' + \frac{R'}{1+R}\,\Theta_0'
+  + c_s^2 k^2\,\Theta_0 = -\frac{k^2}{3}\,\Phi,
+  \qquad c_s^2 = \frac{1}{3(1+R)}.
+\end{equation}
+Here $c_s$ is the speed of sound~\eqref{eq:sound_speed}.
+The right-hand side is a constant external force (a shift of the equilibrium
+by the gravitational potential of dark matter).
+
+%%uk:d604d481
+If $R$ is treated as constant, the solution with $\Theta_0'(0)=0$ is a cosine plus a shift of the equilibrium:
+\[
+  \Theta_0(k,\eta)
+  = \bigl[\Theta_0(0) + (1+R)\Phi\bigr]\cos(k c_s \eta)
+    - (1+R)\Phi.
+\]
+For adiabatic initial conditions\footnote{Outside the horizon ($k \ll \mathcal{H}$,
+$\Phi = \mathrm{const}$) the time component of the Einstein equations gives
+$\delta\rho/\bar\rho = -2\Phi$. In the radiation epoch this means $\delta_\gamma = -2\Phi$,
+that is, $\Theta_0 = -\Phi/2$. In the matter-dominated epoch $\delta_m = -2\Phi$, and for
+adiabatic perturbations (a common time shift of all components)
+$\delta_\gamma = \tfrac{4}{3}\delta_m$, whence $\Theta_0 = -\tfrac{2}{3}\Phi$.}
+in the radiation epoch ($\Theta_0(0) = -\Phi/2$,
+$\Theta_0'(0) = 0$) in the approximation $R \ll 1$:
+\begin{equation}\label{eq:Theta0_solution}
+  \Theta_0(k,\eta) \approx \frac{\Phi}{2}\cos(k c_s \eta) - \Phi,
+  \qquad
+  (\Theta_0 + \Phi)(k,\eta) \approx \frac{\Phi}{2}\cos(k c_s \eta).
+\end{equation}
+These are cosine oscillations about the shifted zero $-\Phi$, shown in
+Fig.~\ref{fig:acoustic_modes_A}; each mode has its own frequency $\omega_k = k c_s$.
+(For modes entering the horizon in the radiation epoch the potential $\Phi$ is not constant but decays---this ``radiation driving'' additionally enhances the amplitude; here, for simplicity, $\Phi=\mathrm{const}$.)
+
+%%uk:432b2043
+\begin{keybox}{Why a cosine and not a sine?}
+The initial condition from inflation is $\delta_\gamma'(0) \approx 0$---%
+the plasma starts with no initial velocity from the extreme displacement from
+the equilibrium $-\Phi$: in a potential well it is compressed the least.
+It is like releasing a stretched spring---it starts moving
+from the largest displacement, not from the equilibrium position.
+The plasma reaches maximum compression half a period later,
+at $k r_s = \pi$---this is the first acoustic peak.
+If the plasma started from the equilibrium position with a nonzero velocity,
+we would get a sine, and the CMB peaks would be shifted.
+That is why coherence (the same initial phase for all $\mathbf{k}$) is
+a direct signature of the inflationary origin of the perturbations: incoherent
+sources (topological defects) give random phases and
+a smeared hump instead of sharp peaks.
+\end{keybox}
+
+%%uk:50c0a42a
+%% --------------------------------------------------------
+\section{Recombination, the sound horizon and BAO}\label{sec:recombination}
+%% --------------------------------------------------------
+
+%%uk:84a6a32c
+Acoustic oscillations continue until \emph{recombination}
+($z_* \approx 1090$, $T \approx 3000$~K):
+protons capture electrons, ionisation stops,
+Thomson scattering switches off and photons begin to
+propagate freely. The plasma is ``frozen'' in the state
+in which recombination caught it.
+
+%%uk:fd34fc57
+The maximum distance that a sound wave managed to travel
+from the beginning of the hot epoch to recombination is
+the \emph{sound horizon radius}:
+\begin{equation}\label{eq:sound_horizon}
+  r_s(\eta_\mathrm{rec})
+    = \int_{\eta_\mathrm{reh}}^{\eta_\mathrm{rec}} c_s(\eta)\,d\eta
+    \approx 144\,\mathrm{Mpc}
+\end{equation}
+(for $z_*\approx1090$; by the baryon drag epoch, $z_d\approx1060$, the horizon grows to
+$r_d\approx147$~Mpc, and it is this value that enters BAO).
+Here $\eta_\mathrm{reh}$ is the moment of reheating (the beginning of the hot
+epoch); since $c_s \to 1/\sqrt{3}$ at early times,
+the lower limit practically does not affect the result and one often
+writes $0$.
+This is the main linear scale in the problem. A second, smaller scale
+arises because the mean free path of photons is finite: they diffuse from hot
+regions into cold ones and smooth out oscillations with $k \gtrsim 0.1\ \text{Mpc}^{-1}$.
+This is \emph{Silk damping}; it cuts off the CMB spectrum at $\ell \gtrsim 1000$. Modes that at the moment of
+recombination were at the point of maximum compression
+or expansion show up in the CMB temperature spectrum
+as a series of \emph{acoustic peaks}---in more detail
+in Chapter~\ref{sec:sachs_wolfe}.
+The spatial distribution $\delta_\gamma(r)$ at that moment---%
+a ``snapshot'' of the frozen oscillations---is shown in
+Fig.~\ref{fig:acoustic_modes_B}.
 
 %%uk:146d063c
 %% ======================================================================
@@ -509,200 +685,6 @@ at these points all three modes have extrema.
 The figure is schematic: the relative amplitudes of the modes are arbitrary.}
 \label{fig:acoustic_modes_B}
 \end{figure}
-
-%%uk:d726a511
-It is convenient to introduce a short notation for the direction-averaged
-temperature fluctuation\footnote{%
-Strictly speaking, $\Theta_0$ is the zeroth moment (monopole) of the
-expansion of $\delta T/T$ in spherical harmonics over the direction of the
-photon momentum. The higher moments ($\Theta_1$, the dipole, $\Theta_2$, the quadrupole, etc.) are not
-needed here; the quadrupole will be needed for polarisation (Chapter~\ref{sec:pol}).}:
-\begin{equation}\label{eq:Theta0_def}
-  \Theta_0 \equiv \frac{\delta_\gamma}{4} = \frac{\delta T}{T},
-\end{equation}
-where the last relation follows from $\rho_\gamma \propto T^4$\footnote{%
-$\delta\rho_\gamma = 4(\rho_\gamma/T)\,\delta T$,
-so $\delta_\gamma \equiv \delta\rho_\gamma/\bar\rho_\gamma
-= 4\,\delta T/T$.
-The factor~$4$ is simply the exponent.}.
-
-%%uk:de1a8e16
-Let us substitute $\delta_\gamma = 4\Theta_0$ into the oscillator
-equation~\eqref{eq:acoustic_preview}:
-\begin{equation*}
-  \frac{d}{d\eta}\bigl[(1+R)\cdot 4\Theta_0'\bigr]
-  + \frac{k^2}{3}\cdot 4\Theta_0
-  = -\frac{4k^2}{3}(1+R)\,\Phi.
-\end{equation*}
-The factor $4$ cancels. Expanding the derivative on the left-hand side:
-\begin{equation*}
-  (1+R)\,\Theta_0'' + R'\,\Theta_0'
-  + \frac{k^2}{3}\,\Theta_0
-  = -\frac{k^2}{3}(1+R)\,\Phi.
-\end{equation*}
-Dividing by $(1+R)$ we obtain the \textbf{equation of a harmonic oscillator}
-with an external force and a damping term:
-\begin{equation}\label{eq:Theta0_osc}
-  \Theta_0'' + \frac{R'}{1+R}\,\Theta_0'
-  + c_s^2 k^2\,\Theta_0 = -\frac{k^2}{3}\,\Phi,
-  \qquad c_s^2 = \frac{1}{3(1+R)}.
-\end{equation}
-Here $c_s$ is the speed of sound~\eqref{eq:sound_speed}.
-The right-hand side is a constant external force (a shift of the equilibrium
-by the gravitational potential of dark matter).
-
-%%uk:33c236d0
-If $R$ is treated as constant, the solution with $\Theta_0'(0)=0$ is a cosine plus a shift of the equilibrium:
-\[
-  \Theta_0(k,\eta)
-  = \bigl[\Theta_0(0) + (1+R)\Phi\bigr]\cos(k c_s \eta)
-    - (1+R)\Phi.
-\]
-For adiabatic initial conditions\footnote{Outside the horizon ($k \ll \mathcal{H}$,
-$\Phi = \mathrm{const}$) the time component of the Einstein equations gives
-$\delta\rho/\bar\rho = -2\Phi$. In the radiation epoch this means $\delta_\gamma = -2\Phi$,
-that is, $\Theta_0 = -\Phi/2$. In the matter-dominated epoch $\delta_m = -2\Phi$, and for
-adiabatic perturbations (a common time shift of all components)
-$\delta_\gamma = \tfrac{4}{3}\delta_m$, whence $\Theta_0 = -\tfrac{2}{3}\Phi$.}
-in the radiation epoch ($\Theta_0(0) = -\Phi/2$,
-$\Theta_0'(0) = 0$) in the approximation $R \ll 1$:
-\begin{equation}\label{eq:Theta0_solution}
-  \Theta_0(k,\eta) \approx \frac{\Phi}{2}\cos(k c_s \eta) - \Phi,
-  \qquad
-  (\Theta_0 + \Phi)(k,\eta) \approx \frac{\Phi}{2}\cos(k c_s \eta).
-\end{equation}
-These are precisely the cosine oscillations (about the shifted zero $-\Phi$) shown in
-Fig.~\ref{fig:acoustic_modes_A}: each mode oscillates
-with its own frequency $\omega_k = k c_s$, but all start
-from the same phase---hence the coherence and the sharp peaks.
-(For modes entering the horizon in the radiation epoch the potential $\Phi$ is not constant but decays---this ``radiation driving'' additionally enhances the amplitude; here, for simplicity, $\Phi=\mathrm{const}$.)
-
-%%uk:832204f8
-\begin{keybox}{Why a cosine and not a sine?}
-The initial condition from inflation is $\delta_\gamma'(0) \approx 0$---%
-the plasma starts with no initial velocity from the extreme displacement from
-the equilibrium $-\Phi$: in a potential well it is compressed the least.
-It is like releasing a stretched spring---it starts moving
-from the largest displacement, not from the equilibrium position.
-The plasma reaches maximum compression half a period later,
-at $k r_s = \pi$---this is the first acoustic peak.
-If the plasma started from the equilibrium position with a nonzero velocity,
-we would get a sine, and the CMB peaks would be shifted.
-That is why coherence (the same phase for all $k$) is
-a direct signature of the inflationary origin of the perturbations: incoherent
-sources (topological defects) give random phases and
-a smeared hump instead of sharp peaks.
-\end{keybox}
-
-%%uk:7f5e2b6a
-%% ======================================================================
-%% Рисунок А: еволюція мод у конформному часі
-%% ======================================================================
-\begin{figure}[h!]
-\centering
-\definecolor{modeone}{RGB}{232,89,60}
-\definecolor{modetwo}{RGB}{29,158,117}
-\definecolor{modethree}{RGB}{127,119,221}
-\definecolor{recline}{RGB}{31,119,180}
-
-%%uk:691c1112
-\begin{tikzpicture}
-\begin{axis}[
-    width  = \linewidth,
-    height = 0.42\linewidth,
-    xmin = 0, xmax = 1.15,
-    ymin = -1.3, ymax = 1.3,
-    xlabel = {Conformal time $\eta$ (arb.\ units)},
-    ylabel = {$\Theta_0(\eta)$},
-    label style     = {font=\small},
-    tick label style= {font=\footnotesize},
-    axis lines = left,
-    xtick = {0, 0.25, 0.5, 0.75, 1.0},
-    xticklabels = {$0$, $0.25$, $0.5$, $0.75$, $\eta_{\rm rec}$},
-    ytick = {-1, 0, 1},
-    yticklabels = {$-1$, $0$, $1$},
-    grid = both,
-    grid style      = {line width=0.2pt, color=gray!25},
-    major grid style= {line width=0.4pt, color=gray!35},
-    clip = true,
-    legend style = {
-        at={(0.02,0.98)}, anchor=north west,
-        font=\scriptsize, fill=white, fill opacity=0.85,
-        draw=gray!50, inner sep=3pt, row sep=0pt,
-        cells={anchor=west}
-    },
-]
-\draw[gray!50, dashed, thin] (axis cs:0,0) -- (axis cs:1.15,0);
-\draw[recline, dashed, line width=0.8pt]
-    (axis cs:1.0,-1.3) -- (axis cs:1.0,1.3);
-\addplot[modeone, line width=1.6pt, domain=0:1.15, samples=200]
-    { cos(deg(pi * x)) };
-\addlegendentry{$k_1$: $\lambda = 2r_s$, 1st peak}
-\addplot[modetwo, line width=1.6pt, domain=0:1.15, samples=200]
-    { cos(deg(2*pi * x)) };
-\addlegendentry{$k_2$: $\lambda = r_s$, 2nd peak}
-\addplot[modethree, line width=1.6pt, domain=0:1.15, samples=200]
-    { cos(deg(3*pi * x)) };
-\addlegendentry{$k_3$: $\lambda = 2r_s/3$, 3rd peak}
-\addplot[modeone,   only marks, mark=*, mark size=2.5pt]
-    coordinates {(1.0, {cos(deg(pi))})};
-\addplot[modetwo,   only marks, mark=*, mark size=2.5pt]
-    coordinates {(1.0, {cos(deg(2*pi))})};
-\addplot[modethree, only marks, mark=*, mark size=2.5pt]
-    coordinates {(1.0, {cos(deg(3*pi))})};
-\node[modeone,   font=\scriptsize, anchor=west] at (axis cs:1.02,-1.0) {1st peak};
-\node[modetwo,   font=\scriptsize, anchor=west] at (axis cs:1.02, 1.0) {2nd peak};
-\node[modethree, font=\scriptsize, anchor=west] at (axis cs:1.02,-0.75){3rd peak};
-\node[font=\scriptsize, recline, anchor=north west]
-    at (axis cs:1.01, 1.28) {$\eta_{\rm rec}$};
-\end{axis}
-\end{tikzpicture}
-\caption{Evolution of three characteristic modes $\Theta_0(\eta) = \delta_\gamma/4$
-in conformal time (normalised to $\eta_{\rm rec}$). All modes start from the same phase---a consequence of the inflationary perturbation $\mathcal{R}_k$ (Chapter~\ref{sec:quantum}).
-The dots show the amplitude of each mode at the moment of the ``snapshot''---%
-recombination $\eta_{\rm rec}$.}
-\label{fig:acoustic_modes_A}
-\end{figure}
-
-%%uk:50c0a42a
-%% --------------------------------------------------------
-\section{Recombination, the sound horizon and BAO}\label{sec:recombination}
-%% --------------------------------------------------------
-
-%%uk:84a6a32c
-Acoustic oscillations continue until \emph{recombination}
-($z_* \approx 1090$, $T \approx 3000$~K):
-protons capture electrons, ionisation stops,
-Thomson scattering switches off and photons begin to
-propagate freely. The plasma is ``frozen'' in the state
-in which recombination caught it.
-
-%%uk:fd34fc57
-The maximum distance that a sound wave managed to travel
-from the beginning of the hot epoch to recombination is
-the \emph{sound horizon radius}:
-\begin{equation}\label{eq:sound_horizon}
-  r_s(\eta_\mathrm{rec})
-    = \int_{\eta_\mathrm{reh}}^{\eta_\mathrm{rec}} c_s(\eta)\,d\eta
-    \approx 144\,\mathrm{Mpc}
-\end{equation}
-(for $z_*\approx1090$; by the baryon drag epoch, $z_d\approx1060$, the horizon grows to
-$r_d\approx147$~Mpc, and it is this value that enters BAO).
-Here $\eta_\mathrm{reh}$ is the moment of reheating (the beginning of the hot
-epoch); since $c_s \to 1/\sqrt{3}$ at early times,
-the lower limit practically does not affect the result and one often
-writes $0$.
-This is the main linear scale in the problem. A second, smaller scale
-arises because the mean free path of photons is finite: they diffuse from hot
-regions into cold ones and smooth out oscillations with $k \gtrsim 0.1\ \text{Mpc}^{-1}$.
-This is \emph{Silk damping}; it cuts off the CMB spectrum at $\ell \gtrsim 1000$. Modes that at the moment of
-recombination were at the point of maximum compression
-or expansion show up in the CMB temperature spectrum
-as a series of \emph{acoustic peaks}---in more detail
-in Chapter~\ref{sec:sachs_wolfe}.
-The spatial distribution $\delta_\gamma(r)$ at that moment---%
-a ``snapshot'' of the frozen oscillations---is shown in
-Fig.~\ref{fig:acoustic_modes_B}.
 
 %%uk:c1351ff8
 But acoustic waves leave a trace not only in photons.

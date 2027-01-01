@@ -147,8 +147,7 @@ c_s = \frac{1}{\sqrt{3(1+R)}},
 де $\Theta_0 = \delta T/T$~--- температурна флуктуація, а
 $c_s$~--- швидкість звуку у плазмі.
 Кожна мода $k$ коливається незалежно, але всі стартують
-з однакової фази косинуса~--- наслідок когерентності
-інфляційних початкових умов.
+з однакової фази.
 
 \medskip
 \noindent\textbf{Крок 3: $\Theta_0(k,\eta_{\text{rec}})$~--- «стоп-кадр».}
@@ -304,10 +303,23 @@ $c_s^{(b)} \sim \sqrt{T/m_p} \sim 10^{-5}\,c$~---
 $\tfrac{4}{3}\bar\rho_\gamma(1+R)$) набуває вигляду:
 \begin{equation}\label{eq:euler_photon_baryon}
   \theta' + \mathcal{H}\frac{R}{1+R}\,\theta
-  = \frac{k^2}{1+R}\,\Theta_0 + k^2\Phi,
+  = \frac{k^2}{1+R}\,\Theta_0 + k^2\Phi.
 \end{equation}
-де $\Theta_0 \equiv \delta_\gamma/4 = \delta T/T$~---
-температурна флуктуація.
+Тут $\Theta_0$~--- середня за напрямками температурна флуктуація\footnote{%
+Строго кажучи, $\Theta_0$~--- нульовий момент (монополь)
+розкладу $\delta T/T$ за сферичними гармоніками за напрямком
+імпульсу фотона. Вищі моменти ($\Theta_1$~--- диполь, $\Theta_2$~---
+квадруполь тощо) тут не потрібні; квадруполь знадобиться
+для поляризації (розд.~\ref{sec:pol}).}:
+\begin{equation}\label{eq:Theta0_def}
+  \Theta_0 \equiv \frac{\delta_\gamma}{4} = \frac{\delta T}{T},
+\end{equation}
+де останній зв'язок\footnote{%
+$\delta\rho_\gamma = 4(\rho_\gamma/T)\,\delta T$,
+тому $\delta_\gamma \equiv \delta\rho_\gamma/\bar\rho_\gamma
+= 4\,\delta T/T$.
+Множник~$4$~--- просто показник степеня.}
+випливає із $\rho_\gamma \propto T^4$.
 
 Фізичний зміст окремих членів:
 \begin{itemize}
@@ -352,12 +364,9 @@ $R' = \mathcal{H}R$, і він дає похідну від множника $(1
 \textbf{Ліва частина} --- осцилятор із змінною ефективною масою
 $(1+R)$ у першому члені (похідна) та частотою, що залежить
 від $1/(1+R)$.
-Чому саме $(1+R)$? У релятивістській рідині
-відновлювальна сила визначається тиском, а інерція~---
-ентальпією $\rho + p$, а не лише $\rho$.
-Для фотон-баріонної суміші ефективна інерція є
-$\rho_\gamma + p_\gamma + \rho_b = \tfrac{4}{3}\rho_\gamma(1+R)$,
-звідси швидкість звуку:
+Множник $(1+R)$ показує, у скільки разів баріони збільшують
+інерцію фотонного газу, а відновлювальну силу створює лише
+тиск фотонів. Звідси швидкість звуку:
 \begin{equation}\label{eq:sound_speed}
   c_s(\eta) = \frac{1}{\sqrt{3\bigl(1+R(\eta)\bigr)}}.
 \end{equation}
@@ -383,25 +392,187 @@ $\delta_b \approx \tfrac{3}{4}\delta_\gamma$  і
 поля пекулярних швидкостей двох компонент збігаються
 ($\theta_b = \theta_\gamma$, де $\theta \equiv \partial_i v^i$~---
 дивергенція поля швидкостей). Вплив баріонів
-повністю закодований у параметрі $R$~--- через
-ефективну інерцію $(1+R)$ і швидкість звуку
-$c_s = 1/\sqrt{3(1+R)}$.
+повністю закодований у параметрі~$R$.
 
-Кожна мода $k$ коливається незалежно. Початкова умова
-для всіх мод задається інфляційним збуренням $\mathcal{R}_k$ (розд.~\ref{sec:quantum}):
+Кожна мода $k$ коливається незалежно. Початкову умову
+для всіх мод задає інфляційне збурення $\mathcal{R}_k$ (розд.~\ref{sec:quantum}):
 при вході під горизонт $\delta_\gamma \propto \mathcal{R}_k$
-і $\delta_\gamma' \approx 0$~--- тобто всі моди стартують
-з нульовою швидкістю з крайнього відхилення від рівноваги, у фазі косинуса
-(у потенціальній ямі це стан \emph{найменшого} стиснення: плазма ще не встигла туди скотитися).
-Відхилення від рівноваги тому змінюється як
+і $\delta_\gamma' \approx 0$. Тому відхилення від рівноваги змінюється як
 $\mathcal{R}_k\cos(k r_s(\eta))$,
-де $r_s = \int_0^\eta c_s\,d\eta'$~--- звуковий горизонт.
-Оскільки початкова фаза однакова для всіх мод із даним $|\mathbf{k}|$
-незалежно від напрямку хвильового вектора, осциляції є
-\emph{когерентними}~--- саме це породжує чіткі акустичні
-піки на спектрі CMB, на відміну від некогерентних джерел
-типу топологічних дефектів, які дають лише згладжений горб
-(рис.~\ref{fig:acoustic_modes_A}).
+де $r_s = \int_0^\eta c_s\,d\eta'$~--- звуковий горизонт
+(рис.~\ref{fig:acoustic_modes_A}). Що означає ця спільна для всіх мод фаза,
+пояснено нижче в рамці «Чому косинус, а не синус?».
+
+%% ======================================================================
+%% Рисунок А: еволюція мод у конформному часі
+%% ======================================================================
+\begin{figure}[h!]
+\centering
+\definecolor{modeone}{RGB}{232,89,60}
+\definecolor{modetwo}{RGB}{29,158,117}
+\definecolor{modethree}{RGB}{127,119,221}
+\definecolor{recline}{RGB}{31,119,180}
+
+\begin{tikzpicture}
+\begin{axis}[
+    width  = \linewidth,
+    height = 0.42\linewidth,
+    xmin = 0, xmax = 1.15,
+    ymin = -1.3, ymax = 1.3,
+    xlabel = {Конформний час $\eta$ (ум. од.)},
+    ylabel = {$\Theta_0(\eta)$},
+    label style     = {font=\small},
+    tick label style= {font=\footnotesize},
+    axis lines = left,
+    xtick = {0, 0.25, 0.5, 0.75, 1.0},
+    xticklabels = {$0$, $0.25$, $0.5$, $0.75$, $\eta_{\rm rec}$},
+    ytick = {-1, 0, 1},
+    yticklabels = {$-1$, $0$, $1$},
+    grid = both,
+    grid style      = {line width=0.2pt, color=gray!25},
+    major grid style= {line width=0.4pt, color=gray!35},
+    clip = true,
+    legend style = {
+        at={(0.02,0.98)}, anchor=north west,
+        font=\scriptsize, fill=white, fill opacity=0.85,
+        draw=gray!50, inner sep=3pt, row sep=0pt,
+        cells={anchor=west}
+    },
+]
+\draw[gray!50, dashed, thin] (axis cs:0,0) -- (axis cs:1.15,0);
+\draw[recline, dashed, line width=0.8pt]
+    (axis cs:1.0,-1.3) -- (axis cs:1.0,1.3);
+\addplot[modeone, line width=1.6pt, domain=0:1.15, samples=200]
+    { cos(deg(pi * x)) };
+\addlegendentry{$k_1$: $\lambda = 2r_s$, 1-й пік}
+\addplot[modetwo, line width=1.6pt, domain=0:1.15, samples=200]
+    { cos(deg(2*pi * x)) };
+\addlegendentry{$k_2$: $\lambda = r_s$, 2-й пік}
+\addplot[modethree, line width=1.6pt, domain=0:1.15, samples=200]
+    { cos(deg(3*pi * x)) };
+\addlegendentry{$k_3$: $\lambda = 2r_s/3$, 3-й пік}
+\addplot[modeone,   only marks, mark=*, mark size=2.5pt]
+    coordinates {(1.0, {cos(deg(pi))})};
+\addplot[modetwo,   only marks, mark=*, mark size=2.5pt]
+    coordinates {(1.0, {cos(deg(2*pi))})};
+\addplot[modethree, only marks, mark=*, mark size=2.5pt]
+    coordinates {(1.0, {cos(deg(3*pi))})};
+\node[modeone,   font=\scriptsize, anchor=west] at (axis cs:1.02,-1.0) {1-й пік};
+\node[modetwo,   font=\scriptsize, anchor=west] at (axis cs:1.02, 1.0) {2-й пік};
+\node[modethree, font=\scriptsize, anchor=west] at (axis cs:1.02,-0.75){3-й пік};
+\node[font=\scriptsize, recline, anchor=north west]
+    at (axis cs:1.01, 1.28) {$\eta_{\rm rec}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Еволюція трьох характерних мод $\Theta_0(\eta) = \delta_\gamma/4$
+у конформному часі (нормовано на $\eta_{\rm rec}$). Усі моди стартують з однакової фази.
+Точки показують амплітуду кожної моди в момент «стоп-кадру»~---
+рекомбінації $\eta_{\rm rec}$.}
+\label{fig:acoustic_modes_A}
+\end{figure}
+
+Перейдемо до температурної флуктуації~\eqref{eq:Theta0_def}.
+Підставимо $\delta_\gamma = 4\Theta_0$ у рівняння
+осцилятора~\eqref{eq:acoustic_preview}:
+\begin{equation*}
+  \frac{d}{d\eta}\bigl[(1+R)\cdot 4\Theta_0'\bigr]
+  + \frac{k^2}{3}\cdot 4\Theta_0
+  = -\frac{4k^2}{3}(1+R)\,\Phi.
+\end{equation*}
+Множник $4$ скорочується. Розкриємо похідну в лівій частині:
+\begin{equation*}
+  (1+R)\,\Theta_0'' + R'\,\Theta_0'
+  + \frac{k^2}{3}\,\Theta_0
+  = -\frac{k^2}{3}(1+R)\,\Phi.
+\end{equation*}
+Ділимо на $(1+R)$ і отримуємо \textbf{рівняння гармонічного осцилятора}
+із зовнішньою силою та членом згасання:
+\begin{equation}\label{eq:Theta0_osc}
+  \Theta_0'' + \frac{R'}{1+R}\,\Theta_0'
+  + c_s^2 k^2\,\Theta_0 = -\frac{k^2}{3}\,\Phi,
+  \qquad c_s^2 = \frac{1}{3(1+R)}.
+\end{equation}
+Тут $c_s$~--- швидкість звуку~\eqref{eq:sound_speed}.
+Права частина~--- стала зовнішня сила (зміщення рівноваги
+гравітаційним потенціалом темної матерії).
+
+Якщо вважати $R$ сталим, розв'язок із $\Theta_0'(0)=0$~--- косинус плюс зміщення рівноваги:
+\[
+  \Theta_0(k,\eta)
+  = \bigl[\Theta_0(0) + (1+R)\Phi\bigr]\cos(k c_s \eta)
+    - (1+R)\Phi.
+\]
+Для адіабатичних початкових умов\footnote{За горизонтом ($k \ll \mathcal{H}$,
+$\Phi = \mathrm{const}$) часова компонента рівнянь Ейнштейна дає
+$\delta\rho/\bar\rho = -2\Phi$. У радіаційну епоху це означає $\delta_\gamma = -2\Phi$,
+тобто $\Theta_0 = -\Phi/2$. У матеріально-домінованій епосі $\delta_m = -2\Phi$, а для
+адіабатичних збурень (спільний зсув у часі для всіх компонент)
+$\delta_\gamma = \tfrac{4}{3}\delta_m$, звідки $\Theta_0 = -\tfrac{2}{3}\Phi$.}
+у радіаційну епоху ($\Theta_0(0) = -\Phi/2$,
+$\Theta_0'(0) = 0$) у наближенні $R \ll 1$:
+\begin{equation}\label{eq:Theta0_solution}
+  \Theta_0(k,\eta) \approx \frac{\Phi}{2}\cos(k c_s \eta) - \Phi,
+  \qquad
+  (\Theta_0 + \Phi)(k,\eta) \approx \frac{\Phi}{2}\cos(k c_s \eta).
+\end{equation}
+Це косинусні коливання навколо зміщеного нуля $-\Phi$, зображені на
+рис.~\ref{fig:acoustic_modes_A}; кожна мода має свою частоту $\omega_k = k c_s$.
+(Для мод, що входять під горизонт у радіаційну епоху, потенціал $\Phi$ не є сталим, а розпадається~--- це «радіаційне вимушення» додатково підсилює амплітуду; тут для простоти $\Phi=\mathrm{const}$.)
+
+\begin{keybox}{Чому косинус, а не синус?}
+Початкова умова від інфляції: $\delta_\gamma'(0) \approx 0$~---
+плазма стартує без початкової швидкості з крайнього відхилення від
+рівноваги $-\Phi$: у потенціальній ямі вона стиснута найменше.
+Це як відпустити відтягнуту пружину~--- вона починає рух
+з найбільшого відхилення, а не з положення рівноваги.
+Максимального стиснення плазма досягає через півперіоду,
+при $k r_s = \pi$~--- це перший акустичний пік.
+Якби плазма стартувала з положення рівноваги з ненульовою швидкістю,
+отримали б синус, і піки CMB стояли б в інших місцях.
+Саме тому когерентність (однакова початкова фаза для всіх $\mathbf{k}$)~---
+це пряма ознака інфляційного походження збурень: некогерентні
+джерела (топологічні дефекти) дають випадкові фази і
+розмазаний горб замість чітких піків.
+\end{keybox}
+
+
+%% --------------------------------------------------------
+\section{Рекомбінація, звуковий горизонт і BAO}\label{sec:recombination}
+%% --------------------------------------------------------
+
+Акустичні коливання тривають до \emph{рекомбінації}
+($z_* \approx 1090$, $T \approx 3000$~К):
+протони захоплюють електрони, іонізація припиняється,
+томсонівське розсіяння вимикається і фотони починають
+вільно поширюватися. Плазма «заморожується» в тому стані,
+в якому її застала рекомбінація.
+
+Максимальна відстань, яку встигла пройти звукова хвиля
+від початку гарячої епохи до рекомбінації,~---
+\emph{радіус звукового горизонту}:
+\begin{equation}\label{eq:sound_horizon}
+  r_s(\eta_\mathrm{rec})
+    = \int_{\eta_\mathrm{reh}}^{\eta_\mathrm{rec}} c_s(\eta)\,d\eta
+    \approx 144\ \text{Мпк}
+\end{equation}
+(для $z_*\approx1090$; до епохи захоплення баріонів (\emph{drag epoch}), $z_d\approx1060$,
+горизонт доростає до $r_d\approx147$~Мпк, і саме це значення входить у BAO).
+Тут $\eta_\mathrm{reh}$~--- момент розігріву (початок гарячої
+епохи); оскільки $c_s \to 1/\sqrt{3}$ при ранніх часах,
+нижня межа практично не впливає на результат і часто
+пишуть $0$.
+Це головний лінійний масштаб у задачі. Другий, менший масштаб
+виникає тому, що вільний пробіг фотонів скінченний: вони дифундують
+із гарячих ділянок у холодні й згладжують коливання з
+$k \gtrsim 0.1\ \text{Мпк}^{-1}$. Це \emph{затухання Сілка}; воно
+обрізає спектр CMB при $\ell \gtrsim 1000$. Моди, що в момент
+рекомбінації перебували у точці максимального стиснення
+або розширення, проявляються у температурному спектрі
+CMB як серія \emph{акустичних піків}~--- докладніше
+у розд.~\ref{sec:sachs_wolfe}.
+Просторовий розподіл $\delta_\gamma(r)$ у цей момент~---
+«стоп-кадр» заморожених коливань~--- показано на
+рис.~\ref{fig:acoustic_modes_B}.
 
 %% ======================================================================
 %% Рисунок Б: просторовий знімок при η_rec
@@ -474,194 +645,6 @@ $\mathcal{R}_k\cos(k r_s(\eta))$,
 Рисунок схематичний: відносні амплітуди мод умовні.}
 \label{fig:acoustic_modes_B}
 \end{figure}
-
-Зручно увести скорочене позначення для середньої
-(за напрямками) температурної флуктуації\footnote{%
-Строго кажучи, $\Theta_0$~--- нульовий момент (монополь)
-розкладу $\delta T/T$ за сферичними гармоніками за напрямком
-імпульсу фотона. Вищі моменти ($\Theta_1$~--- диполь, $\Theta_2$~---
-квадруполь тощо) тут не потрібні; квадруполь знадобиться
-для поляризації (розд.~\ref{sec:pol}).}:
-\begin{equation}\label{eq:Theta0_def}
-  \Theta_0 \equiv \frac{\delta_\gamma}{4} = \frac{\delta T}{T},
-\end{equation}
-де останній зв'язок випливає із $\rho_\gamma \propto T^4$\footnote{%
-$\delta\rho_\gamma = 4(\rho_\gamma/T)\,\delta T$,
-тому $\delta_\gamma \equiv \delta\rho_\gamma/\bar\rho_\gamma
-= 4\,\delta T/T$.
-Множник~$4$~--- просто показник степеня.}.
-
-Підставимо $\delta_\gamma = 4\Theta_0$ у рівняння
-осцилятора~\eqref{eq:acoustic_preview}:
-\begin{equation*}
-  \frac{d}{d\eta}\bigl[(1+R)\cdot 4\Theta_0'\bigr]
-  + \frac{k^2}{3}\cdot 4\Theta_0
-  = -\frac{4k^2}{3}(1+R)\,\Phi.
-\end{equation*}
-Множник $4$ скорочується. Розкриємо похідну в лівій частині:
-\begin{equation*}
-  (1+R)\,\Theta_0'' + R'\,\Theta_0'
-  + \frac{k^2}{3}\,\Theta_0
-  = -\frac{k^2}{3}(1+R)\,\Phi.
-\end{equation*}
-Ділимо на $(1+R)$ і отримуємо \textbf{рівняння гармонічного осцилятора}
-із зовнішньою силою та членом згасання:
-\begin{equation}\label{eq:Theta0_osc}
-  \Theta_0'' + \frac{R'}{1+R}\,\Theta_0'
-  + c_s^2 k^2\,\Theta_0 = -\frac{k^2}{3}\,\Phi,
-  \qquad c_s^2 = \frac{1}{3(1+R)}.
-\end{equation}
-Тут $c_s$~--- швидкість звуку~\eqref{eq:sound_speed}.
-Права частина~--- стала зовнішня сила (зміщення рівноваги
-гравітаційним потенціалом темної матерії).
-
-Якщо вважати $R$ сталим, розв'язок із $\Theta_0'(0)=0$~--- косинус плюс зміщення рівноваги:
-\[
-  \Theta_0(k,\eta)
-  = \bigl[\Theta_0(0) + (1+R)\Phi\bigr]\cos(k c_s \eta)
-    - (1+R)\Phi.
-\]
-Для адіабатичних початкових умов\footnote{За горизонтом ($k \ll \mathcal{H}$,
-$\Phi = \mathrm{const}$) часова компонента рівнянь Ейнштейна дає
-$\delta\rho/\bar\rho = -2\Phi$. У радіаційну епоху це означає $\delta_\gamma = -2\Phi$,
-тобто $\Theta_0 = -\Phi/2$. У матеріально-домінованій епосі $\delta_m = -2\Phi$, а для
-адіабатичних збурень (спільний зсув у часі для всіх компонент)
-$\delta_\gamma = \tfrac{4}{3}\delta_m$, звідки $\Theta_0 = -\tfrac{2}{3}\Phi$.}
-у радіаційну епоху ($\Theta_0(0) = -\Phi/2$,
-$\Theta_0'(0) = 0$) у наближенні $R \ll 1$:
-\begin{equation}\label{eq:Theta0_solution}
-  \Theta_0(k,\eta) \approx \frac{\Phi}{2}\cos(k c_s \eta) - \Phi,
-  \qquad
-  (\Theta_0 + \Phi)(k,\eta) \approx \frac{\Phi}{2}\cos(k c_s \eta).
-\end{equation}
-Це і є ті косинусні коливання (навколо зміщеного нуля $-\Phi$), що зображені на
-рис.~\ref{fig:acoustic_modes_A}: кожна мода коливається
-зі своєю частотою $\omega_k = k c_s$, але всі стартують
-з однакової фази~--- звідси когерентність і чіткі піки.
-(Для мод, що входять під горизонт у радіаційну епоху, потенціал $\Phi$ не є сталим, а розпадається~--- це «радіаційне вимушення» додатково підсилює амплітуду; тут для простоти $\Phi=\mathrm{const}$.)
-
-\begin{keybox}{Чому косинус, а не синус?}
-Початкова умова від інфляції: $\delta_\gamma'(0) \approx 0$~---
-плазма стартує без початкової швидкості з крайнього відхилення від
-рівноваги $-\Phi$: у потенціальній ямі вона стиснута найменше.
-Це як відпустити відтягнуту пружину~--- вона починає рух
-з найбільшого відхилення, а не з положення рівноваги.
-Максимального стиснення плазма досягає через півперіоду,
-при $k r_s = \pi$~--- це перший акустичний пік.
-Якби плазма стартувала з положення рівноваги з ненульовою швидкістю,
-отримали б синус, і піки CMB стояли б в інших місцях.
-Саме тому когерентність (однакова фаза для всіх $k$)~---
-це пряма ознака інфляційного походження збурень: некогерентні
-джерела (топологічні дефекти) дають випадкові фази і
-розмазаний горб замість чітких піків.
-\end{keybox}
-
-%% ======================================================================
-%% Рисунок А: еволюція мод у конформному часі
-%% ======================================================================
-\begin{figure}[h!]
-\centering
-\definecolor{modeone}{RGB}{232,89,60}
-\definecolor{modetwo}{RGB}{29,158,117}
-\definecolor{modethree}{RGB}{127,119,221}
-\definecolor{recline}{RGB}{31,119,180}
-
-\begin{tikzpicture}
-\begin{axis}[
-    width  = \linewidth,
-    height = 0.42\linewidth,
-    xmin = 0, xmax = 1.15,
-    ymin = -1.3, ymax = 1.3,
-    xlabel = {Конформний час $\eta$ (ум. од.)},
-    ylabel = {$\Theta_0(\eta)$},
-    label style     = {font=\small},
-    tick label style= {font=\footnotesize},
-    axis lines = left,
-    xtick = {0, 0.25, 0.5, 0.75, 1.0},
-    xticklabels = {$0$, $0.25$, $0.5$, $0.75$, $\eta_{\rm rec}$},
-    ytick = {-1, 0, 1},
-    yticklabels = {$-1$, $0$, $1$},
-    grid = both,
-    grid style      = {line width=0.2pt, color=gray!25},
-    major grid style= {line width=0.4pt, color=gray!35},
-    clip = true,
-    legend style = {
-        at={(0.02,0.98)}, anchor=north west,
-        font=\scriptsize, fill=white, fill opacity=0.85,
-        draw=gray!50, inner sep=3pt, row sep=0pt,
-        cells={anchor=west}
-    },
-]
-\draw[gray!50, dashed, thin] (axis cs:0,0) -- (axis cs:1.15,0);
-\draw[recline, dashed, line width=0.8pt]
-    (axis cs:1.0,-1.3) -- (axis cs:1.0,1.3);
-\addplot[modeone, line width=1.6pt, domain=0:1.15, samples=200]
-    { cos(deg(pi * x)) };
-\addlegendentry{$k_1$: $\lambda = 2r_s$, 1-й пік}
-\addplot[modetwo, line width=1.6pt, domain=0:1.15, samples=200]
-    { cos(deg(2*pi * x)) };
-\addlegendentry{$k_2$: $\lambda = r_s$, 2-й пік}
-\addplot[modethree, line width=1.6pt, domain=0:1.15, samples=200]
-    { cos(deg(3*pi * x)) };
-\addlegendentry{$k_3$: $\lambda = 2r_s/3$, 3-й пік}
-\addplot[modeone,   only marks, mark=*, mark size=2.5pt]
-    coordinates {(1.0, {cos(deg(pi))})};
-\addplot[modetwo,   only marks, mark=*, mark size=2.5pt]
-    coordinates {(1.0, {cos(deg(2*pi))})};
-\addplot[modethree, only marks, mark=*, mark size=2.5pt]
-    coordinates {(1.0, {cos(deg(3*pi))})};
-\node[modeone,   font=\scriptsize, anchor=west] at (axis cs:1.02,-1.0) {1-й пік};
-\node[modetwo,   font=\scriptsize, anchor=west] at (axis cs:1.02, 1.0) {2-й пік};
-\node[modethree, font=\scriptsize, anchor=west] at (axis cs:1.02,-0.75){3-й пік};
-\node[font=\scriptsize, recline, anchor=north west]
-    at (axis cs:1.01, 1.28) {$\eta_{\rm rec}$};
-\end{axis}
-\end{tikzpicture}
-\caption{Еволюція трьох характерних мод $\Theta_0(\eta) = \delta_\gamma/4$
-у конформному часі (нормовано на $\eta_{\rm rec}$). Усі моди стартують з однакової фази~--- це наслідок інфляційного збурення $\mathcal{R}_k$ (розд.~\ref{sec:quantum}).
-Точки показують амплітуду кожної моди в момент «стоп-кадру»~---
-рекомбінації $\eta_{\rm rec}$.}
-\label{fig:acoustic_modes_A}
-\end{figure}
-
-
-%% --------------------------------------------------------
-\section{Рекомбінація, звуковий горизонт і BAO}\label{sec:recombination}
-%% --------------------------------------------------------
-
-Акустичні коливання тривають до \emph{рекомбінації}
-($z_* \approx 1090$, $T \approx 3000$~К):
-протони захоплюють електрони, іонізація припиняється,
-томсонівське розсіяння вимикається і фотони починають
-вільно поширюватися. Плазма «заморожується» в тому стані,
-в якому її застала рекомбінація.
-
-Максимальна відстань, яку встигла пройти звукова хвиля
-від початку гарячої епохи до рекомбінації,~---
-\emph{радіус звукового горизонту}:
-\begin{equation}\label{eq:sound_horizon}
-  r_s(\eta_\mathrm{rec})
-    = \int_{\eta_\mathrm{reh}}^{\eta_\mathrm{rec}} c_s(\eta)\,d\eta
-    \approx 144\ \text{Мпк}
-\end{equation}
-(для $z_*\approx1090$; до епохи захоплення баріонів (\emph{drag epoch}), $z_d\approx1060$,
-горизонт доростає до $r_d\approx147$~Мпк, і саме це значення входить у BAO).
-Тут $\eta_\mathrm{reh}$~--- момент розігріву (початок гарячої
-епохи); оскільки $c_s \to 1/\sqrt{3}$ при ранніх часах,
-нижня межа практично не впливає на результат і часто
-пишуть $0$.
-Це головний лінійний масштаб у задачі. Другий, менший масштаб
-виникає тому, що вільний пробіг фотонів скінченний: вони дифундують
-із гарячих ділянок у холодні й згладжують коливання з
-$k \gtrsim 0.1\ \text{Мпк}^{-1}$. Це \emph{затухання Сілка}; воно
-обрізає спектр CMB при $\ell \gtrsim 1000$. Моди, що в момент
-рекомбінації перебували у точці максимального стиснення
-або розширення, проявляються у температурному спектрі
-CMB як серія \emph{акустичних піків}~--- докладніше
-у розд.~\ref{sec:sachs_wolfe}.
-Просторовий розподіл $\delta_\gamma(r)$ у цей момент~---
-«стоп-кадр» заморожених коливань~--- показано на
-рис.~\ref{fig:acoustic_modes_B}.
 
 Але акустичні хвилі залишають слід не лише у фотонах.
 Після рекомбінації фотони пішли геть, а баріонна речовина
